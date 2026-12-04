@@ -178,4 +178,143 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-  
+ import json
+from aiogram import Bot, Dispatcher, F
+from aiogram.filters import CommandStart
+from aiogram.types import (
+    Message,
+    CallbackQuery,
+    InlineKeyboardMarkup,
+    InlineKeyboardButton,
+    ReplyKeyboardMarkup,
+    KeyboardButton,
+    WebAppInfo,
+)
+
+BOT_TOKEN = "BOT_TOKENINGIZNI_BU_YERGA_YOZING"
+REQUIRED_CHANNEL = "@arco_muzzz"  # Majburiy obuna kanali
+WEBAPP_URL = "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/"
+
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher()
+
+
+async def is_subscribed(user_id: int) -> bool:
+    """Foydalanuvchi majburiy kanalga a'zo yoki yo'qligini tekshiradi."""
+    try:
+        member = await bot.get_chat_member(chat_id=REQUIRED_CHANNEL, user_id=user_id)
+        return member.status in {"member", "administrator", "creator"}
+    except Exception:
+        return False
+
+
+def sub_keyboard() -> InlineKeyboardMarkup:
+    channel_username = REQUIRED_CHANNEL.lstrip("@")
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text="📢 Kanalga a'zo bo'lish",
+                    url=f"https://t.me/{channel_username}",
+                )
+            ],
+            [
+                InlineKeyboardButton(
+                    text="✅ Obunani tekshirish",
+                    callback_data="check_sub",
+                )
+            ],
+        ]
+    )
+
+
+def main_menu_keyboard() -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [
+                KeyboardButton(
+                    text="🎧 ARCO MUSIC STUDIO",
+                    web_app=WebAppInfo(url=WEBAPP_URL),
+                )
+            ]
+        ],
+        resize_keyboard=True,
+    )
+
+
+@dp.message(CommandStart())
+async def cmd_start(message: Message):
+    if not await is_subscribed(message.from_user.id):
+        await message.answer(
+            f"Bot va Mini App’dan foydalanish uchun avval {REQUIRED_CHANNEL} kanaliga obuna bo‘ling!",
+            reply_markup=sub_keyboard(),
+        )
+        return
+
+    await message.answer(
+        "Xush kelibsiz! Musiqa qidirish va kanalga yuborish uchun pastdagi tugmani bosing:",
+        reply_markup=main_menu_keyboard(),
+    )
+
+
+@dp.callback_query(F.data == "check_sub")
+async def on_check_sub(callback: CallbackQuery):
+    if await is_subscribed(callback.from_user.id):
+        await callback.message.delete()
+        await callback.message.answer(
+            "✅ Obuna tasdiqlandi! Endi Mini App’dan foydalanishingiz mumkin:",
+            reply_markup=main_menu_keyboard(),
+        )
+        await callback.answer()
+    else:
+        await callback.answer(
+            "❌ Siz hali kanalga obuna bo‘lmadingiz!",
+            show_alert=True,
+        )
+
+
+@dp.message(F.web_app_data)
+async def on_webapp_data(message: Message):
+    # Mini App'dan ma'lumot kelganda ham obunani qayta tekshiramiz
+    if not await is_subscribed(message.from_user.id):
+        await message.answer(
+            f"Kanalga yuborish uchun avval {REQUIRED_CHANNEL} kanaliga obuna bo‘ling!",
+            reply_markup=sub_keyboard(),
+        )
+        return
+
+    try:
+        data = json.loads(message.web_app_data.data)
+    except json.JSONDecodeError:
+        await message.answer("❌ Ma’lumot formatida xatolik yuz berdi.")
+        return
+
+    title = data.get("title") or "Noma’lum trek"
+    artist = data.get("artist") or "Noma’lum ijrochi"
+    cover_url = data.get("cover_url") or ""
+    caption_extra = data.get("caption") or ""
+    preview_url = data.get("preview_url") or ""
+
+    post_text = f"🎵 <b>{title}</b>\n👤 Ijrochi: <b>{artist}</b>"
+    if caption_extra:
+        post_text += f"\n\n📝 {caption_extra}"
+    if preview_url:
+        post_text += f"\n\n🔗 <a href='{preview_url}'>Tinglash (Preview)</a>"
+    post_text += f"\n\nKanalimiz: {REQUIRED_CHANNEL}"
+
+    if cover_url.startswith("http"):
+        await bot.send_photo(
+            chat_id=REQUIRED_CHANNEL,
+            photo=cover_url,
+            caption=post_text,
+            parse_mode="HTML",
+        )
+    else:
+        await bot.send_message(
+            chat_id=REQUIRED_CHANNEL,
+            text=post_text,
+            parse_mode="HTML",
+        )
+
+    await message.answer(f"✅ Trek {REQUIRED_CHANNEL} kanaliga muvaffaqiyatli yuborildi!")
+    
