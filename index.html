@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCO Music — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #15151d;
+      --accent: #ff1e42;
+      --accent-soft: rgba(255, 30, 66, 0.16);
+      --text: #f5f5f7;
+      --muted: #9a9aa6;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, rgba(255, 30, 66, 0.22), rgba(21, 21, 29, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #0e0e14;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 30, 66, 0.35);
+      white-space: nowrap;
+    }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .track-item {
+      background: #0f0f16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .track-info {
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cover-preview {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>ARCO MUSIC STUDIO</h1>
+      <p>Musiqa qidirish, ma’lumot/muqova sozlash va kanalga yuborish</p>
+    </div>
+
+    <!-- 1. Qidiruv -->
+    <div class="card">
+      <div class="card-title">1. Musiqa qidirish</div>
+      <div class="row">
+        <input id="searchInput" type="text" placeholder="Qo‘shiq yoki ijrochi nomini yozing..." />
+        <button class="btn-secondary" id="searchBtn" type="button">Qidirish</button>
+      </div>
+      <div class="results" id="resultsList"></div>
+    </div>
+
+    <!-- 2. Metadata va muqova -->
+    <div class="card">
+      <div class="card-title">2. Tahrirlash (Metadata va muqova)</div>
+      <input id="titleInput" type="text" placeholder="Trek nomi (masalan: Tungi Toshkent)" />
+      <input id="artistInput" type="text" placeholder="Ijrochi (masalan: ARCO)" />
+      <input id="coverUrlInput" type="url" placeholder="Muqova rasm URL manzili (https://...)" />
+      <img id="coverPreview" class="cover-preview" alt="Muqova ko‘rinishi" />
+      <textarea id="captionInput" rows="2" placeholder="Kanal posti uchun izoh (ixtiyoriy)"></textarea>
+    </div>
+
+    <!-- 3. Kanalga yuborish -->
+    <div class="card">
+      <div class="card-title">3. Kanalga yuborish</div>
+      <button class="btn-primary" id="sendBtn" type="button">Kanalga yuborish</button>
+      <div class="status" id="statusText"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resultsList = document.getElementById("resultsList");
+
+    const titleInput = document.getElementById("titleInput");
+    const artistInput = document.getElementById("artistInput");
+    const coverUrlInput = document.getElementById("coverUrlInput");
+    const coverPreview = document.getElementById("coverPreview");
+    const captionInput = document.getElementById("captionInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const statusText = document.getElementById("statusText");
+
+    let selectedTrack = null;
+
+    function updateCoverPreview() {
+      const url = coverUrlInput.value.trim();
+      if (url) {
+        coverPreview.src = url;
+        coverPreview.style.display = "block";
+      } else {
+        coverPreview.style.display = "none";
+      }
+    }
+
+    coverUrlInput.addEventListener("input", updateCoverPreview);
+
+    async function searchMusic() {
+      const q = searchInput.value.trim();
+      if (!q) {
+        statusText.textContent = "Avval qidiruv so‘zini kiriting.";
+        return;
+      }
+
+      resultsList.innerHTML = "";
+      statusText.textContent = "Qidirilmoqda...";
+
+      try {
+        // Ochiq iTunes Search API orqali namuna qidiruv
+        const resp = await fetch(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=5`
+        );
+        const data = await resp.json();
+
+        if (!data.results || data.results.length === 0) {
+          statusText.textContent = "Natija topilmadi. Qo‘lda kiritishingiz mumkin.";
+          return;
+        }
+
+        statusText.textContent = "";
+        data.results.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "track-item";
+
+          const info = document.createElement("div");
+          info.className = "track-info";
+          info.innerHTML = `
+            <div class="track-title">${item.trackName || "Noma’lum trek"}</div>
+            <div class="track-artist">${item.artistName || "Noma’lum ijrochi"}</div>
+          `;
+
+          const pickBtn = document.createElement("button");
+          pickBtn.className = "btn-secondary";
+          pickBtn.type = "button";
+          pickBtn.textContent = "Tanlash";
+          pickBtn.addEventListener("click", () => {
+            selectedTrack = {
+              trackName: item.trackName || "",
+              artistName: item.artistName || "",
+              previewUrl: item.previewUrl || "",
+              artworkUrl: (item.artworkUrl100 || "").replace("100x100", "600x600")
+            };
+            titleInput.value = selectedTrack.trackName;
+            artistInput.value = selectedTrack.artistName;
+            coverUrlInput.value = selectedTrack.artworkUrl;
+            updateCoverPreview();
+            statusText.textContent = "Trek tanlandi, kerak bo‘lsa tahrirlang.";
+          });
+
+          div.appendChild(info);
+          div.appendChild(pickBtn);
+          resultsList.appendChild(div);
+        });
+      } catch (err) {
+        statusText.textContent = "Qidiruvda xatolik bo‘ldi. Ma’lumotlarni qo‘lda kiriting.";
+      }
+    }
+
+    searchBtn.addEventListener("click", searchMusic);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") searchMusic();
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const payload = {
+        action: "publish_music",
+        title: titleInput.value.trim(),
+        artist: artistInput.value.trim(),
+        cover_url: coverUrlInput.value.trim(),
+        caption: captionInput.value.trim(),
+        preview_url: selectedTrack?.previewUrl || ""
+      };
+
+      if (!payload.title && !payload.artist) {
+        statusText.textContent = "Kamida trek nomi yoki ijrochini kiriting.";
+        return;
+      }
+
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify(payload));
+        statusText.textContent = "Ma’lumot botga yuborildi...";
+      } else {
+        statusText.textContent = "Telegram ichida ochilganda ma’lumot botga yuboriladi.";
+      }
+    });
+  </script>
+</body>
+</html>
