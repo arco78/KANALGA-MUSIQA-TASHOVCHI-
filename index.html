@@ -62,8 +62,9 @@
             background:#14080d; border:1px solid var(--red); box-shadow:0 0 18px rgba(255,30,60,.5); }
   #status.ok { border-color:#2ee67a; box-shadow:0 0 18px rgba(46,230,122,.45); }
   [hidden] { display:none !important; }
-    /* ===== BLUR ===== */
-  #bg { filter:blur(14px); transform:scale(1.15); }
+  /* ===== YOZUV BLUR ===== */
+  .card:has(#title) > * { filter:blur(34px); transition:filter .25s; }
+  .card:has(#title):focus-within > * { filter:none; }
   .card { background:rgba(18,10,16,.42); -webkit-backdrop-filter:blur(18px) saturate(140%);
           backdrop-filter:blur(18px) saturate(140%); }
   input, textarea { background:rgba(255,255,255,.06); -webkit-backdrop-filter:blur(10px);
