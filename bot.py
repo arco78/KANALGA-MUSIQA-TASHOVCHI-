@@ -367,14 +367,29 @@ class Bot:
         }
         self.reply(chat_id, text, reply_markup=keyboard)
 
-    def cmd_admins(self, chat_id, user_id):
+         def cmd_admins(self, chat_id, user_id):
         if user_id not in self.admins.ids:
             self.reply(chat_id, "⛔ Ro'yxatni faqat bot egasi va adminlar ko'ra oladi.")
             return
         others = sorted(self.admins.ids - {OWNER_ID})
-        listing = "\n".join(f"• {i}" for i in others) or "• hozircha yo'q"
-        self.reply(chat_id, f"👑 Bot egasi: {OWNER_ID}\n\n🛡 Adminlar:\n{listing}")
+        listing = "\n".join(f"• {self.display_name(i)}" for i in others) or "• hozircha yo'q"
+        self.reply(
+            chat_id, f"👑 Bot egasi: {self.display_name(OWNER_ID)}\n\n🛡 Adminlar:\n{listing}",
+            parse_mode="HTML",
+        )
 
+    def display_name(self, user_id):
+        """Foydalanuvchining nikini qaytaradi, topilmasa ID ni."""
+        try:
+            info = self.api.call("getChat", chat_id=user_id)
+        except (ApiError, NetworkError):
+            return f"<code>{user_id}</code> (botga /start yubormagan yoki topilmadi)"
+        if info.get("username"):
+            name = "@" + info["username"]
+        else:
+            full = f"{info.get('first_name', '')} {info.get('last_name', '')}".strip()
+            name = f'<a href="tg://user?id={user_id}">{html.escape(full or str(user_id))}</a>'
+        return f"{name} — <code>{user_id}</code>"
     def manage_admin(self, chat_id, user_id, mode, target, invalid_message):
         if user_id != OWNER_ID:
             self.reply(chat_id, "⛔ Admin qo'shish va olish faqat bot egasiga ruxsat etilgan.")
