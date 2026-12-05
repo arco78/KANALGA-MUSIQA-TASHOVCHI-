@@ -26,7 +26,7 @@
     body {
       background:
         linear-gradient(rgba(11, 11, 15, 0.55), rgba(11, 11, 15, 0.72)),
-        url("./bg.jpg") center / cover no-repeat fixed;
+        url("./bg.png") center / cover no-repeat fixed;
       color: var(--text);
       padding: 16px;
       min-height: 100vh;
@@ -48,6 +48,17 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .header h1 {
@@ -59,7 +70,26 @@
     .header p {
       color: var(--muted);
       font-size: 13px;
-      margin-top: 4px;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: rgba(14, 14, 20, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .card {
@@ -96,6 +126,11 @@
       outline: none;
     }
 
+    input[type="file"] {
+      padding: 8px;
+      font-size: 12px;
+    }
+
     input:focus, textarea:focus {
       border-color: var(--accent);
     }
@@ -124,6 +159,13 @@
       background: var(--accent-soft);
       color: #ff6b81;
       border: 1px solid rgba(255, 30, 66, 0.35);
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
@@ -184,13 +226,20 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>ARCO MUSIC STUDIO</h1>
-      <p>Musiqa qidirish, ma’lumot/muqova sozlash va kanalga yuborish</p>
+      <div class="header-top">
+        <h1>ARCO MUSIC STUDIO</h1>
+        <div class="lang-bar">
+          <button class="lang-btn active" data-lang="uz" type="button">UZ</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+          <button class="lang-btn" data-lang="ko" type="button">KO</button>
+        </div>
+      </div>
+      <p id="subtitleText">Musiqa qidirish, ma’lumot/muqova sozlash va kanalga yuborish</p>
     </div>
 
-    <!-- 1. Qidiruv -->
     <div class="card">
-      <div class="card-title">1. Musiqa qidirish</div>
+      <div class="card-title" id="sec1Title">1. Musiqa qidirish</div>
       <div class="row">
         <input id="searchInput" type="text" placeholder="Qo‘shiq yoki ijrochi nomini yozing..." />
         <button class="btn-secondary" id="searchBtn" type="button">Qidirish</button>
@@ -198,9 +247,8 @@
       <div class="results" id="resultsList"></div>
     </div>
 
-    <!-- 2. Metadata va muqova -->
     <div class="card">
-      <div class="card-title">2. Tahrirlash (Metadata va muqova)</div>
+      <div class="card-title" id="sec2Title">2. Tahrirlash (Metadata va muqova)</div>
       <input id="titleInput" type="text" placeholder="Trek nomi (masalan: Tungi Toshkent)" />
       <input id="artistInput" type="text" placeholder="Ijrochi (masalan: ARCO)" />
       <input id="coverUrlInput" type="url" placeholder="Muqova rasm URL manzili (https://...)" />
@@ -208,9 +256,23 @@
       <textarea id="captionInput" rows="2" placeholder="Kanal posti uchun izoh (ixtiyoriy)"></textarea>
     </div>
 
-    <!-- 3. Kanalga yuborish -->
     <div class="card">
-      <div class="card-title">3. Kanalga yuborish</div>
+      <div class="card-title" id="sec3Title">3. Admin boshqaruvi</div>
+      <div class="row">
+        <input id="adminIdInput" type="number" placeholder="Foydalanuvchi Telegram ID (masalan: 123456789)" />
+      </div>
+      <div class="row">
+        <button class="btn-secondary" id="addAdminBtn" type="button" style="width: 100%;">Admin qo‘shish</button>
+        <button class="btn-ghost" id="removeAdminBtn" type="button" style="width: 100%;">Admin olish</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="sec4Title">4. Orqa fon va yuborish</div>
+      <div class="row">
+        <input id="bgFileInput" type="file" accept="image/*" />
+        <button class="btn-ghost" id="resetBgBtn" type="button">Asl fon</button>
+      </div>
       <button class="btn-primary" id="sendBtn" type="button">Kanalga yuborish</button>
       <div class="status" id="statusText"></div>
     </div>
@@ -223,6 +285,154 @@
       tg.expand();
     }
 
+    const TRANSLATIONS = {
+      uz: {
+        subtitle: "Musiqa qidirish, ma’lumot/muqova sozlash va kanalga yuborish",
+        sec1: "1. Musiqa qidirish",
+        searchPlaceholder: "Qo‘shiq yoki ijrochi nomini yozing...",
+        searchBtn: "Qidirish",
+        sec2: "2. Tahrirlash (Metadata va muqova)",
+        titlePlaceholder: "Trek nomi (masalan: Tungi Toshkent)",
+        artistPlaceholder: "Ijrochi (masalan: ARCO)",
+        coverPlaceholder: "Muqova rasm URL manzili (https://...)",
+        captionPlaceholder: "Kanal posti uchun izoh (ixtiyoriy)",
+        sec3: "3. Admin boshqaruvi",
+        adminIdPlaceholder: "Foydalanuvchi Telegram ID (masalan: 123456789)",
+        addAdminBtn: "Admin qo‘shish",
+        removeAdminBtn: "Admin olish",
+        sec4: "4. Orqa fon va yuborish",
+        resetBg: "Asl fon",
+        sendBtn: "Kanalga yuborish",
+        pickBtn: "Tanlash",
+        unknownTrack: "Noma’lum trek",
+        unknownArtist: "Noma’lum ijrochi",
+        enterQuery: "Avval qidiruv so‘zini kiriting.",
+        searching: "Qidirilmoqda...",
+        noResults: "Natija topilmadi. Qo‘lda kiritishingiz mumkin.",
+        trackSelected: "Trek tanlandi, kerak bo‘lsa tahrirlang.",
+        searchError: "Qidiruvda xatolik bo‘ldi. Ma’lumotlarni qo‘lda kiriting.",
+        needTitleOrArtist: "Kamida trek nomi yoki ijrochini kiriting.",
+        needAdminId: "To‘g‘ri Telegram ID kiriting.",
+        sentToBot: "Ma’lumot botga yuborildi...",
+        openInTelegram: "Telegram ichida ochilganda ma’lumot botga yuboriladi.",
+        bgSet: "Orqa fon rasmi o‘rnatildi.",
+        bgSessionOnly: "Fon o‘rnatildi (rasm hajmi katta bo‘lgani uchun faqat shu sessiyada saqlanadi).",
+        bgReset: "Asl orqa fon qaytarildi."
+      },
+      en: {
+        subtitle: "Search music, edit metadata/cover, manage admins, and publish",
+        sec1: "1. Search Music",
+        searchPlaceholder: "Type a song or artist name...",
+        searchBtn: "Search",
+        sec2: "2. Edit (Metadata & Cover)",
+        titlePlaceholder: "Track title (e.g. Midnight Tashkent)",
+        artistPlaceholder: "Artist (e.g. ARCO)",
+        coverPlaceholder: "Cover image URL (https://...)",
+        captionPlaceholder: "Caption for channel post (optional)",
+        sec3: "3. Admin Management",
+        adminIdPlaceholder: "User Telegram ID (e.g. 123456789)",
+        addAdminBtn: "Add Admin",
+        removeAdminBtn: "Remove Admin",
+        sec4: "4. Background & Publish",
+        resetBg: "Default BG",
+        sendBtn: "Send to Channel",
+        pickBtn: "Select",
+        unknownTrack: "Unknown track",
+        unknownArtist: "Unknown artist",
+        enterQuery: "Please enter a search query first.",
+        searching: "Searching...",
+        noResults: "No results found. You can enter details manually.",
+        trackSelected: "Track selected, edit if needed.",
+        searchError: "Search failed. Enter details manually.",
+        needTitleOrArtist: "Enter at least a track title or artist.",
+        needAdminId: "Enter a valid numeric Telegram ID.",
+        sentToBot: "Data sent to bot...",
+        openInTelegram: "Data is sent to the bot when opened inside Telegram.",
+        bgSet: "Background image applied.",
+        bgSessionOnly: "Background set (stored for this session due to file size).",
+        bgReset: "Default background restored."
+      },
+      ru: {
+        subtitle: "Поиск музыки, метаданные/обложка, управление админами и отправка",
+        sec1: "1. Поиск музыки",
+        searchPlaceholder: "Введите название песни или исполнителя...",
+        searchBtn: "Найти",
+        sec2: "2. Редактирование (Метаданные и обложка)",
+        titlePlaceholder: "Название трека (например: Ночной Ташкент)",
+        artistPlaceholder: "Исполнитель (например: ARCO)",
+        coverPlaceholder: "Ссылка на обложку (https://...)",
+        captionPlaceholder: "Подпись к посту в канале (необязательно)",
+        sec3: "3. Управление админами",
+        adminIdPlaceholder: "Telegram ID пользователя (например: 123456789)",
+        addAdminBtn: "Добавить админа",
+        removeAdminBtn: "Снять админа",
+        sec4: "4. Фон и отправка",
+        resetBg: "Сброс фона",
+        sendBtn: "Отправить в канал",
+        pickBtn: "Выбрать",
+        unknownTrack: "Неизвестный трек",
+        unknownArtist: "Неизвестный исполнитель",
+        enterQuery: "Сначала введите поисковый запрос.",
+        searching: "Поиск...",
+        noResults: "Ничего не найдено. Можно ввести данные вручную.",
+        trackSelected: "Трек выбран, при необходимости отредактируйте.",
+        searchError: "Ошибка поиска. Введите данные вручную.",
+        needTitleOrArtist: "Укажите хотя бы название трека или исполнителя.",
+        needAdminId: "Введите корректный числовой Telegram ID.",
+        sentToBot: "Данные отправлены боту...",
+        openInTelegram: "Отправка боту работает при открытии внутри Telegram.",
+        bgSet: "Фоновое изображение установлено.",
+        bgSessionOnly: "Фон установлен (сохранён только на эту сессию из-за размера).",
+        bgReset: "Исходный фон возвращён."
+      },
+      ko: {
+        subtitle: "음악 검색, 메타데이터/커버 편집, 관리자 설정 및 전송",
+        sec1: "1. 음악 검색",
+        searchPlaceholder: "노래 제목이나 아티스트를 입력하세요...",
+        searchBtn: "검색",
+        sec2: "2. 편집 (메타데이터 및 커버)",
+        titlePlaceholder: "트랙 제목 (예: Midnight Tashkent)",
+        artistPlaceholder: "아티스트 (예: ARCO)",
+        coverPlaceholder: "커버 이미지 URL (https://...)",
+        captionPlaceholder: "채널 게시물 설명 (선택 사항)",
+        sec3: "3. 관리자 관리",
+        adminIdPlaceholder: "사용자 Telegram ID (예: 123456789)",
+        addAdminBtn: "관리자 추가",
+        removeAdminBtn: "관리자 해제",
+        sec4: "4. 배경 및 전송",
+        resetBg: "기본 배경",
+        sendBtn: "채널로 보내기",
+        pickBtn: "선택",
+        unknownTrack: "알 수 없는 트랙",
+        unknownArtist: "알 수 없는 아티스트",
+        enterQuery: "먼저 검색어를 입력하세요.",
+        searching: "검색 중...",
+        noResults: "검색 결과가 없습니다. 직접 입력하세요.",
+        trackSelected: "트랙이 선택되었습니다. 필요하면 수정하세요.",
+        searchError: "검색 중 오류가 발생했습니다. 직접 입력하세요.",
+        needTitleOrArtist: "트랙 제목이나 아티스트를 하나 이상 입력하세요.",
+        needAdminId: "올바른 숫자 Telegram ID를 입력하세요.",
+        sentToBot: "데이터를 봇으로 전송했습니다...",
+        openInTelegram: "Telegram 앱 내에서 열 때 봇으로 전송됩니다.",
+        bgSet: "배경 이미지가 적용되었습니다.",
+        bgSessionOnly: "배경이 적용되었습니다 (용량으로 인해 이번 세션에만 유지됩니다).",
+        bgReset: "기본 배경으로 복원되었습니다."
+      }
+    };
+
+    let currentLang = localStorage.getItem("arco_lang") || "uz";
+    if (!TRANSLATIONS[currentLang]) currentLang = "uz";
+
+    function t(key) {
+      return TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS.uz[key] || key;
+    }
+
+    const subtitleText = document.getElementById("subtitleText");
+    const sec1Title = document.getElementById("sec1Title");
+    const sec2Title = document.getElementById("sec2Title");
+    const sec3Title = document.getElementById("sec3Title");
+    const sec4Title = document.getElementById("sec4Title");
+
     const searchInput = document.getElementById("searchInput");
     const searchBtn = document.getElementById("searchBtn");
     const resultsList = document.getElementById("resultsList");
@@ -232,8 +442,92 @@
     const coverUrlInput = document.getElementById("coverUrlInput");
     const coverPreview = document.getElementById("coverPreview");
     const captionInput = document.getElementById("captionInput");
+
+    const adminIdInput = document.getElementById("adminIdInput");
+    const addAdminBtn = document.getElementById("addAdminBtn");
+    const removeAdminBtn = document.getElementById("removeAdminBtn");
+
+    const bgFileInput = document.getElementById("bgFileInput");
+    const resetBgBtn = document.getElementById("resetBgBtn");
     const sendBtn = document.getElementById("sendBtn");
     const statusText = document.getElementById("statusText");
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "uz";
+      document.documentElement.lang = currentLang;
+      localStorage.setItem("arco_lang", currentLang);
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      subtitleText.textContent = t("subtitle");
+      sec1Title.textContent = t("sec1");
+      searchInput.placeholder = t("searchPlaceholder");
+      searchBtn.textContent = t("searchBtn");
+      sec2Title.textContent = t("sec2");
+      titleInput.placeholder = t("titlePlaceholder");
+      artistInput.placeholder = t("artistPlaceholder");
+      coverUrlInput.placeholder = t("coverPlaceholder");
+      captionInput.placeholder = t("captionPlaceholder");
+      sec3Title.textContent = t("sec3");
+      adminIdInput.placeholder = t("adminIdPlaceholder");
+      addAdminBtn.textContent = t("addAdminBtn");
+      removeAdminBtn.textContent = t("removeAdminBtn");
+      sec4Title.textContent = t("sec4");
+      resetBgBtn.textContent = t("resetBg");
+      sendBtn.textContent = t("sendBtn");
+
+      resultsList.querySelectorAll(".track-item .btn-secondary").forEach((btn) => {
+        btn.textContent = t("pickBtn");
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    const DEFAULT_BG = `linear-gradient(rgba(11, 11, 15, 0.55), rgba(11, 11, 15, 0.72)), url("./bg.png")`;
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundRepeat = "no-repeat";
+    document.body.style.backgroundAttachment = "fixed";
+
+    function applyBackground(bgCssValue) {
+      document.body.style.backgroundImage = bgCssValue;
+    }
+
+    const savedBg = localStorage.getItem("arco_custom_bg");
+    if (savedBg) {
+      applyBackground(`linear-gradient(rgba(11, 11, 15, 0.55), rgba(11, 11, 15, 0.72)), url("${savedBg}")`);
+    } else {
+      applyBackground(DEFAULT_BG);
+    }
+
+    bgFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        applyBackground(`linear-gradient(rgba(11, 11, 15, 0.55), rgba(11, 11, 15, 0.72)), url("${dataUrl}")`);
+        try {
+          localStorage.setItem("arco_custom_bg", dataUrl);
+          statusText.textContent = t("bgSet");
+        } catch (err) {
+          statusText.textContent = t("bgSessionOnly");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetBgBtn.addEventListener("click", () => {
+      localStorage.removeItem("arco_custom_bg");
+      bgFileInput.value = "";
+      applyBackground(DEFAULT_BG);
+      statusText.textContent = t("bgReset");
+    });
 
     let selectedTrack = null;
 
@@ -252,12 +546,12 @@
     async function searchMusic() {
       const q = searchInput.value.trim();
       if (!q) {
-        statusText.textContent = "Avval qidiruv so‘zini kiriting.";
+        statusText.textContent = t("enterQuery");
         return;
       }
 
       resultsList.innerHTML = "";
-      statusText.textContent = "Qidirilmoqda...";
+      statusText.textContent = t("searching");
 
       try {
         const resp = await fetch(
@@ -266,7 +560,7 @@
         const data = await resp.json();
 
         if (!data.results || data.results.length === 0) {
-          statusText.textContent = "Natija topilmadi. Qo‘lda kiritishingiz mumkin.";
+          statusText.textContent = t("noResults");
           return;
         }
 
@@ -278,64 +572,18 @@
           const info = document.createElement("div");
           info.className = "track-info";
           info.innerHTML = `
-            <div class="track-title">${item.trackName || "Noma’lum trek"}</div>
-            <div class="track-artist">${item.artistName || "Noma’lum ijrochi"}</div>
+            <div class="track-title">${item.trackName || t("unknownTrack")}</div>
+            <div class="track-artist">${item.artistName || t("unknownArtist")}</div>
           `;
 
           const pickBtn = document.createElement("button");
           pickBtn.className = "btn-secondary";
-          pickBtn.type="button";
-          pickBtn.textContent = "Tanlash";
+          pickBtn.type = "button";
+          pickBtn.textContent = t("pickBtn");
           pickBtn.addEventListener("click", () => {
             selectedTrack = {
               trackName: item.trackName || "",
               artistName: item.artistName || "",
               previewUrl: item.previewUrl || "",
               artworkUrl: (item.artworkUrl100 || "").replace("100x100", "600x600")
-            };
-            titleInput.value = selectedTrack.trackName;
-            artistInput.value = selectedTrack.artistName;
-            coverUrlInput.value = selectedTrack.artworkUrl;
-            updateCoverPreview();
-            statusText.textContent = "Trek tanlandi, kerak bo‘lsa tahrirlang.";
-          });
-
-          div.appendChild(info);
-          div.appendChild(pickBtn);
-          resultsList.appendChild(div);
-        });
-      } catch (err) {
-        statusText.textContent = "Qidiruvda xatolik bo‘ldi. Ma’lumotlarni qo‘lda kiriting.";
-      }
-    }
-
-    searchBtn.addEventListener("click", searchMusic);
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") searchMusic();
-    });
-
-    sendBtn.addEventListener("click", () => {
-      const payload = {
-        action: "publish_music",
-        title: titleInput.value.trim(),
-        artist: artistInput.value.trim(),
-        cover_url: coverUrlInput.value.trim(),
-        caption: captionInput.value.trim(),
-        preview_url: selectedTrack?.previewUrl || ""
-      };
-
-      if (!payload.title && !payload.artist) {
-        statusText.textContent = "Kamida trek nomi yoki ijrochini kiriting.";
-        return;
-      }
-
-      if (tg && tg.sendData) {
-        tg.sendData(JSON.stringify(payload));
-        statusText.textContent = "Ma’lumot botga yuborildi...";
-      } else {
-        statusText.textContent = "Telegram ichida ochilganda ma’lumot botga yuboriladi.";
-      }
-    });
-  </script>
-</body>
-</html>
+         
