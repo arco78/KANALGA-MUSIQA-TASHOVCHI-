@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+ #!/usr/bin/env python3
 """ARCO MUSIC STUDIO - @arco_muzzz kanaliga musiqa joylaydigan Telegram bot.
 
 Faqat Python standart kutubxonasi ishlatiladi (long polling). PORT o'zgaruvchisi
@@ -521,252 +521,83 @@ class Runner:
                     "getUpdates",
                     {"offset": self.offset, "timeout": POLL_TIMEOUT, "allowed_updates": ["message"]},
                     POLL_TIMEOUT + 10,
-          ":
-            self.cmd_start(chat["id"], user_id)
-        elif command == "/admins":
-            self.cmd_admins(chat["id"], user_id)
-        elif command in ("/addadmin", "/deladmin"):
-            mode = "add" if command == "/addadmin" else "remove"
-            argument = parts[1] if len(parts) == 2 else ""
-            self.manage_admin(chat["id"], user_id, mode, argument, f"Usage: {command} <user_id>")
-        else:
-            self.reply(chat["id"], "Unknown command. Send /start for help.")
-
-    def cmd_start(self, chat_id, user_id):
-        text = (
-            "🎧 Welcome to ARCO MUSIC STUDIO!\n"
-            f"Channel: {CHANNEL}\n\n"
-            "• Tap the button below to open the Mini App\n"
-            "• Fill in the track details and publish\n"
-            "• /admins - list admins\n"
-            "• /addadmin <user_id> and /deladmin <user_id> - owner only\n\n"
-            f"Your Telegram ID: {user_id}"
-        )
-        # sendData() only works when the Mini App is opened from a REPLY keyboard
-        # button. An inline web_app button would never deliver web_app_data.
-        keyboard = {
-            "keyboard": [[{"text": "🎵 Open ARCO Music Studio", "web_app": {"url": WEBAPP_URL}}]],
-            "resize_keyboard": True,
-            "is_persistent": True,
-        }
-        self.reply(chat_id, text, reply_markup=keyboard)
-
-    def cmd_admins(self, chat_id, user_id):
-        if user_id not in self.admins.ids:
-            self.reply(chat_id, "⛔ Only the owner and admins can see this list.")
-            return
-        others = sorted(self.admins.ids - {OWNER_ID})
-        listing = "\n".join(f"• {i}" for i in others) or "• none yet"
-        self.reply(chat_id, f"👑 Owner: {OWNER_ID}\n\n🛡 Admins:\n{listing}")
-
-    def manage_admin(self, chat_id, user_id, mode, target, invalid_message):
-        if user_id != OWNER_ID:
-            self.reply(chat_id, "⛔ Only the owner can add or remove admins.")
-            return
-        if mode not in ("add", "remove"):
-            self.reply(chat_id, '❌ "mode" must be "add" or "remove".')
-            return
-        target_id = parse_user_id(target)
-        if target_id is None:
-            self.reply(chat_id, f"❌ Invalid user ID. {invalid_message}")
-            return
-        self.reply(chat_id, self.admins.change(mode, target_id))
-
-    def handle_web_app(self, chat_id, user_id, raw):
-        try:
-            data = json.loads(raw)
-            if not isinstance(data, dict):
-                raise ValueError("not an object")
-        except (ValueError, TypeError, RecursionError):
-            self.reply(chat_id, "❌ The Mini App sent invalid JSON.")
-            return
-
-        action = data.get("action")
-        if action == "manage_admin":
-            self.manage_admin(
-                chat_id, user_id, data.get("mode"), data.get("target_user_id"),
-                '"target_user_id" must be a positive number.',
-            )
-        elif action == "publish_music":
-            self.publish_music(chat_id, user_id, data)
-        else:
-            self.reply(chat_id, "❌ Unknown Mini App action.")
-
-    def publish_music(self, chat_id, user_id, data):
-        if user_id not in self.admins.ids:
-            self.reply(chat_id, "⛔ Only the owner and admins can publish music.")
-            return
-
-        title = clean_text(data.get("title"), 200)
-        artist = clean_text(data.get("artist"), 150)
-        caption = clean_text(data.get("caption"), 3500)
-        if not title:
-            self.reply(chat_id, "❌ Track title is required.")
-            return
-
-        cover_url = clean_url(data.get("cover_url"))
-        preview_url = clean_url(data.get("preview_url"))
-        warnings = []
-        if data.get("cover_url") and not cover_url:
-            warnings.append("The cover URL was invalid and was skipped.")
-        if data.get("preview_url") and not preview_url:
-            warnings.append("The preview URL was invalid and was skipped.")
-
-        try:
-            sent = None
-            if cover_url:
-                try:
-                    sent = self.api.call(
-                        "sendPhoto", timeout=40, chat_id=CHANNEL, photo=cover_url,
-                        caption=build_post(title, artist, caption, preview_url, CAPTION_LIMIT),
-                        parse_mode="HTML",
-                    )
-                except ApiError as exc:
-                    log.warning("sendPhoto rejected, falling back to text: %s", exc)
-                    warnings.append(f"Cover could not be sent ({exc.description}). Posted as text.")
-            if sent is None:
-                preview = {"url": preview_url} if preview_url else {"is_disabled": True}
-                sent = self.api.call(
-                    "sendMessage", chat_id=CHANNEL,
-                    text=build_post(title, artist, caption, preview_url, MESSAGE_LIMIT),
-                    parse_mode="HTML", link_preview_options=preview,
-                )
-        except ApiError as exc:
-            log.error("Publishing failed: %s", exc)
-            self.reply(
-                chat_id,
-                f"❌ Not published: {exc.description}\n\n"
-                f"Check that the bot is an admin of {CHANNEL} with permission to post.",
-            )
-            return
-        except NetworkError as exc:
-            # No automatic retry: Telegram may already have accepted the post.
-            log.error("Network problem while publishing: %s", exc)
-            self.reply(
-                chat_id,
-                f"⚠️ Network problem, result unknown. Check {CHANNEL} before trying again.",
-            )
-            return
-
-        message_id = (sent or {}).get("message_id")
-        log.info("Published message %s by user %s", message_id, user_id)
-        result = f"✅ Published to {CHANNEL}"
-        if message_id:
-            result += f"\nhttps://t.me/{CHANNEL.lstrip('@')}/{message_id}"
-        if warnings:
-            result += "\n\n⚠️ " + "\n⚠️ ".join(warnings)
-        self.reply(chat_id, result)
-
-
-# ------------------------------------------------------------------- Lifecycle
-
-class HealthHandler(BaseHTTPRequestHandler):
-    def _respond(self, with_body):
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain")
-        self.send_header("Content-Length", "2")
-        self.end_headers()
-        if with_body:
-            self.wfile.write(b"OK")
-
-    def do_GET(self):
-        self._respond(True)
-
-    def do_HEAD(self):
-        self._respond(False)
-
-    def log_message(self, *args):
-        pass
-
-
-def start_health_server():
-    port = os.environ.get("PORT")
-    if not port:
-        log.info("PORT not set, health server disabled")
-        return
-    server = ThreadingHTTPServer(("0.0.0.0", int(port)), HealthHandler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    log.info("Health server listening on port %s", port)
-
-
-class Shutdown(BaseException):
-    """Raised by the signal handler to interrupt waiting."""
-
-
-class Runner:
-    def __init__(self, bot):
-        self.bot = bot
-        self.offset = 0
-        self.stopping = False
-        self.waiting = False
-
-    def stop(self, signum, _frame):
-        log.info("Signal %s received, shutting down", signum)
-        self.stopping = True
-        if self.waiting:  # never interrupt a publish that is in progress
-            self.waiting = False
-            raise Shutdown()
-
-    def wait(self, function):
-        """Run an interruptible operation (polling or sleeping)."""
-        try:
-            self.waiting = True
-            if self.stopping:
-                raise Shutdown()
-            return function()
-        finally:
-            self.waiting = False
-
-    def connect(self):
-        delay = 2
-        while True:
-            try:
-                me = self.wait(lambda: self.bot.api.call("getMe"))
-                # Polling and webhooks are mutually exclusive.
-                self.wait(lambda: self.bot.api.call("deleteWebhook", drop_pending_updates=False))
-                self.bot.username = me.get("username", "")
-                log.info("Connected as @%s", self.bot.username)
-                return
-            except ApiError as exc:
-                if exc.code in (401, 404):
-                    log.critical("BOT_TOKEN was rejected by Telegram. Check it in Render.")
-                    sys.exit(1)
-                log.error("Startup error: %s", exc)
-            except NetworkError as exc:
-                log.error("Cannot reach Telegram: %s", exc)
-            self.wait(lambda: time.sleep(delay))
-            delay = min(delay * 2, 60)
-
-    def check_channel(self):
-        try:
-            me = self.bot.api.call("getMe")
-            member = self.bot.api.call("getChatMember", chat_id=CHANNEL, user_id=me["id"])
-            allowed = member.get("status") == "administrator" and member.get("can_post_messages")
-            if allowed:
-                log.info("Channel check OK: bot can post to %s", CHANNEL)
-            else:
-                log.warning("Bot cannot post to %s. Make it a channel admin.", CHANNEL)
-        except (ApiError, NetworkError) as exc:
-            log.warning("Channel check failed for %s: %s", CHANNEL, exc)
-
-    def poll(self):
-        delay = 2
-        while not self.stopping:
-            try:
-                updates = self.wait(lambda: self.bot.api._request(
-                    "getUpdates",
-                    {"offset": self.offset, "timeout": POLL_TIMEOUT, "allowed_updates": ["message"]},
-                    POLL_TIMEOUT + 10,
-                ))
+                        ))
                 delay = 2
             except ApiError as exc:
                 if exc.code == 401:
-                    log.critical("BOT_TOKEN is no longer valid")
+                    log.critical("BOT_TOKEN endi yaroqsiz")
                     sys.exit(1)
                 if exc.code == 409:
                     log.warning(
-                        "Conflict: another instance is polling or a webhook is set. "
-                        "Normal for a short time during a deploy. %s", exc.description,
+                        "Konflikt: botning boshqa nusxasi ishlayapti yoki webhook yoqilgan. "
+                        "Deploy paytida qisqa muddat bo'lishi mumkin. %s", exc.description,
                     )
                     try:
-               
+                        if "webhook" in exc.description.lower():
+                            self.bot.api.call("deleteWebhook")
+                    except (ApiError, NetworkError) as webhook_error:
+                        log.error("deleteWebhook bajarilmadi: %s", webhook_error)
+                else:
+                    log.error("getUpdates xatosi: %s", exc)
+                pause = max(delay, exc.retry_after)
+                self.wait(lambda: time.sleep(pause))
+                delay = min(delay * 2, 30)
+                continue
+            except NetworkError as exc:
+                log.warning("Polling tarmoq xatosi: %s", exc)
+                self.wait(lambda: time.sleep(delay))
+                delay = min(delay * 2, 30)
+                continue
+
+            for update in updates:
+                if self.stopping:
+                    break
+                self.offset = update["update_id"] + 1
+                try:
+                    self.bot.handle_update(update)
+                except Exception:
+                    log.exception("%s-yangilanishni qayta ishlashda xato", update.get("update_id"))
+
+    def confirm_offset(self):
+        """Qayta ishga tushganda takrorlanmasligi uchun yangilanishlarni tasdiqlaydi."""
+        if not self.offset:
+            return
+        try:
+            self.bot.api._request("getUpdates", {"offset": self.offset, "limit": 1, "timeout": 0}, 5)
+        except (ApiError, NetworkError) as exc:
+            log.warning("Yangilanishlar tasdiqlanmadi: %s", exc)
+
+    def run(self):
+        signal.signal(signal.SIGTERM, self.stop)
+        signal.signal(signal.SIGINT, self.stop)
+        try:
+            self.connect()
+            self.check_channel()
+            log.info("Polling boshlandi")
+            self.poll()
+        except Shutdown:
+            pass
+        finally:
+            if self.stopping:
+                self.confirm_offset()
+            log.info("Bot to'xtadi")
+
+
+def main():
+    log.info("ARCO MUSIC STUDIO boti ishga tushmoqda")
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token:
+        log.critical("BOT_TOKEN topilmadi. Render da Environment bo'limiga BOT_TOKEN qo'shing.")
+        sys.exit(1)
+    if not re.fullmatch(r"\d+:[A-Za-z0-9_-]{30,}", token):
+        log.critical("BOT_TOKEN formati noto'g'ri. @BotFather dan qayta nusxalang.")
+        sys.exit(1)
+
+    admins = AdminStore(ADMINS_FILE, os.environ.get("ADMIN_IDS", ""))
+    log.info("Adminlar yuklandi: %d (fayl: %s)", len(admins.ids), ADMINS_FILE)
+    start_health_server()
+    Runner(Bot(Telegram(token), admins)).run()
+
+
+if __name__ == "__main__":
+    main()  
