@@ -24,7 +24,9 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        linear-gradient(rgba(11, 11, 15, 0.55), rgba(11, 11, 15, 0.72)),
+        url("./bg.jpg") center / cover no-repeat fixed;
       color: var(--text);
       padding: 16px;
       min-height: 100vh;
@@ -39,7 +41,10 @@
     }
 
     .header {
-      background: linear-gradient(135deg, rgba(255, 30, 66, 0.22), rgba(21, 21, 29, 0.95));
+      background:
+        linear-gradient(135deg, rgba(255, 30, 66, 0.25), rgba(21, 21, 29, 0.85));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
@@ -58,7 +63,9 @@
     }
 
     .card {
-      background: var(--card);
+      background: rgba(21, 21, 29, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
@@ -80,7 +87,7 @@
 
     input, textarea {
       width: 100%;
-      background: #0e0e14;
+      background: rgba(14, 14, 20, 0.85);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -127,7 +134,7 @@
     }
 
     .track-item {
-      background: #0f0f16;
+      background: rgba(15, 15, 22, 0.85);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -253,7 +260,6 @@
       statusText.textContent = "Qidirilmoqda...";
 
       try {
-        // Ochiq iTunes Search API orqali namuna qidiruv
         const resp = await fetch(
           `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=5`
         );
@@ -278,7 +284,7 @@
 
           const pickBtn = document.createElement("button");
           pickBtn.className = "btn-secondary";
-          pickBtn.type = "button";
+          pickBtn.type="button";
           pickBtn.textContent = "Tanlash";
           pickBtn.addEventListener("click", () => {
             selectedTrack = {
