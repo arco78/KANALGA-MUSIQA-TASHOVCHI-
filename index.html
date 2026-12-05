@@ -495,10 +495,18 @@ if (inTelegram) {
 }
 setBackground(store.get("arco_bg") || "");
 applyLanguage(lang);
-  // Admin va orqa fon bo'limlari faqat bot egasiga ko'rinadi.
-if (new URLSearchParams(location.search).get("role") !== "owner") {
-  ["adminId", "bgFile"].forEach((id) => $(id).closest("section").remove());
-}
+ // Admin va orqa fon bo'limlari: sarlavhani 5 marta bosib ochiladi.
+const ownerSections = ["adminId", "bgFile"].map((id) => $(id).closest("section"));
+function showOwner(show) { ownerSections.forEach((el) => { el.hidden = !show; }); }
+let taps = 0;
+document.querySelector("h1").addEventListener("click", () => {
+  if (++taps < 5) return;
+  taps = 0;
+  const show = ownerSections[0].hidden;
+  store.set("arco_owner", show ? "1" : "0");
+  showOwner(show);
+});
+showOwner(new URLSearchParams(location.search).get("role") === "owner" || store.get("arco_owner") === "1");  
 </script>
 </body>
 </html>
