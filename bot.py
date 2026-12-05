@@ -437,6 +437,7 @@ def main():
 
 # ===== SUPPORT TIZIMI =====
 SUPPORT_ASK = "✍️ Support: savolingizni shu xabarga javob qilib yozing."
+InlineKeyboardButton(text="👨‍💻 Admin / Support", url="https://t.me/arcoxan")
 
 
 def support_target(msg):
