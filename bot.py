@@ -259,13 +259,65 @@ class Bot:
         except (ApiError, NetworkError) as exc:
             log.error("%s ga javob yuborilmadi: %s", chat_id, exc)
 
+    def is_subscribed(self, user_id):
+        """True - obuna bo'lgan, False - bo'lmagan, None - tekshirib bo'lmadi."""
+        try:
+            member = self.api.call("getChatMember", chat_id=CHANNEL, user_id=user_id)
+        except ApiError as exc:
+            text = exc.description.lower()
+            if "user not found" in text or "participant_id_invalid" in text:
+                return False
+            log.error("Obunani tekshirib bo'lmadi: %s", exc)
+            return None
+        except NetworkError as exc:
+            log.error("Obunani tekshirishda tarmoq xatosi: %s", exc)
+            return None
+        status = member.get("status")
+        if status == "restricted":
+            return bool(member.get("is_member"))
+        return status in ("creator", "administrator", "member")
+
+    def check_subscription(self, chat_id, user_id):
+        """Obuna bo'lsa True qaytaradi, aks holda foydalanuvchiga xabar yuboradi."""
+        subscribed = self.is_subscribed(user_id)
+        if subscribed:
+            return True
+        if subscribed is None:
+            text = "⚠️ Obunani hozir tekshirib bo'lmadi. Birozdan keyin qayta urinib ko'ring."
+        else:
+            text = f"🔒 Botdan foydalanish uchun {CHANNEL} kanaliga obuna bo'ling, so'ng «Tekshirish» tugmasini bosing."
+        buttons = [
+            [{"text": "📢 Kanalga obuna bo'lish", "url": f"https://t.me/{CHANNEL.lstrip('@')}"}],
+            [{"text": "✅ Tekshirish", "callback_data": "check_sub"}],
+        ]
+        self.reply(chat_id, text, reply_markup={"inline_keyboard": buttons})
+        return False
+
+    def handle_callback(self, query):
+        user_id = query["from"]["id"]
+        chat = (query.get("message") or {}).get("chat") or {}
+        try:
+            self.api.call("answerCallbackQuery", callback_query_id=query["id"])
+        except (ApiError, NetworkError) as exc:
+            log.warning("Tugmaga javob berilmadi: %s", exc)
+        if query.get("data") != "check_sub" or chat.get("type") != "private":
+            return
+        if user_id in self.admins.ids or self.check_subscription(chat["id"], user_id):
+            self.cmd_start(chat["id"], user_id)
+
     def handle_update(self, update):
+        if "callback_query" in update:
+            self.handle_callback(update["callback_query"])
+            return
         message = update.get("message")
         if not message:
             return
         user_id = (message.get("from") or {}).get("id")
         chat = message.get("chat") or {}
         if not user_id or chat.get("type") != "private":
+            return
+
+        if user_id not in self.admins.ids and not self.check_subscription(chat["id"], user_id):
             return
 
         if "web_app_data" in message:
@@ -309,8 +361,8 @@ class Bot:
         )
         # sendData() faqat REPLY klaviatura tugmasidan ochilgan Mini App da ishlaydi.
         keyboard = {
-                        "keyboard": [[{"text": "🎵 ARCO MUSIC STUDIO ni ochish", "web_app": {"url": WEBAPP_URL + ("?role=owner" if user_id == OWNER_ID else "")}}]],
-            "resize_keyboard": True
+            "keyboard": [[{"text": "🎵 ARCO MUSIC STUDIO ni ochish", "web_app": {"url": WEBAPP_URL + ("?role=owner" if user_id == OWNER_ID else "")}}]],
+            "resize_keyboard": True,
             "is_persistent": True,
         }
         self.reply(chat_id, text, reply_markup=keyboard)
@@ -462,7 +514,7 @@ class Runner:
         self.bot = bot
         self.offset = 0
         self.stopping = False
-        self.waiting = False
+      self.waiting = False
 
     def stop(self, signum, _frame):
         log.info("%s signali olindi, bot to'xtatilmoqda", signum)
@@ -519,9 +571,9 @@ class Runner:
             try:
                 updates = self.wait(lambda: self.bot.api._request(
                     "getUpdates",
-                    {"offset": self.offset, "timeout": POLL_TIMEOUT, "allowed_updates": ["message"]},
+                    {"offset": self.offset, "timeout": POLL_TIMEOUT, "allowed_updates": ["message", "callback_query"]},
                     POLL_TIMEOUT + 10,
-                        ))
+                ))
                 delay = 2
             except ApiError as exc:
                 if exc.code == 401:
@@ -600,4 +652,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()  
+    main()
