@@ -520,6 +520,26 @@ fullBtn.addEventListener("click", () => {
   if (inTelegram && tg.openLink) tg.openLink(url);
   else window.open(url, "_blank");
 });  
+  // Tugma bosilganda "tiq" ovozi va yengil tebranish
+let clickAudio;
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("button, select, input[type=file], li")) return;
+  try {
+    clickAudio = clickAudio || new (window.AudioContext || window.webkitAudioContext)();
+    clickAudio.resume();
+    const osc = clickAudio.createOscillator();
+    const gain = clickAudio.createGain();
+    const now = clickAudio.currentTime;
+    osc.type = "square";
+    osc.frequency.value = 1800;
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain).connect(clickAudio.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  } catch (err) {}
+  window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+}, true);
 </script>
 </body>
 </html>
