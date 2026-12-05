@@ -430,6 +430,74 @@ def main():
             except Exception:
                 log.exception("Xabarni qayta ishlashda xato")
 
+# ===== SUPPORT TIZIMI =====
+SUPPORT_ASK = "✍️ Support: savolingizni shu xabarga javob qilib yozing."
 
+
+def support_target(msg):
+    reply = msg.get("reply_to_message") or {}
+    if not reply.get("from", {}).get("is_bot"):
+        return None
+    first = (reply.get("text") or reply.get("caption") or "").split("\n")[0]
+    return to_id(first[9:]) if first.startswith("#support_") else None
+
+
+def support_send(msg, chat, user, text):
+    info = msg["from"]
+    name = "@" + info["username"] if info.get("username") else info.get("first_name", "")
+    head = f"#support_{user}\n👤 {name}\n↩️ Javob berish uchun shu xabarga reply qiling."
+    sent = 0
+    for admin in sorted(admins):
+        try:
+            if text:
+                api("sendMessage", chat_id=admin, text=f"{head}\n\n{text[:3500]}")
+            else:
+                caption = f"{head}\n\n{msg.get('caption', '')}"[:1000]
+                api("copyMessage", chat_id=admin, from_chat_id=chat,
+                    message_id=msg["message_id"], caption=caption)
+            sent += 1
+        except ApiError as e:
+            log.error("Support yuborilmadi: %s", e)
+    send(chat, "✅ Xabaringiz adminlarga yuborildi." if sent else "❌ Yuborilmadi, keyinroq urining.")
+
+
+def support(update):
+    msg = update.get("message")
+    if not msg or "from" not in msg or msg["chat"]["type"] != "private":
+        return False
+    chat, user = msg["chat"]["id"], msg["from"]["id"]
+    text = msg.get("text", "")
+    words = text.split(maxsplit=1)
+    command = words[0].split("@")[0].lower() if words else ""
+    target = support_target(msg) if user in admins else None
+    asked = (msg.get("reply_to_message") or {})
+    answering = asked.get("from", {}).get("is_bot") and asked.get("text") == SUPPORT_ASK
+    if not (target or answering or command == "/support"):
+        return False
+    if target:
+        try:
+            api("sendMessage", chat_id=target, text="💬 Support javobi:")
+            api("copyMessage", chat_id=target, from_chat_id=chat, message_id=msg["message_id"])
+            send(chat, "✅ Javob yuborildi.")
+        except ApiError as e:
+            send(chat, f"❌ Javob yuborilmadi: {e}")
+        return True
+    if not subscribed(chat, user):
+        return True
+    if command == "/support":
+        text = words[1] if len(words) > 1 else ""
+        if not text:
+            send(chat, SUPPORT_ASK, reply_markup={"force_reply": True})
+            return True
+    support_send(msg, chat, user, text)
+    return True
+
+
+handle_other = handle
+
+
+def handle(update):
+    if not support(update):
+        handle_other(update)
 if __name__ == "__main__":
     main()
