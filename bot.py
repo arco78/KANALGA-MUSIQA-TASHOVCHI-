@@ -309,8 +309,8 @@ class Bot:
         )
         # sendData() faqat REPLY klaviatura tugmasidan ochilgan Mini App da ishlaydi.
         keyboard = {
-            "keyboard": [[{"text": "🎵 ARCO MUSIC STUDIO ni ochish", "web_app": {"url": WEBAPP_URL}}]],
-            "resize_keyboard": True,
+                        "keyboard": [[{"text": "🎵 ARCO MUSIC STUDIO ni ochish", "web_app": {"url": WEBAPP_URL + ("?role=owner" if user_id == OWNER_ID else "")}}]],
+            "resize_keyboard": True
             "is_persistent": True,
         }
         self.reply(chat_id, text, reply_markup=keyboard)
