@@ -133,7 +133,9 @@ def share_buttons():
     invite = "https://t.me/share/url?url=" + urllib.parse.quote("https://t.me/" + BOT, safe="")
     return [[{"text": "📤 Guruhga qo'shish", "url": f"https://t.me/{BOT}?startgroup=true"}],
             [{"text": "🔗 Do'stlarga ulashish", "url": invite}]]
-    cache = {}
+
+
+cache = {}
 
 
 def youtube(words):
@@ -269,7 +271,9 @@ def manage(chat, user, mode, target):
     admins.clear()
     admins.update(new)
     send(chat, f"✅ Admin {'qo‘shildi' if mode == 'add' else 'olib tashlandi'}: {target}")
-    def clean(data, key, limit):
+
+
+def clean(data, key, limit):
     value = data.get(key)
     return value.strip()[:limit] if isinstance(value, str) else ""
 
@@ -430,6 +434,7 @@ def main():
             except Exception:
                 log.exception("Xabarni qayta ishlashda xato")
 
+
 # ===== SUPPORT TIZIMI =====
 SUPPORT_ASK = "✍️ Support: savolingizni shu xabarga javob qilib yozing."
 
@@ -499,5 +504,8 @@ handle_other = handle
 def handle(update):
     if not support(update):
         handle_other(update)
+
+
 if __name__ == "__main__":
     main()
+    
