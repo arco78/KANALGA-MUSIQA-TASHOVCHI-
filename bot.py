@@ -1,9 +1,10 @@
-import html, json, logging, os, sys, threading, time, urllib.error, urllib.request
+ import html, json, logging, os, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 OWNER_ID = 6546431946
 CHANNEL = "@arco_muzzz"
+BOT = "musiqatashabot"
 WEBAPP_URL = "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/"
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 FILE = Path(os.environ.get("DATA_DIR") or ".") / "admins.json"
@@ -75,14 +76,168 @@ def subscribed(chat, user):
     return False
 
 
+SAVED = FILE.parent / "saved.json"
+
+
+def load_saved():
+    try:
+        return json.loads(SAVED.read_text())
+    except FileNotFoundError:
+        return {}
+    except Exception as e:
+        log.error("saved.json o'qilmadi: %s", e)
+        return {}
+
+
+def write_saved(data):
+    try:
+        SAVED.parent.mkdir(parents=True, exist_ok=True)
+        SAVED.write_text(json.dumps(data))
+        return True
+    except OSError:
+        return False
+
+
+def media(msg):
+    for kind in ("audio", "video"):
+        if kind in msg:
+            return kind, msg[kind]["file_id"]
+    return None
+
+
+def save(user, msg):
+    item = media(msg)
+    if not item:
+        return "❌ Fayl topilmadi."
+    data = load_saved()
+    items = data.get(str(user), [])
+    if list(item) in items:
+        return "ℹ️ Bu fayl allaqachon saqlangan."
+    data[str(user)] = (items + [list(item)])[-20:]
+    return "💾 Saqlandi! Ro'yxat: /saved" if write_saved(data) else "❌ Saqlanmadi."
+
+
+def show_saved(chat, user):
+    items = load_saved().get(str(user), [])
+    if not items:
+        return send(chat, "📂 Hozircha bo'sh. Audio yoki video yuboring va «Saqlash» ni bosing.")
+    for kind, file_id in items:
+        try:
+            api("send" + kind.title(), chat_id=chat, **{kind: file_id})
+        except ApiError as e:
+            log.error("Saqlangan fayl yuborilmadi: %s", e)
+    send(chat, "🗑 Ro'yxatni tozalash: /clearsaved")
+
+
+def share_buttons():
+    invite = "https://t.me/share/url?url=" + urllib.parse.quote("https://t.me/" + BOT, safe="")
+    return [[{"text": "📤 Guruhga qo'shish", "url": f"https://t.me/{BOT}?startgroup=true"}],
+            [{"text": "🔗 Do'stlarga ulashish", "url": invite}]]
+    cache = {}
+
+
+def youtube(words):
+    return "https://www.youtube.com/results?search_query=" + urllib.parse.quote(words[:100])
+
+
+def find(words):
+    key = words.lower()
+    if key not in cache:
+        args = urllib.parse.urlencode({"term": words, "media": "music", "entity": "song", "limit": 50})
+        try:
+            with urllib.request.urlopen("https://itunes.apple.com/search?" + args, timeout=15) as res:
+                songs = json.load(res)["results"]
+        except Exception as e:
+            log.error("Qidiruv xatosi: %s", type(e).__name__)
+            return []
+        if len(cache) >= 100:
+            cache.clear()
+        cache[key] = songs
+    return cache[key]
+
+
+def name_of(song):
+    return f"{song.get('artistName', '?')} - {song.get('trackName', '?')}"[:150]
+
+
+def page_view(words, songs, page):
+    first = page * 10
+    part = songs[first:first + 10]
+    lines = [f"🔍 {words}", ""]
+    for n, song in enumerate(part, 1):
+        minutes, seconds = divmod(song.get("trackTimeMillis", 0) // 1000, 60)
+        lines.append(f"{n}. {name_of(song)}  {minutes}:{seconds:02d}")
+    numbers = [{"text": str(n), "callback_data": f"n:{first + n - 1}"} for n in range(1, len(part) + 1)]
+    rows = [numbers[i:i + 5] for i in range(0, len(numbers), 5)]
+    last = (len(songs) - 1) // 10
+    rows.append([{"text": "⬅️", "callback_data": f"p:{max(page - 1, 0)}"},
+                 {"text": "❌", "callback_data": "x"},
+                 {"text": "➡️", "callback_data": f"p:{min(page + 1, last)}"}])
+    rows.append([{"text": "▶️ YouTube'da qidirish", "url": youtube(words)}])
+    return "\n".join(lines), {"inline_keyboard": rows}
+
+
+def search(chat, message_id, words):
+    words = " ".join(words)[:100]
+    songs = find(words)
+    if not songs:
+        button = [[{"text": "▶️ YouTube'da qidirish", "url": youtube(words)}]]
+        return send(chat, "😕 Ro'yxat topilmadi.", reply_markup={"inline_keyboard": button})
+    text, markup = page_view(words, songs, 0)
+    send(chat, text, reply_to_message_id=message_id, reply_markup=markup)
+
+
+def send_song(chat, song):
+    name = name_of(song)
+    rows = [[{"text": "▶️ To'liq tinglash (YouTube)", "url": youtube(name)}]]
+    if song.get("trackViewUrl"):
+        rows.append([{"text": "🍎 Apple Music", "url": song["trackViewUrl"]}])
+    markup = {"inline_keyboard": rows}
+    if song.get("previewUrl"):
+        try:
+            return api("sendAudio", 40, chat_id=chat, audio=song["previewUrl"],
+                       title=song.get("trackName", ""), performer=song.get("artistName", ""),
+                       caption=f"🎵 {name}\n⏱ 30 soniyalik namuna", reply_markup=markup)
+        except ApiError as e:
+            log.error("Namuna yuborilmadi: %s", e)
+    send(chat, f"🎵 {name}", reply_markup=markup)
+
+
+def search_click(query):
+    data, message = query["data"], query["message"]
+    chat, message_id = message["chat"]["id"], message["message_id"]
+    answer = {"callback_query_id": query["id"]}
+    if data == "x":
+        api("answerCallbackQuery", **answer)
+        return api("deleteMessage", chat_id=chat, message_id=message_id)
+    words = (message.get("reply_to_message") or {}).get("text", "").split()
+    if words and words[0].startswith("/"):
+        words = words[1:]
+    words = " ".join(words)[:100]
+    songs = find(words) if words else []
+    kind, _, value = data.partition(":")
+    number = int(value) if value.isdigit() else -1
+    pages = (len(songs) + 9) // 10
+    if not 0 <= number < (pages if kind == "p" else len(songs)):
+        return api("answerCallbackQuery", text="Qaytadan qidiring.", **answer)
+    api("answerCallbackQuery", **answer)
+    if kind == "n":
+        return send_song(chat, songs[number])
+    text, markup = page_view(words, songs, number)
+    if text != message.get("text", "").strip():
+        api("editMessageText", chat_id=chat, message_id=message_id, text=text, reply_markup=markup)
+
+
 def start(chat, user):
     url = WEBAPP_URL + ("?role=owner" if user == OWNER_ID else "")
     button = {"text": "🎵 ARCO MUSIC STUDIO ni ochish", "web_app": {"url": url}}
     send(chat, f"🎧 ARCO MUSIC STUDIO ga xush kelibsiz!\n📢 Kanal: {CHANNEL}\n\n"
-               "Pastdagi tugma orqali ilovani oching yoki qo'shiq nomini yozing.\n\n"
+               "Pastdagi tugma orqali ilovani oching.\n\n"
                "/admins - adminlar ro'yxati\n/addadmin ID - admin qo'shish\n"
-               f"/deladmin ID - admin olish\n\n🆔 Sizning ID: {user}",
+               f"/deladmin ID - admin olish\n/saved - saqlanganlar\n\n🆔 Sizning ID: {user}",
          reply_markup={"keyboard": [[button]], "resize_keyboard": True, "is_persistent": True})
+    send(chat, "👇 Botni guruhga qo'shing yoki ulashing.\nGuruhda: /qidir qo'shiq nomi",
+         reply_markup={"inline_keyboard": share_buttons()})
 
 
 def nick(user):
@@ -114,9 +269,7 @@ def manage(chat, user, mode, target):
     admins.clear()
     admins.update(new)
     send(chat, f"✅ Admin {'qo‘shildi' if mode == 'add' else 'olib tashlandi'}: {target}")
-
-
-def clean(data, key, limit):
+    def clean(data, key, limit):
     value = data.get(key)
     return value.strip()[:limit] if isinstance(value, str) else ""
 
@@ -160,15 +313,28 @@ def publish(chat, user, data):
 def handle(update):
     query = update.get("callback_query")
     if query:
+        data = query.get("data", "")
+        if data == "x" or data.startswith(("n:", "p:")):
+            return search_click(query)
         chat, user = query["message"]["chat"]["id"], query["from"]["id"]
+        if query.get("data") == "save":
+            original = query["message"].get("reply_to_message") or {}
+            api("answerCallbackQuery", callback_query_id=query["id"],
+                text=save(user, original), show_alert=True)
+            return
         api("answerCallbackQuery", callback_query_id=query["id"])
         if subscribed(chat, user):
             start(chat, user)
         return
     msg = update.get("message")
-    if not msg or msg["chat"]["type"] != "private":
+    if not msg or "from" not in msg:
         return
     chat, user = msg["chat"]["id"], msg["from"]["id"]
+    if msg["chat"]["type"] != "private":
+        words = msg.get("text", "").split()
+        if words and words[0].lower() in ("/qidir", "/qidir@" + BOT) and words[1:]:
+            search(chat, msg["message_id"], words[1:])
+        return
     if not subscribed(chat, user):
         return
     if "web_app_data" in msg:
@@ -182,15 +348,20 @@ def handle(update):
         if action == "publish_music":
             return publish(chat, user, data)
         return send(chat, "❌ Noma'lum amal.")
-    if "audio" in msg:
-        if user not in admins:
-            return send(chat, "⛔ Audio joylash faqat adminlarga ruxsat etilgan.")
-        try:
-            api("sendAudio", chat_id=CHANNEL, audio=msg["audio"]["file_id"],
-                caption=msg.get("caption") or f"🎧 {CHANNEL}")
-            return send(chat, "✅ Audio kanalga joylandi!")
-        except ApiError as e:
-            return send(chat, f"❌ Xato: {e}")
+    item = media(msg)
+    if item:
+        kind, file_id = item
+        text = "📥 Fayl qabul qilindi."
+        if user in admins:
+            try:
+                api("send" + kind.title(), chat_id=CHANNEL, **{kind: file_id},
+                    caption=msg.get("caption") or f"🎧 {CHANNEL}")
+                text = "✅ Kanalga joylandi!"
+            except ApiError as e:
+                text = f"❌ Xato: {e}"
+        buttons = [[{"text": "💾 Saqlash", "callback_data": "save"}]] + share_buttons()
+        return send(chat, text, reply_to_message_id=msg["message_id"],
+                    reply_markup={"inline_keyboard": buttons})
     parts = msg.get("text", "").split()
     command = parts[0].split("@")[0].lower() if parts else ""
     if command in ("/addadmin", "/deladmin"):
@@ -201,10 +372,19 @@ def handle(update):
             return send(chat, "⛔ Ro'yxat faqat adminlar uchun.")
         others = "\n".join("• " + nick(i) for i in sorted(admins - {OWNER_ID})) or "• yo'q"
         return send(chat, f"👑 Egasi: {nick(OWNER_ID)}\n\n🛡 Adminlar:\n{others}", parse_mode="HTML")
+    if command == "/saved":
+        return show_saved(chat, user)
+    if command == "/clearsaved":
+        data = load_saved()
+        data.pop(str(user), None)
+        return send(chat, "🗑 Tozalandi." if write_saved(data) else "❌ Tozalanmadi.")
+    if "://" in msg.get("text", ""):
+        return send(chat, "ℹ️ Havoladan yuklab olish yo'q. O'zingizning video yoki "
+                          "audio faylingizni yuboring (adminlar uchun kanalga joylanadi).")
+    if command == "/qidir" and parts[1:]:
+        return search(chat, msg["message_id"], parts[1:])
     if parts and not command.startswith("/"):
-        url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(" ".join(parts)[:100])
-        button = [[{"text": "▶️ YouTube'da to'liq tinglash", "url": url}]]
-        return send(chat, "🔎 Qidiruv natijasi:", reply_markup={"inline_keyboard": button})
+        return search(chat, msg["message_id"], parts)
     start(chat, user)
 
 
@@ -252,4 +432,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main() 
+    main()
