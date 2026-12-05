@@ -1,4 +1,2 @@
-aiogram
-yt-dlp
-mutagen
-requests
+# bot.py faqat Python standart kutubxonasidan foydalanadi.
+# Tashqi paket kerak emas.
