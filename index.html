@@ -495,6 +495,10 @@ if (inTelegram) {
 }
 setBackground(store.get("arco_bg") || "");
 applyLanguage(lang);
+  // Admin va orqa fon bo'limlari faqat bot egasiga ko'rinadi.
+if (new URLSearchParams(location.search).get("role") !== "owner") {
+  ["adminId", "bgFile"].forEach((id) => $(id).closest("section").remove());
+}
 </script>
 </body>
 </html>
