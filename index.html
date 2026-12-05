@@ -62,6 +62,16 @@
             background:#14080d; border:1px solid var(--red); box-shadow:0 0 18px rgba(255,30,60,.5); }
   #status.ok { border-color:#2ee67a; box-shadow:0 0 18px rgba(46,230,122,.45); }
   [hidden] { display:none !important; }
+    /* ===== BLUR ===== */
+  #bg { filter:blur(14px); transform:scale(1.15); }
+  .card { background:rgba(18,10,16,.42); -webkit-backdrop-filter:blur(18px) saturate(140%);
+          backdrop-filter:blur(18px) saturate(140%); }
+  input, textarea { background:rgba(255,255,255,.06); -webkit-backdrop-filter:blur(10px);
+                    backdrop-filter:blur(10px); }
+  button:not(.primary):not(.active) { background:rgba(255,255,255,.06);
+          -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+  .banner, #status { -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  #status { background:rgba(20,8,13,.65); }
 </style>
 </head>
 <body>
