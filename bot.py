@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""ARCO MUSIC STUDIO - Telegram bot that publishes music posts to @arco_muzzz.
+"""ARCO MUSIC STUDIO - @arco_muzzz kanaliga musiqa joylaydigan Telegram bot.
 
-Standard library only. Uses long polling, plus a tiny health-check HTTP server
-when the PORT environment variable is set (Render Web Service).
+Faqat Python standart kutubxonasi ishlatiladi (long polling). PORT o'zgaruvchisi
+berilsa (Render Web Service), kichik "health check" HTTP server ham ishga tushadi.
 
-Environment variables:
-    BOT_TOKEN  (required)  Token from @BotFather.
-    ADMIN_IDS  (optional)  Comma-separated admin IDs that are always admins.
-    DATA_DIR   (optional)  Folder for admins.json (use a Render persistent disk).
-    PORT       (optional)  Set automatically by Render for Web Services.
+Muhit o'zgaruvchilari:
+    BOT_TOKEN  (shart)     @BotFather bergan token.
+    ADMIN_IDS  (ixtiyoriy) Doimiy adminlar ID lari, vergul bilan.
+    DATA_DIR   (ixtiyoriy) admins.json saqlanadigan papka (Render persistent disk).
+    PORT       (ixtiyoriy) Render Web Service uchun avtomatik beriladi.
 """
 
 import html
@@ -48,7 +48,7 @@ log = logging.getLogger("arco-bot")
 # ---------------------------------------------------------------- Telegram API
 
 class ApiError(Exception):
-    """Telegram received the request and rejected it."""
+    """Telegram so'rovni qabul qilib, rad etdi."""
 
     def __init__(self, code, description, retry_after=0):
         super().__init__(f"{code}: {description}")
@@ -58,7 +58,7 @@ class ApiError(Exception):
 
 
 class NetworkError(Exception):
-    """No usable answer from Telegram; the request may or may not have worked."""
+    """Telegramdan javob yo'q; so'rov bajarilgan bo'lishi ham mumkin."""
 
 
 class Telegram:
@@ -78,18 +78,18 @@ class Telegram:
             try:
                 body = json.load(exc)
             except (ValueError, OSError):
-                raise NetworkError(f"HTTP {exc.code} from Telegram") from None
-        except Exception as exc:  # DNS, TLS, timeout, reset, bad JSON
-            # Only the exception type is kept: messages could expose the token URL.
+                raise NetworkError(f"Telegramdan HTTP {exc.code}") from None
+        except Exception as exc:  # DNS, TLS, timeout, uzilish, noto'g'ri JSON
+            # Faqat xato turi saqlanadi: matnda token bor URL chiqib qolishi mumkin.
             raise NetworkError(type(exc).__name__) from None
 
         if not isinstance(body, dict):
-            raise NetworkError("Unexpected response from Telegram")
+            raise NetworkError("Telegramdan kutilmagan javob")
         if body.get("ok"):
             return body.get("result")
         raise ApiError(
             body.get("error_code", 0),
-            body.get("description", "Unknown error"),
+            body.get("description", "Noma'lum xato"),
             (body.get("parameters") or {}).get("retry_after", 0),
         )
 
@@ -98,17 +98,17 @@ class Telegram:
             try:
                 return self._request(method, params, timeout)
             except ApiError as exc:
-                # A 429 means nothing was done, so retrying cannot duplicate posts.
+                # 429 da hech narsa bajarilmaydi, shuning uchun qayta urinish xavfsiz.
                 if exc.code != 429 or attempt == 2 or exc.retry_after > 30:
                     raise
-                log.warning("Rate limited on %s, waiting %ss", method, exc.retry_after)
+                log.warning("%s: so'rovlar cheklandi, %s soniya kutilmoqda", method, exc.retry_after)
                 time.sleep(exc.retry_after + 1)
 
 
-# --------------------------------------------------------------- Admin storage
+# --------------------------------------------------------------- Adminlarni saqlash
 
 def parse_user_id(value):
-    """Return a positive Telegram user ID, or None if the value is invalid."""
+    """To'g'ri Telegram ID ni qaytaradi, aks holda None."""
     if isinstance(value, bool):
         return None
     if isinstance(value, str):
@@ -131,7 +131,7 @@ class AdminStore:
                 if user_id:
                     self.fixed.add(user_id)
                 else:
-                    log.warning("Ignoring invalid value in ADMIN_IDS: %r", part)
+                    log.warning("ADMIN_IDS dagi noto'g'ri qiymat o'tkazib yuborildi: %r", part)
         self.ids = set(self.fixed)
         self._load()
 
@@ -140,21 +140,21 @@ class AdminStore:
             data = json.loads(self.path.read_text(encoding="utf-8"))
             items = data.get("admins") if isinstance(data, dict) else data
             if not isinstance(items, list):
-                raise ValueError("expected a list of admin IDs")
+                raise ValueError("adminlar ro'yxati kutilgan")
             self.ids.update(filter(None, map(parse_user_id, items)))
         except FileNotFoundError:
-            log.info("%s not found, creating it", self.path)
+            log.info("%s topilmadi, yangisi yaratiladi", self.path)
         except (OSError, ValueError) as exc:
-            log.error("Could not read %s: %s", self.path, exc)
+            log.error("%s o'qilmadi: %s", self.path, exc)
             try:
                 self.path.replace(self.path.with_suffix(".json.bak"))
-                log.warning("Damaged file kept as admins.json.bak")
+                log.warning("Buzilgan fayl admins.json.bak nomi bilan saqlandi")
             except OSError as backup_error:
-                log.error("Backup failed: %s", backup_error)
+                log.error("Zaxira nusxa olinmadi: %s", backup_error)
         try:
             self._save(self.ids)
         except OSError as exc:
-            log.error("Cannot write %s: %s", self.path, exc)
+            log.error("%s yozilmadi: %s", self.path, exc)
 
     def _save(self, ids):
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -163,32 +163,32 @@ class AdminStore:
         os.replace(temp, self.path)
 
     def change(self, mode, user_id):
-        """Add or remove an admin. Returns a message for the owner."""
+        """Admin qo'shadi yoki olib tashlaydi, egasiga javob matnini qaytaradi."""
         if mode == "add":
             if user_id in self.ids:
-                return f"ℹ️ {user_id} is already an admin."
+                return f"ℹ️ {user_id} allaqachon admin."
             updated = self.ids | {user_id}
-            success = f"✅ Admin {user_id} added."
+            success = f"✅ Admin qo'shildi: {user_id}"
         else:
             if user_id == OWNER_ID:
-                return "⛔ The owner cannot be removed."
+                return "⛔ Bot egasini olib tashlab bo'lmaydi."
             if user_id in self.fixed:
-                return f"⛔ {user_id} is set in ADMIN_IDS. Remove it in Render settings."
+                return f"⛔ {user_id} ADMIN_IDS da yozilgan. Uni Render sozlamalaridan o'chiring."
             if user_id not in self.ids:
-                return f"ℹ️ {user_id} is not an admin."
+                return f"ℹ️ {user_id} adminlar ro'yxatida yo'q."
             updated = self.ids - {user_id}
-            success = f"✅ Admin {user_id} removed."
+            success = f"✅ Admin olib tashlandi: {user_id}"
         try:
             self._save(updated)
         except OSError as exc:
-            log.error("Saving admins failed: %s", exc)
-            return "❌ Could not save admins.json. Nothing was changed."
+            log.error("Adminlarni saqlashda xato: %s", exc)
+            return "❌ admins.json saqlanmadi. Hech narsa o'zgarmadi."
         self.ids = updated
-        log.info("Admin change: %s %s", mode, user_id)
+        log.info("Admin o'zgarishi: %s %s", mode, user_id)
         return success
 
 
-# ------------------------------------------------------------- Post formatting
+# ------------------------------------------------------------- Post tayyorlash
 
 def clean_text(value, limit):
     if not isinstance(value, str):
@@ -198,7 +198,7 @@ def clean_text(value, limit):
 
 
 def clean_url(value):
-    """Return a safe http(s) URL, or an empty string."""
+    """Xavfsiz http(s) havolani yoki bo'sh satrni qaytaradi."""
     if not isinstance(value, str):
         return ""
     value = value.strip()
@@ -218,7 +218,7 @@ def utf16_length(text):
 
 
 def build_post(title, artist, caption, preview_url, limit):
-    """Build an HTML post whose visible text fits within Telegram's limit."""
+    """Telegram limitiga sig'adigan HTML post tayyorlaydi."""
 
     def render(note):
         plain = [f"🎵 {title}"]
@@ -230,8 +230,8 @@ def build_post(title, artist, caption, preview_url, limit):
             plain += ["", note]
             rich += ["", html.escape(note)]
         if preview_url:
-            plain += ["", "▶️ Listen / Preview"]
-            rich += ["", f'▶️ <a href="{html.escape(preview_url)}">Listen / Preview</a>']
+            plain += ["", "▶️ Tinglash"]
+            rich += ["", f'▶️ <a href="{html.escape(preview_url)}">Tinglash</a>']
         plain += ["", f"🎧 {CHANNEL}"]
         rich += ["", f"🎧 {CHANNEL}"]
         return "\n".join(plain), "\n".join(rich)
@@ -257,7 +257,7 @@ class Bot:
         try:
             self.api.call("sendMessage", chat_id=chat_id, text=text, **extra)
         except (ApiError, NetworkError) as exc:
-            log.error("Could not reply to %s: %s", chat_id, exc)
+            log.error("%s ga javob yuborilmadi: %s", chat_id, exc)
 
     def handle_update(self, update):
         message = update.get("message")
@@ -273,7 +273,10 @@ class Bot:
             return
 
         parts = (message.get("text") or "").split()
-        if not parts or not parts[0].startswith("/"):
+        if not parts:
+            return
+        if not parts[0].startswith("/"):
+            self.reply(chat["id"], "ℹ️ Boshlash uchun /start buyrug'ini yuboring.")
             return
         command, _, target = parts[0].partition("@")
         if target and target.lower() != self.username.lower():
@@ -281,6 +284,244 @@ class Bot:
         command = command.lower()
 
         if command == "/start":
+            self.cmd_start(chat["id"], user_id)
+        elif command == "/admins":
+            self.cmd_admins(chat["id"], user_id)
+        elif command in ("/addadmin", "/deladmin"):
+            mode = "add" if command == "/addadmin" else "remove"
+            argument = parts[1] if len(parts) == 2 else ""
+            self.manage_admin(chat["id"], user_id, mode, argument, f"Namuna: {command} 123456789")
+        else:
+            self.reply(chat["id"], "❓ Noma'lum buyruq. Yordam uchun /start yuboring.")
+
+    def cmd_start(self, chat_id, user_id):
+        text = (
+            "🎧 ARCO MUSIC STUDIO ga xush kelibsiz!\n"
+            f"📢 Kanal: {CHANNEL}\n\n"
+            "1️⃣ Pastdagi tugma orqali Mini App ni oching\n"
+            "2️⃣ Qo'shiqni qidiring yoki ma'lumotlarni qo'lda kiriting\n"
+            "3️⃣ «Kanalga yuborish» tugmasini bosing\n\n"
+            "📋 Buyruqlar:\n"
+            "/admins - adminlar ro'yxati\n"
+            "/addadmin <user_id> - admin qo'shish (faqat egasi)\n"
+            "/deladmin <user_id> - admin olish (faqat egasi)\n\n"
+            f"🆔 Sizning ID: {user_id}"
+        )
+        # sendData() faqat REPLY klaviatura tugmasidan ochilgan Mini App da ishlaydi.
+        keyboard = {
+            "keyboard": [[{"text": "🎵 ARCO MUSIC STUDIO ni ochish", "web_app": {"url": WEBAPP_URL}}]],
+            "resize_keyboard": True,
+            "is_persistent": True,
+        }
+        self.reply(chat_id, text, reply_markup=keyboard)
+
+    def cmd_admins(self, chat_id, user_id):
+        if user_id not in self.admins.ids:
+            self.reply(chat_id, "⛔ Ro'yxatni faqat bot egasi va adminlar ko'ra oladi.")
+            return
+        others = sorted(self.admins.ids - {OWNER_ID})
+        listing = "\n".join(f"• {i}" for i in others) or "• hozircha yo'q"
+        self.reply(chat_id, f"👑 Bot egasi: {OWNER_ID}\n\n🛡 Adminlar:\n{listing}")
+
+    def manage_admin(self, chat_id, user_id, mode, target, invalid_message):
+        if user_id != OWNER_ID:
+            self.reply(chat_id, "⛔ Admin qo'shish va olish faqat bot egasiga ruxsat etilgan.")
+            return
+        if mode not in ("add", "remove"):
+            self.reply(chat_id, '❌ "mode" qiymati "add" yoki "remove" bo\'lishi kerak.')
+            return
+        target_id = parse_user_id(target)
+        if target_id is None:
+            self.reply(chat_id, f"❌ ID noto'g'ri. {invalid_message}")
+            return
+        self.reply(chat_id, self.admins.change(mode, target_id))
+
+    def handle_web_app(self, chat_id, user_id, raw):
+        try:
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError("not an object")
+        except (ValueError, TypeError, RecursionError):
+            self.reply(chat_id, "❌ Mini App noto'g'ri JSON yubordi.")
+            return
+
+        action = data.get("action")
+        if action == "manage_admin":
+            self.manage_admin(
+                chat_id, user_id, data.get("mode"), data.get("target_user_id"),
+                "ID faqat musbat raqamlardan iborat bo'lishi kerak.",
+            )
+        elif action == "publish_music":
+            self.publish_music(chat_id, user_id, data)
+        else:
+            self.reply(chat_id, "❌ Mini App dan noma'lum amal keldi.")
+
+    def publish_music(self, chat_id, user_id, data):
+        if user_id not in self.admins.ids:
+            self.reply(chat_id, "⛔ Musiqani faqat bot egasi va adminlar joylay oladi.")
+            return
+
+        title = clean_text(data.get("title"), 200)
+        artist = clean_text(data.get("artist"), 150)
+        caption = clean_text(data.get("caption"), 3500)
+        if not title:
+            self.reply(chat_id, "❌ Qo'shiq nomi kiritilishi shart.")
+            return
+
+        cover_url = clean_url(data.get("cover_url"))
+        preview_url = clean_url(data.get("preview_url"))
+        warnings = []
+        if data.get("cover_url") and not cover_url:
+            warnings.append("Muqova havolasi noto'g'ri, u tashlab ketildi.")
+        if data.get("preview_url") and not preview_url:
+            warnings.append("Tinglash havolasi noto'g'ri, u tashlab ketildi.")
+
+        try:
+            sent = None
+            if cover_url:
+                try:
+                    sent = self.api.call(
+                        "sendPhoto", timeout=40, chat_id=CHANNEL, photo=cover_url,
+                        caption=build_post(title, artist, caption, preview_url, CAPTION_LIMIT),
+                        parse_mode="HTML",
+                    )
+                except ApiError as exc:
+                    log.warning("sendPhoto rad etildi, matn yuboriladi: %s", exc)
+                    warnings.append(f"Muqova yuborilmadi, post matn ko'rinishida joylandi. Telegram javobi: {exc.description}")
+            if sent is None:
+                preview = {"url": preview_url} if preview_url else {"is_disabled": True}
+                sent = self.api.call(
+                    "sendMessage", chat_id=CHANNEL,
+                    text=build_post(title, artist, caption, preview_url, MESSAGE_LIMIT),
+                    parse_mode="HTML", link_preview_options=preview,
+                )
+        except ApiError as exc:
+            log.error("Joylashda xato: %s", exc)
+            self.reply(
+                chat_id,
+                f"❌ Post joylanmadi.\nTelegram javobi: {exc.description}\n\n"
+                f"Bot {CHANNEL} kanalida admin ekanini va post yozish huquqi borligini tekshiring.",
+            )
+            return
+        except NetworkError as exc:
+            # Avtomatik qayta urinilmaydi: Telegram postni qabul qilgan bo'lishi mumkin.
+            log.error("Joylash paytida tarmoq xatosi: %s", exc)
+            self.reply(
+                chat_id,
+                f"⚠️ Tarmoq xatosi, natija noma'lum. Qayta yuborishdan oldin {CHANNEL} kanalini tekshiring.",
+            )
+            return
+
+        message_id = (sent or {}).get("message_id")
+        log.info("%s-post joylandi, foydalanuvchi %s", message_id, user_id)
+        result = f"✅ Post {CHANNEL} kanaliga joylandi!"
+        if message_id:
+            result += f"\nhttps://t.me/{CHANNEL.lstrip('@')}/{message_id}"
+        if warnings:
+            result += "\n\n⚠️ " + "\n⚠️ ".join(warnings)
+        self.reply(chat_id, result)
+
+
+# ------------------------------------------------------------------- Ishga tushirish
+
+class HealthHandler(BaseHTTPRequestHandler):
+    def _respond(self, with_body):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        if with_body:
+            self.wfile.write(b"OK")
+
+    def do_GET(self):
+        self._respond(True)
+
+    def do_HEAD(self):
+        self._respond(False)
+
+    def log_message(self, *args):
+        pass
+
+
+def start_health_server():
+    port = os.environ.get("PORT")
+    if not port:
+        log.info("PORT berilmagan, health server o'chiq")
+        return
+    server = ThreadingHTTPServer(("0.0.0.0", int(port)), HealthHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    log.info("Health server %s-portda ishlayapti", port)
+
+
+class Shutdown(BaseException):
+    """Kutishni to'xtatish uchun signal ishlovchisi chiqaradi."""
+
+
+class Runner:
+    def __init__(self, bot):
+        self.bot = bot
+        self.offset = 0
+        self.stopping = False
+        self.waiting = False
+
+    def stop(self, signum, _frame):
+        log.info("%s signali olindi, bot to'xtatilmoqda", signum)
+        self.stopping = True
+        if self.waiting:  # davom etayotgan joylash uzilmaydi
+            self.waiting = False
+            raise Shutdown()
+
+    def wait(self, function):
+        """To'xtatsa bo'ladigan amalni bajaradi (polling yoki kutish)."""
+        try:
+            self.waiting = True
+            if self.stopping:
+                raise Shutdown()
+            return function()
+        finally:
+            self.waiting = False
+
+    def connect(self):
+        delay = 2
+        while True:
+            try:
+                me = self.wait(lambda: self.bot.api.call("getMe"))
+                # Polling va webhook birga ishlamaydi.
+                self.wait(lambda: self.bot.api.call("deleteWebhook", drop_pending_updates=False))
+                self.bot.username = me.get("username", "")
+                log.info("@%s sifatida ulandi", self.bot.username)
+                return
+            except ApiError as exc:
+                if exc.code in (401, 404):
+                    log.critical("Telegram BOT_TOKEN ni rad etdi. Render dagi qiymatni tekshiring.")
+                    sys.exit(1)
+                log.error("Ishga tushishda xato: %s", exc)
+            except NetworkError as exc:
+                log.error("Telegramga ulanib bo'lmadi: %s", exc)
+            self.wait(lambda: time.sleep(delay))
+            delay = min(delay * 2, 60)
+
+    def check_channel(self):
+        try:
+            me = self.bot.api.call("getMe")
+            member = self.bot.api.call("getChatMember", chat_id=CHANNEL, user_id=me["id"])
+            allowed = member.get("status") == "administrator" and member.get("can_post_messages")
+            if allowed:
+                log.info("Kanal tekshirildi: bot %s ga post yoza oladi", CHANNEL)
+            else:
+                log.warning("Bot %s ga post yoza olmaydi. Uni kanalga admin qiling.", CHANNEL)
+        except (ApiError, NetworkError) as exc:
+            log.warning("%s kanalini tekshirib bo'lmadi: %s", CHANNEL, exc)
+
+    def poll(self):
+        delay = 2
+        while not self.stopping:
+            try:
+                updates = self.wait(lambda: self.bot.api._request(
+                    "getUpdates",
+                    {"offset": self.offset, "timeout": POLL_TIMEOUT, "allowed_updates": ["message"]},
+                    POLL_TIMEOUT + 10,
+          ":
             self.cmd_start(chat["id"], user_id)
         elif command == "/admins":
             self.cmd_admins(chat["id"], user_id)
