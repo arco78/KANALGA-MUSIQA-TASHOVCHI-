@@ -506,7 +506,20 @@ document.querySelector("h1").addEventListener("click", () => {
   store.set("arco_owner", show ? "1" : "0");
   showOwner(show);
 });
-showOwner(new URLSearchParams(location.search).get("role") === "owner" || store.get("arco_owner") === "1");  
+showOwner(new URLSearchParams(location.search).get("role") === "owner" || store.get("arco_owner") === "1"); 
+// To'liq versiyani rasmiy manbada tinglash
+const fullBtn = document.createElement("button");
+fullBtn.type = "button";
+fullBtn.style.cssText = "width:100%;margin-top:10px";
+fullBtn.textContent = "▶️ To'liq tinglash (YouTube)";
+$("publishBtn").parentElement.after(fullBtn);
+fullBtn.addEventListener("click", () => {
+  const q = ($("artist").value + " " + $("title").value).trim();
+  if (!q) { showStatus("needTitle"); return; }
+  const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+  if (inTelegram && tg.openLink) tg.openLink(url);
+  else window.open(url, "_blank");
+});  
 </script>
 </body>
 </html>
