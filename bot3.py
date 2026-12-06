@@ -1,4 +1,4 @@
- exec(compile((Path(__file__).parent / "bot2.py").read_text(encoding="utf-8").replace('if __name__ == "__main__":\n    main()', ""), "bot2.py", "exec"))
+exec(compile((Path(__file__).parent / "bot2.py").read_text(encoding="utf-8").replace('if __name__ == "__main__":\n    main()', ""), "bot2.py", "exec"))
 
 # ===== XABAR (OMMAVIY YUBORISH) — faqat ega =====
 pending = {}
