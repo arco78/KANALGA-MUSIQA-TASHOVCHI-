@@ -1,8 +1,66 @@
-exec(compile((Path(__file__).parent / "bot2.py").read_text(encoding="utf-8").replace('if __name__ == "__main__":\n    main()', ""), "bot2.py", "exec"))
+ exec(compile((Path(__file__).parent / "bot2.py").read_text(encoding="utf-8").replace('if __name__ == "__main__":\n    main()', ""), "bot2.py", "exec"))
 
 # ===== XABAR (OMMAVIY YUBORISH) — faqat ega =====
 pending = {}
 handle_before_xabar = handle
+
+
+NAMES = FILE.parent / "names.json"
+
+
+def names_load():
+    try:
+        return json.loads(NAMES.read_text())
+    except Exception:
+        return {}
+
+
+def names_track(update):
+    src = (update.get("message") or update.get("callback_query") or {}).get("from")
+    if not src or src.get("is_bot"):
+        return
+    info = [src.get("username") or "", (src.get("first_name") or "") + " " + (src.get("last_name") or "")]
+    info[1] = info[1].strip()
+    data = names_load()
+    if data.get(str(src["id"])) != info:
+        data[str(src["id"])] = info
+        try:
+            NAMES.parent.mkdir(parents=True, exist_ok=True)
+            NAMES.write_text(json.dumps(data))
+        except OSError:
+            pass
+
+
+def ago(day):
+    try:
+        n = (time.mktime(time.strptime(time.strftime("%Y-%m-%d"), "%Y-%m-%d"))
+             - time.mktime(time.strptime(day, "%Y-%m-%d"))) // 86400
+    except ValueError:
+        return "?"
+    return "bugun" if n < 1 else "kecha" if n < 2 else f"{int(n)} kun oldin"
+
+
+def users_report(chat):
+    users = stats_load()["users"]
+    names = names_load()
+    rows = sorted(users.items(), key=lambda kv: kv[1], reverse=True)
+    if not rows:
+        return send(chat, "👥 Hozircha foydalanuvchi yo'q.")
+    lines = []
+    for n, (uid, day) in enumerate(rows, 1):
+        username, full = names.get(uid, ["", ""])
+        who = "@" + username if username else ""
+        shown = html.escape(full) if full else ""
+        label = " — ".join(x for x in (who, shown) if x) or "ismi noma'lum"
+        lines.append(f'{n}. <a href="tg://user?id={uid}">{label}</a> · <code>{uid}</code> · {ago(day)}')
+    head = f"👥 <b>Foydalanuvchilar ({len(rows)})</b>\n\n"
+    chunk = head
+    for line in lines:
+        if len(chunk) + len(line) > 3800:
+            send(chat, chunk, parse_mode="HTML")
+            chunk = ""
+        chunk += line + "\n"
+    send(chat, chunk, parse_mode="HTML")
 
 
 def xabar_run(owner_chat, src, text):
@@ -22,6 +80,10 @@ def xabar_run(owner_chat, src, text):
 
 
 def handle(update):
+    try:
+        names_track(update)
+    except Exception as e:
+        log.error("names xato: %s", e)
     query = update.get("callback_query")
     if query and str(query.get("data", "")).startswith("bc_"):
         if query["from"]["id"] != OWNER_ID:
@@ -40,6 +102,10 @@ def handle(update):
         return
     msg = update.get("message") or {}
     words = msg.get("text", "").split(maxsplit=1)
+    raw = msg.get("web_app_data", {}).get("data", "").replace(" ", "")
+    if (msg.get("from", {}).get("id") == OWNER_ID and msg.get("chat", {}).get("type") == "private"
+            and ((words and words[0].split("@")[0].lower() == "/users") or '"action":"users"' in raw)):
+        return users_report(msg["chat"]["id"])
     if (msg.get("from", {}).get("id") == OWNER_ID and msg.get("chat", {}).get("type") == "private"
             and words and words[0].split("@")[0].lower() == "/xabar"):
         chat = msg["chat"]["id"]
