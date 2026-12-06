@@ -446,4 +446,5 @@ def main():
                 log.exception("Xabarni qayta ishlashda xato")
 
 
-exec(compile((Path(__file__).parent / "bot2.py").read_text(encoding="utf-8"), "bot2.py", "exec"))
+
+exec(open("bot3.py", encoding="utf-8").read())
