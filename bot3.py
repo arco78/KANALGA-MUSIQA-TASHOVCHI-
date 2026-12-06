@@ -418,71 +418,13 @@ def handle(update):
     _top_prev(update)
 
 
-# ===== BOTDA KO'P TIL (/til) =====
-ULANG = FILE.parent / "userlang.json"
-LANG_NAMES = {"uz": "🇺🇿 O'zbekcha", "ru": "🇷🇺 Русский", "en": "🇬🇧 English",
-              "tr": "🇹🇷 Türkçe", "kk": "🇰🇿 Қазақша", "ko": "🇰🇷 한국어"}
-TXT = {
-    "uz": {"tag": "Musiqa — bir bosishda", "l1": "Qo'shiq yoki ijrochi nomini yozing, men topib beraman",
-           "l2": "Audio yoki videoni yuboring va saqlab qo'ying", "l3": "Ilova orqali kanalga musiqa joylang",
-           "l4": "Savol bo'lsa", "ch": "Kanal", "search": "🔎 Qidirish", "saved": "💾 Saqlanganlar",
-           "support": "🆘 Support", "ask": "🔎 Qo'shiq yoki ijrochi nomini yozing 👇",
-           "share": "👇 Botni guruhga qo'shing yoki do'stlarga ulashing.\nGuruhda: /qidir qo'shiq nomi"},
-    "ru": {"tag": "Музыка — в один клик", "l1": "Напишите название песни или исполнителя, я найду",
-           "l2": "Отправьте аудио или видео и сохраните", "l3": "Публикуйте музыку в канал через приложение",
-           "l4": "Вопросы", "ch": "Канал", "search": "🔎 Поиск", "saved": "💾 Сохранённые",
-           "support": "🆘 Поддержка", "ask": "🔎 Напишите название песни или исполнителя 👇",
-           "share": "👇 Добавьте бота в группу или поделитесь с друзьями.\nВ группе: /qidir название"},
-    "en": {"tag": "Music — in one tap", "l1": "Type a song or artist name and I'll find it",
-           "l2": "Send audio or video and save it", "l3": "Post music to the channel via the app",
-           "l4": "Questions", "ch": "Channel", "search": "🔎 Search", "saved": "💾 Saved",
-           "support": "🆘 Support", "ask": "🔎 Type a song or artist name 👇",
-           "share": "👇 Add the bot to a group or share it with friends.\nIn groups: /qidir song name"},
-    "tr": {"tag": "Müzik — tek dokunuşta", "l1": "Şarkı veya sanatçı adını yazın, ben bulayım",
-           "l2": "Ses veya video gönderin ve kaydedin", "l3": "Uygulama ile kanala müzik paylaşın",
-           "l4": "Sorunuz varsa", "ch": "Kanal", "search": "🔎 Ara", "saved": "💾 Kaydedilenler",
-           "support": "🆘 Destek", "ask": "🔎 Şarkı veya sanatçı adını yazın 👇",
-           "share": "👇 Botu gruba ekleyin veya arkadaşlarınızla paylaşın.\nGrupta: /qidir şarkı adı"},
-    "kk": {"tag": "Музыка — бір басуда", "l1": "Ән немесе орындаушы атын жазыңыз, мен тауып беремін",
-           "l2": "Аудио немесе бейне жіберіп, сақтап қойыңыз", "l3": "Қосымша арқылы арнаға музыка жариялаңыз",
-           "l4": "Сұрақ болса", "ch": "Арна", "search": "🔎 Іздеу", "saved": "💾 Сақталғандар",
-           "support": "🆘 Қолдау", "ask": "🔎 Ән немесе орындаушы атын жазыңыз 👇",
-           "share": "👇 Ботты топқа қосыңыз немесе достарыңызбен бөлісіңіз.\nТопта: /qidir ән атауы"},
-    "ko": {"tag": "음악을 한 번에", "l1": "곡 또는 가수 이름을 입력하면 찾아드려요",
-           "l2": "오디오나 영상을 보내 저장하세요", "l3": "앱으로 채널에 음악을 게시하세요",
-           "l4": "문의", "ch": "채널", "search": "🔎 검색", "saved": "💾 저장됨",
-           "support": "🆘 지원", "ask": "🔎 곡 또는 가수 이름을 입력하세요 👇",
-           "share": "👇 봇을 그룹에 추가하거나 친구와 공유하세요.\n그룹에서: /qidir 곡 이름"},
-}
-LANG_BTN = "🌐 Til / Lang"
-SEARCH_BTNS = {v["search"] for v in TXT.values()}
-SAVED_BTNS = {v["saved"] for v in TXT.values()}
-SUPPORT_BTNS = {v["support"] for v in TXT.values()}
-
-
-def ulang_load():
+for _f in sorted(Path(__file__).parent.glob("plugin_*.py")):
     try:
-        return json.loads(ULANG.read_text())
+        exec(compile(_f.read_text(encoding="utf-8"), _f.name, "exec"))
     except Exception:
-        return {}
+        log.exception("Plugin yuklanmadi: %s", _f.name)
 
 
-def ulang_set(user, code):
-    data = ulang_load()
-    data[str(user)] = code
-    try:
-        ULANG.parent.mkdir(parents=True, exist_ok=True)
-        ULANG.write_text(json.dumps(data))
-    except OSError:
-        pass
-
-
-def lang_of(user):
-    code = ulang_load().get(str(user), "uz")
-    return code if code in TXT else "uz"
-
-
-def start(chat, user):
-    L = TXT[lang_of(user)]
-    url = WEBAPP_URL + ("?role=owner" if user == OWNER_ID else "")
-    keyboard = [[{"text": "🎵 A
+if __name__ == "__main__":
+    main()
+                
