@@ -1,4 +1,4 @@
- import html, json, logging, os, sys, threading, time, urllib.error, urllib.parse, urllib.request
+import html, json, logging, os, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
