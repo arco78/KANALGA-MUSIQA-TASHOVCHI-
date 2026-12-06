@@ -553,5 +553,24 @@ document.addEventListener("click", (e) => {
   window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
 }, true);
 </script>
+  <script src="langs.js"></script>
+  <script>
+(() => {
+const box = document.querySelector(".langs");
+const toggle = document.createElement("button");
+toggle.type = "button";
+toggle.style.cssText = "display:block;margin:12px auto 0";
+box.before(toggle);
+box.hidden = true;
+const names = {uz:"O'zbekcha",en:"English",ru:"Русский",ko:"한국어",tr:"Türkçe",kk:"Қазақша",ky:"Кыргызча",tg:"Тоҷикӣ",az:"Azərbaycanca",de:"Deutsch",fr:"Français",es:"Español",ar:"العربية",zh:"中文"};
+const label = () => { toggle.textContent = "🌐 " + (names[document.documentElement.lang] || "O'zbekcha") + " ▾"; };
+label();
+toggle.addEventListener("click", () => { box.hidden = !box.hidden; });
+box.addEventListener("click", (e) => {
+  if (!e.target.dataset.lang) return;
+  setTimeout(() => { label(); box.hidden = true; }, 0);
+});
+})();
+  </script>
 </body>
 </html>
