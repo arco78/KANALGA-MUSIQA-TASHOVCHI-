@@ -621,5 +621,18 @@ if (player && cover) {
 }
 })();
 </script>
+    <script>
+// Faqat ega uchun: statistika tugmasi (admin bo'limi ichida, boshqalarga ko'rinmaydi)
+(() => {
+const sec = document.getElementById("adminId").closest("section");
+const b = document.createElement("button");
+b.type = "button";
+b.className = "send";
+b.style.cssText = "width:100%;margin-top:10px";
+b.textContent = "📊 Statistika";
+b.addEventListener("click", () => send({ action: "stats" }));
+sec.appendChild(b);
+})();
+    </script>
 </body>
 </html>
