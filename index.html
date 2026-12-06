@@ -62,7 +62,8 @@
             background:#14080d; border:1px solid var(--red); box-shadow:0 0 18px rgba(255,30,60,.5); }
   #status.ok { border-color:#2ee67a; box-shadow:0 0 18px rgba(46,230,122,.45); }
   [hidden] { display:none !important; }
-    .card { background:rgba(18,10,16,.42); -webkit-backdrop-filter:blur(18px) saturate(140%);
+  /* ===== BLUR ===== */
+  .card { background:rgba(18,10,16,.42); -webkit-backdrop-filter:blur(18px) saturate(140%);
           backdrop-filter:blur(18px) saturate(140%); }
   input, textarea { background:rgba(255,255,255,.06); -webkit-backdrop-filter:blur(10px);
                     backdrop-filter:blur(10px); }
@@ -70,13 +71,30 @@
           -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   .banner, #status { -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
   #status { background:rgba(20,8,13,.65); }
-    .card:has(#title) { background:rgba(18,10,16,.3); box-shadow:none;
+  .card:has(#title) { background:rgba(18,10,16,.3); box-shadow:none;
     -webkit-backdrop-filter:none; backdrop-filter:none; }
   .card:has(#title) input, .card:has(#title) textarea { background:transparent;
     -webkit-backdrop-filter:none; backdrop-filter:none; }
+  /* ===== MUSIQA ANIMATSIYALARI ===== */
+  @keyframes eq { 0%,100% { transform:scaleY(.25); } 50% { transform:scaleY(1); } }
+  @keyframes glow { 0%,100% { text-shadow:0 0 8px var(--red),0 0 22px var(--red); }
+                    50% { text-shadow:0 0 14px var(--red),0 0 40px var(--red),0 0 60px var(--dark-red); } }
+  @keyframes rise { from { transform:translateY(0) rotate(0); opacity:0; }
+                    15% { opacity:.55; } to { transform:translateY(-105vh) rotate(40deg); opacity:0; } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes beat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.04); } }
+  h1 { animation:glow 2.4s ease-in-out infinite; }
+  .eq { display:flex; justify-content:center; align-items:flex-end; gap:4px; height:26px; margin-top:8px; }
+  .eq i { width:5px; height:100%; border-radius:3px; background:linear-gradient(var(--red),var(--dark-red));
+          transform-origin:bottom; animation:eq 1s ease-in-out infinite; box-shadow:0 0 8px rgba(255,30,60,.7); }
+  .note { position:fixed; bottom:-30px; z-index:-1; color:#ff4a62; pointer-events:none;
+          animation:rise linear infinite; text-shadow:0 0 10px var(--red); }
+  button.primary { animation:beat 1.6s ease-in-out infinite; }
+  #cover.playing { border-radius:50%; animation:spin 6s linear infinite; }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; } }
 </style>
 </head>
-<body>
+  <body>
 <div id="bg"></div>
 <main>
   <header>
@@ -146,7 +164,6 @@
   </section>
 </main>
 <div id="status" role="status" hidden></div>
-
 <script>
 "use strict";
 const OWNER_ID = 6546431946;
@@ -222,7 +239,7 @@ const I18N = {
     bgSaved:"Фон сохранён.", bgTemp:"Фон установлен, но не сохранён на устройстве.",
     bgError:"Не удалось открыть изображение.", bgRemoved:"Фон сброшен."
   },
-  ko: {
+    ko: {
     searchHead:"🔎 음악 검색", searchPh:"곡 또는 가수 이름", searchBtn:"검색",
     editHead:"✏️ 정보", title:"곡 제목 *", artist:"가수", coverUrl:"커버 이미지 URL",
     previewUrl:"미리듣기 URL", caption:"설명", captionPh:"게시글에 추가할 문구",
@@ -322,8 +339,7 @@ function updatePreview() {
     player.src = preview;
   }
 }
-
-/* ---------- Qidiruv ---------- */
+  /* ---------- Qidiruv ---------- */
 function jsonp(url) {
   return new Promise((resolve, reject) => {
     const name = "arcoCb" + Date.now() + Math.floor(Math.random() * 1e6);
@@ -427,10 +443,9 @@ function send(payload) {
     return;
   }
   showStatus("sent", true);
-    // Muvaffaqiyatli yuborilsa Telegram oynani o'zi yopadi.
+  // Muvaffaqiyatli yuborilsa Telegram oynani o'zi yopadi.
   setTimeout(() => { setSending(false); showStatus("notClosed"); }, 4000);
 }
-
 $("publishBtn").addEventListener("click", () => {
   const payload = {
     action: "publish_music",
@@ -490,8 +505,7 @@ $("bgReset").addEventListener("click", () => {
   setBackground("");
   showStatus("bgRemoved", true);
 });
-
-/* ---------- Boshlash ---------- */
+  /* ---------- Boshlash ---------- */
 ["title", "artist", "coverUrl", "previewUrl"].forEach((id) => $(id).addEventListener("input", updatePreview));
 $("cover").addEventListener("error", () => { $("cover").hidden = true; });
 document.querySelectorAll("[data-lang]").forEach((el) => {
@@ -507,7 +521,8 @@ if (inTelegram) {
 }
 setBackground(store.get("arco_bg") || "");
 applyLanguage(lang);
- // Admin va orqa fon bo'limlari: sarlavhani 5 marta bosib ochiladi.
+
+// Admin va orqa fon bo'limlari: sarlavhani 5 marta bosib ochiladi.
 const ownerSections = ["adminId", "bgFile"].map((id) => $(id).closest("section"));
 function showOwner(show) { ownerSections.forEach((el) => { el.hidden = !show; }); }
 let taps = 0;
@@ -518,7 +533,8 @@ document.querySelector("h1").addEventListener("click", () => {
   store.set("arco_owner", show ? "1" : "0");
   showOwner(show);
 });
-showOwner(new URLSearchParams(location.search).get("role") === "owner" || store.get("arco_owner") === "1"); 
+showOwner(new URLSearchParams(location.search).get("role") === "owner" || store.get("arco_owner") === "1");
+
 // To'liq versiyani rasmiy manbada tinglash
 const fullBtn = document.createElement("button");
 fullBtn.type = "button";
@@ -531,8 +547,9 @@ fullBtn.addEventListener("click", () => {
   const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
   if (inTelegram && tg.openLink) tg.openLink(url);
   else window.open(url, "_blank");
-});  
-  // Tugma bosilganda "tiq" ovozi va yengil tebranish
+});
+
+// Tugma bosilganda "tiq" ovozi va yengil tebranish
 let clickAudio;
 document.addEventListener("click", (e) => {
   if (!e.target.closest("button, select, input[type=file], li")) return;
@@ -553,8 +570,9 @@ document.addEventListener("click", (e) => {
   window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
 }, true);
 </script>
-  <script src="langs.js"></script>
-  <script>
+<script src="langs.js"></script>
+<script>
+// Tillar bo'limi: bitta "🌐 Til" tugmasi, bosilganda ro'yxat ochiladi
 (() => {
 const box = document.querySelector(".langs");
 const toggle = document.createElement("button");
@@ -571,6 +589,37 @@ box.addEventListener("click", (e) => {
   setTimeout(() => { label(); box.hidden = true; }, 0);
 });
 })();
-  </script>
+</script>
+<script>
+// Musiqa animatsiyalari: equalizer, uchib chiquvchi notalar, aylanuvchi muqova
+(() => {
+const eq = document.createElement("div");
+eq.className = "eq";
+for (let i = 0; i < 11; i++) {
+  const bar = document.createElement("i");
+  bar.style.animationDuration = (0.6 + Math.random() * 0.9).toFixed(2) + "s";
+  bar.style.animationDelay = (-Math.random()).toFixed(2) + "s";
+  eq.appendChild(bar);
+}
+document.querySelector("header p").after(eq);
+const marks = ["♪", "♫", "♬", "♩"];
+for (let i = 0; i < 9; i++) {
+  const n = document.createElement("span");
+  n.className = "note";
+  n.textContent = marks[i % 4];
+  n.style.left = (5 + Math.random() * 90).toFixed(0) + "%";
+  n.style.fontSize = (16 + Math.random() * 22).toFixed(0) + "px";
+  n.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + "s";
+  n.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+  document.body.appendChild(n);
+}
+const player = document.getElementById("player");
+const cover = document.getElementById("cover");
+if (player && cover) {
+  player.addEventListener("play", () => cover.classList.add("playing"));
+  ["pause", "ended"].forEach((ev) => player.addEventListener(ev, () => cover.classList.remove("playing")));
+}
+})();
+</script>
 </body>
 </html>
