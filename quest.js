@@ -93,8 +93,8 @@
     box.textContent = "";
     var head = el("div", "qhead");
     var left = el("div");
-    left.appendChild(el("div", "qpts", "⭐ " + data.pts));
-    left.appendChild(el("div", "qmuted", data.level + (data.next ? " · keyingisigacha " + data.next + " ball" : " · eng yuqori daraja")));
+    left.appendChild(el("div", "qpts", "🪙 " + data.coins));
+    left.appendChild(el("div", "qmuted", "ARCO coin · " + data.level + (data.next ? " · keyingi daraja: " + data.next : "")));
     head.appendChild(left);
     box.appendChild(head);
     var st = el("div", "qstats");
@@ -126,7 +126,7 @@
       var wrap = el("div", "qstats");
       data.badges.forEach(function (b) { wrap.appendChild(el("span", "qchip", b)); });
       bd.appendChild(wrap); box.appendChild(bd);
-      box.appendChild(el("div", "qmuted", "Har kuni kirish +2, 3 / 7 / 30 kun ketma-ket bo'lsa qo'shimcha bonus."));
+      box.appendChild(el("div", "qmuted", "Har kuni kirish +2 coin, 3 / 7 / 30 kun ketma-ket bo'lsa bonus. Coin evaziga 🛍️ do'konda mavzu oling."));
     } else if (tab === "top") {
       if (!data.top.length) box.appendChild(el("div", "qmuted", "Reyting hozircha bo'sh."));
       data.top.forEach(function (u, i) {
@@ -136,7 +136,7 @@
         r.appendChild(l); box.appendChild(r);
       });
     } else {
-      box.appendChild(el("div", "qmuted", "Har bir do'st botdan foydalansa +10 ball olasiz."));
+      box.appendChild(el("div", "qmuted", "Har bir do'st botdan foydalansa +10 ARCO coin olasiz."));
       box.appendChild(el("div", "qlink", data.link));
       var act = el("div", "qact");
       var s = el("button", "", "📤 Yuborish"); s.type = "button";
