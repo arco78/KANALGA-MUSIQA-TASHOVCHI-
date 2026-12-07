@@ -8,7 +8,7 @@ function build(){
  g.setAttribute("aria-label","Glass");
  g.onclick=function(){i=(i+1)%4;ap();try{localStorage.setItem(k,i);}catch(e){}};
  document.body.appendChild(g);
- var secs=[].slice.call(document.querySelectorAll("main>section")).filter(function(x){return !x.hidden&&x.offsetParent;});
+ var secs=[].slice.call(document.querySelectorAll("main>section")).filter(function(x,n){return n<3&&!x.hidden&&x.offsetParent;});
  var ic=["\uD83D\uDD0E","\u270F\uFE0F","\uD83D\uDC41","\uD83D\uDEE1","\uD83D\uDDBC"];
  var nm=["Qidiruv","Ma'lumot","Ko'rish","Admin","Fon"];
  var all=[].slice.call(document.querySelectorAll("main>section"));
