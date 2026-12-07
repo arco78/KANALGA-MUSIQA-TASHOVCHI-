@@ -1,4 +1,5 @@
-# ===== YANGILIK: ball, kunlik vazifa, nishon, reyting, referal =====
+# ===== ARCO COIN: tanga, kunlik vazifa, nishon, reyting, referal, mavzu do'koni =====
+TPRICE = [30, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 0, 70, 60, 50, 50, 60, 60, 60, 0, 50, 50, 60, 80, 70, 60, 50, 50, 50, 0, 60, 50, 70, 70, 60, 50, 60, 0, 50, 80, 50, 60, 60, 70, 50, 60, 60, 0, 60, 60, 50, 60, 50, 60, 50, 60, 50, 0, 50, 80, 60, 50, 50, 60, 40, 100, 100, 120, 120, 80, 100, 120, 110, 100, 100, 120, 100, 100, 90, 100, 100, 100, 100, 100, 100, 90, 120, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
 QUEST = FILE.parent / "quest.json"
 QTASKS = [("search", "🔎 3 ta qo'shiq qidiring", 3, 5),
           ("game", "🎮 O'yinda 2 ta to'g'ri javob (/oyin)", 2, 5),
@@ -17,7 +18,7 @@ def _qday(shift=0):
 
 def _qget(data, uid):
     u = data.setdefault(str(uid), {"pts": 0, "streak": 0, "last": "", "day": "", "t": {}, "ok": [],
-                                   "refs": 0, "by": "", "paid": 0, "games": 0, "found": 0})
+                                   "refs": 0, "by": "", "paid": 0, "games": 0, "found": 0, "spent": 0, "own": []})
     if u.get("day") != _qday():
         u["day"], u["t"], u["ok"] = _qday(), {}, []
     return u
@@ -61,10 +62,10 @@ def _qtouch(uid, event=None, count=True):
             u["streak"] = u["streak"] + 1 if u["last"] == _qday(1) else 1
             u["last"] = today
             u["pts"] += QLOGIN
-            notes.append(f"📅 Kunlik kirish: +{QLOGIN} ball (ketma-ket: {u['streak']} kun)")
+            notes.append(f"📅 Kunlik kirish: +{QLOGIN} 🪙 ARCO coin (ketma-ket: {u['streak']} kun)")
             if u["streak"] in QSTREAK:
                 u["pts"] += QSTREAK[u["streak"]]
-                notes.append(f"🔥 {u['streak']} kun ketma-ket! Bonus: +{QSTREAK[u['streak']]} ball")
+                notes.append(f"🔥 {u['streak']} kun ketma-ket! Bonus: +{QSTREAK[u['streak']]} 🪙")
         if event and count:
             u["t"][event] = u["t"].get(event, 0) + 1
             if event == "game":
@@ -75,17 +76,17 @@ def _qtouch(uid, event=None, count=True):
                 if u["t"].get(key, 0) >= goal and key not in u["ok"]:
                     u["ok"].append(key)
                     u["pts"] += reward
-                    notes.append(f"✅ Vazifa bajarildi: {title[2:]} → +{reward} ball")
+                    notes.append(f"✅ Vazifa bajarildi: {title[2:]} → +{reward} 🪙")
             if len(u["ok"]) == len(QTASKS) and "all" not in u["ok"]:
                 u["ok"].append("all")
                 u["pts"] += 5
-                notes.append("🎉 Bugungi barcha vazifalar bajarildi! Bonus: +5 ball")
+                notes.append("🎉 Bugungi barcha vazifalar bajarildi! Bonus: +5 🪙")
             if event == "search" and u["by"] and not u["paid"]:
                 u["paid"] = 1
                 ref = _qget(data, u["by"])
                 ref["pts"] += QREF
                 ref["refs"] += 1
-                others.append((int(u["by"]), f"🤝 Do'stingiz {html.escape(_qname(uid))} botdan foydalandi: +{QREF} ball!"))
+                others.append((int(u["by"]), f"🤝 Do'stingiz {html.escape(_qname(uid))} botdan foydalandi: +{QREF} 🪙 ARCO coin!"))
         jsave(QUEST, data)
     return notes, others
 
@@ -102,12 +103,29 @@ def _qsummary(uid):
         top = sorted(data.items(), key=lambda kv: kv[1].get("pts", 0), reverse=True)[:10]
         top = [{"name": _qname(k), "pts": v.get("pts", 0), "me": k == str(uid)} for k, v in top if v.get("pts", 0) > 0]
         cur, nxt = _qlevel(u["pts"])
-        return {"pts": u["pts"], "level": cur[1], "next": (nxt[0] - u["pts"]) if nxt else 0,
+        return {"pts": u["pts"], "coins": u["pts"] - u.get("spent", 0), "own": u.get("own", []), "level": cur[1], "next": (nxt[0] - u["pts"]) if nxt else 0,
                 "nextName": nxt[1] if nxt else "", "streak": u["streak"], "rank": _qrank(data, uid),
                 "tasks": [{"title": t, "done": min(u["t"].get(k, 0), g), "goal": g, "reward": r}
                           for k, t, g, r in QTASKS],
                 "badges": _qbadges(u), "refs": u["refs"], "top": top,
                 "link": f"https://t.me/{BOT}?start=ref_{uid}"}
+
+
+def _qbuy(uid, tid):
+    if not 1 <= tid <= len(TPRICE):
+        return {"ok": False, "error": "id"}
+    price = TPRICE[tid - 1]
+    with _q_lock:
+        data = jload(QUEST, {})
+        u = _qget(data, uid)
+        if price == 0 or tid in u["own"]:
+            return {"ok": True, "coins": u["pts"] - u["spent"], "own": u["own"]}
+        if u["pts"] - u["spent"] < price:
+            return {"ok": False, "error": "coins", "coins": u["pts"] - u["spent"], "need": price}
+        u["spent"] += price
+        u["own"].append(tid)
+        jsave(QUEST, data)
+        return {"ok": True, "coins": u["pts"] - u["spent"], "own": u["own"]}
 
 
 def _qmember(user):
@@ -135,17 +153,19 @@ def _qsend_notes(chat, notes, others):
 
 def _qcommand(chat, user, cmd):
     s = _qsummary(user)
+    if cmd == "/coin":
+        cmd = "/ball"
     if cmd == "/vazifa":
         lines = [("✅" if t["done"] >= t["goal"] else "⬜") + f" {t['title']} — {t['done']}/{t['goal']} (+{t['reward']})"
                  for t in s["tasks"]]
         return send(chat, "📅 <b>Bugungi vazifalar</b>\n\n" + "\n".join(lines) +
-                    f"\n\n🔥 Ketma-ket kun: {s['streak']}\n⭐ Ball: {s['pts']}\n\nNishonlar: /ball · Reyting: /liga",
+                    f"\n\n🔥 Ketma-ket kun: {s['streak']}\n🪙 ARCO coin: {s['coins']}\n\nProfil: /ball · Reyting: /liga",
                     parse_mode="HTML")
     if cmd == "/ball":
-        nxt = f"\n⏭ Keyingi daraja ({s['nextName']}) uchun: {s['next']} ball" if s["next"] else "\n🏆 Eng yuqori daraja!"
+        nxt = f"\n⏭ Keyingi daraja ({s['nextName']}) uchun: {s['next']} coin" if s["next"] else "\n🏆 Eng yuqori daraja!"
         with _q_lock:
             badges = _qbadges(_qget(jload(QUEST, {}), user))
-        return send(chat, f"🏅 <b>Sizning profilingiz</b>\n\n{s['level']}\n⭐ Ball: {s['pts']}\n"
+        return send(chat, f"🏅 <b>Sizning profilingiz</b>\n\n{s['level']}\n🪙 ARCO coin: {s['coins']} (jami topilgan: {s['pts']})\n"
                     f"📊 O'rningiz: #{s['rank']}\n🔥 Ketma-ket kun: {s['streak']}\n🤝 Takliflar: {s['refs']}{nxt}\n\n"
                     "🎖 Nishonlar: " + ", ".join(badges), parse_mode="HTML")
     if cmd == "/liga":
@@ -154,10 +174,10 @@ def _qcommand(chat, user, cmd):
         rows = [f"{n}. {html.escape(t['name'])} — {t['pts']}" + (" 👈" if t["me"] else "")
                 for n, t in enumerate(s["top"], 1)]
         return send(chat, "🏆 <b>Eng faol foydalanuvchilar</b>\n\n" + "\n".join(rows) +
-                    f"\n\nSizning ballingiz: {s['pts']} (#{s['rank']})", parse_mode="HTML")
+                    f"\n\nSizning jami coiningiz: {s['pts']} (#{s['rank']})", parse_mode="HTML")
     share = "https://t.me/share/url?url=" + urllib.parse.quote(s["link"]) + "&text=" + urllib.parse.quote(
         "🎧 ARCO MUSIC STUDIO — musiqa bir bosishda!")
-    return send(chat, f"🤝 <b>Do'stlarni taklif qiling</b>\n\nHar bir do'st botdan foydalansa: +{QREF} ball.\n\n"
+    return send(chat, f"🤝 <b>Do'stlarni taklif qiling</b>\n\nHar bir do'st botdan foydalansa: +{QREF} 🪙 ARCO coin.\n\n"
                 f"🔗 Sizning havolangiz:\n{s['link']}\n\nTaklif qilganlar: {s['refs']}", parse_mode="HTML",
                 reply_markup={"inline_keyboard": [[{"text": "📤 Do'stlarga yuborish", "url": share}]]})
 
@@ -192,7 +212,17 @@ def handle(update):
                         if not u["by"]:
                             u["by"] = ref
                             jsave(QUEST, data)
-            elif cmd in ("/vazifa", "/ball", "/liga", "/dost"):
+            elif cmd == "/coin" and uid == OWNER_ID and len(words) == 3 and words[1].lstrip("-").isdigit() and words[2].lstrip("-").isdigit():
+                with _q_lock:
+                    data = jload(QUEST, {})
+                    _qget(data, words[1])["pts"] += int(words[2])
+                    jsave(QUEST, data)
+                try:
+                    send(int(words[1]), f"🎁 Sizga {words[2]} 🪙 ARCO coin sovg'a qilindi!")
+                except Exception:
+                    pass
+                return send(chat, "✅ Berildi.")
+            elif cmd in ("/vazifa", "/ball", "/liga", "/dost", "/coin"):
                 if not subscribed(chat, uid):
                     return
                 notes, others = _qtouch(uid)
@@ -223,7 +253,18 @@ _q_get = Health.do_GET
 
 
 def _q_get_new(self):
-    if self.path.split("?")[0] != "/me":
+    route = self.path.split("?")[0]
+    if route == "/buy":
+        try:
+            query = dict(_up.parse_qsl(_up.urlparse(self.path).query))
+            uid = _check_user(query.get("initData", ""))
+            if uid is None:
+                return _check_reply(self, 403, {"ok": False, "error": "initData"})
+            return _check_reply(self, 200, _qbuy(uid, int(query.get("id", "0") or 0)))
+        except Exception as e:
+            log.error("/buy xatosi: %s", type(e).__name__)
+            return _check_reply(self, 200, {"ok": False, "error": "server"})
+    if route != "/me":
         return _q_get(self)
     try:
         query = dict(_up.parse_qsl(_up.urlparse(self.path).query))
@@ -240,4 +281,4 @@ def _q_get_new(self):
 
 Health.do_GET = _q_get_new
 Health.do_HEAD = _q_get_new
-  
+          
