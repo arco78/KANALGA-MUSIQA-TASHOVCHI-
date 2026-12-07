@@ -32,6 +32,12 @@ def _lib_add(audio, caption=""):
 
 
 def api(method, *a, **p):
+    aud = str(p.get("audio", ""))
+    if method == "sendAudio" and aud.startswith("http") and (".m4a" in aud or "itunes" in aud or "mzstatic" in aud):
+        try:
+            return _lib_preview(p)
+        except Exception as e:
+            log.error("Namuna audio sifatida yuborilmadi (%s), oddiy usul", type(e).__name__)
     res = _lib_prev_api(method, *a, **p)
     if method == "sendAudio" and str(p.get("chat_id")).lower() == CHANNEL.lower() and isinstance(res, dict):
         if res.get("audio"):
@@ -86,20 +92,43 @@ def name_of(song):
     return ("✅ " if song.get("_full") else "") + _lib_prev_name(song)
 
 
-def _lib_upload(chat, url, caption, title, perf):
+def _lib_mp(blob, filename, mime, fields):
+    boundary = "----arco" + str(int(time.time() * 1000))
+    body = b""
+    for k, v in fields.items():
+        body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    body += (f'--{boundary}\r\nContent-Disposition: form-data; name="audio"; filename="{filename}"\r\n'
+             f"Content-Type: {mime}\r\n\r\n").encode() + blob + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/sendAudio", data=body,
+                                 headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
+    return json.load(urllib.request.urlopen(req, timeout=90))["result"]
+
+
+def _lib_download(url):
     with urllib.request.urlopen(url, timeout=45) as res:
         blob = res.read(30 * 1024 * 1024 + 1)
     if len(blob) > 30 * 1024 * 1024:
         raise ValueError("katta")
-    boundary = "----arco" + str(int(time.time() * 1000))
-    body = b""
-    for k, v in (("chat_id", chat), ("caption", caption), ("title", title), ("performer", perf)):
-        body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-    body += (f'--{boundary}\r\nContent-Disposition: form-data; name="audio"; filename="track.mp3"\r\n'
-             "Content-Type: audio/mpeg\r\n\r\n").encode() + blob + f"\r\n--{boundary}--\r\n".encode()
-    req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/sendAudio", data=body,
-                                 headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
-    urllib.request.urlopen(req, timeout=90).read()
+    return blob
+
+
+def _lib_upload(chat, url, caption, title, perf):
+    fields = {"chat_id": chat, "caption": caption, "title": title, "performer": perf}
+    _lib_mp(_lib_download(url), "track.mp3", "audio/mpeg", fields)
+
+
+def _lib_preview(p):
+    """iTunes namunasi fayl bo'lib emas, audio pleyer bo'lib chiqishi uchun: yuklab, audio sifatida yuboramiz."""
+    title, perf = p.get("title", ""), p.get("performer", "")
+    name = (f"{perf} - {title}" if title else "track")
+    name = "".join(c for c in name if c.isalnum() or c in " -_.")[:60].strip() or "track"
+    fields = {"chat_id": p["chat_id"], "duration": 30}
+    for k in ("caption", "title", "performer"):
+        if p.get(k):
+            fields[k] = p[k]
+    if p.get("reply_markup"):
+        fields["reply_markup"] = json.dumps(p["reply_markup"])
+    return _lib_mp(_lib_download(p["audio"]), name + ".m4a", "audio/mp4", fields)
 
 
 def send_song(chat, song):
@@ -119,6 +148,30 @@ def send_song(chat, song):
     except Exception as e:
         log.error("To'liq qo'shiq yuborilmadi: %s", type(e).__name__)
     send(chat, f"🎵 {perf} - {title}\n😕 Hozir yuborib bo'lmadi, boshqa natijani tanlang.")
+
+
+_lib_prev_pv = page_view
+_KEYS = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
+
+
+def page_view(words, songs, page):
+    text, markup = _lib_prev_pv(words, songs, page)
+    try:
+        first = page * 10
+        last = (len(songs) - 1) // 10
+        lines = [f"🎧 {words}", f"📄 {len(songs)} ta natija · sahifa {page + 1}/{last + 1}", ""]
+        for n, s in enumerate(songs[first:first + 10]):
+            m, sec = divmod(s.get("trackTimeMillis", 0) // 1000, 60)
+            mark = "✅" if s.get("_full") else "🎵"
+            lines.append(f"{_KEYS[n]} {mark} {_lib_prev_name(s)}  ·  {m}:{sec:02d}")
+        lines += ["", "✅ to'liq qo'shiq  ·  🎵 30 soniyalik namuna", "👇 Raqamni bosing"]
+        text = "\n".join(lines)
+        for row in markup["inline_keyboard"]:
+            for b in row:
+                b["text"] = {"⬅️": "⬅️ Oldingi", "❌": "❌ Yopish", "➡️": "Keyingi ➡️"}.get(b["text"], b["text"])
+    except Exception as e:
+        log.error("Dizayn xatosi: %s", type(e).__name__)
+    return text, markup
 
 
 def handle(update):
@@ -148,4 +201,4 @@ def _lib_params_fix():
 
 
 _lib_prev_api = _lib_params_fix()
-  
+    
