@@ -19,6 +19,9 @@ def _qday(shift=0):
 def _qget(data, uid):
     u = data.setdefault(str(uid), {"pts": 0, "streak": 0, "last": "", "day": "", "t": {}, "ok": [],
                                    "refs": 0, "by": "", "paid": 0, "games": 0, "found": 0, "spent": 0, "own": []})
+    if str(uid) == str(OWNER_ID) and not u.get("grant1"):
+        u["pts"] += 10000
+        u["grant1"] = 1
     if u.get("day") != _qday():
         u["day"], u["t"], u["ok"] = _qday(), {}, []
     return u
@@ -112,9 +115,9 @@ def _qsummary(uid):
 
 
 def _qbuy(uid, tid):
-    if not 1 <= tid <= len(TPRICE):
+    if not 1 <= tid <= 1800:
         return {"ok": False, "error": "id"}
-    price = TPRICE[tid - 1]
+    price = TPRICE[tid - 1] if tid <= len(TPRICE) else (40 + 10 * (tid % 9) if tid <= 1700 else 30 + 10 * (tid % 6))
     with _q_lock:
         data = jload(QUEST, {})
         u = _qget(data, uid)
@@ -281,4 +284,4 @@ def _q_get_new(self):
 
 Health.do_GET = _q_get_new
 Health.do_HEAD = _q_get_new
-          
+              
