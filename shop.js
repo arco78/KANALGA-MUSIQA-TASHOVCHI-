@@ -105,6 +105,7 @@
   var AN = window.ARCO_A, A = [], appliedA = parseInt(get("arco_anim", "-1"), 10);
   if (AN) A = AN.list.map(function (x, k) { return { n: x.n, d: x.d, icon: x.icon, g: x.t, p: 30 + 10 * ((1701 + k) % 6) }; });
   if (isNaN(appliedA) || appliedA < 0 || appliedA >= A.length) appliedA = -1;
+  window.ARCO_NAME = function (id) { var x = id <= 1700 ? T[id - 1] : A[id - 1701]; return x ? x.n : "#" + id; };
   var AGROUPS = [["all", "Hammasi"]].concat(AN ? AN.types.map(function (t) { return [t[0], t[2] + " " + t[1]]; }) : []);
   var btn = el("button", "sbtn", "🛍️"); btn.type = "button"; btn.style.bottom = "228px"; btn.setAttribute("aria-label", "Themes");
   document.body.appendChild(btn);
@@ -229,4 +230,4 @@
     });
   };
 })();
-  
+        
