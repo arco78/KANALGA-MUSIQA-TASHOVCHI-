@@ -120,10 +120,18 @@
   function call(path, cb) {
     if (!tg || !tg.initData) return cb(null);
     var ctl = window.AbortController ? new AbortController() : null;
-    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
     fetch(API + path + (path.indexOf("?") < 0 ? "?" : "&") + "initData=" + encodeURIComponent(tg.initData), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); cb(j); })
       .catch(function () { clearTimeout(to); cb(null); });
+  }
+  function loadMe(n) {
+    call("/me", function (j) {
+      if (!sheet) return;
+      if (j && j.ok && typeof j.coins === "number") { coins = j.coins; own = {}; (j.own || []).forEach(function (x) { own[x] = 1; }); note = ""; updHead(); fillGrid(); updAct(); return; }
+      if (n < 3) { note = "Server uyg'onmoqda, biroz kuting…"; updAct(); setTimeout(function () { loadMe(n + 1); }, 4000); }
+      else { note = (!tg || !tg.initData) ? "Do'konni botdagi Mini App tugmasi orqali oching." : "Server javob bermadi. Bosib qayta urinib ko'ring."; updAct(); }
+    });
   }
   function has(i) { return L()[i].p === 0 || own[i + off()]; }
   function updHead() { titleEl.textContent = "🛍️ Do'kon · 🪙 " + (coins === null ? "…" : coins) + " ARCO coin"; }
@@ -182,7 +190,7 @@
     var b = el("button", "", has(sel) ? "Qo'llash" : "🪙 " + t.p + " ga olish"); b.type = "button";
     b.onclick = function () {
       if (has(sel)) { applyNow(sel); note = "✅ Qo'llandi"; fillGrid(); updAct(); return; }
-      if (coins === null) { note = "Do'konni Telegram ichida oching."; updAct(); return; }
+      if (coins === null) { note = "Yuklanmoqda…"; updAct(); loadMe(2); return; }
       if (coins < t.p) { note = "Coin yetmaydi: yana " + (t.p - coins) + " kerak. /vazifa dan toping."; updAct(); return; }
       b.disabled = true; note = "Sotib olinmoqda…"; updAct();
       var m = mode, i = sel;
@@ -225,9 +233,7 @@
     document.body.appendChild(sheet);
     mode = "t"; filter = "all"; query = ""; shown = 60; sels.t = applied; sels.a = appliedA;
     updHead(); fillChips(); fillGrid(); updAct();
-    call("/me", function (j) {
-      if (j && j.ok && sheet) { coins = j.coins; own = {}; (j.own || []).forEach(function (x) { own[x] = 1; }); updHead(); fillGrid(); }
-    });
+    loadMe(0);
   };
 })();
         
