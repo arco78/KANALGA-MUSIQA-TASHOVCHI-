@@ -119,9 +119,18 @@ def _qsummary(uid):
 
 
 def _qbuy(uid, tid):
-    if not 1 <= tid <= 1800:
+    if not 1 <= tid <= 2001:
         return {"ok": False, "error": "id"}
-    price = TPRICE[tid - 1] if tid <= len(TPRICE) else (40 + 10 * (tid % 9) if tid <= 1700 else 30 + 10 * (tid % 6))
+    if tid <= len(TPRICE):
+        price = TPRICE[tid - 1]
+    elif tid <= 1700:
+        price = 40 + 10 * (tid % 9)
+    elif tid <= 1800:
+        price = 30 + 10 * (tid % 6)
+    elif tid <= 2000:
+        price = 60 + 10 * (tid % 7)
+    else:
+        price = 1000
     with _q_lock:
         data = jload(QUEST, {})
         u = _qget(data, uid)
@@ -288,4 +297,3 @@ def _q_get_new(self):
 
 Health.do_GET = _q_get_new
 Health.do_HEAD = _q_get_new
-          
