@@ -16,6 +16,11 @@
   });
   if (T.length < 2) return;
   if (window.ARCO_GEN) ARCO_GEN(T);
+  if (window.ARCO_X) window.ARCO_X.split("\n").forEach(function (l, k) {
+    var f = l.split("|"), id = 1801 + k;
+    T.push({ n: f[0], d: f[1], c: [f[2], f[3], f[4]], a: f[5], a2: f[6], light: f[7] === "l", fx: f[8], st: f[9], font: f[10], g: f[11], p: 60 + 10 * (id % 7), id: id });
+  });
+  if (window.ARCO_X) T.push({ n: "👑 ADMIN", d: "oltin admin uslubi", c: ["#050300", "#2a1d00", "#7a5a00"], a: "#ffd700", a2: "#ff9f1a", light: false, fx: "star+shim+orb", st: "g", font: "Orbitron", g: "s", p: 1000, id: 2001 });
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -112,13 +117,14 @@
   var AN = window.ARCO_A, A = [], appliedA = parseInt(get("arco_anim", "-1"), 10);
   if (AN) A = AN.list.map(function (x, k) { return { n: x.n, d: x.d, icon: x.icon, g: x.t, p: 30 + 10 * ((1701 + k) % 6) }; });
   if (isNaN(appliedA) || appliedA < 0 || appliedA >= A.length) appliedA = -1;
-  window.ARCO_NAME = function (id) { var x = id <= 1700 ? T[id - 1] : A[id - 1701]; return x ? x.n : "#" + id; };
+  window.ARCO_NAME = function (id) { var x = id <= 1700 ? T[id - 1] : id <= 1800 ? A[id - 1701] : id <= 2000 ? T[1700 + id - 1801] : T[1900]; return x ? x.n : "#" + id; };
   var AGROUPS = [["all", "Hammasi"]].concat(AN ? AN.types.map(function (t) { return [t[0], t[2] + " " + t[1]]; }) : []);
   var btn = el("button", "sbtn", "🛍️"); btn.type = "button"; btn.style.bottom = "228px"; btn.setAttribute("aria-label", "Themes");
   document.body.appendChild(btn);
   var sheet = null, own = {}, coins = null, mode = "t", sels = { t: -1, a: -1 }, filter = "all", note = "", query = "", shown = 60;
   var headEl, chipsEl, gridEl, actEl, searchEl, titleEl;
   function L() { return mode === "t" ? T : A; }
+  function ID(i) { return (mode === "t" && L()[i] && L()[i].id) || i + off(); }
   function off() { return mode === "t" ? 1 : 1701; }
   function cur() { return mode === "t" ? applied : appliedA; }
   function show(i) { if (mode === "t") paint(i); else if (AN) AN.start(i); }
@@ -140,7 +146,7 @@
       else { note = (!INIT()) ? "Do'konni botdagi Mini App tugmasi orqali oching." : "Xato: " + ((j && j.error) || "?") + ". Bosib qayta urining."; updAct(); }
     });
   }
-  function has(i) { return L()[i].p === 0 || own[i + off()]; }
+  function has(i) { return L()[i].p === 0 || own[ID(i)]; }
   function updHead() { titleEl.textContent = "🛍️ Do'kon · 🪙 " + (coins === null ? "…" : coins) + " ARCO coin"; }
   function fillChips() {
     chipsEl.textContent = "";
@@ -155,7 +161,7 @@
     var q = query.trim().toLowerCase(), list = [], D = L(), sel = sels[mode];
     for (var i = 0; i < D.length; i++) {
       if (filter !== "all" && D[i].g !== filter) continue;
-      if (q && D[i].n.toLowerCase().indexOf(q) < 0 && String(i + 1) !== q) continue;
+      if (q && D[i].n.toLowerCase().indexOf(q) < 0 && String(ID(i)) !== q) continue;
       list.push(i);
     }
     list.slice(0, shown).forEach(function (i) {
@@ -166,7 +172,7 @@
         var dot = el("i"); dot.style.background = t.a; p.appendChild(dot);
       } else { p.style.background = "rgba(255,255,255,.08)"; p.style.fontSize = "1.7rem"; p.style.textAlign = "center"; p.style.lineHeight = "54px"; p.textContent = t.icon; }
       p.appendChild(el("span", "sb", has(i) ? (cur() === i ? "✓ Faol" : "✓") : "🪙 " + t.p));
-      var n = el("div", "sn"); n.appendChild(el("b", "", (i + 1) + ". " + t.n)); n.appendChild(el("span", "", t.d));
+      var n = el("div", "sn"); n.appendChild(el("b", "", ID(i) + ". " + t.n)); n.appendChild(el("span", "", t.d));
       c.appendChild(p); c.appendChild(n);
       c.onclick = function () { sels[mode] = i; note = ""; show(i); fillGrid(); updAct(); };
       gridEl.appendChild(c);
@@ -193,7 +199,7 @@
       return;
     }
     var t = D[sel];
-    txt.textContent = note || ((sel + 1) + ". " + t.n + (has(sel) ? " · sizniki" : " · " + t.p + " ARCO coin"));
+    txt.textContent = note || (ID(sel) + ". " + t.n + (has(sel) ? " · sizniki" : " · " + t.p + " ARCO coin"));
     var b = el("button", "", has(sel) ? "Qo'llash" : "🪙 " + t.p + " ga olish"); b.type = "button";
     b.onclick = function () {
       if (has(sel)) { applyNow(sel); note = "✅ Qo'llandi"; fillGrid(); updAct(); return; }
@@ -201,7 +207,7 @@
       if (coins < t.p) { note = "Coin yetmaydi: yana " + (t.p - coins) + " kerak. /vazifa dan toping."; updAct(); return; }
       b.disabled = true; note = "Sotib olinmoqda…"; updAct();
       var m = mode, i = sel;
-      call("/buy?id=" + (i + off()), function (j) {
+      call("/buy?id=" + ID(i), function (j) {
         if (j && j.ok) { coins = j.coins; (j.own || []).forEach(function (x) { own[x] = 1; }); if (mode === m) { applyNow(i); } note = "✅ Sotib olindi va qo'llandi!"; }
         else if (j && j.error === "coins") { coins = j.coins; note = "Coin yetmaydi."; }
         else note = "Xato: " + ((j && j.error) || "?") + ". Qayta urinib ko'ring.";
@@ -213,7 +219,7 @@
   }
   function setMode(m) {
     revert(); mode = m; filter = "all"; shown = 60; query = ""; note = ""; searchEl.value = "";
-    searchEl.placeholder = m === "t" ? "Nomi yoki raqami (1–1700)" : "Nomi yoki raqami (1–100)";
+    searchEl.placeholder = m === "t" ? "Nomi yoki raqami (1–2001)" : "Nomi yoki raqami (1–100)";
     Array.prototype.forEach.call(tabsEl.children, function (c, k) { c.className = (k === 0) === (m === "t") ? "on" : ""; });
     sels[m] = cur(); if (sels[m] >= 0) show(sels[m]);
     fillChips(); fillGrid(); updAct();
@@ -227,14 +233,14 @@
     titleEl = el("h2", ""); headEl.appendChild(titleEl);
     headEl.appendChild(el("div", "sm", "Bosib ko'ring, yoqqanini ARCO coin evaziga oling. Coin: vazifa, kunlik kirish va do'st taklifidan."));
     tabsEl = el("div", "schips");
-    [["t", "🎨 Mavzular (1700)"], ["a", "✨ Animatsiyalar (100)"]].forEach(function (m, k) {
+    [["t", "🎨 Mavzular (1901)"], ["a", "✨ Animatsiyalar (100)"]].forEach(function (m, k) {
       var b = el("button", k === 0 ? "on" : "", m[1]); b.type = "button"; b.onclick = function () { setMode(m[0]); }; tabsEl.appendChild(b);
     });
-    searchEl = el("input", "ssearch"); searchEl.type = "search"; searchEl.placeholder = "Nomi yoki raqami (1–1700)";
+    searchEl = el("input", "ssearch"); searchEl.type = "search"; searchEl.placeholder = "Nomi yoki raqami (1–2001)";
     searchEl.oninput = function () { query = searchEl.value; shown = 60; fillGrid(); };
     chipsEl = el("div", "schips");
     gridEl = el("div", "sgrid"); actEl = el("div", "sact");
-    headEl.appendChild(tabsEl); headEl.appendChild(searchEl); box.appendChild(headEl); box.appendChild(chipsEl); box.appendChild(gridEl); box.appendChild(actEl);
+    headEl.appendChild(tabsEl); headEl.appendChild(searchEl); box.appendChild(headEl); box.appendChild(chipsEl); box.append
     sheet.appendChild(box);
     sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
     document.body.appendChild(sheet);
@@ -243,4 +249,3 @@
     loadMe(0);
   };
 })();
-          
