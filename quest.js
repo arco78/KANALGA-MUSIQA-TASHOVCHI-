@@ -1,6 +1,13 @@
 (function () {
   var API = "https://kanalga-musiqa-tashovchi.onrender.com";
   var tg = window.Telegram && Telegram.WebApp;
+  function INIT() {
+    var d = "";
+    try { var t = window.Telegram && Telegram.WebApp; d = (t && t.initData) || ""; } catch (e) {}
+    if (!d) { try { d = new URLSearchParams((location.hash || "").slice(1)).get("tgWebAppData") || ""; } catch (e) {} }
+    try { if (d) sessionStorage.setItem("arco_init", d); else d = sessionStorage.getItem("arco_init") || localStorage.getItem("arco_init") || ""; if (d) localStorage.setItem("arco_init", d); } catch (e) {}
+    return d;
+  }
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -81,10 +88,10 @@
   var sheet = null, data = null, tab = "tasks";
   function close() { if (sheet) { sheet.remove(); sheet = null; } }
   function load(cb) {
-    if (!tg || !tg.initData) return cb(null, "Bu bo'limni Telegram ichida oching.");
+    if (!INIT()) return cb(null, "Bu bo'limni Telegram ichida oching.");
     var ctl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    fetch(API + "/me?initData=" + encodeURIComponent(tg.initData), ctl ? { signal: ctl.signal } : {})
+    fetch(API + "/me?initData=" + encodeURIComponent(INIT()), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.json(); })
       .then(function (j) { clearTimeout(t); j && j.ok ? cb(j) : cb(null, "Ma'lumot olinmadi. Birozdan keyin urinib ko'ring."); })
       .catch(function () { clearTimeout(t); cb(null, "Server uyg'onmoqda. 20 soniyadan keyin qayta urinib ko'ring."); });
@@ -181,4 +188,4 @@
     });
   };
 })();
-    
+      
