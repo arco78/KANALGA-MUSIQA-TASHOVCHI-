@@ -19,6 +19,10 @@ def _qday(shift=0):
 def _qget(data, uid):
     u = data.setdefault(str(uid), {"pts": 0, "streak": 0, "last": "", "day": "", "t": {}, "ok": [],
                                    "refs": 0, "by": "", "paid": 0, "games": 0, "found": 0, "spent": 0, "own": []})
+    for k, v in (("pts", 0), ("streak", 0), ("last", ""), ("day", ""), ("t", {}), ("ok", []), ("refs", 0),
+                 ("by", ""), ("paid", 0), ("games", 0), ("found", 0), ("spent", 0), ("own", [])):
+        if k not in u:
+            u[k] = v
     if str(uid) == str(OWNER_ID) and not u.get("grant1"):
         u["pts"] += 10000
         u["grant1"] = 1
