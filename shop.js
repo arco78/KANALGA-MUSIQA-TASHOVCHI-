@@ -8,6 +8,7 @@
     return { n: f[0], d: f[1], c: [f[2], f[3], f[4]], a: f[5], a2: f[6], light: f[7] === "l", fx: f[8], st: f[9], font: f[10], g: f[11], p: PRICES[i] || 0 };
   });
   if (T.length < 2) return;
+  if (window.ARCO_GEN) ARCO_GEN(T);
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -54,7 +55,9 @@
     ".sp{height:54px;position:relative}.sp i{position:absolute;left:8px;bottom:8px;width:34px;height:8px;border-radius:99px}" +
     ".sn{padding:7px 9px;font-size:.78rem;color:#fff}.sn b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
     ".sn span{opacity:.75;font-size:.72rem}" +
-    ".sb{position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:.7rem;background:rgba(0,0,0,.55);color:#fff}" +
+    ".sb{line-height:1.3;position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:.7rem;background:rgba(0,0,0,.55);color:#fff}" +
+    ".ssearch{width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:.85rem}" +
+    ".smore{all:unset;grid-column:1/-1;text-align:center;padding:12px;border-radius:14px;border:.5px solid rgba(255,255,255,.3);color:#fff;font-size:.85rem;cursor:pointer}" +
     ".sact{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:.5px solid rgba(255,255,255,.2);display:flex;gap:10px;align-items:center}" +
     ".sact div{flex:1;min-width:0;font-size:.82rem;color:#fff}" +
     ".sact button{padding:12px 16px;font-size:.88rem;border-radius:14px;color:#fff;border:.5px solid rgba(255,255,255,.35);background:linear-gradient(180deg,var(--a1,#ff6e64),var(--a2,#ff2d55))}" +
@@ -99,10 +102,20 @@
   paint(applied);
 
   /* ---------- Do'kon ---------- */
+  var AN = window.ARCO_A, A = [], appliedA = parseInt(get("arco_anim", "-1"), 10);
+  if (AN) A = AN.list.map(function (x, k) { return { n: x.n, d: x.d, icon: x.icon, g: x.t, p: 30 + 10 * ((1701 + k) % 6) }; });
+  if (isNaN(appliedA) || appliedA < 0 || appliedA >= A.length) appliedA = -1;
+  var AGROUPS = [["all", "Hammasi"]].concat(AN ? AN.types.map(function (t) { return [t[0], t[2] + " " + t[1]]; }) : []);
   var btn = el("button", "sbtn", "🛍️"); btn.type = "button"; btn.style.bottom = "228px"; btn.setAttribute("aria-label", "Themes");
   document.body.appendChild(btn);
-  var sheet = null, own = {}, coins = null, sel = -1, filter = "all", note = "";
-  function close() { if (sheet) { sheet.remove(); sheet = null; } paint(applied); }
+  var sheet = null, own = {}, coins = null, mode = "t", sels = { t: -1, a: -1 }, filter = "all", note = "", query = "", shown = 60;
+  var headEl, chipsEl, gridEl, actEl, searchEl, titleEl;
+  function L() { return mode === "t" ? T : A; }
+  function off() { return mode === "t" ? 1 : 1701; }
+  function cur() { return mode === "t" ? applied : appliedA; }
+  function show(i) { if (mode === "t") paint(i); else if (AN) AN.start(i); }
+  function revert() { paint(applied); if (AN) { if (appliedA >= 0) AN.start(appliedA); else AN.stop(); } }
+  function close() { if (sheet) { sheet.remove(); sheet = null; } revert(); }
   function call(path, cb) {
     if (!tg || !tg.initData) return cb(null);
     var ctl = window.AbortController ? new AbortController() : null;
@@ -111,70 +124,109 @@
       .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); cb(j); })
       .catch(function () { clearTimeout(to); cb(null); });
   }
-  function has(i) { return T[i].p === 0 || own[i + 1]; }
-  function draw() {
-    if (!sheet) return;
-    var box = sheet.firstChild; box.textContent = "";
-    var head = el("div", "shead");
-    head.appendChild(el("h2", "", "🎨 Mavzular · 🪙 " + (coins === null ? "…" : coins) + " ARCO coin"));
-    head.appendChild(el("div", "sm", "Bosib ko'ring. Yoqqanini coin evaziga oling. Coin: vazifa, kunlik kirish va do'st taklifidan."));
-    box.appendChild(head);
-    var chips = el("div", "schips");
-    GROUPS.forEach(function (g) {
+  function has(i) { return L()[i].p === 0 || own[i + off()]; }
+  function updHead() { titleEl.textContent = "🛍️ Do'kon · 🪙 " + (coins === null ? "…" : coins) + " ARCO coin"; }
+  function fillChips() {
+    chipsEl.textContent = "";
+    (mode === "t" ? GROUPS : AGROUPS).forEach(function (g) {
       var b = el("button", g[0] === filter ? "on" : "", g[1]); b.type = "button";
-      b.onclick = function () { filter = g[0]; draw(); }; chips.appendChild(b);
+      b.onclick = function () { filter = g[0]; shown = 60; fillChips(); fillGrid(); };
+      chipsEl.appendChild(b);
     });
-    box.appendChild(chips);
-    var grid = el("div", "sgrid");
-    T.forEach(function (t, i) {
-      if (filter !== "all" && t.g !== filter) return;
-      var c = el("button", "sc" + (i === sel ? " sel" : "")); c.type = "button";
-      var p = el("div", "sp"); p.style.background = "linear-gradient(135deg," + t.c[0] + "," + t.c[1] + " 55%," + t.c[2] + ")";
-      var dot = el("i"); dot.style.background = t.a; p.appendChild(dot);
-      p.appendChild(el("span", "sb", has(i) ? (applied === i ? "✓ Faol" : "✓") : "🪙 " + t.p));
+  }
+  function fillGrid() {
+    gridEl.textContent = "";
+    var q = query.trim().toLowerCase(), list = [], D = L(), sel = sels[mode];
+    for (var i = 0; i < D.length; i++) {
+      if (filter !== "all" && D[i].g !== filter) continue;
+      if (q && D[i].n.toLowerCase().indexOf(q) < 0 && String(i + 1) !== q) continue;
+      list.push(i);
+    }
+    list.slice(0, shown).forEach(function (i) {
+      var t = D[i], c = el("button", "sc" + (i === sel ? " sel" : "")); c.type = "button";
+      var p = el("div", "sp");
+      if (mode === "t") {
+        p.style.background = "linear-gradient(135deg," + t.c[0] + "," + t.c[1] + " 55%," + t.c[2] + ")";
+        var dot = el("i"); dot.style.background = t.a; p.appendChild(dot);
+      } else { p.style.background = "rgba(255,255,255,.08)"; p.style.fontSize = "1.7rem"; p.style.textAlign = "center"; p.style.lineHeight = "54px"; p.textContent = t.icon; }
+      p.appendChild(el("span", "sb", has(i) ? (cur() === i ? "✓ Faol" : "✓") : "🪙 " + t.p));
       var n = el("div", "sn"); n.appendChild(el("b", "", (i + 1) + ". " + t.n)); n.appendChild(el("span", "", t.d));
       c.appendChild(p); c.appendChild(n);
-      c.onclick = function () { sel = i; note = ""; paint(i); draw(); };
-      grid.appendChild(c);
+      c.onclick = function () { sels[mode] = i; note = ""; show(i); fillGrid(); updAct(); };
+      gridEl.appendChild(c);
     });
-    box.appendChild(grid);
-    var act = el("div", "sact"), txt = el("div");
-    if (sel < 0) {
-      txt.textContent = "Mavzuni bosib ko'ring.";
-      var d0 = el("button", "g", "Standart"); d0.type = "button";
-      d0.onclick = function () { applied = -1; put("arco_t100", "-1"); sel = -1; paint(-1); draw(); };
-      act.appendChild(txt); act.appendChild(d0);
-    } else {
-      var t = T[sel];
-      txt.textContent = note || (t.n + (has(sel) ? " · sizniki" : " · " + t.p + " ARCO coin"));
-      var b = el("button", "", has(sel) ? "Qo'llash" : "🪙 " + t.p + " ga olish"); b.type = "button";
-      b.onclick = function () {
-        if (has(sel)) { applied = sel; put("arco_t100", String(sel)); note = "✅ Qo'llandi"; draw(); return; }
-        if (coins === null) { note = "Do'konni Telegram ichida oching."; draw(); return; }
-        if (coins < t.p) { note = "Coin yetmaydi: yana " + (t.p - coins) + " kerak. /vazifa dan toping."; draw(); return; }
-        b.disabled = true; note = "Sotib olinmoqda…"; draw();
-        call("/buy?id=" + (sel + 1), function (j) {
-          if (j && j.ok) { coins = j.coins; (j.own || []).forEach(function (x) { own[x] = 1; }); applied = sel; put("arco_t100", String(sel)); note = "✅ Sotib olindi va qo'llandi!"; }
-          else if (j && j.error === "coins") { coins = j.coins; note = "Coin yetmaydi."; }
-          else note = "Server uyg'onmoqda, 20 soniyadan keyin qayta urinib ko'ring.";
-          draw();
-        });
-      };
-      var x = el("button", "g", "Yopish"); x.type = "button"; x.onclick = close;
-      act.appendChild(txt); act.appendChild(b); act.appendChild(x);
+    if (list.length > shown) {
+      var more = el("button", "smore", "Yana ko'rsatish (" + (list.length - shown) + " ta qoldi)"); more.type = "button";
+      more.onclick = function () { shown += 60; fillGrid(); };
+      gridEl.appendChild(more);
     }
-    box.appendChild(act);
+    if (!list.length) gridEl.appendChild(el("div", "sm", "Hech narsa topilmadi."));
   }
+  function applyNow(i) {
+    if (mode === "t") { applied = i; put("arco_t100", String(i)); }
+    else { appliedA = i; put("arco_anim", String(i)); }
+  }
+  function updAct() {
+    actEl.textContent = "";
+    var txt = el("div"), sel = sels[mode], D = L();
+    if (sel < 0) {
+      txt.textContent = mode === "t" ? "Mavzuni bosib ko'ring." : "Animatsiyani bosib ko'ring.";
+      var d0 = el("button", "g", mode === "t" ? "Standart" : "O'chirish"); d0.type = "button";
+      d0.onclick = function () { applyNow(-1); sels[mode] = -1; if (mode === "t") paint(-1); else if (AN) AN.stop(); fillGrid(); updAct(); };
+      actEl.appendChild(txt); actEl.appendChild(d0);
+      return;
+    }
+    var t = D[sel];
+    txt.textContent = note || ((sel + 1) + ". " + t.n + (has(sel) ? " · sizniki" : " · " + t.p + " ARCO coin"));
+    var b = el("button", "", has(sel) ? "Qo'llash" : "🪙 " + t.p + " ga olish"); b.type = "button";
+    b.onclick = function () {
+      if (has(sel)) { applyNow(sel); note = "✅ Qo'llandi"; fillGrid(); updAct(); return; }
+      if (coins === null) { note = "Do'konni Telegram ichida oching."; updAct(); return; }
+      if (coins < t.p) { note = "Coin yetmaydi: yana " + (t.p - coins) + " kerak. /vazifa dan toping."; updAct(); return; }
+      b.disabled = true; note = "Sotib olinmoqda…"; updAct();
+      var m = mode, i = sel;
+      call("/buy?id=" + (i + off()), function (j) {
+        if (j && j.ok) { coins = j.coins; (j.own || []).forEach(function (x) { own[x] = 1; }); if (mode === m) { applyNow(i); } note = "✅ Sotib olindi va qo'llandi!"; }
+        else if (j && j.error === "coins") { coins = j.coins; note = "Coin yetmaydi."; }
+        else note = "Server uyg'onmoqda, 20 soniyadan keyin qayta urinib ko'ring.";
+        updHead(); fillGrid(); updAct();
+      });
+    };
+    var x = el("button", "g", "Yopish"); x.type = "button"; x.onclick = close;
+    actEl.appendChild(txt); actEl.appendChild(b); actEl.appendChild(x);
+  }
+  function setMode(m) {
+    revert(); mode = m; filter = "all"; shown = 60; query = ""; note = ""; searchEl.value = "";
+    searchEl.placeholder = m === "t" ? "Nomi yoki raqami (1–1700)" : "Nomi yoki raqami (1–100)";
+    Array.prototype.forEach.call(tabsEl.children, function (c, k) { c.className = (k === 0) === (m === "t") ? "on" : ""; });
+    sels[m] = cur(); if (sels[m] >= 0) show(sels[m]);
+    fillChips(); fillGrid(); updAct();
+  }
+  var tabsEl;
   btn.onclick = function () {
     if (sheet) return;
-    sheet = el("div", "ssheet"); sheet.appendChild(el("div", "sbox"));
+    sheet = el("div", "ssheet");
+    var box = el("div", "sbox");
+    headEl = el("div", "shead");
+    titleEl = el("h2", ""); headEl.appendChild(titleEl);
+    headEl.appendChild(el("div", "sm", "Bosib ko'ring, yoqqanini ARCO coin evaziga oling. Coin: vazifa, kunlik kirish va do'st taklifidan."));
+    tabsEl = el("div", "schips");
+    [["t", "🎨 Mavzular (1700)"], ["a", "✨ Animatsiyalar (100)"]].forEach(function (m, k) {
+      var b = el("button", k === 0 ? "on" : "", m[1]); b.type = "button"; b.onclick = function () { setMode(m[0]); }; tabsEl.appendChild(b);
+    });
+    searchEl = el("input", "ssearch"); searchEl.type = "search"; searchEl.placeholder = "Nomi yoki raqami (1–1700)";
+    searchEl.oninput = function () { query = searchEl.value; shown = 60; fillGrid(); };
+    chipsEl = el("div", "schips");
+    gridEl = el("div", "sgrid"); actEl = el("div", "sact");
+    headEl.appendChild(tabsEl); headEl.appendChild(searchEl); box.appendChild(headEl); box.appendChild(chipsEl); box.appendChild(gridEl); box.appendChild(actEl);
+    sheet.appendChild(box);
     sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
     document.body.appendChild(sheet);
-    sel = applied; draw();
+    mode = "t"; filter = "all"; query = ""; shown = 60; sels.t = applied; sels.a = appliedA;
+    updHead(); fillChips(); fillGrid(); updAct();
     call("/me", function (j) {
-      if (j && j.ok) { coins = j.coins; own = {}; (j.own || []).forEach(function (x) { own[x] = 1; }); }
-      draw();
+      if (j && j.ok && sheet) { coins = j.coins; own = {}; (j.own || []).forEach(function (x) { own[x] = 1; }); updHead(); fillGrid(); }
     });
   };
 })();
-    
+  
