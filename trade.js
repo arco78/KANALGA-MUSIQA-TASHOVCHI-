@@ -1,6 +1,13 @@
 (function () {
   var API = "https://kanalga-musiqa-tashovchi.onrender.com";
   var tg = window.Telegram && Telegram.WebApp;
+  function INIT() {
+    var d = "";
+    try { var t = window.Telegram && Telegram.WebApp; d = (t && t.initData) || ""; } catch (e) {}
+    if (!d) { try { d = new URLSearchParams((location.hash || "").slice(1)).get("tgWebAppData") || ""; } catch (e) {} }
+    try { if (d) sessionStorage.setItem("arco_init", d); else d = sessionStorage.getItem("arco_init") || localStorage.getItem("arco_init") || ""; if (d) localStorage.setItem("arco_init", d); } catch (e) {}
+    return d;
+  }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function nm(id) { return window.ARCO_NAME ? ARCO_NAME(id) : "#" + id; }
 
@@ -32,10 +39,10 @@
   var sheet = null, tab = "birja", d = {}, msg = "", qty = 5, tick = 0, busy = false;
   function close() { if (sheet) { sheet.remove(); sheet = null; } clearInterval(tick); }
   function call(path, cb) {
-    if (!tg || !tg.initData) return cb(null);
+    if (!INIT()) return cb(null);
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    fetch(API + path + (path.indexOf("?") < 0 ? "?" : "&") + "initData=" + encodeURIComponent(tg.initData), ctl ? { signal: ctl.signal } : {})
+    fetch(API + path + (path.indexOf("?") < 0 ? "?" : "&") + "initData=" + encodeURIComponent(INIT()), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); cb(j); })
       .catch(function () { clearTimeout(to); cb(null); });
   }
