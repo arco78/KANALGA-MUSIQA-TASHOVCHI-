@@ -1,5 +1,5 @@
 # ===== PREMIUM EMOJI: @Arcoemojis to'plami, bot xabarlarida oddiy emojilar o'rniga =====
-EMOJI_SETS = ["Arcoemojis", "RestrictedEmoji"]
+EMOJI_SETS = ["Arcoemojis", "RestrictedEmoji", "t_me_dswwlm_by_fStikBot", "NotFlags", "emojisbyisakovkhusniddin"]
 _em = {"map": {}, "all": [], "t": 0.0}
 _em_prev_api = api
 _em_prev_handle = handle
@@ -66,7 +66,7 @@ def api(method, *a, **p):
 
 def _em_test(chat):
     _em_load(True)
-    items = _em["all"][:40]
+    items = _em["all"][:90]
     if not items:
         return send(chat, "❌ Emoji to'plamlari topilmadi yoki bo'sh.")
     text, ents = "", []
@@ -95,4 +95,4 @@ try:
     _em_load(True)
 except Exception:
     pass
-  
+    
