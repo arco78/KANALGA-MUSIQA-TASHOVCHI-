@@ -123,14 +123,14 @@
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
     fetch(API + path + (path.indexOf("?") < 0 ? "?" : "&") + "initData=" + encodeURIComponent(tg.initData), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); cb(j); })
-      .catch(function () { clearTimeout(to); cb(null); });
+      .catch(function (e) { clearTimeout(to); cb({ ok: false, error: "net " + (e && e.name || "") }); });
   }
   function loadMe(n) {
     call("/me", function (j) {
       if (!sheet) return;
       if (j && j.ok && typeof j.coins === "number") { coins = j.coins; own = {}; (j.own || []).forEach(function (x) { own[x] = 1; }); note = ""; updHead(); fillGrid(); updAct(); return; }
       if (n < 3) { note = "Server uyg'onmoqda, biroz kuting…"; updAct(); setTimeout(function () { loadMe(n + 1); }, 4000); }
-      else { note = (!tg || !tg.initData) ? "Do'konni botdagi Mini App tugmasi orqali oching." : "Server javob bermadi. Bosib qayta urinib ko'ring."; updAct(); }
+      else { note = (!tg || !tg.initData) ? "Do'konni botdagi Mini App tugmasi orqali oching." : "Xato: " + ((j && j.error) || "?") + ". Bosib qayta urining."; updAct(); }
     });
   }
   function has(i) { return L()[i].p === 0 || own[i + off()]; }
@@ -197,7 +197,7 @@
       call("/buy?id=" + (i + off()), function (j) {
         if (j && j.ok) { coins = j.coins; (j.own || []).forEach(function (x) { own[x] = 1; }); if (mode === m) { applyNow(i); } note = "✅ Sotib olindi va qo'llandi!"; }
         else if (j && j.error === "coins") { coins = j.coins; note = "Coin yetmaydi."; }
-        else note = "Server uyg'onmoqda, 20 soniyadan keyin qayta urinib ko'ring.";
+        else note = "Xato: " + ((j && j.error) || "?") + ". Qayta urinib ko'ring.";
         updHead(); fillGrid(); updAct();
       });
     };
@@ -236,4 +236,4 @@
     loadMe(0);
   };
 })();
-        
+      
