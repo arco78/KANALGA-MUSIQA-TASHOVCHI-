@@ -1,6 +1,13 @@
 (function () {
   var API = "https://kanalga-musiqa-tashovchi.onrender.com";
   var tg = window.Telegram && Telegram.WebApp;
+  function INIT() {
+    var d = "";
+    try { var t = window.Telegram && Telegram.WebApp; d = (t && t.initData) || ""; } catch (e) {}
+    if (!d) { try { d = new URLSearchParams((location.hash || "").slice(1)).get("tgWebAppData") || ""; } catch (e) {} }
+    try { if (d) sessionStorage.setItem("arco_init", d); else d = sessionStorage.getItem("arco_init") || localStorage.getItem("arco_init") || ""; if (d) localStorage.setItem("arco_init", d); } catch (e) {}
+    return d;
+  }
   var GROUPS = [["all", "Hammasi"], ["x", "🎄 Christmas"], ["r", "Qizil"], ["b", "Ko'k"], ["g", "Yashil"], ["p", "Binafsha"], ["w", "Iliq"], ["n", "Neytral"], ["s", "Maxsus"]];
   var PRICES = [30,80,80,80,80,80,80,80,80,80,80,80,80,80,0,70,60,50,50,60,60,60,0,50,50,60,80,70,60,50,50,50,0,60,50,70,70,60,50,60,0,50,80,50,60,60,70,50,60,60,0,60,60,50,60,50,60,50,60,50,0,50,80,60,50,50,60,40,100,100,120,120,80,100,120,110,100,100,120,100,100,90,100,100,100,100,100,100,90,120,100,100,100,100,100,100,100,100,100,100];
   var T = (window.ARCO_T || "").split("\n").map(function (l, i) {
@@ -118,10 +125,10 @@
   function revert() { paint(applied); if (AN) { if (appliedA >= 0) AN.start(appliedA); else AN.stop(); } }
   function close() { if (sheet) { sheet.remove(); sheet = null; } revert(); }
   function call(path, cb) {
-    if (!tg || !tg.initData) return cb(null);
+    if (!INIT()) return cb(null);
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
-    fetch(API + path + (path.indexOf("?") < 0 ? "?" : "&") + "initData=" + encodeURIComponent(tg.initData), ctl ? { signal: ctl.signal } : {})
+    fetch(API + path + (path.indexOf("?") < 0 ? "?" : "&") + "initData=" + encodeURIComponent(INIT()), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); cb(j); })
       .catch(function (e) { clearTimeout(to); cb({ ok: false, error: "net " + (e && e.name || "") }); });
   }
@@ -130,7 +137,7 @@
       if (!sheet) return;
       if (j && j.ok && typeof j.coins === "number") { coins = j.coins; own = {}; (j.own || []).forEach(function (x) { own[x] = 1; }); note = ""; updHead(); fillGrid(); updAct(); return; }
       if (n < 3) { note = "Server uyg'onmoqda, biroz kuting…"; updAct(); setTimeout(function () { loadMe(n + 1); }, 4000); }
-      else { note = (!tg || !tg.initData) ? "Do'konni botdagi Mini App tugmasi orqali oching." : "Xato: " + ((j && j.error) || "?") + ". Bosib qayta urining."; updAct(); }
+      else { note = (!INIT()) ? "Do'konni botdagi Mini App tugmasi orqali oching." : "Xato: " + ((j && j.error) || "?") + ". Bosib qayta urining."; updAct(); }
     });
   }
   function has(i) { return L()[i].p === 0 || own[i + off()]; }
@@ -236,4 +243,4 @@
     loadMe(0);
   };
 })();
-      
+          
