@@ -3,13 +3,13 @@ MENU_PUBLIC = [
     ("start", "Botni ishga tushirish"), ("qidir", "Qo'shiq qidirish"), ("saved", "Saqlangan qo'shiqlar"),
     ("top", "Mashhur qidiruvlar"), ("chart", "Hit-parad"), ("artist", "Ijrochi sahifasi"),
     ("oyin", "Qo'shiqni topish o'yini"), ("reyting", "O'yin reytingi"), ("vazifa", "Kunlik vazifalar"),
-    ("ball", "Profil va ARCO coin"), ("liga", "Eng faol foydalanuvchilar"), ("taklif", "Do'stlarni taklif qilish"),
+    ("ball", "Qisqa profil va ARCO coin"), ("profile", "Profil: balans, daraja, statistika"), ("liga", "Eng faol foydalanuvchilar"), ("taklif", "Do'stlarni taklif qilish"),
     ("sovga", "Do'stga coin yuborish"), ("birja", "ARCO birjasi narxi"), ("til", "Tilni o'zgartirish"),
     ("support", "Yordam"),
 ]
 MENU_ADMIN = [
     ("rejalash", "Postni rejalashtirish"), ("rejalar", "Rejalashtirilgan postlar"),
-    ("rejabekor", "Rejani bekor qilish"), ("kutubxona", "Kanal kutubxonasi"),
+    ("rejabekor", "Rejani bekor qilish"), ("kutubxona", "Kanal kutubxonasi"), ("panel", "Admin / Ega paneli"),
 ]
 MENU_OWNER = [
     ("stats", "Statistika"), ("users", "Foydalanuvchilar ro'yxati"), ("xabar", "Hammaga xabar yuborish"),
