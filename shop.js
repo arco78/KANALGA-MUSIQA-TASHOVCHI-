@@ -8,7 +8,7 @@
     try { if (d) sessionStorage.setItem("arco_init", d); else d = sessionStorage.getItem("arco_init") || localStorage.getItem("arco_init") || ""; if (d) localStorage.setItem("arco_init", d); } catch (e) {}
     return d;
   }
-  var GROUPS = [["all", "Hammasi"], ["x", "🎄 Christmas"], ["r", "Qizil"], ["b", "Ko'k"], ["g", "Yashil"], ["p", "Binafsha"], ["w", "Iliq"], ["n", "Neytral"], ["s", "Maxsus"]];
+  var GROUPS = [["all", "Hammasi"], ["x", "🎄 Christmas"], ["r", "Qizil"], ["b", "Ko'k"], ["g", "Yashil"], ["p", "Binafsha"], ["w", "Iliq"], ["n", "Neytral"], ["s", "Maxsus"], ["c", "⭐ Admin"]];
   var PRICES = [30,80,80,80,80,80,80,80,80,80,80,80,80,80,0,70,60,50,50,60,60,60,0,50,50,60,80,70,60,50,50,50,0,60,50,70,70,60,50,60,0,50,80,50,60,60,70,50,60,60,0,60,60,50,60,50,60,50,60,50,0,50,80,60,50,50,60,40,100,100,120,120,80,100,120,110,100,100,120,100,100,90,100,100,100,100,100,100,90,120,100,100,100,100,100,100,100,100,100,100];
   var T = (window.ARCO_T || "").split("\n").map(function (l, i) {
     var f = l.split("|");
@@ -21,6 +21,11 @@
     T.push({ n: f[0], d: f[1], c: [f[2], f[3], f[4]], a: f[5], a2: f[6], light: f[7] === "l", fx: f[8], st: f[9], font: f[10], g: f[11], p: 60 + 10 * (id % 7), id: id });
   });
   if (window.ARCO_X) T.push({ n: "👑 ADMIN", d: "oltin admin uslubi", c: ["#050300", "#2a1d00", "#7a5a00"], a: "#ffd700", a2: "#ff9f1a", light: false, fx: "star+shim+orb", st: "g", font: "Orbitron", g: "s", p: 1000, id: 2001 });
+  if (window.ARCO_BIG) window.ARCO_BIG(T);
+  var RN = ["Oddiy", "Noyob", "Epik", "Afsonaviy", "Mifik"], RC = ["#9aa4b2", "#4da3ff", "#b36bff", "#ffb020", "#ff4d6d"];
+  function RT(id) { var r = ((id * 2654435761) % 4294967296) % 1000; return r < 600 ? 0 : r < 850 ? 1 : r < 950 ? 2 : r < 990 ? 3 : 4; }
+  function PR(id) { var t = RT(id); return [30 + 10 * (id % 4), 80 + 10 * (id % 8), 200 + 25 * (id % 9), 600 + 75 * (id % 9), 2000 + 250 * (id % 13)][t]; }
+  T.forEach(function (t, i) { var id = t.id || i + 1; if (t.custom || id === 2001) return; t.r = id === 2001 ? 3 : RT(id); if (t.p !== 0) t.p = PR(id); });
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -55,8 +60,8 @@
     "#fx100 .w{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(-120%);animation:t1sw 5s ease-in-out infinite}" +
     "@keyframes t1sw{to{transform:translateX(120%)}}" +
     ".sbtn{position:fixed;left:16px;bottom:228px;z-index:60;width:52px;height:52px;border-radius:50%;padding:0;font-size:1.35rem;display:flex;align-items:center;justify-content:center;color:#fff;border:.5px solid rgba(255,255,255,.4);background:rgba(var(--gt,25,6,12),.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35)}" +
-    ".ssheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
-    ".sbox{position:absolute;left:0;right:0;bottom:0;max-height:90vh;display:flex;flex-direction:column;border-radius:30px 30px 0 0;color:#fff;border:.5px solid rgba(255,255,255,.34);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%),rgba(14,6,12,.9)}" +
+    ".ssheet{position:fixed;inset:0;z-index:92;background:#09060d}" +
+    ".sbox{position:absolute;left:0;right:0;top:0;bottom:0;height:100%;padding-top:env(safe-area-inset-top,0px);display:flex;flex-direction:column;border-radius:0;color:#fff;border:.5px solid rgba(255,255,255,.34);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%),rgba(14,6,12,.9)}" +
     ".shead{padding:18px 16px 6px}.shead h2{margin:0;font-size:1.15rem;color:#fff}.sm{opacity:.72;font-size:.82rem;color:#fff}" +
     ".schips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}.schips::-webkit-scrollbar{display:none}" +
     ".schips button{flex:none;padding:8px 13px;font-size:.78rem;border-radius:99px;color:#fff;border:.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08)}" +
@@ -64,7 +69,7 @@
     ".shead,.schips,.sact{flex:none}.sgrid{overflow:auto;padding:6px 16px 10px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:10px;flex:1;min-height:0}" +
     ".sc{all:unset;cursor:pointer;display:block;border-radius:16px;overflow:hidden;border:.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);-webkit-tap-highlight-color:transparent}" +
     ".sc.sel{outline:2.5px solid #fff}.sc{position:relative;min-height:84px}" +
-    ".sp{height:54px;position:relative}.sp i{position:absolute;left:8px;bottom:8px;width:34px;height:8px;border-radius:99px}" +
+    ".sr{position:absolute;left:6px;top:6px;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.55);border:1px solid;letter-spacing:.02em}.sp{height:54px;position:relative}.sp i{position:absolute;left:8px;bottom:8px;width:34px;height:8px;border-radius:99px}" +
     ".sn{padding:7px 9px;font-size:.78rem;color:#fff}.sn b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
     ".sn span{opacity:.75;font-size:.72rem}" +
     ".sb{line-height:1.3;position:absolute;top:6px;right:6px;padding:3px 8px;border-radius:99px;font-size:.7rem;background:rgba(0,0,0,.55);color:#fff}" +
@@ -115,19 +120,44 @@
 
   /* ---------- Do'kon ---------- */
   var AN = window.ARCO_A, A = [], appliedA = parseInt(get("arco_anim", "-1"), 10);
-  if (AN) A = AN.list.map(function (x, k) { return { n: x.n, d: x.d, icon: x.icon, g: x.t, p: 30 + 10 * ((1701 + k) % 6) }; });
+  function PA(id) { return PR(id); }
+  if (AN) A = AN.list.map(function (x, k) { var id = x.id || 1701 + k; return { n: x.n, d: x.d, icon: x.icon, g: x.t, id: id, p: PA(id), r: RT(id) }; });
   if (isNaN(appliedA) || appliedA < 0 || appliedA >= A.length) appliedA = -1;
-  window.ARCO_NAME = function (id) { var x = id <= 1700 ? T[id - 1] : id <= 1800 ? A[id - 1701] : id <= 2000 ? T[1700 + id - 1801] : T[1900]; return x ? x.n : "#" + id; };
+  var BYID = {};
+  T.forEach(function (x, i) { BYID[x.id || i + 1] = x; });
+  A.forEach(function (x) { BYID[x.id] = x; });
+  window.ARCO_NAME = function (id) { var x = BYID[id]; return x ? x.n : "#" + id; };
+  function loadCustom() {
+    fetch(API + "/themes").then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) return;
+      for (var i = T.length - 1; i >= 0; i--) if (T[i].custom) { delete BYID[T[i].id]; T.splice(i, 1); }
+      (j.list || []).forEach(function (x) {
+        var t = { n: x.name, d: x.desc, c: x.c, a: x.a, a2: x.a2, light: x.mode === "l", fx: "orb+shim", st: "g", font: "Inter", g: "c", p: x.price, id: x.id, custom: 1 };
+        T.push(t); BYID[x.id] = t;
+      });
+      var sid = parseInt(get("arco_tid", "0"), 10);
+      if (sid >= 50001) for (var k = 0; k < T.length; k++) if (T[k].id === sid) { applied = k; paint(k); break; }
+      if (sheet && mode === "t") fillGrid();
+    }).catch(function () {});
+  }
+  window.ARCO_SHOP = { reload: loadCustom };
+  loadCustom();
   var AGROUPS = [["all", "Hammasi"]].concat(AN ? AN.types.map(function (t) { return [t[0], t[2] + " " + t[1]]; }) : []);
   var btn = el("button", "sbtn", "🛍️"); btn.type = "button"; btn.style.bottom = "228px"; btn.setAttribute("aria-label", "Themes");
   document.body.appendChild(btn);
   var sheet = null, own = {}, coins = null, mode = "t", sels = { t: -1, a: -1 }, filter = "all", note = "", query = "", shown = 60;
   var headEl, chipsEl, gridEl, actEl, searchEl, titleEl;
   function L() { return mode === "t" ? T : A; }
-  function ID(i) { return (mode === "t" && L()[i] && L()[i].id) || i + off(); }
+  function ID(i) { return (L()[i] && L()[i].id) || i + off(); }
   function off() { return mode === "t" ? 1 : 1701; }
   function cur() { return mode === "t" ? applied : appliedA; }
-  function show(i) { if (mode === "t") paint(i); else if (AN) AN.start(i); }
+  function show(i) {
+    if (mode === "t") {
+      paint(i);
+      var bx = sheet && sheet.firstChild, t = T[i];
+      if (bx && t) bx.style.background = "linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.6)),linear-gradient(135deg," + t.c[0] + "," + t.c[1] + " 55%," + t.c[2] + ")";
+    } else if (AN) AN.start(i);
+  }
   function revert() { paint(applied); if (AN) { if (appliedA >= 0) AN.start(appliedA); else AN.stop(); } }
   function close() { if (sheet) { sheet.remove(); sheet = null; } revert(); }
   function call(path, cb) {
@@ -161,7 +191,7 @@
     var q = query.trim().toLowerCase(), list = [], D = L(), sel = sels[mode];
     for (var i = 0; i < D.length; i++) {
       if (filter !== "all" && D[i].g !== filter) continue;
-      if (q && D[i].n.toLowerCase().indexOf(q) < 0 && String(ID(i)) !== q) continue;
+      if (q && D[i].n.toLowerCase().indexOf(q) < 0 && RN[D[i].r || 0].toLowerCase().indexOf(q) < 0 && String(ID(i)) !== q) continue;
       list.push(i);
     }
     list.slice(0, shown).forEach(function (i) {
@@ -171,6 +201,7 @@
         p.style.background = "linear-gradient(135deg," + t.c[0] + "," + t.c[1] + " 55%," + t.c[2] + ")";
         var dot = el("i"); dot.style.background = t.a; p.appendChild(dot);
       } else { p.style.background = "rgba(255,255,255,.08)"; p.style.fontSize = "1.7rem"; p.style.textAlign = "center"; p.style.lineHeight = "54px"; p.textContent = t.icon; }
+      if (t.r != null) { var rr = el("span", "sr", RN[t.r]); rr.style.color = RC[t.r]; rr.style.borderColor = RC[t.r]; p.appendChild(rr); }
       p.appendChild(el("span", "sb", has(i) ? (cur() === i ? "✓ Faol" : "✓") : "🪙 " + t.p));
       var n = el("div", "sn"); n.appendChild(el("b", "", ID(i) + ". " + t.n)); n.appendChild(el("span", "", t.d));
       c.appendChild(p); c.appendChild(n);
@@ -185,7 +216,7 @@
     if (!list.length) gridEl.appendChild(el("div", "sm", "Hech narsa topilmadi."));
   }
   function applyNow(i) {
-    if (mode === "t") { applied = i; put("arco_t100", String(i)); }
+    if (mode === "t") { applied = i; put("arco_t100", String(i)); put("arco_tid", i >= 0 ? String(ID(i)) : "0"); }
     else { appliedA = i; put("arco_anim", String(i)); }
   }
   function updAct() {
@@ -199,7 +230,7 @@
       return;
     }
     var t = D[sel];
-    txt.textContent = note || (ID(sel) + ". " + t.n + (has(sel) ? " · sizniki" : " · " + t.p + " ARCO coin"));
+    txt.textContent = note || (ID(sel) + ". " + t.n + (t.r != null ? " · " + RN[t.r] : "") + (has(sel) ? " · sizniki" : " · " + t.p + " ARCO coin"));
     var b = el("button", "", has(sel) ? "Qo'llash" : "🪙 " + t.p + " ga olish"); b.type = "button";
     b.onclick = function () {
       if (has(sel)) { applyNow(sel); note = "✅ Qo'llandi"; fillGrid(); updAct(); return; }
@@ -219,7 +250,7 @@
   }
   function setMode(m) {
     revert(); mode = m; filter = "all"; shown = 60; query = ""; note = ""; searchEl.value = "";
-    searchEl.placeholder = m === "t" ? "Nomi yoki raqami (1–2001)" : "Nomi yoki raqami (1–100)";
+    searchEl.placeholder = m === "t" ? "Nomi yoki raqami" : "Nomi yoki raqami";
     Array.prototype.forEach.call(tabsEl.children, function (c, k) { c.className = (k === 0) === (m === "t") ? "on" : ""; });
     sels[m] = cur(); if (sels[m] >= 0) show(sels[m]);
     fillChips(); fillGrid(); updAct();
@@ -233,19 +264,19 @@
     titleEl = el("h2", ""); headEl.appendChild(titleEl);
     headEl.appendChild(el("div", "sm", "Bosib ko'ring, yoqqanini ARCO coin evaziga oling. Coin: vazifa, kunlik kirish va do'st taklifidan."));
     tabsEl = el("div", "schips");
-    [["t", "🎨 Mavzular (1901)"], ["a", "✨ Animatsiyalar (100)"]].forEach(function (m, k) {
+    [["t", "🎨 Mavzular (" + T.length + ")"], ["a", "✨ Animatsiya/stiker (" + A.length + ")"]].forEach(function (m, k) {
       var b = el("button", k === 0 ? "on" : "", m[1]); b.type = "button"; b.onclick = function () { setMode(m[0]); }; tabsEl.appendChild(b);
     });
-    searchEl = el("input", "ssearch"); searchEl.type = "search"; searchEl.placeholder = "Nomi yoki raqami (1–2001)";
+    searchEl = el("input", "ssearch"); searchEl.type = "search"; searchEl.placeholder = "Nomi yoki raqami";
     searchEl.oninput = function () { query = searchEl.value; shown = 60; fillGrid(); };
     chipsEl = el("div", "schips");
     gridEl = el("div", "sgrid"); actEl = el("div", "sact");
-    headEl.appendChild(tabsEl); headEl.appendChild(searchEl); box.appendChild(headEl); box.appendChild(chipsEl); box.append
+    headEl.appendChild(tabsEl); headEl.appendChild(searchEl); box.appendChild(headEl); box.appendChild(chipsEl); box.appendChild(gridEl); box.appendChild(actEl);
     sheet.appendChild(box);
     sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
     document.body.appendChild(sheet);
     mode = "t"; filter = "all"; query = ""; shown = 60; sels.t = applied; sels.a = appliedA;
     updHead(); fillChips(); fillGrid(); updAct();
-    loadMe(0);
+    loadMe(0); loadCustom();
   };
 })();
