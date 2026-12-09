@@ -19,16 +19,17 @@
     var A = list[i];
     if (!A || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     cv = document.createElement("canvas"); cv.id = "anim100";
-    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none";
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:96;pointer-events:none";
     document.body.appendChild(cv);
     var c = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0;
     function size() { w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener("resize", size);
-    var cols = A.c > 0 ? PAL[A.c] : BASE[A.t], emo = EMO[A.t] ? EMO[A.t][A.c] : null;
-    var n = Math.min(160, Math.round(CNT[A.t] * A.cm * (w * h > 500000 ? 1 : .7))), ps = [], t0 = 0;
+    var cols = A.hue != null ? ["hsl(" + A.hue + ",90%,68%)", "hsl(" + ((A.hue + 35) % 360) + ",92%,80%)"] : A.c > 0 ? PAL[A.c] : (BASE[A.t] || ["#fff"]),
+      emo = A.t === "sk" ? A.emo : EMO[A.t] ? EMO[A.t][A.hue != null ? (A.e || 0) : A.c] : null;
+    var n = Math.min(160, Math.round((CNT[A.t] || 22) * A.cm * (w * h > 500000 ? 1 : .7))), ps = [], t0 = 0;
     for (var k = 0; k < n; k++) {
       ps.push({ x: Math.random() * w, y: Math.random() * h, d: Math.random() * 6.28, s: .004 + Math.random() * .012, ph: Math.random() * 6.28,
-        z: (.6 + Math.random() * .9) * A.zm, v: (.5 + Math.random()) * SPD[A.t] * A.sm, col: cols[k % cols.length] });
+        z: (.6 + Math.random() * .9) * A.zm, v: (.5 + Math.random()) * (SPD[A.t] || .9) * A.sm, col: cols[k % cols.length] });
     }
     function draw(ms) {
       raf = requestAnimationFrame(draw);
@@ -50,7 +51,12 @@
       for (var j = 0; j < ps.length; j++) {
         var p = ps[j];
         p.d += p.s;
-        if (T === "snow" || T === "leaf" || T === "conf") { p.y += p.v; p.x += Math.sin(p.d) * (T === "conf" ? 1.2 : .6); }
+        if (T === "sk") {
+          var M = A.m;
+          if (M === 0) { p.y += p.v; p.x += Math.sin(p.d) * .5; } else if (M === 1) { p.y -= p.v; p.x += Math.sin(p.d) * .6; }
+          else if (M === 2) { p.x += Math.cos(p.d * 2) * p.v * .8; p.y += Math.sin(p.d * 1.7) * p.v * .8; }
+          else if (M === 3) { p.x += Math.sin(p.d * 2) * 1.6; p.y += p.v * .3; }
+        } else if (T === "snow" || T === "leaf" || T === "conf") { p.y += p.v; p.x += Math.sin(p.d) * (T === "conf" ? 1.2 : .6); }
         else if (T === "rain") { p.y += p.v * 1.6; p.x += p.v * .25; }
         else if (T === "heart" || T === "note" || T === "bubble") { p.y -= p.v; p.x += Math.sin(p.d) * .7; }
         else if (T === "fly") { p.x += Math.cos(p.d * 3) * p.v; p.y += Math.sin(p.d * 2.3) * p.v; }
@@ -64,7 +70,7 @@
         else if (T === "bubble") { c.globalAlpha = .55; c.strokeStyle = p.col; c.lineWidth = 1.4; c.beginPath(); c.arc(p.x, p.y, 3 + p.z * 6, 0, 6.2832); c.stroke(); }
         else if (T === "conf") { c.save(); c.translate(p.x, p.y); c.rotate(p.d * 3); c.fillStyle = p.col; c.globalAlpha = .85; c.fillRect(-3 * p.z, -2 * p.z, 6 * p.z, 4 * p.z); c.restore(); }
         else if (T === "fly") { var g = .25 + .75 * Math.abs(Math.sin(ms * .002 + p.ph)); c.globalAlpha = g; c.fillStyle = p.col; c.shadowColor = p.col; c.shadowBlur = 12; c.beginPath(); c.arc(p.x, p.y, 1.3 + p.z * 1.6, 0, 6.2832); c.fill(); c.shadowBlur = 0; }
-        else { c.globalAlpha = .9; c.font = Math.round(13 + p.z * 11) + "px system-ui"; c.fillText(emo, p.x, p.y); }
+        else { c.globalAlpha = T === "sk" && A.m === 4 ? .2 + .8 * Math.abs(Math.sin(ms * .0012 * p.v + p.ph)) : .9; c.font = Math.round((13 + p.z * 11) * (A.sz || 1)) + "px system-ui"; c.fillText(emo, p.x, p.y); }
       }
       c.globalAlpha = 1;
     }
@@ -75,4 +81,3 @@
   try { saved = parseInt(localStorage.getItem("arco_anim") || "-1", 10); } catch (e) {}
   if (saved >= 0 && saved < list.length) start(saved);
 })();
-          
