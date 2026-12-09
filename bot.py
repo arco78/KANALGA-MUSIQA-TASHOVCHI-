@@ -1,450 +1,523 @@
-import html, json, logging, os, sys, threading, time, urllib.error, urllib.parse, urllib.request
+"""ARCO Coin: Telegram bot + Mini App serveri (faqat standart kutubxona)."""
+import gzip
+import hashlib
+import hmac
+import html
+import json
+import logging
+import os
+import signal
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qsl
 
-OWNER_ID = 6546431946
-CHANNEL = "@arco_muzzz"
-BOT = "musiqatashabot"
-WEBAPP_URL = "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/"
+import game
+
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
-FILE = Path(os.environ.get("DATA_DIR") or ".") / "admins.json"
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", stream=sys.stdout)
+OWNER_ID = int(os.environ.get("OWNER_ID", "6546431946"))
+CHANNEL = os.environ.get("CHANNEL", "@arco_muzzz")
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/")
+PORT = int(os.environ.get("PORT", "10000"))
+TG = os.environ.get("TG_BASE", "https://api.telegram.org")
+SELF_URL = os.environ.get("RENDER_EXTERNAL_URL", "https://kanalga-musiqa-tashovchi.onrender.com")
+DATA = Path(os.environ.get("DATA_DIR", "."))
+DBFILE = DATA / "arco_coin.json"
+BKFILE = "arco_coin_db.json.gz"
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger("arco")
+LOCK = threading.RLock()
+db = {"u": {}, "meta": {"arco_coin": 1}, "pend": {}}
+state = {"dirty": False, "bk_dirty": False, "bot": "", "bk_mid": 0, "stop": False}
 
 
-class ApiError(Exception):
+class TgError(Exception):
     pass
 
 
-def api(method, wait=20, **params):
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{TOKEN}/{method}",
-        data=json.dumps(params).encode(), headers={"Content-Type": "application/json"})
+def tg(method, timeout=35, **params):
+    req = urllib.request.Request(f"{TG}/bot{TOKEN}/{method}", json.dumps(params).encode(), {"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=wait) as res:
-            return json.load(res)["result"]
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         try:
-            text = json.load(e).get("description", "")
-        except ValueError:
-            text = ""
-        raise ApiError(f"{e.code} {text}") from None
+            data = json.loads(e.read().decode())
+        except Exception:
+            raise TgError(f"{method}: HTTP {e.code}")
     except Exception as e:
-        raise ApiError(f"Tarmoq xatosi: {type(e).__name__}") from None
+        raise TgError(f"{method}: {type(e).__name__}")
+    if not data.get("ok"):
+        raise TgError(f"{method}: {data.get('description')}")
+    return data["result"]
 
 
-def to_id(value):
-    text = str(value).strip()
-    return int(text) if text.isascii() and text.isdigit() and 0 < len(text) <= 16 and int(text) else None
-
-
-def load_admins():
-    ids = {OWNER_ID}
-    ids.update(filter(None, map(to_id, os.environ.get("ADMIN_IDS", "").split(","))))
+def tg_file(method, fields, name, blob, mime="application/gzip"):
+    b = uuid.uuid4().hex
+    body = b""
+    for k, v in fields.items():
+        body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    body += f'--{b}\r\nContent-Disposition: form-data; name="f"; filename="{name}"\r\nContent-Type: {mime}\r\n\r\n'.encode() + blob + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(f"{TG}/bot{TOKEN}/{method}", body, {"Content-Type": f"multipart/form-data; boundary={b}"})
     try:
-        ids.update(filter(None, map(to_id, json.loads(FILE.read_text())["admins"])))
-    except FileNotFoundError:
-        pass
-    except Exception as e:
-        log.error("admins.json o'qilmadi: %s", e)
-    return ids
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        data = json.loads(e.read().decode() or "{}")
+    if not data.get("ok"):
+        raise TgError(f"{method}: {data.get('description')}")
+    return data["result"]
 
 
-admins = load_admins()
-
-
-def send(chat, text, **extra):
+def send(chat, text, **kw):
     try:
-        api("sendMessage", chat_id=chat, text=text, **extra)
-    except ApiError as e:
-        log.error("Javob yuborilmadi: %s", e)
+        return tg("sendMessage", chat_id=chat, text=text, parse_mode="HTML", disable_web_page_preview=True, **kw)
+    except TgError as e:
+        log.info("send xato: %s", e)
 
 
-def subscribed(chat, user):
-    if user in admins:
+# ---------- saqlash va zaxira ----------
+def mark():
+    state["dirty"] = state["bk_dirty"] = True
+
+
+def save_now():
+    with LOCK:
+        raw = json.dumps(db, separators=(",", ":"))
+        state["dirty"] = False
+    tmp = DBFILE.with_suffix(".tmp")
+    tmp.write_text(raw)
+    os.replace(tmp, DBFILE)
+
+
+def valid_db(d):
+    return isinstance(d, dict) and isinstance(d.get("u"), dict) and isinstance(d.get("meta"), dict) and d["meta"].get("arco_coin") == 1
+
+
+def restore():
+    """Disk bo'sh bo'lsa (Render qayta ishga tushsa) zaxirani Telegramdan tiklaydi."""
+    try:
+        pin = tg("getChat", chat_id=OWNER_ID).get("pinned_message") or {}
+        doc = pin.get("document") or {}
+        if doc.get("file_name") != BKFILE:
+            return False
+        state["bk_mid"] = pin["message_id"]
+        info = tg("getFile", file_id=doc["file_id"])
+        with urllib.request.urlopen(f"{TG}/file/bot{TOKEN}/{info['file_path']}", timeout=120) as r:
+            data = json.loads(gzip.decompress(r.read()).decode())
+        if not valid_db(data):
+            return False
+        db.update(data)
+        db.setdefault("pend", {})
+        log.info("Zaxiradan tiklandi: %s ta foydalanuvchi", len(db["u"]))
         return True
-    try:
-        m = api("getChatMember", chat_id=CHANNEL, user_id=user)
-        if m["status"] in ("creator", "administrator", "member") or m.get("is_member"):
-            return True
-    except ApiError as e:
-        log.error("Obuna tekshirilmadi: %s", e)
-    buttons = [[{"text": "📢 Kanalga obuna bo'lish", "url": "https://t.me/" + CHANNEL[1:]}],
-               [{"text": "✅ Tekshirish", "callback_data": "check"}]]
-    send(chat, f"🔒 Avval {CHANNEL} kanaliga obuna bo'ling, so'ng «Tekshirish» ni bosing.",
-         reply_markup={"inline_keyboard": buttons})
-    return False
-
-
-SAVED = FILE.parent / "saved.json"
-
-
-def load_saved():
-    try:
-        return json.loads(SAVED.read_text())
-    except FileNotFoundError:
-        return {}
     except Exception as e:
-        log.error("saved.json o'qilmadi: %s", e)
-        return {}
-
-
-def write_saved(data):
-    try:
-        SAVED.parent.mkdir(parents=True, exist_ok=True)
-        SAVED.write_text(json.dumps(data))
-        return True
-    except OSError:
+        log.info("Tiklab bo'lmadi: %s", e)
         return False
 
 
-def media(msg):
-    for kind in ("audio", "video"):
-        if kind in msg:
-            return kind, msg[kind]["file_id"]
-    return None
-
-
-def save(user, msg):
-    item = media(msg)
-    if not item:
-        return "❌ Fayl topilmadi."
-    data = load_saved()
-    items = data.get(str(user), [])
-    if list(item) in items:
-        return "ℹ️ Bu fayl allaqachon saqlangan."
-    data[str(user)] = (items + [list(item)])[-20:]
-    return "💾 Saqlandi! Ro'yxat: /saved" if write_saved(data) else "❌ Saqlanmadi."
-
-
-def show_saved(chat, user):
-    items = load_saved().get(str(user), [])
-    if not items:
-        return send(chat, "📂 Hozircha bo'sh. Audio yoki video yuboring va «Saqlash» ni bosing.")
-    for kind, file_id in items:
+def backup():
+    with LOCK:
+        raw = json.dumps(db, separators=(",", ":")).encode()
+        state["bk_dirty"] = False
+    blob = gzip.compress(raw, 6)
+    cap = f"ARCO Coin zaxira: {len(db['u'])} foydalanuvchi, {time.strftime('%d.%m %H:%M', time.gmtime(time.time() + 5 * 3600))}"
+    if state["bk_mid"]:
         try:
-            api("send" + kind.title(), chat_id=chat, **{kind: file_id})
-        except ApiError as e:
-            log.error("Saqlangan fayl yuborilmadi: %s", e)
-    send(chat, "🗑 Ro'yxatni tozalash: /clearsaved")
-
-
-def share_buttons():
-    invite = "https://t.me/share/url?url=" + urllib.parse.quote("https://t.me/" + BOT, safe="")
-    return [[{"text": "📤 Guruhga qo'shish", "url": f"https://t.me/{BOT}?startgroup=true"}],
-            [{"text": "🔗 Do'stlarga ulashish", "url": invite}]]
-
-
-cache = {}
-
-
-def youtube(words):
-    return "https://www.youtube.com/results?search_query=" + urllib.parse.quote(words[:100])
-
-
-def find(words):
-    key = words.lower()
-    if key not in cache:
-        args = urllib.parse.urlencode({"term": words, "media": "music", "entity": "song", "limit": 50})
-        try:
-            with urllib.request.urlopen("https://itunes.apple.com/search?" + args, timeout=15) as res:
-                songs = json.load(res)["results"]
-        except Exception as e:
-            log.error("Qidiruv xatosi: %s", type(e).__name__)
-            return []
-        if len(cache) >= 100:
-            cache.clear()
-        cache[key] = songs
-    return cache[key]
-
-
-def name_of(song):
-    return f"{song.get('artistName', '?')} - {song.get('trackName', '?')}"[:150]
-
-
-def page_view(words, songs, page):
-    first = page * 10
-    part = songs[first:first + 10]
-    lines = [f"🔍 {words}", ""]
-    for n, song in enumerate(part, 1):
-        minutes, seconds = divmod(song.get("trackTimeMillis", 0) // 1000, 60)
-        lines.append(f"{n}. {name_of(song)}  {minutes}:{seconds:02d}")
-    numbers = [{"text": str(n), "callback_data": f"n:{first + n - 1}"} for n in range(1, len(part) + 1)]
-    rows = [numbers[i:i + 5] for i in range(0, len(numbers), 5)]
-    last = (len(songs) - 1) // 10
-    rows.append([{"text": "⬅️", "callback_data": f"p:{max(page - 1, 0)}"},
-                 {"text": "❌", "callback_data": "x"},
-                 {"text": "➡️", "callback_data": f"p:{min(page + 1, last)}"}])
-    rows.append([{"text": "▶️ YouTube'da qidirish", "url": youtube(words)}])
-    return "\n".join(lines), {"inline_keyboard": rows}
-
-
-def search(chat, message_id, words):
-    words = " ".join(words)[:100]
-    songs = find(words)
-    if not songs:
-        button = [[{"text": "▶️ YouTube'da qidirish", "url": youtube(words)}]]
-        return send(chat, "😕 Ro'yxat topilmadi.", reply_markup={"inline_keyboard": button})
-    text, markup = page_view(words, songs, 0)
-    send(chat, text, reply_to_message_id=message_id, reply_markup=markup)
-
-
-def send_song(chat, song):
-    name = name_of(song)
-    rows = [[{"text": "▶️ To'liq tinglash (YouTube)", "url": youtube(name)}]]
-    if song.get("trackViewUrl"):
-        rows.append([{"text": "🍎 Apple Music", "url": song["trackViewUrl"]}])
-    markup = {"inline_keyboard": rows}
-    if song.get("previewUrl"):
-        try:
-            return api("sendAudio", 40, chat_id=chat, audio=song["previewUrl"],
-                       title=song.get("trackName", ""), performer=song.get("artistName", ""),
-                       caption=f"🎵 {name}\n⏱ 30 soniyalik namuna", reply_markup=markup)
-        except ApiError as e:
-            log.error("Namuna yuborilmadi: %s", e)
-    send(chat, f"🎵 {name}", reply_markup=markup)
-
-
-def search_click(query):
-    data, message = query["data"], query["message"]
-    chat, message_id = message["chat"]["id"], message["message_id"]
-    answer = {"callback_query_id": query["id"]}
-    if data == "x":
-        api("answerCallbackQuery", **answer)
-        return api("deleteMessage", chat_id=chat, message_id=message_id)
-    words = (message.get("reply_to_message") or {}).get("text", "").split()
-    if words and words[0].startswith("/"):
-        words = words[1:]
-    words = " ".join(words)[:100]
-    songs = find(words) if words else []
-    kind, _, value = data.partition(":")
-    number = int(value) if value.isdigit() else -1
-    pages = (len(songs) + 9) // 10
-    if not 0 <= number < (pages if kind == "p" else len(songs)):
-        return api("answerCallbackQuery", text="Qaytadan qidiring.", **answer)
-    api("answerCallbackQuery", **answer)
-    if kind == "n":
-        return send_song(chat, songs[number])
-    text, markup = page_view(words, songs, number)
-    if text != message.get("text", "").strip():
-        api("editMessageText", chat_id=chat, message_id=message_id, text=text, reply_markup=markup)
-
-
-def start(chat, user):
-    url = WEBAPP_URL + ("?role=owner" if user == OWNER_ID else "")
-    app = {"text": "🎵 ARCO MUSIC STUDIO", "web_app": {"url": url}}
-    keyboard = [[app], [{"text": "🔎 Qidirish"}, {"text": "💾 Saqlanganlar"}],
-                [{"text": "🆘 Support"}]]
-    text = ("🎧 <b>ARCO MUSIC STUDIO</b>\n"
-            "<i>Musiqa — bir bosishda</i>\n\n"
-            "🔎 Qo'shiq yoki ijrochi nomini yozing, men topib beraman\n"
-            "💾 Audio yoki videoni yuboring va saqlab qo'ying\n"
-            "🎬 Ilova orqali kanalga musiqa joylang\n"
-            f"🆘 Savol bo'lsa: /support\n\n📢 Kanal: {CHANNEL}")
-    if user in admins:
-        text += "\n\n🛡 <b>Admin:</b> audio/video yuborsangiz, kanalga joylanadi"
-    if user == OWNER_ID:
-        text += ("\n\n👑 <b>Ega:</b>\n/stats — statistika\n/admins — adminlar\n"
-                 "/addadmin ID · /deladmin ID")
-    text += f"\n\n🆔 <code>{user}</code>"
-    send(chat, text, parse_mode="HTML",
-         reply_markup={"keyboard": keyboard, "resize_keyboard": True, "is_persistent": True})
-    send(chat, "👇 Botni guruhga qo'shing yoki do'stlarga ulashing.\nGuruhda: /qidir qo'shiq nomi",
-         reply_markup={"inline_keyboard": share_buttons()})
-
-
-def nick(user):
-    try:
-        info = api("getChat", chat_id=user)
-    except ApiError:
-        return f"<code>{user}</code>"
-    if info.get("username"):
-        name = "@" + info["username"]
-    else:
-        name = f'<a href="tg://user?id={user}">{html.escape(info.get("first_name") or "Foydalanuvchi")}</a>'
-    return f"{name} — <code>{user}</code>"
-
-
-def manage(chat, user, mode, target):
-    target = to_id(target)
-    if user != OWNER_ID:
-        return send(chat, "⛔ Bu amal faqat bot egasiga ruxsat etilgan.")
-    if mode not in ("add", "remove") or not target:
-        return send(chat, "❌ ID yoki amal noto'g'ri. Namuna: /addadmin 123456789")
-    if target == OWNER_ID:
-        return send(chat, "ℹ️ Bu bot egasi.")
-    new = admins | {target} if mode == "add" else admins - {target}
-    try:
-        FILE.parent.mkdir(parents=True, exist_ok=True)
-        FILE.write_text(json.dumps({"admins": sorted(new)}))
-    except OSError:
-        return send(chat, "❌ admins.json saqlanmadi.")
-    admins.clear()
-    admins.update(new)
-    send(chat, f"✅ Admin {'qo‘shildi' if mode == 'add' else 'olib tashlandi'}: {target}")
-
-
-def clean(data, key, limit):
-    value = data.get(key)
-    return value.strip()[:limit] if isinstance(value, str) else ""
-
-
-def link(data, key):
-    url = clean(data, key, 2000)
-    return url if url.startswith(("http://", "https://")) and " " not in url else ""
-
-
-def publish(chat, user, data):
-    if user not in admins:
-        return send(chat, "⛔ Faqat bot egasi va adminlar joylay oladi.")
-    title = clean(data, "title", 150)
-    if not title:
-        return send(chat, "❌ Qo'shiq nomi kiritilishi shart.")
-    artist, note = clean(data, "artist", 100), clean(data, "caption", 700)
-    cover, preview = link(data, "cover_url"), link(data, "preview_url")
-    text = f"🎵 <b>{html.escape(title)}</b>"
-    if artist:
-        text += f"\n🎤 <i>{html.escape(artist)}</i>"
-    if note:
-        text += f"\n\n{html.escape(note)}"
-    if preview:
-        text += f'\n\n▶️ <a href="{html.escape(preview)}">Tinglash</a>'
-    text += f"\n\n🎧 {CHANNEL}"
-    try:
-        if cover:
-            try:
-                api("sendPhoto", 40, chat_id=CHANNEL, photo=cover, caption=text, parse_mode="HTML")
-                return send(chat, "✅ Post kanalga joylandi!")
-            except ApiError as e:
-                if str(e).startswith("Tarmoq"):
-                    raise
-                log.warning("Rasm yuborilmadi: %s", e)
-        api("sendMessage", chat_id=CHANNEL, text=text, parse_mode="HTML")
-        send(chat, "✅ Post kanalga joylandi!")
-    except ApiError as e:
-        send(chat, f"❌ Xato: {e}\nQayta yuborishdan oldin kanalni tekshiring.")
-
-
-def handle(update):
-    query = update.get("callback_query")
-    if query:
-        data = query.get("data", "")
-        if data == "x" or data.startswith(("n:", "p:")):
-            return search_click(query)
-        chat, user = query["message"]["chat"]["id"], query["from"]["id"]
-        if query.get("data") == "save":
-            original = query["message"].get("reply_to_message") or {}
-            api("answerCallbackQuery", callback_query_id=query["id"],
-                text=save(user, original), show_alert=True)
+            media = json.dumps({"type": "document", "media": "attach://f", "caption": cap})
+            tg_file("editMessageMedia", {"chat_id": OWNER_ID, "message_id": state["bk_mid"], "media": media}, BKFILE, blob)
             return
-        api("answerCallbackQuery", callback_query_id=query["id"])
-        if subscribed(chat, user):
-            start(chat, user)
-        return
-    msg = update.get("message")
-    if not msg or "from" not in msg:
-        return
-    chat, user = msg["chat"]["id"], msg["from"]["id"]
-    if msg["chat"]["type"] != "private":
-        words = msg.get("text", "").split()
-        if words and words[0].lower() in ("/qidir", "/qidir@" + BOT) and words[1:]:
-            search(chat, msg["message_id"], words[1:])
-        return
-    if not subscribed(chat, user):
-        return
-    if "web_app_data" in msg:
+        except TgError as e:
+            if "not modified" in str(e):
+                return
+            log.info("Zaxira tahrirlanmadi, yangisi yuboriladi: %s", e)
+    msg = tg_file("sendDocument", {"chat_id": OWNER_ID, "caption": cap}, BKFILE, blob)
+    state["bk_mid"] = msg["message_id"]
+    try:
+        tg("pinChatMessage", chat_id=OWNER_ID, message_id=msg["message_id"], disable_notification=True)
+    except TgError as e:
+        log.info("Pin xato: %s", e)
+
+
+def saver():
+    last_bk = 0.0
+    while not state["stop"]:
+        time.sleep(15)
         try:
-            data = json.loads(msg["web_app_data"]["data"])
-            action = data.get("action")
-        except (ValueError, AttributeError):
-            return send(chat, "❌ Noto'g'ri ma'lumot keldi.")
-        if action == "manage_admin":
-            return manage(chat, user, data.get("mode"), data.get("target_user_id"))
-        if action == "publish_music":
-            return publish(chat, user, data)
-        return send(chat, "❌ Noma'lum amal.")
-    item = media(msg)
-    if item:
-        kind, file_id = item
-        text = "📥 Fayl qabul qilindi."
-        if user in admins:
-            try:
-                api("send" + kind.title(), chat_id=CHANNEL, **{kind: file_id},
-                    caption=msg.get("caption") or f"🎧 {CHANNEL}")
-                text = "✅ Kanalga joylandi!"
-            except ApiError as e:
-                text = f"❌ Xato: {e}"
-        buttons = [[{"text": "💾 Saqlash", "callback_data": "save"}]] + share_buttons()
-        return send(chat, text, reply_to_message_id=msg["message_id"],
-                    reply_markup={"inline_keyboard": buttons})
-    parts = msg.get("text", "").split()
-    command = parts[0].split("@")[0].lower() if parts else ""
-    if command in ("/addadmin", "/deladmin"):
-        mode = "add" if command == "/addadmin" else "remove"
-        return manage(chat, user, mode, parts[1] if len(parts) > 1 else "")
-    if command == "/admins":
-        if user not in admins:
-            return send(chat, "⛔ Ro'yxat faqat adminlar uchun.")
-        others = "\n".join("• " + nick(i) for i in sorted(admins - {OWNER_ID})) or "• yo'q"
-        return send(chat, f"👑 Egasi: {nick(OWNER_ID)}\n\n🛡 Adminlar:\n{others}", parse_mode="HTML")
-    if command == "/saved":
-        return show_saved(chat, user)
-    if command == "/clearsaved":
-        data = load_saved()
-        data.pop(str(user), None)
-        return send(chat, "🗑 Tozalandi." if write_saved(data) else "❌ Tozalanmadi.")
-    if "://" in msg.get("text", ""):
-        return send(chat, "ℹ️ Havoladan yuklab olish yo'q. O'zingizning video yoki "
-                          "audio faylingizni yuboring (adminlar uchun kanalga joylanadi).")
-    if command == "/qidir" and parts[1:]:
-        return search(chat, msg["message_id"], parts[1:])
-    if parts and not command.startswith("/"):
-        return search(chat, msg["message_id"], parts)
-    start(chat, user)
+            if state["dirty"]:
+                save_now()
+            if state["bk_dirty"] and time.time() - last_bk > 300:
+                last_bk = time.time()
+                backup()
+        except Exception as e:
+            log.error("Saqlash xatosi: %s", e)
 
 
-class Health(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
+# ---------- avtorizatsiya ----------
+def verify(init):
+    try:
+        pairs = dict(parse_qsl(init, keep_blank_values=True))
+        h = pairs.pop("hash", "")
+        check = "\n".join(f"{k}={v}" for k, v in sorted(pairs.items()))
+        secret = hmac.new(b"WebAppData", TOKEN.encode(), hashlib.sha256).digest()
+        if not h or not hmac.compare_digest(hmac.new(secret, check.encode(), hashlib.sha256).hexdigest(), h):
+            return None
+        if time.time() - int(pairs.get("auth_date", "0")) > 7 * 86400:
+            return None
+        user = json.loads(pairs["user"])
+        return user, pairs.get("start_param", "")
+    except Exception:
+        return None
+
+
+def clean(s, n=24):
+    s = "".join(ch for ch in str(s or "") if ch.isprintable()).strip()
+    return s[:n] or "Player"
+
+
+def is_member(uid):
+    try:
+        return tg("getChatMember", timeout=10, chat_id=CHANNEL, user_id=uid).get("status") in ("member", "administrator", "creator")
+    except TgError:
+        return False
+
+
+def process(user, sp, req):
+    """Bitta API so'rovi. (javob, referalga xabar) qaytaradi."""
+    uid = user["id"]
+    member = is_member(uid) if (req.get("a") == "task" and req.get("k") == "ch") else None
+    note = None
+    with LOCK:
+        t = time.time()
+        u = db["u"].get(str(uid))
+        if u is None:
+            u = game.new_user(uid, clean(user.get("first_name")), user.get("username", ""), t)
+            db["u"][str(uid)] = u
+            game.register(db, u, sp or db["pend"].pop(str(uid), ""), t)
+            if u["rb"]:
+                note = (u["rb"], f"🎉 Do'stingiz <b>{html.escape(u['n'])}</b> ARCO Coin'ga qo'shildi!\n+{game.REF_JOIN} $ARCO bonus.")
+        else:
+            u["n"], u["un"] = clean(user.get("first_name")), user.get("username", "")
+        if u["ban"]:
+            return {"ok": False, "e": "ban"}, None
+        req["_m"] = member
+        res = game.handle(db, u, t, req)
+        res["bot"] = state["bot"]
+        mark()
+    return res, note
+
+
+# ---------- HTTP ----------
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, obj, ctype="application/json"):
+        body = obj if isinstance(obj, bytes) else json.dumps(obj, separators=(",", ":")).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
         self.end_headers()
-        if self.command == "GET":
-            self.wfile.write(b"OK")
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self._send(204, b"", "text/plain")
+
+    def do_GET(self):
+        self._send(200, b"ARCO Coin ok", "text/plain")
 
     do_HEAD = do_GET
 
-    def log_message(self, *args):
-        pass
+    def do_POST(self):
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+            if n > 4096:
+                return self._send(413, {"ok": False, "e": "big"})
+            req = json.loads(self.rfile.read(n).decode() or "{}")
+            v = verify(req.get("d", ""))
+            if not v:
+                return self._send(403, {"ok": False, "e": "auth"})
+            res, note = process(v[0], v[1], req)
+            self._send(200, res)
+            if note:
+                threading.Thread(target=send, args=note, daemon=True).start()
+        except Exception as e:
+            log.error("API xato: %s %s", type(e).__name__, e)
+            try:
+                self._send(200, {"ok": False, "e": "server"})
+            except Exception:
+                pass
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 128
+
+
+# ---------- bot buyruqlari ----------
+PUBLIC = [("start", "O'yinni boshlash"), ("play", "ARCO Coin'ni ochish"), ("balans", "Balansim"), ("top", "Eng kuchlilar"),
+          ("do'st", "Do'st taklif qilish"), ("help", "Yordam")]
+OWNER = [("stats", "Statistika"), ("xabar", "Hammaga xabar"), ("coin", "Foydalanuvchiga coin"), ("sovrin", "Konkurs sovrini"),
+         ("ban", "Bloklash"), ("unban", "Blokdan chiqarish"), ("backup", "Zaxira nusxa")]
+
+
+def play_kb(extra=None):
+    rows = [[{"text": "🎮 ARCO Coin'ni ochish", "web_app": {"url": WEBAPP_URL}}]]
+    if extra:
+        rows.append(extra)
+    return {"inline_keyboard": rows}
+
+
+def fmt(n):
+    return f"{int(n):,}".replace(",", " ")
+
+
+def invite_link(uid):
+    return f"https://t.me/{state['bot']}?start=ref_{uid}"
+
+
+def cmd_start(chat, uid, payload):
+    with LOCK:
+        if str(uid) not in db["u"] and payload.startswith("ref_") and len(db["pend"]) < 200000:
+            db["pend"][str(uid)] = payload
+            mark()
+    txt = ("🎄 <b>ARCO Coin</b>\n\nTanga ustiga bosing, $ARCO yig'ing, kartalarni oching va soatiga passiv daromad oling!\n"
+           "👥 Do'stlarni taklif qiling: 1-bosqich 10%, 2-bosqich 5% sizga.\n🏆 10 kunlik konkursda 1-o'rinni egallang.")
+    send(chat, txt, reply_markup=play_kb([{"text": "📢 Kanal", "url": f"https://t.me/{CHANNEL.lstrip('@')}"}]))
+
+
+def cmd_balans(chat, uid):
+    with LOCK:
+        u = db["u"].get(str(uid))
+        if not u:
+            return send(chat, "Avval o'yinni oching: /play", reply_markup=play_kb())
+        t = time.time()
+        game.tick(db, u, t)
+        mark()
+        lg = game.LEAGUES[game.league_idx(u["t"])][0]
+        text = (f"🪙 <b>{fmt(u['b'])}</b> $ARCO\n🏅 Liga: {lg}\n⚡ Soatiga: +{fmt(game.pph(u))}\n"
+                f"👥 Do'stlar: {u['r1']} + {u['r2']}\n🔗 Havolangiz: {invite_link(uid)}")
+    send(chat, text, reply_markup=play_kb())
+
+
+def cmd_top(chat):
+    with LOCK:
+        lst = sorted((x for x in db["u"].values() if not x["ban"]), key=lambda x: -x["t"])[:10]
+        rows = [f"{i + 1}. {html.escape(x['n'])} — {fmt(x['t'])}" for i, x in enumerate(lst)]
+    send(chat, "🏆 <b>Eng kuchlilar</b>\n\n" + ("\n".join(rows) or "Hali hech kim yo'q"), reply_markup=play_kb())
+
+
+def cmd_stats(chat):
+    with LOCK:
+        us = list(db["u"].values())
+        day = game.day_of(time.time())
+        today = sum(1 for x in us if game.day_of(x["last"]) == day)
+        total = sum(x["b"] for x in us)
+        best = max(us, key=lambda x: x["t"], default=None)
+        text = (f"📊 <b>Statistika</b>\n👥 Foydalanuvchilar: {len(us)}\n🟢 Bugun faol: {today}\n🪙 Jami balans: {fmt(total)}\n"
+                f"🔗 Referallar: {sum(1 for x in us if x['rb'])}\n🥇 Eng kuchli: {html.escape(best['n']) if best else '-'} ({fmt(best['t']) if best else 0})")
+    send(chat, text)
+
+
+def broadcast(text):
+    with LOCK:
+        ids = [int(k) for k in db["u"]]
+    ok = 0
+    for i, cid in enumerate(ids):
+        if send(cid, "📢 " + html.escape(text)):
+            ok += 1
+        time.sleep(0.05)
+    send(OWNER_ID, f"✅ Xabar {ok}/{len(ids)} kishiga yetdi.")
+
+
+def owner_cmd(chat, cmd, arg):
+    if cmd == "/stats":
+        return cmd_stats(chat)
+    if cmd == "/xabar":
+        if not arg:
+            return send(chat, "Foydalanish: /xabar matn")
+        threading.Thread(target=broadcast, args=(arg,), daemon=True).start()
+        return send(chat, "⏳ Yuborilmoqda…")
+    if cmd == "/sovrin":
+        with LOCK:
+            db["meta"]["prize"] = arg[:80] or "5 000 000 $ARCO"
+            mark()
+        return send(chat, f"✅ Konkurs sovrini: {html.escape(arg[:80])}")
+    if cmd in ("/coin", "/ban", "/unban"):
+        parts = arg.split()
+        if not parts or not parts[0].lstrip("-").isdigit():
+            return send(chat, "Foydalanish: /coin ID miqdor  |  /ban ID  |  /unban ID")
+        with LOCK:
+            u = db["u"].get(parts[0])
+            if not u:
+                return send(chat, "Bunday foydalanuvchi yo'q.")
+            if cmd == "/coin":
+                if len(parts) < 2 or not parts[1].lstrip("-").isdigit():
+                    return send(chat, "Miqdorni yozing: /coin ID 1000")
+                game.add_bonus(u, int(parts[1]))
+                msg = f"✅ {fmt(int(parts[1]))} $ARCO berildi."
+            else:
+                u["ban"] = 1 if cmd == "/ban" else 0
+                msg = "🚫 Bloklandi." if u["ban"] else "✅ Blokdan chiqarildi."
+            mark()
+        return send(chat, msg)
+    if cmd == "/backup":
+        try:
+            backup()
+            return send(chat, "✅ Zaxira nusxa yuborildi va pin qilindi.")
+        except Exception as e:
+            return send(chat, f"❌ Zaxira xatosi: {html.escape(str(e))}")
+
+
+def on_message(msg):
+    chat, user = msg["chat"]["id"], msg.get("from", {}).get("id")
+    text = (msg.get("text") or "").strip()
+    if msg["chat"].get("type") != "private" or not text.startswith("/") or not user:
+        return
+    parts = text.split(None, 1)
+    cmd = parts[0].split("@")[0].lower()
+    arg = parts[1].strip() if len(parts) > 1 else ""
+    if cmd == "/start":
+        return cmd_start(chat, user, arg)
+    if cmd == "/play":
+        return send(chat, "🎄 ARCO Coin", reply_markup=play_kb())
+    if cmd == "/balans":
+        return cmd_balans(chat, user)
+    if cmd == "/top":
+        return cmd_top(chat)
+    if cmd in ("/do'st", "/dost", "/taklif"):
+        return send(chat, f"👥 Do'stlarni taklif qiling!\nHar bir do'st uchun +{fmt(game.REF_JOIN)} $ARCO va uning daromadidan 10% / 5%.\n\n🔗 {invite_link(user)}")
+    if cmd == "/help":
+        return send(chat, "ℹ️ /play — o'yin\n/balans — balans\n/top — reyting\n/dost — taklif havolasi", reply_markup=play_kb())
+    if user == OWNER_ID:
+        owner_cmd(chat, cmd, arg)
+
+
+def poll():
+    offset = 0
+    while not state["stop"]:
+        try:
+            req = urllib.request.Request(f"{TG}/bot{TOKEN}/getUpdates", json.dumps({"offset": offset, "timeout": 25, "allowed_updates": ["message"]}).encode(),
+                                         {"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = json.loads(r.read().decode())
+            for up in data.get("result", []):
+                offset = up["update_id"] + 1
+                if up.get("message"):
+                    try:
+                        on_message(up["message"])
+                    except Exception as e:
+                        log.error("Buyruq xatosi: %s %s", type(e).__name__, e)
+        except urllib.error.HTTPError as e:
+            log.info("getUpdates HTTP %s", e.code)
+            time.sleep(5 if e.code == 409 else 3)
+        except Exception as e:
+            log.info("getUpdates: %s", type(e).__name__)
+            time.sleep(3)
+
+
+def contest_loop():
+    while not state["stop"]:
+        time.sleep(30)
+        try:
+            msgs = []
+            with LOCK:
+                cur = game.contest_id(time.time())
+                prev = db["meta"].get("cur", cur)
+                if prev < cur:
+                    msgs = game.finalize_contest(db, prev)
+                    top3 = db["meta"]["last"]["top"]
+                    summary = "🏆 Konkurs yakunlandi:\n" + "\n".join(f"{i + 1}. {html.escape(x['n'])} — {fmt(x['c'])}" for i, x in enumerate(top3))
+                    msgs.append((OWNER_ID, summary))
+                    for x in db["u"].values():
+                        if x["ci"] <= prev:
+                            x["ce"], x["ci"] = 0.0, cur
+                    mark()
+                db["meta"]["cur"] = cur
+            for cid, text in msgs:
+                send(cid, text)
+        except Exception as e:
+            log.error("Konkurs xatosi: %s", e)
+
+
+def keepalive():
+    while not state["stop"]:
+        time.sleep(480)
+        try:
+            urllib.request.urlopen(SELF_URL.rstrip("/") + "/healthz", timeout=20).read()
+        except Exception:
+            pass
+
+
+def setup_menu():
+    try:
+        tg("setMyCommands", commands=[{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC])
+        tg("setMyCommands", commands=[{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC + OWNER],
+           scope={"type": "chat", "chat_id": OWNER_ID})
+        tg("setChatMenuButton", menu_button={"type": "web_app", "text": "ARCO", "web_app": {"url": WEBAPP_URL}})
+    except TgError as e:
+        log.info("Menyu: %s", e)
+
+
+def shutdown(*_):
+    state["stop"] = True
+    try:
+        save_now()
+        backup()
+    except Exception as e:
+        log.error("Yopishda xato: %s", e)
+    os._exit(0)
 
 
 def main():
     if not TOKEN:
-        sys.exit("BOT_TOKEN topilmadi. Render da Environment bo'limiga qo'shing.")
-    if os.environ.get("PORT"):
-        server = ThreadingHTTPServer(("0.0.0.0", int(os.environ["PORT"])), Health)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-    offset = 0
-    ready = False
-    while True:
+        sys.exit("BOT_TOKEN muhit o'zgaruvchisi yo'q!")
+    DATA.mkdir(parents=True, exist_ok=True)
+    if DBFILE.exists():
         try:
-            if not ready:
-                api("deleteWebhook")
-                ready = True
-                log.info("Polling boshlandi")
-            updates = api("getUpdates", 40, offset=offset, timeout=25,
-                          allowed_updates=["message", "callback_query"])
-        except ApiError as e:
-            log.error("%s", e)
-            if str(e).startswith(("401", "404")):
-                sys.exit("BOT_TOKEN noto'g'ri.")
-            time.sleep(5)
-            continue
-        for update in updates:
-            offset = update["update_id"] + 1
-            try:
-                handle(update)
-            except Exception:
-                log.exception("Xabarni qayta ishlashda xato")
+            data = json.loads(DBFILE.read_text())
+            if valid_db(data):
+                db.update(data)
+                db.setdefault("pend", {})
+        except Exception as e:
+            log.error("db.json o'qilmadi: %s", e)
+    server = Server(("0.0.0.0", PORT), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    log.info("HTTP server %s portda", PORT)
+    try:
+        state["bot"] = tg("getMe")["username"]
+        tg("deleteWebhook")
+    except TgError as e:
+        sys.exit(f"Token xato: {e}")
+    if not db["u"]:
+        restore()
+    elif not state["bk_mid"]:
+        try:
+            pin = tg("getChat", chat_id=OWNER_ID).get("pinned_message") or {}
+            if (pin.get("document") or {}).get("file_name") == BKFILE:
+                state["bk_mid"] = pin["message_id"]
+        except TgError:
+            pass
+    db["meta"].setdefault("cur", game.contest_id(time.time()))
+    signal.signal(signal.SIGTERM, shutdown)
+    for fn in (saver, contest_loop, keepalive):
+        threading.Thread(target=fn, daemon=True).start()
+    setup_menu()
+    log.info("ARCO Coin ishga tushdi: @%s, %s foydalanuvchi", state["bot"], len(db["u"]))
+    poll()
 
 
-
-exec(open("bot3.py", encoding="utf-8").read())
+if __name__ == "__main__":
+    main()
