@@ -3,7 +3,8 @@ import math
 import random
 
 TRADE = FILE.parent / "trade.json"
-T_BASE, T_MIN, T_MAX, T_FEE, T_CAP = 10.0, 3.0, 40.0, 0.05, 200
+GIFT_DAY = 10_000_000
+T_BASE, T_MIN, T_MAX, T_FEE, T_CAP = 71.0, 55.0, 90.0, 0.05, 200
 _t_st = jload(TRADE, {"price": T_BASE, "hist": []})
 _t_get = Health.do_GET
 _t_handle = handle
@@ -15,7 +16,7 @@ def _t_tick():
         try:
             with _q_lock:
                 p = float(_t_st["price"])
-                p = p * (1 + random.gauss(0, 0.045)) + (T_BASE - p) * 0.04
+                p = p * (1 + random.gauss(0, 0.012)) + (T_BASE - p) * 0.05
                 p = round(min(T_MAX, max(T_MIN, p)), 2)
                 _t_st["price"] = p
                 _t_st["hist"] = (_t_st["hist"] + [[int(time.time()), p]])[-120:]
@@ -24,6 +25,8 @@ def _t_tick():
             log.error("Birja xatosi: %s", type(e).__name__)
 
 
+if not _t_st.get("v71"):
+    _t_st.update({"price": T_BASE, "hist": [], "v71": 1})
 if not _t_st["hist"]:
     _t_st["hist"] = [[int(time.time()), _t_st["price"]]]
 threading.Thread(target=_t_tick, daemon=True).start()
@@ -84,7 +87,7 @@ def _t_gift(uid, who, n):
     to = _t_find(who or "")
     if not to or to == str(uid):
         return {"ok": False, "error": "to"}
-    if not 1 <= n <= 1000:
+    if not 1 <= n <= GIFT_DAY:
         return {"ok": False, "error": "n"}
     with _q_lock:
         data = jload(QUEST, {})
@@ -94,7 +97,7 @@ def _t_gift(uid, who, n):
         day = _qday()
         if u.get("gday") != day:
             u["gday"], u["gsent"] = day, 0
-        if u["gsent"] + n > 2000:
+        if u["gsent"] + n > GIFT_DAY:
             return {"ok": False, "error": "daily"}
         if u["pts"] - u["spent"] < n:
             return {"ok": False, "error": "coins"}
@@ -147,10 +150,9 @@ def handle(update):
         res = _t_gift(user, words[1], int(words[2]))
         if res["ok"]:
             return send(chat, f"✅ {res['to']} ga {words[2]} 🪙 yuborildi. Qoldiq: {res['coins']}")
-        err = {"to": "Foydalanuvchi topilmadi (u botga kirgan bo'lishi kerak).", "n": "Miqdor 1 dan 1000 gacha.",
-               "coins": "Coin yetmaydi.", "daily": "Kunlik limit: 2000 coin."}.get(res["error"], "Xato.")
+        err = {"to": "Foydalanuvchi topilmadi (u botga kirgan bo'lishi kerak).", "n": "Miqdor 1 dan 10 000 000 gacha.",
+               "coins": "Coin yetmaydi.", "daily": "Kunlik limit: 10 000 000 coin."}.get(res["error"], "Xato.")
         return send(chat, "❌ " + err)
     if cmd == "/birja" and msg.get("chat", {}).get("type") == "private":
         return send(msg["chat"]["id"], f"📈 ARCO narxi: {_t_st['price']} 🪙\nSavdo qilish uchun Mini App'dagi 📈 tugmasini oching.")
     _t_handle(update)
-      
