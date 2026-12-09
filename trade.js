@@ -47,7 +47,7 @@
       .catch(function () { clearTimeout(to); cb(null); });
   }
   var ERR = { coins: "Coin yetmaydi.", cap: "Ko'pi bilan 200 ta ARCO ushlash mumkin.", units: "Sizda buncha ARCO yo'q.", n: "Miqdor noto'g'ri.",
-    to: "Foydalanuvchi topilmadi (u botga kirgan bo'lishi kerak).", daily: "Kunlik limit: 2000 coin.", price: "Narx 1 dan 5000 gacha.", own: "Bu mavzu sizda yo'q.",
+    to: "Foydalanuvchi topilmadi (u botga kirgan bo'lishi kerak).", daily: "Kunlik limit: 10 000 000 coin.", price: "Narx 1 dan 5000 gacha.", own: "Bu mavzu sizda yo'q.",
     limit: "Ko'pi bilan 3 ta e'lon, bir mavzu bir marta.", gone: "Bu e'lon endi yo'q.", mine: "O'zingizning e'loningiz.", have: "Bu mavzu sizda bor.",
     closed: "Auksion yopilgan.", low: "Taklif past.", server: "Server uyg'onmoqda, 20 soniyadan keyin urinib ko'ring." };
   function fail(j) { return ERR[j && j.error] || ERR.server; }
@@ -150,9 +150,9 @@
     if (v.last) b.appendChild(el("div", "tm", "🏆 Oxirgi g'olib: " + v.last.by + " — " + v.last.tid + ". " + nm(v.last.tid) + " (" + v.last.bid + " 🪙)"));
   }
   function sovga(b) {
-    b.appendChild(el("div", "tm", "Do'stingizga ARCO coin yuboring. U botga kirgan bo'lishi kerak. Kuniga 2000 gacha."));
+    b.appendChild(el("div", "tm", "Do'stingizga ARCO coin yuboring. U botga kirgan bo'lishi kerak. Kuniga 10 000 000 gacha."));
     var to = el("input", "tin"); to.placeholder = "@username yoki ID"; to.autocapitalize = "off";
-    var n = el("input", "tin"); n.type = "number"; n.inputMode = "numeric"; n.placeholder = "Miqdor (1–1000)";
+    var n = el("input", "tin"); n.type = "number"; n.inputMode = "numeric"; n.placeholder = "Miqdor (1–10 000 000)";
     var go = el("button", "go", "🎁 Yuborish"); go.type = "button";
     go.onclick = function () { act("/gift?to=" + encodeURIComponent(to.value.trim()) + "&n=" + (parseInt(n.value, 10) || 0), function (j) { return "✅ " + j.to + " ga yuborildi."; }); };
     b.appendChild(to); b.appendChild(n); b.appendChild(go);
@@ -170,4 +170,3 @@
     }, 1000);
   };
 })();
-      
