@@ -128,7 +128,12 @@ def _lib_preview(p):
             fields[k] = p[k]
     if p.get("reply_markup"):
         fields["reply_markup"] = json.dumps(p["reply_markup"])
-    return _lib_mp(_lib_download(p["audio"]), name + ".m4a", "audio/mp4", fields)
+    blob = b""
+    for _ in range(3):
+        blob = _lib_download(p["audio"])
+        if len(blob) >= 250_000:
+            break
+    return _lib_mp(blob, name + ".m4a", "audio/mp4", fields)
 
 
 def send_song(chat, song):
@@ -201,4 +206,3 @@ def _lib_params_fix():
 
 
 _lib_prev_api = _lib_params_fix()
-    
