@@ -1,3 +1,4 @@
+import math
 # ===== ARCO COIN: tanga, kunlik vazifa, nishon, reyting, referal, mavzu do'koni =====
 TPRICE = [30, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 0, 70, 60, 50, 50, 60, 60, 60, 0, 50, 50, 60, 80, 70, 60, 50, 50, 50, 0, 60, 50, 70, 70, 60, 50, 60, 0, 50, 80, 50, 60, 60, 70, 50, 60, 60, 0, 60, 60, 50, 60, 50, 60, 50, 60, 50, 0, 50, 80, 60, 50, 50, 60, 40, 100, 100, 120, 120, 80, 100, 120, 110, 100, 100, 120, 100, 100, 90, 100, 100, 100, 100, 100, 100, 90, 120, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
 QUEST = FILE.parent / "quest.json"
@@ -26,18 +27,76 @@ def _qget(data, uid):
     if str(uid) == str(OWNER_ID) and not u.get("grant1"):
         u["pts"] += 10000
         u["grant1"] = 1
+    fix = str(uid) == str(OWNER_ID) and not u.get("grant2")
+    if fix and u["pts"] - u["spent"] < OWNER_COINS:
+        u["pts"] += OWNER_COINS - (u["pts"] - u["spent"])
+    lv = _qlv(u["pts"])
+    if lv > u.get("lv", 1):
+        u["spent"] -= sum(_qreward(x) for x in range(u.get("lv", 1) + 1, lv + 1))
+        u["lv"] = lv
+    if fix:
+        u["spent"], u["grant2"] = u["pts"] - OWNER_COINS, 1
     if u.get("day") != _qday():
         u["day"], u["t"], u["ok"] = _qday(), {}, []
     return u
 
 
+LV_MAX = 10000
+OWNER_COINS = 1_000_000
+LV_TIERS = [(1, "🥉 Yangi"), (10, "🎧 Tinglovchi"), (50, "🎸 Musiqasevar"), (150, "🔥 Pro"), (400, "💎 Usta"),
+            (1000, "🏆 Chempion"), (2500, "🌟 Afsona"), (5000, "🚀 Titan"), (9000, "👑 Legenda"), (10000, "🌌 ARCO Xudosi")]
+QCUSTOM = FILE.parent / "custom_themes.json"
+
+
+def _qcum(lv):
+    """lv-darajaga yetish uchun jami ball: har daraja oldingisidan (20 + daraja) ball qimmatroq."""
+    return 20 * (lv - 1) + lv * (lv - 1) // 2
+
+
+def _qlv(pts):
+    lv = max(1, min(LV_MAX, (-39 + math.isqrt(1681 + 8 * max(int(pts), 0))) // 2))
+    while lv < LV_MAX and _qcum(lv + 1) <= pts:
+        lv += 1
+    while lv > 1 and _qcum(lv) > pts:
+        lv -= 1
+    return lv
+
+
+def _qlvname(lv):
+    tier = [t for t in LV_TIERS if lv >= t[0]][-1][1]
+    return f"{tier} · {lv}-daraja"
+
+
+def _qreward(lv):
+    return 5 + lv // 100
+
+
 def _qlevel(pts):
-    cur, nxt = QLEVELS[0], None
-    for i, lv in enumerate(QLEVELS):
-        if pts >= lv[0]:
-            cur = lv
-            nxt = QLEVELS[i + 1] if i + 1 < len(QLEVELS) else None
+    lv = _qlv(pts)
+    cur = (_qcum(lv), _qlvname(lv))
+    nxt = (_qcum(lv + 1), _qlvname(lv + 1)) if lv < LV_MAX else None
     return cur, nxt
+
+
+def _qtier(tid):
+    r = ((tid * 2654435761) % 4294967296) % 1000
+    return 0 if r < 600 else 1 if r < 850 else 2 if r < 950 else 3 if r < 990 else 4
+
+
+def _qprice(tid):
+    """Narx narvonning o'z darajasiga (oddiy..mifik) qarab belgilanadi."""
+    if 1 <= tid <= len(TPRICE) and TPRICE[tid - 1] == 0:
+        return 0
+    if tid == 2001:
+        return 1000
+    if tid >= 50001:
+        for x in jload(QCUSTOM, []):
+            if x.get("id") == tid:
+                return int(x.get("price", 0))
+        return None
+    if not (1 <= tid <= 2000 or 10001 <= tid <= 18099 or 20001 <= tid <= 24900 or 30001 <= tid <= 35000):
+        return None
+    return (30 + 10 * (tid % 4), 80 + 10 * (tid % 8), 200 + 25 * (tid % 9), 600 + 75 * (tid % 9), 2000 + 250 * (tid % 13))[_qtier(tid)]
 
 
 def _qbadges(u):
@@ -111,7 +170,10 @@ def _qsummary(uid):
         top = [{"name": _qname(k), "pts": v.get("pts", 0), "me": k == str(uid)} for k, v in top if v.get("pts", 0) > 0]
         cur, nxt = _qlevel(u["pts"])
         return {"pts": u["pts"], "coins": u["pts"] - u.get("spent", 0), "own": u.get("own", []), "level": cur[1], "next": (nxt[0] - u["pts"]) if nxt else 0,
-                "nextName": nxt[1] if nxt else "", "streak": u["streak"], "rank": _qrank(data, uid),
+                "nextName": nxt[1] if nxt else "", "lv": _qlv(u["pts"]), "lvmax": LV_MAX, "lvAt": cur[0],
+                "nextAt": nxt[0] if nxt else cur[0], "reward": _qreward(_qlv(u["pts"]) + 1), "units": u.get("units", 0),
+                "joined": u.get("first", ""), "found": u.get("found", 0), "games": u.get("games", 0), "paid": u.get("paid", 0),
+                "spent": u.get("spent", 0), "streak": u["streak"], "rank": _qrank(data, uid),
                 "tasks": [{"title": t, "done": min(u["t"].get(k, 0), g), "goal": g, "reward": r}
                           for k, t, g, r in QTASKS],
                 "badges": _qbadges(u), "refs": u["refs"], "top": top,
@@ -119,18 +181,9 @@ def _qsummary(uid):
 
 
 def _qbuy(uid, tid):
-    if not 1 <= tid <= 2001:
+    price = _qprice(tid) if tid >= 1 else None
+    if price is None:
         return {"ok": False, "error": "id"}
-    if tid <= len(TPRICE):
-        price = TPRICE[tid - 1]
-    elif tid <= 1700:
-        price = 40 + 10 * (tid % 9)
-    elif tid <= 1800:
-        price = 30 + 10 * (tid % 6)
-    elif tid <= 2000:
-        price = 60 + 10 * (tid % 7)
-    else:
-        price = 1000
     with _q_lock:
         data = jload(QUEST, {})
         u = _qget(data, uid)
