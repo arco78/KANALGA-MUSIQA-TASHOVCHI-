@@ -6,6 +6,7 @@ import html
 import json
 import logging
 import os
+import random
 import signal
 import sys
 import threading
@@ -30,10 +31,54 @@ DATA = Path(os.environ.get("DATA_DIR", "."))
 DBFILE = DATA / "arco_coin.json"
 BKFILE = "arco_coin_db.json.gz"
 
+EXTRA_CARDS = [
+    ("vault", "Qor xazinasi", "🏛️", 15_000_000, 1_500_000),
+    ("forge", "Kristal ustaxonasi", "💎", 25_000_000, 2_500_000),
+    ("lab", "Muz laboratoriyasi", "🧪", 40_000_000, 4_000_000),
+    ("tower", "Qutb minorasi", "🗼", 65_000_000, 6_500_000),
+    ("reactor", "Auraraktor", "⚛️", 100_000_000, 10_000_000),
+    ("drones", "Kiber dronlar", "🛸", 160_000_000, 16_000_000),
+    ("ship", "Kosmik kema", "🚀", 250_000_000, 25_000_000),
+    ("core", "Yadro markazi", "🔥", 400_000_000, 40_000_000),
+    ("citadel", "Qal'a", "🏰", 650_000_000, 65_000_000),
+    ("nexus", "Markaziy tugun", "🌐", 1_000_000_000, 100_000_000),
+    ("titan", "Titan zavodi", "🏭", 1_600_000_000, 160_000_000),
+    ("crown", "ARCO toj markazi", "👑", 2_500_000_000, 250_000_000),
+]
+
+EXTRA_SKINS = [
+    ("inferno_red", "Inferno Red", 75_000_000, "fire"),
+    ("midnight_viper", "Midnight Viper", 110_000_000, "dark"),
+    ("hyper_volt", "Hyper Volt", 145_000_000, "cyber"),
+    ("emerald_king", "Emerald King", 190_000_000, "coin"),
+    ("frost_nova", "Frost Nova", 260_000_000, "ice"),
+    ("arco_legend", "ARCO Legend", 500_000_000, "vip"),
+]
+
+
+def sync_game_catalogs():
+    """game.py dagi CARDS va SKINS ga yangi kartalar hamda skinlarni ulaydi."""
+    existing_cids = {c[0] for c in game.CARDS}
+    for c in EXTRA_CARDS:
+        if c[0] not in existing_cids:
+            game.CARDS.append(c)
+            game.CARD_BY[c[0]] = c
+            existing_cids.add(c[0])
+
+    existing_sids = {s[0] for s in game.SKINS}
+    for s in EXTRA_SKINS:
+        if s[0] not in existing_sids:
+            game.SKINS.append(s)
+            game.SKIN_BY[s[0]] = s
+            existing_sids.add(s[0])
+
+
+sync_game_catalogs()
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger("arco")
 LOCK = threading.RLock()
-db = {"u": {}, "meta": {"arco_coin": 1}, "pend": {}}
+db = {"u": {}, "meta": {"arco_coin": 1}, "pend": {}, "orders": []}
 state = {"dirty": False, "bk_dirty": False, "bot": "", "bk_mid": 0, "stop": False}
 
 
@@ -100,6 +145,14 @@ def valid_db(d):
     return isinstance(d, dict) and isinstance(d.get("u"), dict) and isinstance(d.get("meta"), dict) and d["meta"].get("arco_coin") == 1
 
 
+def _apply_db(data):
+    data.setdefault("pend", {})
+    data.setdefault("orders", [])
+    with LOCK:
+        db.clear()
+        db.update(data)
+
+
 def restore():
     """Disk bo'sh bo'lsa (Render qayta ishga tushsa) zaxirani Telegramdan tiklaydi."""
     try:
@@ -113,8 +166,8 @@ def restore():
             data = json.loads(gzip.decompress(r.read()).decode())
         if not valid_db(data):
             return False
-        db.update(data)
-        db.setdefault("pend", {})
+        _apply_db(data)
+        save_now()
         log.info("Zaxiradan tiklandi: %s ta foydalanuvchi", len(db["u"]))
         return True
     except Exception as e:
@@ -126,8 +179,9 @@ def backup():
     with LOCK:
         raw = json.dumps(db, separators=(",", ":")).encode()
         state["bk_dirty"] = False
+        user_cnt = len(db["u"])
     blob = gzip.compress(raw, 6)
-    cap = f"ARCO Coin zaxira: {len(db['u'])} foydalanuvchi, {time.strftime('%d.%m %H:%M', time.gmtime(time.time() + 5 * 3600))}"
+    cap = f"ARCO Coin zaxira: {user_cnt} foydalanuvchi, {time.strftime('%d.%m %H:%M', time.gmtime(time.time() + 5 * 3600))}"
     if state["bk_mid"]:
         try:
             media = json.dumps({"type": "document", "media": "attach://f", "caption": cap})
@@ -220,8 +274,6 @@ def process(user, sp, req):
             u["bp"] = 100_000_000
             u["ow"] = 1
             u["ow2"] = 1
-            
-            
         req["_m"] = member
         res = game.handle(db, u, t, req)
         order = res.pop("order", None)
@@ -357,7 +409,7 @@ def broadcast(text):
     with LOCK:
         ids = [int(k) for k in db["u"]]
     ok = 0
-    for i, cid in enumerate(ids):
+    for cid in ids:
         if send(cid, "📢 " + html.escape(text)):
             ok += 1
         time.sleep(0.05)
@@ -426,7 +478,6 @@ def owner_cmd(chat, cmd, arg):
             total = sum(n for _, n in pool)
             if not total:
                 return send(chat, "Hech kim bilet olmagan.")
-            import random
             pick = random.uniform(0, total)
             acc, win = 0, pool[0][0]
             for uid_, n in pool:
@@ -438,7 +489,7 @@ def owner_cmd(chat, cmd, arg):
             for u in db["u"].values():
                 u["tk"] = 0
             mark()
-        send(win, f"🎟🎉 Tabriklaymiz! Siz konkurs biletlari lotereyasida yutdingiz! Admin siz bilan bog'lanadi.")
+        send(win, "🎟🎉 Tabriklaymiz! Siz konkurs biletlari lotereyasida yutdingiz! Admin siz bilan bog'lanadi.")
         return send(chat, f"🎟 G'olib: {html.escape(w['n'])} (ID {win}), jami {total} ta bilet qatnashdi. Biletlar nolga tushirildi.")
     if cmd == "/pph":
         parts = arg.split()
@@ -457,8 +508,6 @@ def owner_cmd(chat, cmd, arg):
             return send(chat, "✅ Zaxira nusxa yuborildi va pin qilindi.")
         except Exception as e:
             return send(chat, f"❌ Zaxira xatosi: {html.escape(str(e))}")
-
-
 def on_message(msg):
     chat, user = msg["chat"]["id"], msg.get("from", {}).get("id")
     text = (msg.get("text") or "").strip()
@@ -504,28 +553,28 @@ def poll():
         except Exception as e:
             log.info("getUpdates: %s", type(e).__name__)
             time.sleep(3)
+
+
 def contest_loop():
     while not state["stop"]:
-        time.sleep(30)
+        time.sleep(60)
         try:
+            now = time.time()
+            cur_cid = game.contest_id(now)
             msgs = []
             with LOCK:
-                cur = game.contest_id(time.time())
-                prev = db["meta"].get("cur", cur)
-                if prev < cur:
-                    msgs = game.finalize_contest(db, prev)
-                    top3 = db["meta"]["last"]["top"]
-                    summary = "🏆 Konkurs yakunlandi:\n" + "\n".join(f"{i + 1}. {html.escape(x['n'])} — {fmt(x['c'])}" for i, x in enumerate(top3))
-                    msgs.append((OWNER_ID, summary))
-                    for x in db["u"].values():
-                        if x["ci"] <= prev:
-                            x["ce"], x["ci"] = 0.0, cur
+                prev_cid = db["meta"].get("cur")
+                if prev_cid is None:
+                    db["meta"]["cur"] = cur_cid
                     mark()
-                db["meta"]["cur"] = cur
-            for cid, text in msgs:
-                send(cid, text)
+                elif cur_cid > prev_cid:
+                    msgs = game.finalize_contest(db, prev_cid)
+                    db["meta"]["cur"] = cur_cid
+                    mark()
+            for uid, txt in msgs:
+                send(uid, txt)
         except Exception as e:
-            log.error("Konkurs xatosi: %s", e)
+            log.error("Konkurs tekshiruvi xatosi: %s", e)
 
 
 def keepalive():
@@ -546,8 +595,8 @@ def setup_menu():
             tg(method, **kw)
         except Exception as e:
             log.info("Menyu %s: %s", method, e)
+
     scopes = [None, {"type": "all_private_chats"}, {"type": "all_group_chats"}, {"type": "all_chat_administrators"}]
-    # eski (musiqa bot) buyruqlarini hamma doiradan va tillardan tozalaymiz
     for sc in scopes:
         for lang in (None, "uz", "ru", "en"):
             kw = {}
@@ -578,13 +627,16 @@ def shutdown(*_):
 def main():
     if not TOKEN:
         sys.exit("BOT_TOKEN muhit o'zgaruvchisi yo'q!")
+    sync_game_catalogs()
     DATA.mkdir(parents=True, exist_ok=True)
+    loaded_disk = False
     if DBFILE.exists():
         try:
             data = json.loads(DBFILE.read_text())
             if valid_db(data):
-                db.update(data)
-                db.setdefault("pend", {})
+                _apply_db(data)
+                loaded_disk = True
+                log.info("Diskdan yuklandi: %s ta foydalanuvchi", len(db["u"]))
         except Exception as e:
             log.error("db.json o'qilmadi: %s", e)
     server = Server(("0.0.0.0", PORT), Handler)
@@ -595,9 +647,9 @@ def main():
         tg("deleteWebhook")
     except TgError as e:
         sys.exit(f"Token xato: {e}")
-    if not db["u"]:
+    if not loaded_disk or not db["u"]:
         restore()
-    elif not state["bk_mid"]:
+    else:
         try:
             pin = tg("getChat", chat_id=OWNER_ID).get("pinned_message") or {}
             if (pin.get("document") or {}).get("file_name") == BKFILE:
