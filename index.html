@@ -1,56 +1,195 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ARCO Coin</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css?v=3">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCO COIN</title>
+  <style>
+    :root {
+      --bg-dark: #07070b;
+      --neon-red: #ff1e42;
+      --neon-crimson: #b80d28;
+      --glass-bg: rgba(20, 14, 18, 0.65);
+      --glass-border: rgba(255, 45, 78, 0.35);
+      --text-main: #ffffff;
+      --text-muted: #b8a8ad;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Kirish (Splash) ekrani */
+    #arco-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 30, 66, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(184, 13, 40, 0.16), transparent 50%),
+        linear-gradient(180deg, #09080d 0%, #050507 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #arco-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      padding: 32px 24px;
+      border-radius: 28px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 0 35px rgba(255, 30, 66, 0.18),
+        inset 0 0 24px rgba(255, 255, 255, 0.03);
+      text-align: center;
+    }
+
+    .coin-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 90, 115, 0.45), rgba(20, 12, 16, 0.95) 70%);
+      border: 2px solid rgba(255, 45, 78, 0.75);
+      box-shadow:
+        0 0 28px rgba(255, 30, 66, 0.55),
+        inset 0 0 16px rgba(255, 30, 66, 0.35);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    .coin-symbol {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(255, 45, 78, 0.95);
+    }
+
+    .splash-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(255, 30, 66, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .splash-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .loader-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-crimson), var(--neon-red), #ff758f);
+      box-shadow: 0 0 14px rgba(255, 30, 66, 0.85);
+      animation: slideBar 1.3s ease-in-out infinite;
+    }
+
+    .splash-status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 195, 205, 0.8);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 24px rgba(255, 30, 66, 0.45), inset 0 0 14px rgba(255, 30, 66, 0.3);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 38px rgba(255, 30, 66, 0.8), inset 0 0 22px rgba(255, 30, 66, 0.5);
+      }
+    }
+
+    @keyframes slideBar {
+      0% {
+        transform: translateX(-110%);
+        width: 45%;
+      }
+      50% {
+        width: 65%;
+      }
+      100% {
+        transform: translateX(240%);
+        width: 45%;
+      }
+    }
+  </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
-<div id="lights"></div>
-<div id="app">
-<div id="pages">
-<section class="pg on" id="p-mine">
-<div class="dc l" id="dcl"></div><div class="dc r" id="dcr"></div>
-<div class="top"><div class="av" id="av">A</div><div class="user" id="un">…</div><div class="lgb"><div class="nm" id="lgn">SNOW BRONZE ❄️</div><div class="bar"><i id="lgp"></i></div></div></div>
-<div class="stats">
-<div class="st"><span class="hat">🎅</span><div class="si">🪙</div><div><small>Tap to Earn:</small><b id="s-tap">+1 / tap</b></div></div>
-<div class="st"><div class="si a">A</div><div><small>Profit per hour:</small><b id="s-pph">+0 / hr</b></div></div>
-<div class="st"><div class="si">🎁</div><div><small>2-Lv Referral:</small><b>10% / 5%</b></div></div>
-</div>
-<div class="bal"><img alt="" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ffd34d'/%3E%3Ccircle cx='20' cy='20' r='14' fill='%23d4162d'/%3E%3Cpath d='M12 28 18 11h4l6 17h-4l-1-4h-6l-1 4zm7-8h3l-1.5-5z' fill='%23fff'/%3E%3C/svg%3E"><span id="bal">0</span></div>
-<div class="cur">$ARCO</div>
-<div class="ban off" id="ban">🎄 HOLIDAY TURBO x5</div>
-<div id="coinwrap"><div id="coin"></div></div>
-<div class="tiers" id="tiers"></div>
-<div class="en2"><div class="enc"><div class="enl"><span>⚡</span><b id="ent">0</b></div><div class="bar"><i id="enb"></i></div></div><button class="tbtn" id="tbtn">🔥 TURBO</button></div>
-</section>
-<section class="pg" id="p-boost"></section>
-<section class="pg" id="p-earn"></section>
-<section class="pg" id="p-friends"></section>
-<section class="pg" id="p-top"></section>
-</div>
-<nav id="nav">
-<button data-t="mine" class="on"><b>⛏️<s>🎅</s></b>Mine</button>
-<button data-t="boost"><b>🚀</b>Boost</button>
-<button data-t="earn"><b>🎁</b>Earn</button>
-<button data-t="friends"><b>👥</b><i class="bd">2-Lv</i>Friends</button>
-<button data-t="top"><b>🏆</b>Shop / Top</button>
-</nav>
-</div>
-<div id="toast"></div>
-<div id="ld"><div class="sp"></div><div id="ldt">ARCO Coin yuklanmoqda…</div></div>
-<script src="coin.js?v=3"></script>
-<script src="core.js?v=3"></script>
-<script src="tabs.js?v=3"></script>
-<script>
-var miss = [];
-if (typeof COIN_SVG !== "function") miss.push("coin.js");
-if (typeof boot !== "function") miss.push("core.js");
-if (typeof TABS === "undefined") miss.push("tabs.js");
-if (miss.length) { document.querySelector("#ld .sp").style.display = "none"; document.getElementById("ldt").textContent = "GitHub'da fayl yetishmayapti: " + miss.join(", "); } else boot();
-</script>
+  <!-- Kirish ekrani -->
+  <div id="arco-splash">
+    <div class="splash-card">
+      <div class="coin-ring">
+        <span class="coin-symbol">A</span>
+      </div>
+      <div class="splash-title">ARCO COIN</div>
+      <div class="splash-sub">TAP • UPGRADE • WIN</div>
+      <div class="loader-track">
+        <div class="loader-bar"></div>
+      </div>
+      <div class="splash-status" id="splashStatus">Serverga ulanilmoqda...</div>
+    </div>
+  </div>
+
+  <!-- Asosiy Mini App kontentingiz shu yerda davom etadi -->
+  <div id="app"></div>
+
+  <script>
+    // Serverdan 'init' javobi kelganda bu funksiyani chaqiring:
+    function hideArcoSplash() {
+      const el = document.getElementById("arco-splash");
+      if (!el) return;
+      el.classList.add("hide");
+      setTimeout(() => el.remove(), 500);
+    }
+
+    // Agar server sekin javob bersa ham sahifa to'liq yuklangach 1.2s ichida yashiradi
+    window.addEventListener("load", () => {
+      setTimeout(hideArcoSplash, 1200);
+    });
+  </script>
 </body>
 </html>
