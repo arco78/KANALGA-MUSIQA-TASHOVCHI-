@@ -147,3 +147,20 @@ nav button.on{background:linear-gradient(#ff3b4e55,#ff3b4e11);box-shadow:inset 0
 nav{background:#070b1655;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top-color:#ffffff14}
 .tbtn{background:linear-gradient(#e0263dcc,#8f0f22cc)}
 .box,.cd,.dy,.big{background:#0a102455;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+
+/* mavzular: avatarni bossangiz almashadi */
+#coinwrap::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--halo,#ff3b4e55) 0,transparent 68%);pointer-events:none}
+.av{cursor:pointer;box-shadow:0 0 0 2px #ffffff33}
+html[data-theme=aurora]{--halo:#8a5cff66;--bd:#7ef0ff33;--gd:#8ff7e0}
+html[data-theme=aurora] body{background:radial-gradient(90% 45% at 50% 38%,#5b2cc455,transparent 70%),radial-gradient(70% 40% at 90% 0,#00c9a733,transparent 70%),linear-gradient(#0a0c2e,#031a24)}
+html[data-theme=aurora] .st,html[data-theme=aurora] .tr,html[data-theme=aurora] .enc{border-color:#7ef0ff44;background:#1a2a5a44}
+html[data-theme=aurora] .tbtn{background:linear-gradient(#8a5cffcc,#4a1fb0cc);border-color:#c9b3ff;box-shadow:0 0 16px #8a5cff99}
+html[data-theme=aurora] .ban{background:#2a1a6a66;border-color:#8a5cff;box-shadow:0 0 12px #8a5cff77}
+html[data-theme=aurora] nav button.on{background:linear-gradient(#8a5cff55,#8a5cff11);box-shadow:inset 0 0 0 1px #8a5cff99}
+html[data-theme=royal]{--halo:#ffd34d44;--bd:#ffd34d33}
+html[data-theme=royal] body{background:radial-gradient(90% 45% at 50% 38%,#6b4a0a55,transparent 70%),linear-gradient(#150f05,#050403)}
+html[data-theme=royal] .st,html[data-theme=royal] .tr,html[data-theme=royal] .enc{border-color:#ffd34d55;background:#3a2a0a44}
+html[data-theme=royal] .tbtn{background:linear-gradient(#ffd34dcc,#b8791acc);color:#2a1c08;border-color:#fff3c4;box-shadow:0 0 16px #ffd34d88}
+html[data-theme=royal] .ban{background:#3a2a0a66;border-color:#ffd34d;box-shadow:0 0 12px #ffd34d66}
+html[data-theme=royal] nav button.on{background:linear-gradient(#ffd34d44,#ffd34d11);box-shadow:inset 0 0 0 1px #ffd34d88}
+.seg button{font-size:12px;padding:8px 4px}
