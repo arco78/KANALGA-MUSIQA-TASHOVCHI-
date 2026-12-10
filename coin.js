@@ -5,7 +5,11 @@
     neon: ["#ffd1e0", "#5a1230", "#ff5c8a", "#c2185b", "#ff2e63", "#8b0030", "#14050b"],
     emerald: ["#d6ffe9", "#1d4b34", "#8dffb8", "#1b8f5a", "#3ddc84", "#0a6b3a", "#07160e"],
     diamond: ["#ffffff", "#5f86c8", "#bfe0ff", "#4b86d6", "#8fd3ff", "#2b5fb8", "#0a1424"],
-    cosmic: ["#e3d4ff", "#33286a", "#c18bff", "#5a2db0", "#ff6bf0", "#5b1fb3", "#0a0620"]
+    cosmic: ["#e3d4ff", "#33286a", "#c18bff", "#5a2db0", "#ff6bf0", "#5b1fb3", "#0a0620"],
+    ruby: ["#ffd1d6", "#4a0a16", "#ffb3b8", "#c4122b", "#ff5a6a", "#8f0f22", "#1a0509"],
+    aurora: ["#c9fff1", "#0d4a47", "#7dffd8", "#13a08a", "#58ffc4", "#2b6fd6", "#04141a"],
+    sunset: ["#ffe2c4", "#6a2a10", "#ffcf7a", "#e0701a", "#ff8a3d", "#c4285e", "#1c0a10"],
+    obsidian: ["#9aa0b4", "#14161f", "#c9ced9", "#4a4f60", "#b7bcc9", "#3a3f50", "#050508"]
   };
   function flake(x, y, s, o) {
     var d = "";
