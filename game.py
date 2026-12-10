@@ -25,12 +25,25 @@ CARD_MAX, CARD_GROW = 25, 1.4
 TIERS = [("t10", "10K TIER", "Basic Pack", 10_000, 5_000, "🎁"), ("t100", "100K TIER", "Active Pack", 100_000, 25_000, "🎀"),
          ("t200", "200K TIER", "Advanced", 200_000, 60_000, "🎗️"), ("t1m", "1M TIER", "Champion", 1_000_000, 500_000, "👑")]
 SKINS = [("ice", "Classic Ice", 0), ("gold", "Gold Rush", 50_000), ("neon", "Neon Red", 250_000), ("emerald", "Emerald", 500_000),
-         ("diamond", "Diamond Ice", 2_000_000), ("cosmic", "Cosmic", 10_000_000)]
+         ("diamond", "Diamond Ice", 2_000_000), ("cosmic", "Cosmic", 10_000_000),
+         ("ruby", "Ruby Flame", 1_000_000), ("aurora", "Aurora", 5_000_000), ("sunset", "Sunset", 20_000_000), ("obsidian", "Obsidian", 50_000_000)]
 DAILY = [500, 1000, 2000, 4000, 8000, 15_000, 25_000, 50_000, 100_000, 250_000]
 TASKS = [("ch", "Kanalga obuna bo'ling", 25_000, "channel", 0), ("r3", "3 ta do'st taklif qiling", 50_000, "refs", 3),
          ("r10", "10 ta do'st taklif qiling", 250_000, "refs", 10), ("r50", "50 ta do'st taklif qiling", 1_500_000, "refs", 50),
          ("c1", "Birinchi kartani oling", 5_000, "cards", 1), ("c5", "5 ta kartani oching", 50_000, "cards", 5),
          ("lg", "Snow Silver ligasiga yeting", 25_000, "league", 1)]
+# Mukofot do'koni: (id, toifa, nomi, narxi $ARCO). ml = Mobile Legends, pubg = PUBG Mobile, tk = konkurs bileti.
+# Narxlarni shu yerda o'zgartirasiz.
+REWARDS = [("ml11", "ml", "11 💎", 200_000), ("ml56", "ml", "56 💎", 1_000_000), ("ml86", "ml", "86 💎", 1_500_000),
+           ("ml172", "ml", "172 💎", 3_000_000), ("ml257", "ml", "257 💎", 4_500_000), ("ml429", "ml", "429 💎", 7_500_000),
+           ("ml706", "ml", "706 💎", 12_000_000),
+           ("uc30", "pubg", "30 UC", 500_000), ("uc60", "pubg", "60 UC", 1_000_000), ("uc325", "pubg", "325 UC", 5_000_000),
+           ("uc660", "pubg", "660 UC", 10_000_000), ("uc1800", "pubg", "1800 UC", 27_000_000), ("uc3850", "pubg", "3850 UC", 55_000_000),
+           ("uc8100", "pubg", "8100 UC", 110_000_000),
+           ("tk1", "tk", "1 ta bilet", 100_000), ("tk5", "tk", "5 ta bilet", 450_000), ("tk20", "tk", "20 ta bilet", 1_600_000)]
+TICKETS = {"tk1": 1, "tk5": 5, "tk20": 20}
+MAX_PENDING = 3
+REWARD_BY = {r[0]: r for r in REWARDS}
 CARD_BY = {c[0]: c for c in CARDS}
 TIER_BY = {t[0]: t for t in TIERS}
 TASK_BY = {t[0]: t for t in TASKS}
@@ -62,7 +75,7 @@ def tapv(u):
 
 
 def pph(u):
-    return sum(CARD_BY[k][4] * v for k, v in u["cd"].items() if k in CARD_BY)
+    return sum(CARD_BY[k][4] * v for k, v in u["cd"].items() if k in CARD_BY) + u.get("bp", 0)
 
 
 def card_cost(cid, lvl):
@@ -89,6 +102,8 @@ def new_user(uid, name, username, t):
 
 
 def _contest(u, amt, t):
+    if u.get("ow"):
+        return
     cid = contest_id(t)
     if u["ci"] != cid:
         u["ci"], u["ce"] = cid, 0.0
@@ -197,14 +212,14 @@ def view(db, u, t):
             "dy": u["dy"], "dok": u["dd"] != day_of(t), "dn": _daily_next(u, t),
             "tiers": u["tiers"], "tasks": u["tasks"], "sk": u["sk"], "sks": u["sks"], "r1": u["r1"], "r2": u["r2"],
             "re": int(u["re"]), "fe": FULL_ENERGY_DAY - u["fe"], "ce": int(u["ce"] if u["ci"] == cid else 0),
-            "cend": contest_end(t), "cards": sum(1 for v in u["cd"].values() if v > 0), "now": t}
+            "tk": u.get("tk", 0), "cend": contest_end(t), "cards": sum(1 for v in u["cd"].values() if v > 0), "now": t}
 
 
 def config():
     return {"leagues": LEAGUES, "boosts": {k: list(v) for k, v in BOOSTS.items()}, "cards": [list(c) for c in CARDS],
             "tiers": [list(x) for x in TIERS], "skins": [list(s) for s in SKINS], "daily": DAILY,
             "tasks": [list(x) for x in TASKS], "cmax": CARD_MAX, "turbo": [TURBO_SEC, TURBO_CD, TURBO_MULT],
-            "ref": [REF_PCT[0], REF_PCT[1], REF_JOIN, REF_JOIN_NEW], "prizes": list(PRIZES)}
+            "ref": [REF_PCT[0], REF_PCT[1], REF_JOIN, REF_JOIN_NEW], "prizes": list(PRIZES), "rewards": [list(r) for r in REWARDS]}
 
 
 def err(code):
@@ -320,6 +335,34 @@ def act_skin(db, u, sid):
     return {"ok": True}
 
 
+def act_order(db, u, rid, gid, t):
+    r = REWARD_BY.get(rid)
+    if not r:
+        return err("bad")
+    if u["b"] < r[3]:
+        return err("coins")
+    if r[1] == "tk":
+        u["b"] -= r[3]
+        u["tk"] = u.get("tk", 0) + TICKETS[rid]
+        return {"ok": True, "tk": u["tk"]}
+    gid = "".join(ch for ch in str(gid or "") if ch.isprintable()).strip()[:40]
+    if len(gid) < 4:
+        return err("gid")
+    orders = db.setdefault("orders", [])
+    if sum(1 for o in orders if o["u"] == u["id"] and o["st"] == 0) >= MAX_PENDING:
+        return err("pending")
+    u["b"] -= r[3]
+    db["oid"] = db.get("oid", 0) + 1
+    o = {"id": db["oid"], "u": u["id"], "r": rid, "g": gid, "c": r[3], "t": int(t), "st": 0}
+    orders.append(o)
+    return {"ok": True, "oid": o["id"], "order": o}
+
+
+def my_orders(db, u):
+    mine = [o for o in db.get("orders", []) if o["u"] == u["id"]][-10:]
+    return {"ok": True, "orders": [{"id": o["id"], "r": o["r"], "g": o["g"], "st": o["st"], "t": o["t"]} for o in reversed(mine)]}
+
+
 _lb = {"t": 0.0, "list": [], "rank": {}}
 
 
@@ -388,6 +431,10 @@ def handle(db, u, t, req):
         res = act_task(db, u, req.get("k"), req.get("_m"))
     elif a == "skin":
         res = act_skin(db, u, req.get("k"))
+    elif a == "order":
+        res = act_order(db, u, req.get("k"), req.get("g"), t)
+    elif a == "orders":
+        res = my_orders(db, u)
     elif a == "top":
         res = top(db, u, t)
     elif a == "contest":
