@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{min-height:100%;background:#07040f}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 20%,var(--bg1),#0b0618 55%,#05030a) fixed}
-input{user-select:text;-webkit-user-select:text}
+input,select{user-select:text;-webkit-user-select:text}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
@@ -31,8 +31,8 @@ button:disabled{opacity:.45;cursor:default}
 .stat span{display:block;font-size:10px;color:var(--mut)}
 .stat b{font-size:14px;color:#ffd36a}
 .balance{text-align:center;margin-top:10px}
-.balance h1{font-size:36px;font-weight:900;text-shadow:0 0 18px var(--glow)}
-.balance h1 small{font-size:17px;color:#ff6577;margin-right:6px}
+.balance h1{font-size:32px;font-weight:900;text-shadow:0 0 18px var(--glow);word-break:break-word}
+.balance h1 small{font-size:16px;color:#ff6577;margin-right:6px}
 .badge{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:20px;border:1px solid var(--c1);font-size:11px;font-weight:800;box-shadow:0 0 12px var(--glow)}
 .coinwrap{display:grid;place-items:center;margin:10px 0;position:relative}
 #coin{width:min(68vw,270px);aspect-ratio:1;border-radius:50%;position:relative;touch-action:none;filter:drop-shadow(0 0 26px var(--glow));transition:transform .07s}
@@ -47,6 +47,7 @@ button:disabled{opacity:.45;cursor:default}
 .energy{padding:9px 11px;margin-top:8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .red{background:linear-gradient(135deg,#ff2d46,#a10b22);border-radius:12px;padding:9px 13px;font-weight:800;font-size:12px;box-shadow:0 0 14px rgba(255,45,70,.55);white-space:nowrap}
+.goldbtn{background:linear-gradient(135deg,#ffbe2e,#b45309);color:#12081c;border-radius:12px;padding:9px 12px;font-weight:900;font-size:12px;box-shadow:0 0 14px rgba(255,190,46,.45)}
 .wide{width:100%;margin-top:8px;padding:12px;font-size:14px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:440px;display:grid;grid-template-columns:repeat(5,1fr);z-index:10;padding:5px;background:rgba(18,10,32,.88)}
 nav button{padding:6px 0;font-size:10px;border-radius:12px;color:var(--mut)}
@@ -54,10 +55,13 @@ nav button em{display:block;font-style:normal;font-size:19px}
 nav button.on{background:rgba(255,45,70,.2);color:#fff;box-shadow:0 0 12px rgba(255,45,70,.5)}
 .page{display:none}.page.on{display:block}
 h2{font-size:19px;margin:12px 2px 8px}
+h3{font-size:14px;margin:10px 0 6px;color:#ffd36a}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .chips button{padding:7px 12px;border-radius:20px;border:1px solid var(--line);font-size:12px;white-space:nowrap}
 .chips button.on{background:var(--c2);border-color:var(--c1)}
-.field{width:100%;padding:11px 13px;color:#fff;font-size:16px;margin-bottom:8px;outline:none}
+.field{width:100%;padding:10px 12px;color:#fff;font-size:14px;margin-bottom:7px;outline:none}
+.field option{background:#170b2b;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .item{padding:10px;margin-bottom:7px;display:flex;gap:10px;align-items:center}
 .item .grow b{font-size:13px}
 .item .grow div{font-size:11px;color:var(--mut)}
@@ -71,9 +75,10 @@ h2{font-size:19px;margin:12px 2px 8px}
 .pager button{padding:8px 14px}
 #toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-160%);background:#23123c;border:1px solid var(--c1);padding:10px 16px;border-radius:12px;font-size:13px;z-index:50;transition:transform .25s;width:max-content;max-width:92%}
 #toast.on{transform:translate(-50%,0)}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:none;place-items:center;padding:20px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:none;place-items:center;padding:16px}
 #modal.on{display:grid}
-#modal .box{width:100%;max-width:380px;padding:16px;background:#170b2b;max-height:85vh;overflow:auto}
+#modal .box{width:100%;max-width:410px;padding:16px;background:#170b2b;max-height:86vh;overflow:auto}
+.arco-banner{margin-top:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-color:rgba(255,215,0,.45)}
 </style>
 </head>
 <body>
@@ -87,6 +92,14 @@ h2{font-size:19px;margin:12px 2px 8px}
     <div class="grow"><b id="uname">@ra1kxim</b><div class="mut" id="lvlName"></div><div class="bar"><i id="lvlBar"></i></div></div>
     <div class="mut" id="lvlNum"></div>
   </button>
+
+  <div class="glass arco-banner" id="arcoBar" style="display:none">
+    <div>
+      <b style="font-size:13px;color:#ffd700">👑 ARCO STUDIO</b>
+      <div class="mut">Ko‘ylak, daraja, balans va hamma sozlamalar</div>
+    </div>
+    <button class="goldbtn" id="openArcoBtn">Ochish</button>
+  </div>
 
   <section class="page on" id="p-mine">
     <div class="stats">
@@ -143,17 +156,24 @@ h2{font-size:19px;margin:12px 2px 8px}
 <script>
 "use strict";
 /* ===== SOZLAMALAR ===== */
-const BOT_USERNAME = "BOT_USERNAME";     // SHU YERGA botingiz username'ini yozing (@ belgisisiz)
-const OWNER_IDS = [6546431946];            // Owner Telegram ID
-const OWNER_USERNAMES = ["ra1kxim"];     // Owner username (@ belgisisiz)
+const BOT_USERNAME = "BOT_USERNAME";          // Bot username (@ belgisisiz)
+const OWNER_IDS = [6546431946];                 // ARCO Owner Telegram ID
+const OWNER_USERNAMES = ["ra1kxim", "arco"];    // ARCO Owner username (@ belgisisiz)
+
+const OWNER_COIN = 1000000000000;             // 1 Trillion $ARCO
+const OWNER_PPH  = 100000000;                 // 100 Million /soat Profit per hour
 
 const tg = window.Telegram && window.Telegram.WebApp;
 const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#0b0618"); tg.setBackgroundColor("#07040f"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
 
+const isOwner = u => !!u && (OWNER_IDS.includes(Number(u.id)) || (!!u.username && OWNER_USERNAMES.includes(String(u.username).toLowerCase())));
+const arcoAccess = isOwner(user) || !user;
+const ownerMode = arcoAccess;
+
 const $ = id => document.getElementById(id);
 const fmt = n => Math.floor(n).toLocaleString("en-US");
-const short = n => n >= 1e9 ? (n/1e9).toFixed(2)+"B" : n >= 1e6 ? (n/1e6).toFixed(2)+"M" : n >= 1e4 ? (n/1e3).toFixed(1)+"K" : fmt(n);
+const short = n => n >= 1e12 ? (n/1e12).toFixed(2)+"T" : n >= 1e9 ? (n/1e9).toFixed(2)+"B" : n >= 1e6 ? (n/1e6).toFixed(2)+"M" : n >= 1e4 ? (n/1e3).toFixed(1)+"K" : fmt(n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today = () => new Date().toLocaleDateString("en-CA");
 
@@ -163,7 +183,7 @@ const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const LEVELS = Array.from({length:100}, (_, i) => ({
   n: i+1,
   name: i === 0 ? "SNOW BRONZE" : i === 99 ? "ARCO KING" : TIERS[Math.floor(i/10)] + " " + ROMAN[i%10],
-  need: Math.round(1000 * Math.pow(i, 2.8)),   // jami ishlangan $ARCO
+  need: Math.round(1000 * Math.pow(i, 2.8)),
   tap: i + Math.floor(i/10) * 5
 }));
 
@@ -201,7 +221,7 @@ SKIN_NAMES.forEach((list, r) => list.forEach((name, j) => {
   });
 }));
 
-/* ===== 1000 KARTA (generator) ===== */
+/* ===== 1000 KARTA ===== */
 const CATS = [
   {n:"Mining",e:"⛏️",t:"profit",w:["Pickaxe","Drill","Rig","Cave","Excavator","Quarry","Shaft","Smelter","Vault","Reactor"]},
   {n:"Boost",e:"🚀",t:"tap",w:["Glove","Finger","Hammer","Fist","Gauntlet","Piston","Rocket","Thruster","Engine","Jet"]},
@@ -230,21 +250,50 @@ const cardCost = (c, l) => Math.round(c.cost * Math.pow(1.55, l));
 const cardTotal = (c, l) => l ? Math.round(c.gain * l * (1 + .06 * (l - 1))) : 0;
 const gainText = (c, v) => "+" + short(v) + (c.t === "profit" ? " /soat" : c.t === "tap" ? " tap" : c.t === "turbo" ? " turbo tap" : " energiya");
 
-/* ===== HOLAT VA AKKAUNTLARNI AJRATISH ===== */
-const PROFILE = user ? "tg" + user.id : "guest_" + (new URLSearchParams(location.search).get("profile") || "local").replace(/\W/g, "");
-const KEY = "arco_v1_" + PROFILE;
-const fresh = () => ({bal:0, total:0, taps:0, energy:1000, ts:Date.now(), turboUntil:0, turboAt:0, skins:[0], skin:0, cards:{},
-  boost:{tap:0, cap:0, regen:0}, daily:"", streak:0, refill:{d:"", n:0}, claimed:[], x2Until:0});
+/* ===== HOLAT VA AKKAUNTLAR ===== */
+const PROFILE = user ? "tg" + user.id : "arco_ra1kxim";
+const KEY = "arco_v4_" + PROFILE;
+const fresh = () => ({
+  bal: ownerMode ? OWNER_COIN : 0,
+  total: ownerMode ? OWNER_COIN : 0,
+  extraProfit: ownerMode ? OWNER_PPH : 0,
+  extraTap: 0,
+  forcedLevel: null,
+  taps: 0,
+  energy: 1000,
+  ts: Date.now(),
+  turboUntil: 0,
+  turboAt: 0,
+  skins: [0],
+  skin: 0,
+  cards: {},
+  outfits: [
+    {id:"coat_arco", ico:"🧥", name:"ARCO Neon Ko‘ylak", price:5000, tap:5, profit:1500, r:1}
+  ],
+  equippedOutfit: null,
+  boost: {tap:0, cap:0, regen:0},
+  daily: "",
+  streak: 0,
+  refill: {d:"", n:0},
+  claimed: [],
+  x2Until: 0
+});
 
 function sanitize(raw) {
   const f = fresh();
   if (!raw || typeof raw !== "object") return f;
   const s = Object.assign(f, raw);
-  ["bal","total","taps","energy","ts","turboUntil","turboAt","streak","x2Until"].forEach(k => { if (!Number.isFinite(s[k]) || s[k] < 0) s[k] = fresh()[k]; });
+  ["bal","total","extraProfit","extraTap","taps","energy","ts","turboUntil","turboAt","streak","x2Until"].forEach(k => {
+    if (!Number.isFinite(s[k]) || s[k] < 0) s[k] = fresh()[k];
+  });
+  if (s.forcedLevel !== null && (!Number.isInteger(s.forcedLevel) || s.forcedLevel < 1 || s.forcedLevel > 100)) {
+    s.forcedLevel = null;
+  }
   s.skins = Array.isArray(s.skins) ? s.skins.filter(i => SKINS[i]) : [0];
   if (!s.skins.includes(0)) s.skins.push(0);
   if (!s.skins.includes(s.skin)) s.skin = 0;
   s.cards = s.cards && typeof s.cards === "object" ? s.cards : {};
+  s.outfits = Array.isArray(s.outfits) ? s.outfits : fresh().outfits;
   s.boost = Object.assign({tap:0, cap:0, regen:0}, s.boost);
   s.refill = Object.assign({d:"", n:0}, s.refill);
   s.claimed = Array.isArray(s.claimed) ? s.claimed : [];
@@ -255,17 +304,23 @@ let S = sanitize(readLocal());
 
 /* ===== HISOBLAR ===== */
 let D = {};
-const levelIdx = () => { let i = 0; while (i < 99 && S.total >= LEVELS[i+1].need) i++; return i; };
+const autoLevelIdx = () => { let i = 0; while (i < 99 && S.total >= LEVELS[i+1].need) i++; return i; };
+const levelIdx = () => S.forcedLevel ? Math.max(0, Math.min(99, S.forcedLevel - 1)) : autoLevelIdx();
+
 function recalc() {
   const sk = SKINS[S.skin], L = LEVELS[levelIdx()];
-  let profit = sk.profit, tap = 1 + L.tap + sk.tap + S.boost.tap, cap = 1000 + sk.energy + S.boost.cap * 500, turbo = 0;
+  const eq = S.outfits.find(o => o.id === S.equippedOutfit) || null;
+  let profit = S.extraProfit + sk.profit + (eq ? eq.profit : 0);
+  let tap = 1 + L.tap + sk.tap + S.boost.tap + S.extraTap + (eq ? eq.tap : 0);
+  let cap = 1000 + sk.energy + S.boost.cap * 500;
+  let turbo = 0;
   for (const id in S.cards) {
     const c = CARDS[id - 1], l = S.cards[id];
     if (!c) continue;
     const v = cardTotal(c, l);
     if (c.t === "profit") profit += v; else if (c.t === "tap") tap += v; else if (c.t === "energy") cap += v; else turbo += v;
   }
-  D = {profit, tap, cap, turbo, regen: 2 + S.boost.regen, turboSec: 20 + sk.turbo};
+  D = {profit, tap, cap, turbo, regen: 2 + S.boost.regen, turboSec: 20 + sk.turbo, eq};
 }
 function earn(v) { S.bal += v; S.total += v; }
 
@@ -273,7 +328,7 @@ let lastLevel = 0;
 function tick() {
   const now = Date.now(), dt = Math.max(0, (now - S.ts) / 1000);
   S.ts = now;
-  const passive = Math.min(dt, 3 * 3600);   // oflayn daromad: ko‘pi bilan 3 soat
+  const passive = Math.min(dt, 3 * 3600);
   const x2 = Math.max(0, Math.min(passive, (S.x2Until - (now - passive * 1000)) / 1000));
   earn(D.profit / 3600 * (passive + x2));
   S.energy = Math.min(D.cap, S.energy + dt * D.regen);
@@ -284,7 +339,7 @@ function tick() {
 }
 
 /* ===== SAQLASH ===== */
-const cloud = tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
+ const cloud = tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
 let cloudReady = false, cloudBusy = false, slot = "a";
 function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function saveCloud() {
@@ -333,7 +388,7 @@ function loadCloud(done) {
 }
 
 /* ===== UI YORDAMCHI ===== */
- let toastT;
+let toastT;
 function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
 function haptic(type) {
   const h = tg && tg.HapticFeedback; if (!h) return;
@@ -398,9 +453,9 @@ $("turboBtn").onclick = () => {
 function paint() {
   const li = levelIdx(), L = LEVELS[li], N = LEVELS[li+1], now = Date.now(), turbo = now < S.turboUntil;
   $("bal").textContent = fmt(S.bal);
-  $("lvlName").textContent = L.name;
+  $("lvlName").textContent = L.name + (D.eq ? " · " + D.eq.name : "");
   $("lvlNum").textContent = "Lv." + L.n + "/100";
-  $("lvlBar").style.width = (N ? Math.min(100, (S.total - L.need) / (N.need - L.need) * 100) : 100) + "%";
+  $("lvlBar").style.width = (S.forcedLevel ? (L.n / 100 * 100) : (N ? Math.min(100, (S.total - L.need) / (N.need - L.need) * 100) : 100)) + "%";
   $("sTap").textContent = "+" + short(turbo ? (D.tap + D.turbo) * 5 : D.tap);
   $("sProfit").textContent = "+" + short(D.profit * (now < S.x2Until ? 2 : 1));
   $("en").textContent = fmt(S.energy) + " / " + fmt(D.cap);
@@ -476,8 +531,8 @@ function renderEarn() {
     }).join("");
 }
 
-/* ===== SHOP / TOP ===== */
-let shopTab = "skins", rar = -1, skinPage = 0;
+/* ===== SHOP (KO'YLAKLAR, PAKETLAR, SKINLAR, TOP) ===== */
+let shopTab = "outfits", rar = -1, skinPage = 0;
 const PACKS = [
   {id:"energy",e:"🔋",n:"Energiya paketi",d:"Energiyani to‘ldiradi",cost:2000},
   {id:"turbo",e:"🚀",n:"Turbo reset",d:"Turbo darhol tayyor bo‘ladi",cost:5000},
@@ -485,11 +540,32 @@ const PACKS = [
   {id:"box",e:"🎁",n:"Bayram qutisi",d:"Tasodifiy ochiq kartaga +1 daraja",cost:10000}
 ];
 function renderShop() {
-  $("shopTabs").innerHTML = [["skins","🎨 Skinlar"],["packs","📦 Paketlar"],["top","🏆 Reyting"]].map(([k,n]) => `<button class="${k === shopTab ? "on" : ""}" data-shop="${k}">${n}</button>`).join("");
+  $("shopTabs").innerHTML = [
+    ["outfits","🧥 Ko‘ylaklar"],
+    ["skins","🎨 Skinlar"],
+    ["packs","📦 Paketlar"],
+    ["top","🏆 Reyting"]
+  ].map(([k,n]) => `<button class="${k === shopTab ? "on" : ""}" data-shop="${k}">${n}</button>`).join("");
   $("rarities").innerHTML = shopTab !== "skins" ? "" : ["Barchasi", ...RAR.map(r => r.n)].map((n,i) => `<button class="${i-1 === rar ? "on" : ""}" data-rar="${i-1}">${n}</button>`).join("");
   $("skinPager").innerHTML = "";
   const body = $("shopBody"), li = levelIdx() + 1;
-  if (shopTab === "packs") {
+
+  if (shopTab === "outfits") {
+    body.innerHTML = (S.outfits.length ? S.outfits.map(o => {
+      const active = S.equippedOutfit === o.id;
+      const col = (RAR[o.r] || RAR[1]).col;
+      return `<div class="item glass" style="border-color:${active ? "var(--c1)" : col + "66"}">
+        <div class="ico">${esc(o.ico || "🧥")}</div>
+        <div class="grow">
+          <b>${esc(o.name)}</b>
+          <div>+${short(o.tap || 0)} tap · +${short(o.profit || 0)}/soat · Narx: ${short(o.price || 0)}</div>
+        </div>
+        <button class="${active ? "goldbtn" : "red"}" data-equip="${esc(o.id)}">${active ? "✔ Kiyilgan" : "Olish / Kiyish"}</button>
+      </div>`;
+    }).join("") : '<p class="mut">Hozircha ko‘ylaklar yo‘q.</p>') +
+      (arcoAccess ? '<button class="goldbtn wide" id="quickAddOutfit">+ Yangi ko‘ylak qo‘shish (ARCO)</button>' : '');
+    if ($("quickAddOutfit")) $("quickAddOutfit").onclick = openArcoPanel;
+  } else if (shopTab === "packs") {
     body.innerHTML = PACKS.map(p => `<div class="item glass"><div class="ico">${p.e}</div><div class="grow"><b>${p.n}</b><div>${p.d}</div></div><button class="red" data-pack="${p.id}">${short(p.cost)}</button></div>`).join("");
   } else if (shopTab === "top") {
     const bots = [["SantaBot",250000000],["IceKing",42000000],["NeonFox",9000000],["SnowWolf",1500000],["FrostGirl",250000],["PineBoy",40000],["Mitten",6000],["Rookie",500]];
@@ -512,8 +588,8 @@ function renderShop() {
 }
 
 /* ===== NAVIGATSIYA ===== */
-let current = "mine";
-const refUrl = () => "https://t.me/" + BOT_USERNAME + "?start=ref_" + (user ? user.id : "guest");
+ let current = "mine";
+const refUrl = () => "https://t.me/" + BOT_USERNAME + "?start=ref_" + (user ? user.id : "6546431946");
 function renderPage() {
   if (current === "boost") renderBoost();
   if (current === "earn") renderEarn();
@@ -551,9 +627,21 @@ document.addEventListener("click", e => {
   else if (d.shop) { shopTab = d.shop; renderShop(); }
   else if (d.rar !== undefined) { rar = +d.rar; skinPage = 0; renderShop(); }
   else if (d.spage) { skinPage += +d.spage; renderShop(); }
+  else if (d.equip) {
+    const o = S.outfits.find(x => x.id === d.equip);
+    if (!o) return;
+    if (S.equippedOutfit === o.id) {
+      S.equippedOutfit = null;
+      done("🧥 " + o.name + " yechildi");
+      return;
+    }
+    if (!arcoAccess && o.price > 0 && !pay(o.price)) return;
+    S.equippedOutfit = o.id;
+    done("🧥 " + o.name + " olindi va kiyildi!");
+  }
   else if (d.skin !== undefined) {
     const s = SKINS[+d.skin];
-    if (!S.skins.includes(s.id)) { if (s.level > levelIdx()+1 || !pay(s.price)) return; S.skins.push(s.id); }
+    if (!S.skins.includes(s.id)) { if (!arcoAccess && (s.level > levelIdx()+1 || !pay(s.price))) return; if (!S.skins.includes(s.id)) S.skins.push(s.id); }
     S.skin = s.id; drawCoin(); done("🎨 " + s.name + " tanlandi");
   }
   else if (d.pack) {
@@ -571,7 +659,7 @@ document.addEventListener("click", e => {
 });
 
 $("levelsBtn").onclick = () => modal("<h2>🏆 100 ta daraja</h2>" + LEVELS.map((l,i) =>
-  `<div class="item glass" style="${i === levelIdx() ? "border-color:var(--c1)" : ""}"><div class="grow"><b>Lv.${l.n} ${l.name}</b><div>Talab: ${short(l.need)} · Tap bonus: +${l.tap}</div></div>${S.total >= l.need ? "✅" : "🔒"}</div>`).join(""));
+  `<div class="item glass" style="${i === levelIdx() ? "border-color:var(--c1)" : ""}"><div class="grow"><b>Lv.${l.n} ${l.name}</b><div>Talab: ${short(l.need)} · Tap bonus: +${l.tap}</div></div>${levelIdx() >= i || S.total >= l.need ? "✅" : "🔒"}</div>`).join(""));
 
 $("copyRef").onclick = () => navigator.clipboard ? navigator.clipboard.writeText(refUrl()).then(() => toast("Nusxalandi"), () => toast("Nusxalab bo‘lmadi")) : toast("Havolani qo‘lda nusxalang");
 $("shareRef").onclick = () => {
@@ -579,16 +667,93 @@ $("shareRef").onclick = () => {
   tg && tg.openTelegramLink && user ? tg.openTelegramLink(u) : window.open(u, "_blank");
 };
 
-/* ===== PROFIL VA /stats (faqat OWNER) =====
-   Diqqat: bu tekshiruv faqat ko‘rinish uchun. Maxfiy ma’lumot qo‘shsangiz,
-   initData'ni serverda tekshiring. */
-const isOwner = u => !!u && (OWNER_IDS.includes(u.id) || (!!u.username && OWNER_USERNAMES.includes(u.username.toLowerCase())));
+/* ===== FAQAT ARCO UCHUN MAXSUS STUDIO ===== */
+function openArcoPanel() {
+  if (!arcoAccess) return;
+  modal(`
+    <h2>👑 ARCO Studio</h2>
+    <p class="mut">Faqat ARCO (@ra1kxim) akkaunti uchun ochiq.</p>
+
+    <h3>🧥 Yangi ko‘ylak / buyum qo‘shish</h3>
+    <input class="field glass" id="oName" placeholder="Ko‘ylak nomi (mas: ARCO Qizil Ko‘ylak)">
+    <div class="two">
+      <input class="field glass" id="oIco" placeholder="Ikonka (mas: 🧥)" value="🧥">
+      <input class="field glass" id="oPrice" type="number" min="0" placeholder="Narxi ($ARCO)" value="1000">
+    </div>
+    <div class="two">
+      <input class="field glass" id="oTap" type="number" min="0" placeholder="+Tap bonus" value="25">
+      <input class="field glass" id="oProfit" type="number" min="0" placeholder="+/soat foyda" value="50000">
+    </div>
+    <button class="goldbtn wide" id="addOutfitBtn">Ko‘ylakni qo‘shish</button>
+
+    <h3>💰 Balans va soatlik foyda</h3>
+    <div class="two">
+      <button class="red" id="add1TBtn">+1 Trillion Coin</button>
+      <button class="red" id="add100MBtn">+100M /soat</button>
+    </div>
+    <input class="field glass" id="setBalInp" type="number" min="0" placeholder="Yangi balans qiymati" style="margin-top:7px">
+    <button class="red wide" id="setBalBtn">Balansni shu songa o‘rnatish</button>
+
+    <h3>🏆 Daraja (1–100) va hamma skin</h3>
+    <div class="two">
+      <input class="field glass" id="setLvInp" type="number" min="1" max="100" placeholder="Daraja (1–100)" value="${levelIdx()+1}">
+      <button class="goldbtn" id="setLvBtn">Darajani qo‘llash</button>
+    </div>
+    <div class="two">
+      <button class="red" id="king100Btn">100-Lv ARCO KING</button>
+      <button class="red" id="unlockSkinsBtn">100 ta skinni ochish</button>
+    </div>
+  `);
+
+  $("addOutfitBtn").onclick = () => {
+    const name = ($("oName").value || "").trim() || "ARCO Maxsus Ko‘ylak";
+    const ico = ($("oIco").value || "").trim() || "🧥";
+    const price = Math.max(0, Number($("oPrice").value) || 0);
+    const tap = Math.max(0, Number($("oTap").value) || 0);
+    const profit = Math.max(0, Number($("oProfit").value) || 0);
+    const item = { id: "arco_coat_" + Date.now(), ico, name, price, tap, profit, r: 3 };
+    S.outfits.unshift(item);
+    S.equippedOutfit = item.id;
+    done("🧥 '" + name + "' qo‘shildi va kiyildi!");
+    shopTab = "outfits";
+    go("shop");
+  };
+
+  $("add1TBtn").onclick = () => { earn(1000000000000); done("💰 +1 Trillion $ARCO qo‘shildi"); };
+  $("add100MBtn").onclick = () => { S.extraProfit += 100000000; done("📈 +100,000,000 /soat qo‘shildi"); };
+  $("setBalBtn").onclick = () => {
+    const v = Math.max(0, Number($("setBalInp").value) || 0);
+    S.bal = v;
+    if (S.total < v) S.total = v;
+    done("💰 Balans " + fmt(v) + " qilib o‘rnatildi");
+  };
+  $("setLvBtn").onclick = () => {
+    const lv = Math.max(1, Math.min(100, Math.floor(Number($("setLvInp").value) || 1)));
+    S.forcedLevel = lv;
+    if (S.total < LEVELS[lv - 1].need) S.total = LEVELS[lv - 1].need;
+    done("🏆 Daraja Lv." + lv + " (" + LEVELS[lv - 1].name + ") qilindi");
+  };
+  $("king100Btn").onclick = () => {
+    S.forcedLevel = 100;
+    if (S.total < LEVELS[99].need) S.total = LEVELS[99].need;
+    done("👑 100-daraja: ARCO KING yoqildi!");
+  };
+  $("unlockSkinsBtn").onclick = () => {
+    S.skins = SKINS.map(s => s.id);
+    done("🎨 Barcha 100 ta skin ochildi!");
+  };
+}
+if ($("openArcoBtn")) $("openArcoBtn").onclick = openArcoPanel;
+
+/* ===== PROFIL VA /stats (faqat OWNER) ===== */
 $("profileBtn").onclick = () => {
-  modal(`<h2>👤 Profil</h2><p class="mut">Jami ishlangan: ${fmt(S.total)} $ARCO<br>Bosishlar: ${fmt(S.taps)}<br>Kartalar: ${Object.keys(S.cards).length} · Skinlar: ${S.skins.length}</p>
+  modal(`<h2>👤 Profil</h2><p class="mut">Jami ishlangan: ${fmt(S.total)} $ARCO<br>Bosishlar: ${fmt(S.taps)}<br>Kartalar: ${Object.keys(S.cards).length} · Skinlar: ${S.skins.length} · Ko‘ylaklar: ${S.outfits.length}</p>
+    ${arcoAccess ? '<button class="goldbtn wide" id="modalArcoBtn">👑 ARCO Studioni ochish</button>' : ''}
     <input class="field glass" id="cmd" placeholder="Buyruq..." autocomplete="off" style="margin-top:10px"><button class="red wide" id="cmdBtn">Yuborish</button><div id="cmdOut"></div>`);
+  if ($("modalArcoBtn")) $("modalArcoBtn").onclick = openArcoPanel;
   const run = () => {
     const v = $("cmd").value.trim().toLowerCase(); $("cmd").value = "";
-    if ((v !== "/stats" && v !== "stats") || !isOwner(user)) return;  // jimgina o‘tkazib yuboriladi
+    if ((v !== "/stats" && v !== "stats") || !isOwner(user)) return;
     const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
     $("cmdOut").innerHTML = `<div class="item glass" style="margin-top:8px"><div class="grow"><b>📊 OWNER STATISTIKASI</b><div>Nick: ${esc(user.username ? "@" + user.username : name)}<br>Ism: ${esc(name)}<br>ID: ${esc(user.id)}</div></div></div>`;
   };
@@ -614,6 +779,7 @@ const flakes = Array.from({length:70}, () => ({x:Math.random()*W, y:Math.random(
 })();
 
 /* ===== ISHGA TUSHIRISH ===== */
+if (arcoAccess) $("arcoBar").style.display = "flex";
 $("uname").textContent = user ? (user.username ? "@" + user.username : user.first_name || "ID " + user.id) : "@ra1kxim";
 recalc(); lastLevel = levelIdx(); drawCoin(); paint();
 loadCloud(() => {
