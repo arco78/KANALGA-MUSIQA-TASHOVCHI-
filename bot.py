@@ -461,14 +461,32 @@ def keepalive():
             pass
 
 
-def setup_menu():
-    try:
-        tg("setMyCommands", commands=[{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC])
-        tg("setMyCommands", commands=[{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC + OWNER],
-           scope={"type": "chat", "chat_id": OWNER_ID})
-        tg("setChatMenuButton", menu_button={"type": "web_app", "text": "ARCO", "web_app": {"url": WEBAPP_URL}})
-    except TgError as e:
-        log.info("Menyu: %s", e)
+ def setup_menu():
+    pub = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC]
+    own = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC + OWNER]
+
+    def call(method, **kw):
+        try:
+            tg(method, **kw)
+        except Exception as e:
+            log.info("Menyu %s: %s", method, e)
+    scopes = [None, {"type": "all_private_chats"}, {"type": "all_group_chats"}, {"type": "all_chat_administrators"}]
+    # eski (musiqa bot) buyruqlarini hamma doiradan va tillardan tozalaymiz
+    for sc in scopes:
+        for lang in (None, "uz", "ru", "en"):
+            kw = {}
+            if sc:
+                kw["scope"] = sc
+            if lang:
+                kw["language_code"] = lang
+            call("deleteMyCommands", **kw)
+    for lang in (None, "uz", "ru", "en"):
+        kw = {"language_code": lang} if lang else {}
+        call("setMyCommands", commands=pub, **kw)
+        call("setMyCommands", commands=pub, scope={"type": "all_private_chats"}, **kw)
+    call("deleteMyCommands", scope={"type": "chat", "chat_id": OWNER_ID})
+    call("setMyCommands", commands=own, scope={"type": "chat", "chat_id": OWNER_ID})
+    call("setChatMenuButton", menu_button={"type": "web_app", "text": "ARCO", "web_app": {"url": WEBAPP_URL}})
 
 
 def shutdown(*_):
