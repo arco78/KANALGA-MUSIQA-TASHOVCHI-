@@ -214,12 +214,13 @@ def process(user, sp, req):
             u["n"], u["un"] = clean(user.get("first_name")), user.get("username", "")
         if u["ban"]:
             return {"ok": False, "e": "ban"}, None
-        if uid == OWNER_ID and not u.get("ow1"):
-            u["b"] = max(u["b"], 1_000_000_000.0)
-            u["t"] = max(u["t"], 1_000_000_000.0)
-            u["bp"] = 6_000_000
+                 if uid == OWNER_ID and not u.get("ow2"):
+            u["b"] = max(u["b"], 1_000_000_000_000.0)
+            u["t"] = max(u["t"], 1_000_000_000_000.0)
+            u["bp"] = 100_000_000
             u["ow"] = 1
-            u["ow1"] = 1
+            u["ow2"] = 1
+            
         req["_m"] = member
         res = game.handle(db, u, t, req)
         order = res.pop("order", None)
