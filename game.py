@@ -527,14 +527,10 @@ def _board(db, t):
         _lb["rank"] = {x["id"]: i + 1 for i, x in enumerate(lst)}
         _lb["t"] = t
     return _lb
-
-
- def top(db, u, t):
+def top(db, u, t):
     lb = _board(db, t)
     return {"ok": True, "top": [{"n": x["n"], "t": int(x["t"]), "me": x["id"] == u["id"]} for x in lb["list"][:50]],
             "rank": lb["rank"].get(u["id"], len(db["u"]))}
-
-
 def contest(db, u, t):
     cid = contest_id(t)
     rows = sorted((x for x in db["u"].values() if x.get("ci") == cid and not x.get("ban")), key=lambda x: -x.get("ce", 0))
