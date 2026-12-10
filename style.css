@@ -138,3 +138,12 @@ nav .bd{position:absolute;top:0;right:12%;background:#ff3b4e;color:#fff;font-sty
 nav button.on{background:linear-gradient(#ff3b4e55,#ff3b4e11);box-shadow:inset 0 0 0 1px #ff3b4e88}
 .bal{font-size:50px}.bal img{width:46px;height:46px}
 .bal #bal{font-size:46px;color:#fff;font-weight:900}
+/* shaffof (shisha) uslub */
+.top{background:transparent;border-bottom:1px solid #ffffff14}
+.st,.tr,.enc{background:#0a102455;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-color:#ffffff1f}
+.tr:last-child{background:#5a461866}
+.ban{background:#3a0d1655}
+.ban.off{background:#ffffff08}
+nav{background:#070b1655;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top-color:#ffffff14}
+.tbtn{background:linear-gradient(#e0263dcc,#8f0f22cc)}
+.box,.cd,.dy,.big{background:#0a102455;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
