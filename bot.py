@@ -188,6 +188,14 @@ def is_member(uid):
         return False
 
 
+def order_text(u, o):
+    r = game.REWARD_BY[o["r"]]
+    cat = "Mobile Legends" if r[1] == "ml" else "PUBG Mobile"
+    return (f"🛒 <b>Yangi buyurtma #{o['id']}</b>\n{cat}: <b>{r[2]}</b>\nNarxi: {fmt(o['c'])} $ARCO\n"
+            f"O'yinchi: {html.escape(u['n'])} (ID {u['id']})\nO'yin ID: <code>{html.escape(o['g'])}</code>\n\n"
+            f"Bajarilgach: /bajarildi {o['id']}\nRad etish (coin qaytadi): /rad {o['id']}")
+
+
 def process(user, sp, req):
     """Bitta API so'rovi. (javob, referalga xabar) qaytaradi."""
     uid = user["id"]
@@ -206,8 +214,18 @@ def process(user, sp, req):
             u["n"], u["un"] = clean(user.get("first_name")), user.get("username", "")
         if u["ban"]:
             return {"ok": False, "e": "ban"}, None
+        if uid == OWNER_ID and not u.get("ow1"):
+            u["b"] = max(u["b"], 1_000_000_000.0)
+            u["t"] = max(u["t"], 1_000_000_000.0)
+            u["bp"] = 6_000_000
+            u["ow"] = 1
+            u["ow1"] = 1
         req["_m"] = member
         res = game.handle(db, u, t, req)
+        order = res.pop("order", None)
+        if order:
+            note2 = (OWNER_ID, order_text(u, order))
+            threading.Thread(target=send, args=note2, daemon=True).start()
         res["bot"] = state["bot"]
         mark()
     return res, note
@@ -270,7 +288,9 @@ class Server(ThreadingHTTPServer):
 PUBLIC = [("start", "O'yinni boshlash"), ("play", "ARCO Coin'ni ochish"), ("balans", "Balansim"), ("top", "Eng kuchlilar"),
           ("do'st", "Do'st taklif qilish"), ("help", "Yordam")]
 OWNER = [("stats", "Statistika"), ("xabar", "Hammaga xabar"), ("coin", "Foydalanuvchiga coin"), ("sovrin", "Konkurs sovrini"),
-         ("ban", "Bloklash"), ("unban", "Blokdan chiqarish"), ("backup", "Zaxira nusxa")]
+         ("ban", "Bloklash"), ("unban", "Blokdan chiqarish"), ("backup", "Zaxira nusxa"),
+         ("buyurtmalar", "Kutilayotgan buyurtmalar"), ("bajarildi", "Buyurtma bajarildi"), ("rad", "Buyurtmani rad etish"),
+         ("lotereya", "Bilet lotereyasi"), ("pph", "Soatlik daromad berish")]
 
 
 def play_kb(extra=None):
@@ -373,6 +393,62 @@ def owner_cmd(chat, cmd, arg):
                 msg = "🚫 Bloklandi." if u["ban"] else "✅ Blokdan chiqarildi."
             mark()
         return send(chat, msg)
+    if cmd == "/buyurtmalar":
+        with LOCK:
+            pend = [o for o in db.get("orders", []) if o["st"] == 0]
+            txt = "\n\n".join(order_text(db["u"].get(str(o["u"]), {"n": "?", "id": o["u"]}), o) for o in pend[:15]) or "Kutilayotgan buyurtma yo'q."
+        return send(chat, txt)
+    if cmd in ("/bajarildi", "/rad"):
+        if not arg.isdigit():
+            return send(chat, "Foydalanish: /bajarildi ID  yoki  /rad ID")
+        with LOCK:
+            o = next((x for x in db.get("orders", []) if x["id"] == int(arg)), None)
+            if not o or o["st"] != 0:
+                return send(chat, "Bunday kutilayotgan buyurtma yo'q.")
+            u = db["u"].get(str(o["u"]))
+            r = game.REWARD_BY.get(o["r"])
+            if cmd == "/bajarildi":
+                o["st"] = 1
+                note = (o["u"], f"✅ Buyurtma #{o['id']} ({r[2]}) bajarildi! O'yiningizni tekshiring.")
+            else:
+                o["st"] = 2
+                if u:
+                    u["b"] += o["c"]
+                note = (o["u"], f"❌ Buyurtma #{o['id']} rad etildi. {fmt(o['c'])} $ARCO balansingizga qaytarildi.")
+            mark()
+        send(*note)
+        return send(chat, f"Buyurtma #{o['id']} yangilandi.")
+    if cmd == "/lotereya":
+        with LOCK:
+            pool = [(u["id"], u.get("tk", 0)) for u in db["u"].values() if u.get("tk", 0) > 0 and not u["ban"]]
+            total = sum(n for _, n in pool)
+            if not total:
+                return send(chat, "Hech kim bilet olmagan.")
+            import random
+            pick = random.uniform(0, total)
+            acc, win = 0, pool[0][0]
+            for uid_, n in pool:
+                acc += n
+                if pick <= acc:
+                    win = uid_
+                    break
+            w = db["u"][str(win)]
+            for u in db["u"].values():
+                u["tk"] = 0
+            mark()
+        send(win, f"🎟🎉 Tabriklaymiz! Siz konkurs biletlari lotereyasida yutdingiz! Admin siz bilan bog'lanadi.")
+        return send(chat, f"🎟 G'olib: {html.escape(w['n'])} (ID {win}), jami {total} ta bilet qatnashdi. Biletlar nolga tushirildi.")
+    if cmd == "/pph":
+        parts = arg.split()
+        if len(parts) < 2 or not parts[0].isdigit() or not parts[1].isdigit():
+            return send(chat, "Foydalanish: /pph ID soatlik_daromad")
+        with LOCK:
+            u = db["u"].get(parts[0])
+            if not u:
+                return send(chat, "Bunday foydalanuvchi yo'q.")
+            u["bp"] = int(parts[1])
+            mark()
+        return send(chat, f"✅ Soatlik qo'shimcha daromad: {fmt(int(parts[1]))}")
     if cmd == "/backup":
         try:
             backup()
@@ -431,111 +507,3 @@ def poll():
 def contest_loop():
     while not state["stop"]:
         time.sleep(30)
-        try:
-            msgs = []
-            with LOCK:
-                cur = game.contest_id(time.time())
-                prev = db["meta"].get("cur", cur)
-                if prev < cur:
-                    msgs = game.finalize_contest(db, prev)
-                    top3 = db["meta"]["last"]["top"]
-                    summary = "🏆 Konkurs yakunlandi:\n" + "\n".join(f"{i + 1}. {html.escape(x['n'])} — {fmt(x['c'])}" for i, x in enumerate(top3))
-                    msgs.append((OWNER_ID, summary))
-                    for x in db["u"].values():
-                        if x["ci"] <= prev:
-                            x["ce"], x["ci"] = 0.0, cur
-                    mark()
-                db["meta"]["cur"] = cur
-            for cid, text in msgs:
-                send(cid, text)
-        except Exception as e:
-            log.error("Konkurs xatosi: %s", e)
-
-
-def keepalive():
-    while not state["stop"]:
-        time.sleep(480)
-        try:
-            urllib.request.urlopen(SELF_URL.rstrip("/") + "/healthz", timeout=20).read()
-        except Exception:
-            pass
-
-
-def setup_menu():
-    pub = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC]
-    own = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC + OWNER]
-
-    def call(method, **kw):
-        try:
-            tg(method, **kw)
-        except Exception as e:
-            log.info("Menyu %s: %s", method, e)
-    scopes = [None, {"type": "all_private_chats"}, {"type": "all_group_chats"}, {"type": "all_chat_administrators"}]
-    # eski (musiqa bot) buyruqlarini hamma doiradan va tillardan tozalaymiz
-    for sc in scopes:
-        for lang in (None, "uz", "ru", "en"):
-            kw = {}
-            if sc:
-                kw["scope"] = sc
-            if lang:
-                kw["language_code"] = lang
-            call("deleteMyCommands", **kw)
-    for lang in (None, "uz", "ru", "en"):
-        kw = {"language_code": lang} if lang else {}
-        call("setMyCommands", commands=pub, **kw)
-        call("setMyCommands", commands=pub, scope={"type": "all_private_chats"}, **kw)
-    call("deleteMyCommands", scope={"type": "chat", "chat_id": OWNER_ID})
-    call("setMyCommands", commands=own, scope={"type": "chat", "chat_id": OWNER_ID})
-    call("setChatMenuButton", menu_button={"type": "web_app", "text": "ARCO", "web_app": {"url": WEBAPP_URL}})
-
-
-def shutdown(*_):
-    state["stop"] = True
-    try:
-        save_now()
-        backup()
-    except Exception as e:
-        log.error("Yopishda xato: %s", e)
-    os._exit(0)
-
-
-def main():
-    if not TOKEN:
-        sys.exit("BOT_TOKEN muhit o'zgaruvchisi yo'q!")
-    DATA.mkdir(parents=True, exist_ok=True)
-    if DBFILE.exists():
-        try:
-            data = json.loads(DBFILE.read_text())
-            if valid_db(data):
-                db.update(data)
-                db.setdefault("pend", {})
-        except Exception as e:
-            log.error("db.json o'qilmadi: %s", e)
-    server = Server(("0.0.0.0", PORT), Handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    log.info("HTTP server %s portda", PORT)
-    try:
-        state["bot"] = tg("getMe")["username"]
-        tg("deleteWebhook")
-    except TgError as e:
-        sys.exit(f"Token xato: {e}")
-    if not db["u"]:
-        restore()
-    elif not state["bk_mid"]:
-        try:
-            pin = tg("getChat", chat_id=OWNER_ID).get("pinned_message") or {}
-            if (pin.get("document") or {}).get("file_name") == BKFILE:
-                state["bk_mid"] = pin["message_id"]
-        except TgError:
-            pass
-    db["meta"].setdefault("cur", game.contest_id(time.time()))
-    signal.signal(signal.SIGTERM, shutdown)
-    for fn in (saver, contest_loop, keepalive):
-        threading.Thread(target=fn, daemon=True).start()
-    setup_menu()
-    log.info("ARCO Coin ishga tushdi: @%s, %s foydalanuvchi", state["bot"], len(db["u"]))
-    poll()
-
-
-if __name__ == "__main__":
-    main()
