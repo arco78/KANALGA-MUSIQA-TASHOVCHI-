@@ -461,7 +461,7 @@ def keepalive():
             pass
 
 
- def setup_menu():
+def setup_menu():
     pub = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC]
     own = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC + OWNER]
 
