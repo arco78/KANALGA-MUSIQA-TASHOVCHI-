@@ -503,5 +503,114 @@ def poll():
             log.info("getUpdates: %s", type(e).__name__)
             time.sleep(3)
 
+ def contest_loop():
+    while not state["stop"]:
+        time.sleep(30)
+        try:
+            msgs = []
+            with LOCK:
+                cur = game.contest_id(time.time())
+                prev = db["meta"].get("cur", cur)
+                if prev < cur:
+                    msgs = game.finalize_contest(db, prev)
+                    top3 = db["meta"]["last"]["top"]
+                    summary = "🏆 Konkurs yakunlandi:\n" + "\n".join(f"{i + 1}. {html.escape(x['n'])} — {fmt(x['c'])}" for i, x in enumerate(top3))
+                    msgs.append((OWNER_ID, summary))
+                    for x in db["u"].values():
+                        if x["ci"] <= prev:
+                            x["ce"], x["ci"] = 0.0, cur
+                    mark()
+                db["meta"]["cur"] = cur
+            for cid, text in msgs:
+                send(cid, text)
+        except Exception as e:
+            log.error("Konkurs xatosi: %s", e)
+
+
+def keepalive():
+    while not state["stop"]:
+        time.sleep(480)
+        try:
+            urllib.request.urlopen(SELF_URL.rstrip("/") + "/healthz", timeout=20).read()
+        except Exception:
+            pass
+
+
+def setup_menu():
+    pub = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC]
+    own = [{"command": c.replace("'", ""), "description": d} for c, d in PUBLIC + OWNER]
+
+    def call(method, **kw):
+        try:
+            tg(method, **kw)
+        except Exception as e:
+            log.info("Menyu %s: %s", method, e)
+    scopes = [None, {"type": "all_private_chats"}, {"type": "all_group_chats"}, {"type": "all_chat_administrators"}]
+    # eski (musiqa bot) buyruqlarini hamma doiradan va tillardan tozalaymiz
+    for sc in scopes:
+        for lang in (None, "uz", "ru", "en"):
+            kw = {}
+            if sc:
+                kw["scope"] = sc
+            if lang:
+                kw["language_code"] = lang
+            call("deleteMyCommands", **kw)
+    for lang in (None, "uz", "ru", "en"):
+        kw = {"language_code": lang} if lang else {}
+        call("setMyCommands", commands=pub, **kw)
+        call("setMyCommands", commands=pub, scope={"type": "all_private_chats"}, **kw)
+    call("deleteMyCommands", scope={"type": "chat", "chat_id": OWNER_ID})
+    call("setMyCommands", commands=own, scope={"type": "chat", "chat_id": OWNER_ID})
+    call("setChatMenuButton", menu_button={"type": "web_app", "text": "ARCO", "web_app": {"url": WEBAPP_URL}})
+
+
+def shutdown(*_):
+    state["stop"] = True
+    try:
+        save_now()
+        backup()
+    except Exception as e:
+        log.error("Yopishda xato: %s", e)
+    os._exit(0)
+
+
+def main():
+    if not TOKEN:
+        sys.exit("BOT_TOKEN muhit o'zgaruvchisi yo'q!")
+    DATA.mkdir(parents=True, exist_ok=True)
+    if DBFILE.exists():
+        try:
+            data = json.loads(DBFILE.read_text())
+            if valid_db(data):
+                db.update(data)
+                db.setdefault("pend", {})
+        except Exception as e:
+            log.error("db.json o'qilmadi: %s", e)
+    server = Server(("0.0.0.0", PORT), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    log.info("HTTP server %s portda", PORT)
+    try:
+        state["bot"] = tg("getMe")["username"]
+        tg("deleteWebhook")
+    except TgError as e:
+        sys.exit(f"Token xato: {e}")
+    if not db["u"]:
+        restore()
+    elif not state["bk_mid"]:
+        try:
+            pin = tg("getChat", chat_id=OWNER_ID).get("pinned_message") or {}
+            if (pin.get("document") or {}).get("file_name") == BKFILE:
+                state["bk_mid"] = pin["message_id"]
+        except TgError:
+            pass
+    db["meta"].setdefault("cur", game.contest_id(time.time()))
+    signal.signal(signal.SIGTERM, shutdown)
+    for fn in (saver, contest_loop, keepalive):
+        threading.Thread(target=fn, daemon=True).start()
+    setup_menu()
+    log.info("ARCO Coin ishga tushdi: @%s, %s foydalanuvchi", state["bot"], len(db["u"]))
+    poll()
+
+
 if __name__ == "__main__":
     main()
