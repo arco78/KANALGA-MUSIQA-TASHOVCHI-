@@ -7,15 +7,14 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0e131f;
-      --card: rgba(18, 24, 38, 0.9);
-      --border: rgba(255, 255, 255, 0.09);
-      --red: #ff2542;
-      --red-soft: rgba(255, 37, 66, 0.22);
-      --gold: #ffc83d;
+      --bg: #070911;
+      --card: rgba(16, 22, 36, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #ffca3a;
+      --red: #ff2b4a;
+      --green: #22c55e;
       --text: #ffffff;
-      --muted: #9aa5b8;
+      --muted: #9aa7bd;
     }
 
     * {
@@ -35,7 +34,7 @@
       overflow-x: hidden;
     }
 
-    /* Safe Splash Screen (never blocks screen) */
+    /* Splash Screen */
     #splash {
       position: fixed;
       inset: 0;
@@ -45,9 +44,9 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 50% 25%, rgba(255, 37, 66, 0.24), transparent 55%),
-        #06080d;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+        radial-gradient(circle at 50% 35%, rgba(255, 43, 74, 0.25), transparent 55%),
+        #06080f;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     #splash.hide {
@@ -56,333 +55,331 @@
       pointer-events: none;
     }
 
-    .splash-title {
+    .splash-logo {
       font-size: 2rem;
       font-weight: 900;
-      letter-spacing: 2.5px;
-      margin-bottom: 14px;
-      text-shadow: 0 0 18px rgba(255, 37, 66, 0.5);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
     }
 
-    .splash-title span {
+    .splash-logo span {
       color: var(--red);
     }
 
-    .splash-bar {
-      width: 180px;
+    .splash-line {
+      width: 170px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
     }
 
-    .splash-bar::after {
+    .splash-line::after {
       content: "";
       display: block;
       width: 45%;
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--red), var(--gold));
-      animation: loadSlide 1s infinite ease-in-out;
+      animation: moveBar 0.95s infinite ease-in-out;
     }
 
-    @keyframes loadSlide {
-      0% { transform: translateX(-110%); }
+    @keyframes moveBar {
+      0% { transform: translateX(-100%); }
       100% { transform: translateX(320%); }
     }
 
-    /* App Layout */
+    /* Main Container */
     #app {
       min-height: 100vh;
-      padding: 12px 14px 86px;
+      padding: 10px 12px 86px;
       background:
-        radial-gradient(circle at 50% 8%, rgba(255, 37, 66, 0.2), transparent 45%),
-        radial-gradient(circle at 15% 0%, rgba(255, 200, 61, 0.1), transparent 35%),
-        var(--bg);
+        radial-gradient(circle at 50% 14%, rgba(30, 88, 160, 0.28), transparent 52%),
+        radial-gradient(circle at 50% 56%, rgba(255, 43, 74, 0.14), transparent 55%),
+        linear-gradient(180deg, #0b1324 0%, #070911 55%, #05060b 100%);
+      position: relative;
     }
 
-    .lights {
+    /* Garland Lights */
+    .garland {
       display: flex;
       justify-content: space-between;
-      padding: 0 6px 8px;
+      padding: 0 8px 6px;
     }
 
-    .bulb {
+    .light-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      box-shadow: 0 0 8px currentColor;
     }
 
-    .top-bar {
+    /* Header User & League */
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .user-chip {
+    .profile-box {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
     }
 
-    .avatar-dot {
-      width: 24px;
-      height: 24px;
+    .profile-pic {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #273248, #0f1522);
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--red), #7a0b1d);
-      font-size: 0.75rem;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .profile-name {
       font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
     }
 
     .league-box {
-      flex: 1;
-      max-width: 195px;
       text-align: right;
+      min-width: 145px;
     }
 
-    .league-title {
+    .league-label {
       font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
+      font-weight: 900;
       color: var(--gold);
+      letter-spacing: 0.6px;
       margin-bottom: 4px;
     }
 
-    .league-track {
+    .league-bar {
+      width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
     }
 
-    .league-fill {
+    .league-progress {
+      width: 82%;
       height: 100%;
-      width: 72%;
       background: linear-gradient(90deg, var(--red), var(--gold));
     }
 
-    .stats-row {
+    /* Top 3 Stats */
+    .top-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .stat-card {
-      background: var(--card);
+    .stat-box {
+      background: rgba(15, 22, 36, 0.88);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 6px;
       text-align: center;
     }
 
-    .stat-label {
+    .stat-title {
       font-size: 0.68rem;
       color: var(--muted);
       margin-bottom: 3px;
     }
 
-    .stat-val {
-      font-size: 0.82rem;
+    .stat-num {
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--gold);
     }
 
-    .balance-block {
+    /* Balance Section */
+    .balance-wrap {
       text-align: center;
-      margin: 8px 0 12px;
+      margin-bottom: 10px;
     }
 
-    .balance-main {
+    .balance-line {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 2.15rem;
+      gap: 8px;
+      font-size: 2.05rem;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      text-shadow: 0 0 22px rgba(255, 200, 61, 0.25);
+      line-height: 1.1;
     }
 
-    .coin-badge {
-      width: 34px;
-      height: 34px;
+    .mini-coin {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
+      background: radial-gradient(circle at 30% 30%, #ffe680, #d48c00);
+      color: #191100;
       font-weight: 900;
-      color: #1a1100;
-      background: radial-gradient(circle at 30% 30%, #ffe28a, #d99300);
-      box-shadow: 0 0 14px rgba(255, 200, 61, 0.45);
+      font-size: 0.95rem;
+      display: inline-grid;
+      place-items: center;
     }
 
-    .ticker-name {
-      font-size: 0.8rem;
+    .coin-ticker {
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--muted);
-      letter-spacing: 1px;
       margin-top: 2px;
     }
 
-    .turbo-pill {
-      display: inline-block;
+    .turbo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       margin-top: 8px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 0.74rem;
-      color: #dce6f7;
+      color: #e2e8f0;
     }
 
-    /* Center Coin Tapper */
-    .tap-stage {
+    /* Big Center Coin */
+    .center-coin-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
       margin: 14px 0 16px;
     }
 
-    .coin-btn {
-      width: 215px;
-      height: 215px;
+    .big-coin {
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.16);
+      border: 4px solid #e5b8c2;
       background:
-        radial-gradient(circle at 35% 28%, #2a3246, #111520 72%),
-        var(--surface);
+        radial-gradient(circle at 50% 45%, #191d26 0%, #0f1218 68%, #2a1820 100%);
       box-shadow:
-        0 0 0 6px rgba(255, 37, 66, 0.16),
-        0 14px 36px rgba(0, 0, 0, 0.65),
-        0 0 32px rgba(255, 37, 66, 0.25);
+        0 0 0 5px rgba(255, 43, 74, 0.18),
+        0 14px 32px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      padding: 14px 12px;
       cursor: pointer;
       transition: transform 0.08s ease;
     }
 
-    .coin-btn:active {
+    .big-coin:active {
       transform: scale(0.95);
     }
 
-    .coin-ring-top {
+    .ring-arc-top {
       font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #ffd6de;
-      margin-bottom: 4px;
-    }
-
-    .coin-emblem {
-      font-size: 4.3rem;
       font-weight: 900;
-      line-height: 1;
-      color: #8f9bb0;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
-    }
-
-    .coin-ring-bot {
-      font-size: 0.75rem;
-      font-weight: 800;
       letter-spacing: 3px;
-      color: var(--gold);
-      margin-top: 6px;
+      color: #ffd996;
     }
 
-    /* Tiers Strip */
-    .tiers-row {
+    .coin-a-letter {
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 0.9;
+      color: #8c96a8;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .ring-arc-bot {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #f8d288;
+    }
+
+    /* 5 Tier Boxes */
+    .tiers-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
 
-    .tier-box {
-      background: var(--card);
+    .tier-item {
+      background: rgba(15, 21, 34, 0.9);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 7px 4px;
       text-align: center;
-      font-size: 0.64rem;
-      line-height: 1.25;
+      font-size: 0.62rem;
       color: var(--muted);
+      line-height: 1.25;
     }
 
-    .tier-box.active-tier {
+    .tier-item.contest-box {
       border-color: var(--gold);
       color: #fff;
-      box-shadow: 0 0 12px rgba(255, 200, 61, 0.2);
     }
 
-    .tier-box strong {
+    .tier-item strong {
       display: block;
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       margin-top: 2px;
     }
 
-    /* Energy & Action Bar */
-    .energy-wrap {
+    /* Energy & Winter Bar */
+    .energy-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .energy-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
       margin-bottom: 10px;
     }
 
-    .energy-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .energy-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-
     .energy-fill {
-      height: 100%;
       width: 100%;
+      height: 100%;
       background: linear-gradient(90deg, #ff3b30, var(--gold));
       transition: width 0.15s ease;
     }
 
-    .action-btn {
+    .winter-btn {
       width: 100%;
-      padding: 12px;
+      padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 0.84rem;
       font-weight: 800;
-      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    /* Secondary Tabs */
-    .tab-page {
+    /* Tabs */
+    .page {
       display: none;
     }
 
-    .tab-page.active {
+    .page.active {
       display: block;
     }
 
-    .card-box {
+    .info-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -390,43 +387,43 @@
       margin-bottom: 10px;
     }
 
-    .card-box h3 {
+    .info-card h3 {
       font-size: 0.95rem;
       margin-bottom: 6px;
     }
 
-    .card-box p {
+    .info-card p {
       font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 10px;
     }
 
-    .mini-btn {
-      padding: 8px 12px;
+    .primary-btn {
+      padding: 8px 14px;
       border-radius: 10px;
       border: none;
       background: var(--red);
       color: #fff;
-      font-weight: 700;
-      font-size: 0.78rem;
+      font-weight: 800;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
+    /* Bottom Menu */
+    .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 50;
+      z-index: 100;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      background: #0b0e16;
+      background: #090c14;
       border-top: 1px solid var(--border);
       padding: 6px 4px 10px;
     }
 
-    .nav-btn {
+    .tab-btn {
       background: transparent;
       border: none;
       color: var(--muted);
@@ -436,17 +433,17 @@
       gap: 3px;
       font-size: 0.68rem;
       font-weight: 700;
-      cursor: pointer;
-      padding: 4px 2px;
+      padding: 5px 2px;
       border-radius: 10px;
+      cursor: pointer;
     }
 
-    .nav-btn.active {
+    .tab-btn.active {
       color: #fff;
-      background: var(--red-soft);
+      background: rgba(255, 43, 74, 0.22);
     }
 
-    .nav-ico {
+    .tab-ico {
       font-size: 1rem;
       line-height: 1;
     }
@@ -454,167 +451,160 @@
 </head>
 <body>
   <div id="splash">
-    <div class="splash-title">ARCO <span>COIN</span></div>
-    <div class="splash-bar"></div>
+    <div class="splash-logo">ARCO <span>COIN</span></div>
+    <div class="splash-line"></div>
   </div>
 
   <div id="app">
-    <div class="lights" aria-hidden="true">
-      <span class="bulb" style="color:#ff2542;background:#ff2542"></span>
-      <span class="bulb" style="color:#ffc83d;background:#ffc83d"></span>
-      <span class="bulb" style="color:#2ee68a;background:#2ee68a"></span>
-      <span class="bulb" style="color:#4da3ff;background:#4da3ff"></span>
-      <span class="bulb" style="color:#ff2542;background:#ff2542"></span>
-      <span class="bulb" style="color:#ffc83d;background:#ffc83d"></span>
-      <span class="bulb" style="color:#2ee68a;background:#2ee68a"></span>
-      <span class="bulb" style="color:#4da3ff;background:#4da3ff"></span>
-      <span class="bulb" style="color:#ff2542;background:#ff2542"></span>
-      <span class="bulb" style="color:#ffc83d;background:#ffc83d"></span>
+    <div class="garland" aria-hidden="true">
+      <span class="light-dot" style="background:#ff2b4a"></span>
+      <span class="light-dot" style="background:#ffca3a"></span>
+      <span class="light-dot" style="background:#22c55e"></span>
+      <span class="light-dot" style="background:#38bdf8"></span>
+      <span class="light-dot" style="background:#ff2b4a"></span>
+      <span class="light-dot" style="background:#ffca3a"></span>
+      <span class="light-dot" style="background:#22c55e"></span>
+      <span class="light-dot" style="background:#38bdf8"></span>
+      <span class="light-dot" style="background:#ff2b4a"></span>
+      <span class="light-dot" style="background:#ffca3a"></span>
     </div>
 
-    <div class="top-bar">
-      <div class="user-chip">
-        <div class="avatar-dot" id="userAvatar">A</div>
-        <span id="userHandle">@Player</span>
+    <div class="header-top">
+      <div class="profile-box">
+        <div class="profile-pic" id="avatarInitial">R</div>
+        <div class="profile-name" id="playerHandle">@Ra1kxim</div>
       </div>
       <div class="league-box">
-        <div class="league-title">ARCTIC LEGEND</div>
-        <div class="league-track"><div class="league-fill"></div></div>
+        <div class="league-label">ARCTIC LEGEND 👑</div>
+        <div class="league-bar"><div class="league-progress"></div></div>
       </div>
     </div>
 
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Tap to Earn</div>
-        <div class="stat-val" id="perTapText">+20 / tap</div>
+    <div class="top-stats">
+      <div class="stat-box">
+        <div class="stat-title">Tap to Earn:</div>
+        <div class="stat-num" id="tapRateDisplay">+20 / tap</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Profit per hour</div>
-        <div class="stat-val" id="pphText">+6.9M / hr</div>
+      <div class="stat-box">
+        <div class="stat-title">Profit per hour:</div>
+        <div class="stat-num">+6.9M / hr</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">2-Lv Referral</div>
-        <div class="stat-val">10% / 5%</div>
+      <div class="stat-box">
+        <div class="stat-title">2-Lv Referral:</div>
+        <div class="stat-num">10% / 5%</div>
       </div>
     </div>
 
-    <!-- MINE TAB -->
-    <section id="tab-mine" class="tab-page active">
-      <div class="balance-block">
-        <div class="balance-main">
-          <span class="coin-badge">A</span>
-          <span id="balanceVal">258,161,908</span>
+    <section id="page-mine" class="page active">
+      <div class="balance-wrap">
+        <div class="balance-line">
+          <span class="mini-coin">A</span>
+          <span id="balanceNumber">258,161,908</span>
         </div>
-        <div class="ticker-name">$ARCO</div>
-        <div class="turbo-pill" id="turboStatus">Turbo 1 s 50 daq dan keyin</div>
+        <div class="coin-ticker">$ARCO</div>
+        <div class="turbo-badge" id="turboLabel">❄️ Turbo 1 s 50 daq dan keyin</div>
       </div>
 
-      <div class="tap-stage">
-        <button class="coin-btn" id="coinTapBtn" type="button" aria-label="Tap ARCO COIN">
-          <span class="coin-ring-top">ARCO</span>
-          <span class="coin-emblem">A</span>
-          <span class="coin-ring-bot">COIN</span>
+      <div class="center-coin-wrap">
+        <button class="big-coin" id="mainCoinBtn" type="button" aria-label="ARCO COIN">
+          <span class="ring-arc-top">ARCO</span>
+          <span class="coin-a-letter">A</span>
+          <span class="ring-arc-bot">COIN</span>
         </button>
       </div>
 
-      <div class="tiers-row">
-        <div class="tier-box">🎁<strong>10K TIER</strong>Basic Pack</div>
-        <div class="tier-box">🎀<strong>100K TIER</strong>Active Pack</div>
-        <div class="tier-box">🎗<strong>200K TIER</strong>Advanced</div>
-        <div class="tier-box">👑<strong>1M TIER</strong>Champion</div>
-        <div class="tier-box active-tier">🏆<strong>10-DAY</strong>Contest</div>
+      <div class="tiers-grid">
+        <div class="tier-item">🎁<strong>10K TIER</strong>Basic Pack</div>
+        <div class="tier-item">🎀<strong>100K TIER</strong>Active Pack</div>
+        <div class="tier-item">🎗<strong>200K TIER</strong>Advanced</div>
+        <div class="tier-item">👑<strong>1M TIER</strong>Champion</div>
+        <div class="tier-item contest-box">🏆<strong>10-DAY CONTEST</strong>1st Place</div>
       </div>
 
-      <div class="energy-wrap">
-        <div class="energy-top">
-          <span>⚡ <span id="energyNow">10,000</span> / <span id="energyMax">10,000</span></span>
-          <span id="statusHint">Tayyor</span>
-        </div>
-        <div class="energy-bar">
-          <div class="energy-fill" id="energyBar"></div>
-        </div>
+      <div class="energy-row">
+        <span>⚡ <span id="energyCurrent">10,000</span> / <span id="energyTotal">10,000</span></span>
+        <span id="actionHint">Tayyor</span>
+      </div>
+      <div class="energy-track">
+        <div class="energy-fill" id="energyMeter"></div>
       </div>
 
-      <button class="action-btn" id="eventBtn" type="button">❄️ 111 daq — Qishki bonus faol</button>
+      <button class="winter-btn" id="winterBtn" type="button">❄️ 111 daq</button>
     </section>
 
-    <!-- BOOST TAB -->
-    <section id="tab-boost" class="tab-page">
-      <div class="card-box">
-        <h3>🚀 Multitap Boost</h3>
-        <p>Har bosishdagi coin miqdorini oshiring (joriy: <span id="boostTapLabel">+20</span>).</p>
-        <button class="mini-btn" id="upgradeTapBtn" type="button">+5 / tap oshirish</button>
+    <section id="page-boost" class="page">
+      <div class="info-card">
+        <h3>🚀 Tap Boost</h3>
+        <p>Har bosish daromadini oshiring (joriy: <span id="boostCurrent">+20</span>).</p>
+        <button class="primary-btn" id="boostTapBtn" type="button">+5 / tap</button>
       </div>
-      <div class="card-box">
+      <div class="info-card">
         <h3>⚡ Full Energy</h3>
-        <p>Energiyani darhol 10,000 gacha to‘ldiring.</p>
-        <button class="mini-btn" id="refillEnergyBtn" type="button">Energiyani to‘ldirish</button>
+        <p>Energiyani 10,000 gacha tiklang.</p>
+        <button class="primary-btn" id="boostEnergyBtn" type="button">To‘ldirish</button>
       </div>
     </section>
 
-    <!-- EARN TAB -->
-    <section id="tab-earn" class="tab-page">
-      <div class="card-box">
-        <h3>🎁 Kunlik vazifalar</h3>
-        <p>Kanalga obuna bo‘ling va qo‘shimcha $ARCO yig‘ing.</p>
-        <button class="mini-btn" id="claimEarnBtn" type="button">+50,000 $ARCO olish</button>
+    <section id="page-earn" class="page">
+      <div class="info-card">
+        <h3>🎁 Vazifalar</h3>
+        <p>Bonus tangalar oling.</p>
+        <button class="primary-btn" id="earnClaimBtn" type="button">+25,000 $ARCO</button>
       </div>
     </section>
 
-    <!-- FRIENDS TAB -->
-    <section id="tab-friends" class="tab-page">
-      <div class="card-box">
-        <h3>👥 2-Lv Referral</h3>
-        <p>Do‘stlaringizni taklif qiling: 1-daraja 10%, 2-daraja 5% bonus.</p>
-        <button class="mini-btn" id="copyRefBtn" type="button">Taklif havolasini nusxalash</button>
+    <section id="page-friends" class="page">
+      <div class="info-card">
+        <h3>👥 Do‘stlar (2-Lv)</h3>
+        <p>1-daraja: 10% • 2-daraja: 5%</p>
+        <button class="primary-btn" id="inviteCopyBtn" type="button">Havolani nusxalash</button>
       </div>
     </section>
 
-    <!-- SHOP / TOP TAB -->
-    <section id="tab-shop" class="tab-page">
-      <div class="card-box">
-        <h3>🏆 10-Day Contest & Top</h3>
-        <p>Eng faol o‘yinchilar reytingi va sovrinlar jamg‘armasi.</p>
-        <div id="topListBox" style="font-size:0.82rem;color:#dce6f7;">
+    <section id="page-shop" class="page">
+      <div class="info-card">
+        <h3>🏆 Shop / Top</h3>
+        <p>10-Day Contest reytingi.</p>
+        <div style="font-size:0.82rem;line-height:1.6;">
           1. @Ra1kxim — 258,161,908 $ARCO<br/>
-          2. @ARCO_PRO — 142,500,000 $ARCO<br/>
-          3. @Tashkent_01 — 98,200,000 $ARCO
+          2. @ARCO_TOP — 120,000,000 $ARCO<br/>
+          3. @ARCO_STAR — 85,400,000 $ARCO
         </div>
       </div>
     </section>
   </div>
 
-  <nav class="bottom-nav" aria-label="Asosiy menyu">
-    <button class="nav-btn active" data-tab="mine" type="button">
-      <span class="nav-ico">⛏️</span><span>Mine</span>
+  <nav class="bottom-bar">
+    <button class="tab-btn active" data-target="mine" type="button">
+      <span class="tab-ico">⛏️</span><span>Mine</span>
     </button>
-    <button class="nav-btn" data-tab="boost" type="button">
-      <span class="nav-ico">🚀</span><span>Boost</span>
+    <button class="tab-btn" data-target="boost" type="button">
+      <span class="tab-ico">🚀</span><span>Boost</span>
     </button>
-    <button class="nav-btn" data-tab="earn" type="button">
-      <span class="nav-ico">🎁</span><span>Earn</span>
+    <button class="tab-btn" data-target="earn" type="button">
+      <span class="tab-ico">🎁</span><span>Earn</span>
     </button>
-    <button class="nav-btn" data-tab="friends" type="button">
-      <span class="nav-ico">👥</span><span>Friends</span>
+    <button class="tab-btn" data-target="friends" type="button">
+      <span class="tab-ico">👥</span><span>Friends</span>
     </button>
-    <button class="nav-btn" data-tab="shop" type="button">
-      <span class="nav-ico">🏆</span><span>Shop / Top</span>
+    <button class="tab-btn" data-target="shop" type="button">
+      <span class="tab-ico">🏆</span><span>Shop / Top</span>
     </button>
   </nav>
 
   <script>
     (function () {
       const splash = document.getElementById("splash");
-      function hideSplash() {
-        if (!splash || splash.classList.contains("hide")) return;
+      function closeSplash() {
+        if (!splash) return;
         splash.classList.add("hide");
       }
-      window.addEventListener("DOMContentLoaded", () => setTimeout(hideSplash, 500));
-      setTimeout(hideSplash, 1500);
-      window.addEventListener("error", hideSplash);
-      window.addEventListener("unhandledrejection", hideSplash);
+      window.addEventListener("DOMContentLoaded", () => setTimeout(closeSplash, 350));
+      setTimeout(closeSplash, 1100);
+      window.addEventListener("error", closeSplash);
+      window.addEventListener("unhandledrejection", closeSplash);
 
-      let state = {
+      const state = {
         balance: 258161908,
         perTap: 20,
         energy: 10000,
@@ -622,36 +612,42 @@
       };
 
       try {
-        const saved = JSON.parse(localStorage.getItem("arco_coin_state_v1") || "null");
-        if (saved && typeof saved.balance === "number") {
-          state = { ...state, ...saved };
+        const raw = localStorage.getItem("arco_coin_saved_v2");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.balance === "number") {
+            state.balance = parsed.balance;
+            state.perTap = parsed.perTap || 20;
+            state.energy = typeof parsed.energy === "number" ? parsed.energy : 10000;
+            state.maxEnergy = parsed.maxEnergy || 10000;
+          }
         }
       } catch (_) {}
 
-      const balanceEl = document.getElementById("balanceVal");
-      const perTapEl = document.getElementById("perTapText");
-      const boostTapLabel = document.getElementById("boostTapLabel");
-      const energyNowEl = document.getElementById("energyNow");
-      const energyMaxEl = document.getElementById("energyMax");
-      const energyBarEl = document.getElementById("energyBar");
-      const statusHint = document.getElementById("statusHint");
-      const userHandleEl = document.getElementById("userHandle");
-      const userAvatarEl = document.getElementById("userAvatar");
+      const balanceNumber = document.getElementById("balanceNumber");
+      const tapRateDisplay = document.getElementById("tapRateDisplay");
+      const boostCurrent = document.getElementById("boostCurrent");
+      const energyCurrent = document.getElementById("energyCurrent");
+      const energyTotal = document.getElementById("energyTotal");
+      const energyMeter = document.getElementById("energyMeter");
+      const actionHint = document.getElementById("actionHint");
+      const playerHandle = document.getElementById("playerHandle");
+      const avatarInitial = document.getElementById("avatarInitial");
 
-      function saveState() {
+      function persist() {
         try {
-          localStorage.setItem("arco_coin_state_v1", JSON.stringify(state));
+          localStorage.setItem("arco_coin_saved_v2", JSON.stringify(state));
         } catch (_) {}
       }
 
-      function render() {
-        balanceEl.textContent = Math.floor(state.balance).toLocaleString("en-US");
-        perTapEl.textContent = `+${state.perTap} / tap`;
-        boostTapLabel.textContent = `+${state.perTap}`;
-        energyNowEl.textContent = Math.floor(state.energy).toLocaleString("en-US");
-        energyMaxEl.textContent = Math.floor(state.maxEnergy).toLocaleString("en-US");
+      function updateUI() {
+        balanceNumber.textContent = Math.floor(state.balance).toLocaleString("en-US");
+        tapRateDisplay.textContent = `+${state.perTap} / tap`;
+        boostCurrent.textContent = `+${state.perTap}`;
+        energyCurrent.textContent = Math.floor(state.energy).toLocaleString("en-US");
+        energyTotal.textContent = Math.floor(state.maxEnergy).toLocaleString("en-US");
         const pct = Math.max(0, Math.min(100, (state.energy / state.maxEnergy) * 100));
-        energyBarEl.style.width = `${pct}%`;
+        energyMeter.style.width = `${pct}%`;
       }
 
       try {
@@ -659,27 +655,28 @@
         if (tg) {
           tg.ready();
           tg.expand();
-          if (tg.setBackgroundColor) tg.setBackgroundColor("#07090f");
-          if (tg.setHeaderColor) tg.setHeaderColor("#07090f");
-          const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-          if (u) {
-            const label = u.username ? `@${u.username}` : (u.first_name || "Player");
-            userHandleEl.textContent = label;
-            userAvatarEl.textContent = (u.first_name || u.username || "A")[0].toUpperCase();
+          if (tg.setBackgroundColor) tg.setBackgroundColor("#070911");
+          if (tg.setHeaderColor) tg.setHeaderColor("#070911");
+          const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (user) {
+            const name = user.username ? `@${user.username}` : (user.first_name || "@Ra1kxim");
+            playerHandle.textContent = name;
+            const ch = (user.first_name || user.username || "R").trim().charAt(0).toUpperCase();
+            if (ch) avatarInitial.textContent = ch;
           }
         }
       } catch (_) {}
 
-      document.getElementById("coinTapBtn").addEventListener("click", () => {
+      document.getElementById("mainCoinBtn").addEventListener("click", () => {
         if (state.energy < state.perTap) {
-          statusHint.textContent = "Energiya kam";
+          actionHint.textContent = "Energiya tugadi";
           return;
         }
         state.energy -= state.perTap;
         state.balance += state.perTap;
-        statusHint.textContent = `+${state.perTap} $ARCO`;
-        render();
-        saveState();
+        actionHint.textContent = `+${state.perTap}`;
+        updateUI();
+        persist();
         try {
           const tg = window.Telegram && window.Telegram.WebApp;
           if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
@@ -688,34 +685,61 @@
 
       setInterval(() => {
         if (state.energy < state.maxEnergy) {
-          state.energy = Math.min(state.maxEnergy, state.energy + 15);
-          render();
-          saveState();
+          state.energy = Math.min(state.maxEnergy, state.energy + 20);
+          updateUI();
+          persist();
         }
       }, 1000);
 
-      document.getElementById("upgradeTapBtn").addEventListener("click", () => {
+      document.getElementById("boostTapBtn").addEventListener("click", () => {
         state.perTap += 5;
-        statusHint.textContent = "Multitap oshirildi";
-        render();
-        saveState();
+        actionHint.textContent = "Boost faol";
+        updateUI();
+        persist();
       });
 
-      document.getElementById("refillEnergyBtn").addEventListener("click", () => {
+      document.getElementById("boostEnergyBtn").addEventListener("click", () => {
         state.energy = state.maxEnergy;
-        statusHint.textContent = "Energiya to‘ldi";
-        render();
-        saveState();
+        actionHint.textContent = "Energiya to‘ldi";
+        updateUI();
+        persist();
       });
 
-      document.getElementById("claimEarnBtn").addEventListener("click", () => {
-        state.balance += 50000;
-        statusHint.textContent = "+50,000 bonus";
-        render();
-        saveState();
+      document.getElementById("earnClaimBtn").addEventListener("click", () => {
+        state.balance += 25000;
+        actionHint.textContent = "+25,000";
+        updateUI();
+        persist();
       });
 
-      document.getElementById("copyRefBtn").addEventListener("click", () => {
-        const refText = "https://t.me/musiqatashabot?start=arco";
+      document.getElementById("inviteCopyBtn").addEventListener("click", () => {
+        const link = "https://t.me/musiqatashabot";
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(refText)
+          navigator.clipboard.writeText(link).catch(() => {});
+        }
+        actionHint.textContent = "Nusxalandi";
+      });
+
+      document.getElementById("winterBtn").addEventListener("click", () => {
+        state.balance += 500;
+        actionHint.textContent = "+500";
+        updateUI();
+        persist();
+      }  const tabBtns = document.querySelectorAll(".tab-btn");
+      const pages = document.querySelectorAll(".page");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-target");
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          pages.forEach((p) => {
+            p.classList.toggle("active", p.id === `page-${target}`);
+          });
+        });
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
