@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ARCO Coin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -42,9 +42,15 @@
 </div>
 <div id="toast"></div>
 <div id="ld"><div class="sp"></div><div id="ldt">ARCO Coin yuklanmoqda…</div></div>
-<script src="coin.js"></script>
-<script src="core.js"></script>
-<script src="tabs.js"></script>
-<script>boot();</script>
+<script src="coin.js?v=3"></script>
+<script src="core.js?v=3"></script>
+<script src="tabs.js?v=3"></script>
+<script>
+var miss = [];
+if (typeof COIN_SVG !== "function") miss.push("coin.js");
+if (typeof boot !== "function") miss.push("core.js");
+if (typeof TABS === "undefined") miss.push("tabs.js");
+if (miss.length) { document.querySelector("#ld .sp").style.display = "none"; document.getElementById("ldt").textContent = "GitHub'da fayl yetishmayapti: " + miss.join(", "); } else boot();
+</script>
 </body>
 </html>
