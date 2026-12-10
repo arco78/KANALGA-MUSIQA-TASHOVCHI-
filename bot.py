@@ -502,8 +502,7 @@ def poll():
         except Exception as e:
             log.info("getUpdates: %s", type(e).__name__)
             time.sleep(3)
-
- def contest_loop():
+def contest_loop():
     while not state["stop"]:
         time.sleep(30)
         try:
