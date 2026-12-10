@@ -1,11 +1,11 @@
 var TG = window.Telegram && Telegram.WebApp, API = (new URLSearchParams(location.search).get("api")) || "https://kanalga-musiqa-tashovchi.onrender.com";
-var S = null, CFG = null, BOT = "", pend = 0, sending = false, off = 0, curTab = "mine", ERR = {
+var LC = ["#d98b4a", "#c5ccd6", "#ffd34d", "#7fe0ff", "#58c4ff", "#b48cff", "#ff6b6b"], S = null, CFG = null, BOT = "", pend = 0, sending = false, off = 0, curTab = "mine", ERR = {
   coins: "Tanga yetmaydi 💸", max: "Maksimal daraja ✅", wait: "Hali tayyor emas ⏳", limit: "Bugungi limit tugadi", done: "Allaqachon olingan",
   locked: "Hali ochilmagan 🔒", notyet: "Shart bajarilmagan", ban: "Hisob bloklangan", auth: "Telegram ichida oching", bad: "Xato so'rov",
   net: "Internet yoki server javob bermadi", member: "Avval kanalga obuna bo'ling", rate: "Juda tez, sekinroq"};
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
-function fmt(n) { return Math.floor(n).toLocaleString("en-US").replace(/,/g, " "); }
+function fmt(n) { return Math.floor(n).toLocaleString("en-US"); }
 function sh(n) { n = Math.floor(n); if (n >= 1e9) return (n / 1e9).toFixed(1).replace(".0", "") + "B"; if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(".0", "") + "M"; if (n >= 1e4) return Math.round(n / 1e3) + "K"; return fmt(n); }
 function nowS() { return Date.now() / 1000 + off; }
 function haptic(t) { try { TG.HapticFeedback.impactOccurred(t || "light"); } catch (e) {} }
@@ -50,22 +50,23 @@ function flush() { if (pend > 0 && S) { var n = pend; pend = 0; try { fetch(API 
 function paint() {
   if (!S || !CFG) return;
   var l = CFG.leagues[S.lg];
-  $("lgn").textContent = l[0]; $("lgp").style.width = (S.lgp * 100) + "%";
-  $("s-tap").textContent = "+" + S.tap * tmul(); $("s-pph").textContent = "+" + sh(S.pph);
+  $("lgn").textContent = l[0]; $("lgp").style.width = (S.lgp * 100) + "%"; $("lgn").parentNode.style.setProperty("--lc", LC[S.lg] || "#d98b4a");
+  $("s-tap").textContent = "+" + S.tap * tmul() + " / tap"; $("s-pph").textContent = "+" + sh(S.pph) + " / hr";
   $("bal").textContent = fmt(S.b);
-  $("enb").style.width = (S.en / S.emax * 100) + "%"; $("ent").textContent = fmt(S.en) + "/" + fmt(S.emax);
+  $("enb").style.width = (S.en / S.emax * 100) + "%"; $("ent").innerHTML = fmt(S.en) + ' <small style="color:#9fb0d0;font-weight:600">/ ' + fmt(S.emax) + "</small>";
   $("coin").classList.toggle("tb", turboOn());
   var ban = $("ban"), t = nowS();
   if (t < S.tu) { ban.className = "ban live"; ban.textContent = "🔥 TURBO x" + CFG.turbo[2] + " — " + Math.ceil(S.tu - t) + " s"; }
-  else if (t >= S.tr) { ban.className = "ban"; ban.textContent = "🎄 HOLIDAY TURBO x" + CFG.turbo[2] + " READY!"; }
+  else if (t >= S.tr) { ban.className = "ban"; ban.textContent = "🎄 HOLIDAY TURBO x" + CFG.turbo[2] + " READY! 🔥"; }
   else { ban.className = "ban off"; var w = Math.ceil(S.tr - t), h = Math.floor(w / 3600), m = Math.floor(w % 3600 / 60); ban.textContent = "❄️ Turbo " + (h ? h + " s " : "") + m + " daq dan keyin"; }
-  $("tbtn").disabled = t < S.tr;
+  var tb = $("tbtn"); tb.disabled = t < S.tr;
+  tb.textContent = t < S.tu ? "🔥 " + Math.ceil(S.tu - t) + " s" : t >= S.tr ? "🔥 TURBO x" + CFG.turbo[2] + " READY!" : "❄️ " + Math.ceil((S.tr - t) / 60) + " daq";
   var th = "", ic = {t10: "🎁", t100: "🎀", t200: "🎗️", t1m: "👑"};
   CFG.tiers.forEach(function (x) {
     var d = S.tiers.indexOf(x[0]) >= 0, ok = !d && S.t >= x[3];
     th += '<div class="tr ' + (d ? "dn" : ok ? "ok" : "") + '" data-k="' + x[0] + '"><div class="ic">' + x[5] + "</div><small>" + x[1] + "</small><b>" + x[2] + "</b></div>";
   });
-  th += '<div class="tr" data-k="contest"><div class="ic">🏆</div><small>10-DAY CONTEST</small><b>1st Place Winner</b></div>';
+  th += '<div class="tr" data-k="contest"><div class="ic">🎅</div><small>10-DAY CONTEST</small><b>1st Place Winner Coin 🏆</b></div>';
   if ($("tiers").dataset.h !== th) { $("tiers").innerHTML = th; $("tiers").dataset.h = th; }
   if (TABS[curTab]) TABS[curTab].live && TABS[curTab].live();
 }
@@ -121,6 +122,8 @@ function boot() {
   if (!TG || !TG.initData) { return fail("Bu o'yinni Telegram botidagi tugma orqali oching."); }
   snow(); lights(); initCoin();
   var u = (TG.initDataUnsafe && TG.initDataUnsafe.user) || {}; $("un").textContent = u.username ? "@" + u.username : (u.first_name || "O'yinchi");
+  $("dcl").innerHTML = $("dcr").innerHTML = DECO();
+  if (u.photo_url) { var im = new Image(); im.onload = function () { $("av").innerHTML = ""; $("av").appendChild(im); }; im.src = u.photo_url; } else $("av").textContent = (u.first_name || "A").charAt(0).toUpperCase();
   document.querySelectorAll("#nav button").forEach(function (b) { b.onclick = function () { setTab(b.dataset.t); haptic("soft"); }; });
   $("tbtn").onclick = function () { act("turbo").then(function (r) { if (r.ok) toast("🔥 TURBO boshlandi!"); }); };
   $("ban").onclick = $("tbtn").onclick;
