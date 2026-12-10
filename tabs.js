@@ -6,6 +6,7 @@ function cdTxt(sec) { sec = Math.max(0, Math.floor(sec)); var d = Math.floor(sec
 function bind(root, fn) { root.onclick = function (e) { var b = e.target.closest("[data-a]"); if (b && !b.disabled) fn(b.dataset.a, b.dataset.k, b); }; }
 function bar(p) { return '<div class="pb"><i style="width:' + Math.min(100, p * 100) + '%"></i></div>'; }
 
+// ---------- BOOST ----------
 TABS.boost = {
   show: function () { this.live(); },
   live: function () {
@@ -28,6 +29,7 @@ TABS.boost = {
 };
 bindLater(function () { bind(pgEl("boost"), function (a, k) { act(a, k).then(function (r) { if (r.ok) { toast("✅ Tayyor!"); haptic("medium"); if (a === "energy") toast("⚡ Energiya to'ldi!"); } }); }); });
 
+// ---------- EARN ----------
 TABS.earn = {
   show: function () { this.live(); },
   live: function () {
@@ -55,6 +57,7 @@ bindLater(function () {
   });
 });
 
+// ---------- FRIENDS ----------
 TABS.friends = {
   show: function () { this.live(); var p = pgEl("friends"); act("friends").then(function (r) { if (r.ok) { TABS.friends.list = r.list; TABS.friends.live(); } }); },
   live: function () {
@@ -75,6 +78,31 @@ bindLater(function () {
   });
 });
 
+// ---------- SHOP (Mobile Legends / PUBG / bilet) ----------
+var CATN = {ml: "📱 Mobile Legends", pubg: "🔫 PUBG Mobile", tk: "🎟 Konkurs biletlari"}, STN = ["⏳ Kutilmoqda", "✅ Bajarildi", "❌ Rad etildi"];
+function shopHtml(T) {
+  var h = '<div class="big"><div class="mu">Mukofot do\'koni: $ARCO evaziga o\'yin valyutasi. Buyurtma egasiga boradi, qo\'lda bajariladi.</div><b>' + fmt(S.b) + ' $ARCO</b><div class="mu">🎟 Biletlaringiz: ' + (S.tk || 0) + '</div></div>';
+  h += '<div class="box" style="display:block"><b>🎮 O\'yin ID (Mobile Legends: ID(Server), PUBG: ID)</b><input id="gid" maxlength="40" placeholder="Masalan: 123456789(1234)" style="width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1px solid var(--bd);background:#0007;color:#fff;font-size:15px;user-select:text;-webkit-user-select:text"></div>';
+  ["ml", "pubg", "tk"].forEach(function (c) {
+    h += "<h3>" + CATN[c] + '</h3><div class="grid">';
+    CFG.rewards.filter(function (r) { return r[1] === c; }).forEach(function (r) {
+      h += '<div class="cd"><div class="ic">' + (c === "tk" ? "🎟" : c === "ml" ? "💎" : "🪂") + "</div><b>" + r[2] + "</b><small>" + sh(r[3]) + ' $ARCO</small><button class="btn' + (c === "tk" ? " b" : "") + '" data-a="buy" data-k="' + r[0] + '"' + (S.b < r[3] ? " disabled" : "") + ">Olish</button></div>";
+    });
+    h += "</div>";
+  });
+  var o = T.ord || [];
+  h += "<h3>Buyurtmalarim</h3>" + (o.length ? o.map(function (x) { var r = CFG.rewards.filter(function (q) { return q[0] === x.r; })[0] || [0, 0, x.r]; return '<div class="row"><div class="nm">#' + x.id + " · " + esc(r[2]) + ' <span class="mu">' + esc(x.g) + '</span></div><div class="vl">' + STN[x.st] + "</div></div>"; }).join("") : '<div class="mu">Hozircha buyurtma yo\'q.</div>');
+  return h;
+}
+function buy(k) {
+  var r = CFG.rewards.filter(function (q) { return q[0] === k; })[0], gi = $("gid"), g = gi ? gi.value.trim() : "";
+  if (r[1] !== "tk" && g.length < 4) { toast("Avval o'yin ID ni yozing"); return; }
+  function go() { act("order", k, {g: g}).then(function (x) { if (x.ok) { toast(r[1] === "tk" ? "🎟 Bilet olindi!" : "✅ Buyurtma #" + x.oid + " yuborildi"); haptic("medium"); TABS.top.load(); } }); }
+  var q = r[2] + " — " + fmt(r[3]) + " $ARCO" + (r[1] === "tk" ? "" : "\nID: " + g) + "\nTasdiqlaysizmi?";
+  try { TG.showConfirm(q, function (ok) { if (ok) go(); }); } catch (e) { go(); }
+}
+
+// ---------- TOP ----------
 TABS.top = {
   s: "r", d: {},
   show: function () { this.load(); },
@@ -82,11 +110,13 @@ TABS.top = {
   load: function () {
     var s = this.s; this.live();
     if (s === "s") return;
+    if (s === "w") { act("orders").then(function (r) { if (r.ok) { TABS.top.ord = r.orders; TABS.top.live(); } }); return; }
     act(s === "r" ? "top" : "contest").then(function (r) { if (r.ok) { TABS.top.d[s] = r; TABS.top.live(); } });
   },
   live: function () {
     if (!S || !CFG) return; var s = this.s, d = this.d[s], h = '<h2>🏆 Top</h2><div class="seg">';
-    [["r", "Reyting"], ["c", "Tanlov"], ["s", "Do'kon"]].forEach(function (x) { h += '<button data-a="sub" data-k="' + x[0] + '" class="' + (s === x[0] ? "on" : "") + '">' + x[1] + "</button>"; });
+    if (s === "w" && document.activeElement && document.activeElement.id === "gid") return;
+    [["r", "Reyting"], ["c", "Tanlov"], ["s", "Skin"], ["w", "🛒 Shop"]].forEach(function (x) { h += '<button data-a="sub" data-k="' + x[0] + '" class="' + (s === x[0] ? "on" : "") + '">' + x[1] + "</button>"; });
     h += "</div>";
     if (s === "r") h += d ? rows(d.top, function (x) { return sh(x.t) + " " + CFG.leagues[x.lg][0].split(" ").pop(); }) : '<div class="mu">Yuklanmoqda…</div>';
     if (s === "c") {
@@ -100,13 +130,16 @@ TABS.top = {
         h += '<div class="box"><div class="ic">🪙</div><div class="in"><b>' + k[1] + "</b><small>" + (own ? "Sizda bor" : fmt(k[2]) + " $ARCO") + '</small></div><button class="btn' + (on ? "" : own ? " g" : "") + '" data-a="skin" data-k="' + k[0] + '"' + (on || (!own && S.b < k[2]) ? " disabled" : "") + ">" + (on ? "✅ Tanlangan" : own ? "Tanlash" : "Sotib olish") + "</button></div>";
       });
     }
+    if (s === "w") h += shopHtml(this);
     var p = pgEl("top"), st = p.scrollTop; p.innerHTML = h; p.scrollTop = st;
+    var gi = $("gid"); if (gi) { try { gi.value = this.gid || localStorage.getItem("gid") || ""; } catch (e) {} gi.oninput = function () { TABS.top.gid = gi.value; try { localStorage.setItem("gid", gi.value); } catch (e) {} }; }
     function rows(a, f) { return a.length ? a.map(function (x, i) { return '<div class="row' + (x.me ? " me" : "") + '"><div class="rk">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</div><div class="nm">' + esc(x.n) + '</div><div class="vl">' + f(x) + "</div></div>"; }).join("") : '<div class="mu">Hozircha bo\'sh.</div>'; }
   }
 };
 bindLater(function () {
   bind(pgEl("top"), function (a, k) {
     if (a === "sub") return TABS.top.sub(k);
+    if (a === "buy") return buy(k);
     act("skin", k).then(function (r) { if (r.ok) { skin(); toast("🎨 Tayyor!"); } });
   });
 });
