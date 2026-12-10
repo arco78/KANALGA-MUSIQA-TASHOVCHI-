@@ -539,4 +539,7 @@ def contest(db, u, t):
     cid = contest_id(t)
     rows = sorted((x for x in db["u"].values() if x["ci"] == cid and x["ce"] > 0 and not x["ban"]), key=lambda x: -x["ce"])
     mine = next((i + 1 for i, x in enumerate(rows) if x["id"] == u["id"]), 0)
-    return {"ok": True, "top": [{"n": x["n"], "c": int(x["ce"]), "me": x["id"] == u["id"]} for x in rows[:20
+         return {"ok": True, "top": [{"n": x["n"], "c": int(x["ce"]), "me": x["id"] == u["id"]} for x in rows[:20]], "rank": mine,
+            "end": contest_end(t), "prize": db["meta"].get("prize", "5 000 000 $ARCO"), "prizes": list(PRIZES),
+            "last": db["meta"].get("last")}
+           
