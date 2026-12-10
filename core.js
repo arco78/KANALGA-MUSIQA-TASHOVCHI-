@@ -14,14 +14,14 @@ function toast(m) { var e = $("toast"); e.textContent = m; e.classList.add("on")
 function turboOn() { return S && nowS() < S.tu; }
 function tmul() { return turboOn() ? CFG.turbo[2] : 1; }
 
-function api(body) {
+function api(body, tmo, max) {
   body.d = TG ? TG.initData : "";
-  var tries = 0;
+  var tries = 0; max = max || 3; tmo = tmo || 25000;
   function go() {
-    var c = new AbortController(), to = setTimeout(function () { c.abort(); }, 25000);
+    var c = new AbortController(), to = setTimeout(function () { c.abort(); }, tmo);
     return fetch(API + "/api", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(body), signal: c.signal, keepalive: JSON.stringify(body).length < 6e4})
       .then(function (r) { clearTimeout(to); if (r.status === 403) return {ok: false, e: "auth"}; return r.json(); })
-      .catch(function () { clearTimeout(to); if (++tries < 3) return new Promise(function (r) { setTimeout(r, 1500 * tries); }).then(go); return {ok: false, e: "net"}; });
+      .catch(function () { clearTimeout(to); if (++tries < max) return new Promise(function (r) { setTimeout(r, 1500 * tries); }).then(go); return {ok: false, e: "net"}; });
   }
   return go();
 }
@@ -118,6 +118,7 @@ function lights() {
 function offToast(r) { if (r.off > 0) toast("🌙 Yo'qligingizda +" + fmt(r.off) + " $ARCO topildi"); }
 function fail(m) { $("ldt").innerHTML = esc(m) + '<br><br><button class="btn" onclick="location.reload()">Qayta urinish</button>'; $("ld").querySelector(".sp").style.display = "none"; }
 function boot() {
+  try { fetch(API + "/", {mode: "no-cors"}).catch(function () {}); } catch (e) {}
   try { TG.ready(); TG.expand(); TG.setHeaderColor("#0a0f24"); TG.setBackgroundColor("#0a0f24"); TG.disableVerticalSwipes && TG.disableVerticalSwipes(); } catch (e) {}
   if (!TG || !TG.initData) { return fail("Bu o'yinni Telegram botidagi tugma orqali oching."); }
   snow(); lights(); initCoin();
@@ -135,15 +136,21 @@ function boot() {
     if (S.t < x[3]) return toast(x[1] + ": yana " + fmt(x[3] - S.t) + " $ARCO kerak");
     act("tier", k).then(function (r) { if (r.ok) toast("🎁 +" + fmt(r.reward) + " $ARCO!"); });
   };
-  var tries = 0;
+  var tries = 0, t0 = Date.now();
   (function init() {
     var sp = (TG.initDataUnsafe && TG.initDataUnsafe.start_param) || "";
-    api({a: "init", n: 0, sp: sp}).then(function (r) {
-      if (!r.s) { if (r.e === "auth" || r.e === "ban") return fail(ERR[r.e]); if (++tries < 4) { $("ldt").textContent = "Server uyg'onmoqda… (" + tries + ")"; return setTimeout(init, 2000); } return fail(ERR.net); }
+    api({a: "init", n: 0, sp: sp}, 10000, 1).then(function (r) {
+      if (!r.s) {
+        if (r.e === "auth" || r.e === "ban") return fail(ERR[r.e] + " (" + r.e + ")");
+        if (r.e && r.e !== "net") return fail("Server xatosi: " + r.e + ". Render'da bot.py yangilanganini va Logs'ni tekshiring.");
+        if (r.ok === undefined && r.e === undefined) return fail("Server eski versiyada (bot.py yangilanmagan).");
+        if (++tries < 9) { $("ldt").innerHTML = "Server uyg'onmoqda… " + Math.round((Date.now() - t0) / 1000) + " s<br><small style='color:#9fb0d0'>Render bepul tarifda 30–60 soniya uxlab qoladi</small>"; return setTimeout(init, 1500); }
+        return fail("Serverga ulanib bo'lmadi (" + API.replace("https://", "") + "). Render'da servis ishlayotganini tekshiring.");
+      }
       apply(r); skin(); $("ld").remove(); offToast(r);
       setInterval(function () {
-        if (!S) return; var d = 1;
-        S.en = Math.min(S.emax, S.en + S.regen * d); S.b += S.pph / 3600; S.t += S.pph / 3600; paint();
+        if (!S) return;
+        S.en = Math.min(S.emax, S.en + S.regen); S.b += S.pph / 3600; S.t += S.pph / 3600; paint();
       }, 1000);
       var k8 = 0; setInterval(function () { if (pend > 0 || ++k8 % 8 === 0) sync(); }, 2500);
     });
