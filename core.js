@@ -2,7 +2,7 @@ var TG = window.Telegram && Telegram.WebApp, API = (new URLSearchParams(location
 var LC = ["#d98b4a", "#c5ccd6", "#ffd34d", "#7fe0ff", "#58c4ff", "#b48cff", "#ff6b6b"], S = null, CFG = null, BOT = "", pend = 0, sending = false, off = 0, curTab = "mine", ERR = {
   coins: "Tanga yetmaydi 💸", max: "Maksimal daraja ✅", wait: "Hali tayyor emas ⏳", limit: "Bugungi limit tugadi", done: "Allaqachon olingan",
   locked: "Hali ochilmagan 🔒", notyet: "Shart bajarilmagan", ban: "Hisob bloklangan", auth: "Telegram ichida oching", bad: "Xato so'rov",
-  net: "Internet yoki server javob bermadi", member: "Avval kanalga obuna bo'ling", rate: "Juda tez, sekinroq"};
+  net: "Internet yoki server javob bermadi", member: "Avval kanalga obuna bo'ling", rate: "Juda tez, sekinroq", gid: "O'yin ID ni to'g'ri yozing", pending: "3 ta buyurtma kutilmoqda, bajarilishini kuting"};
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
 function fmt(n) { return Math.floor(n).toLocaleString("en-US"); }
@@ -125,6 +125,7 @@ function boot() {
   var u = (TG.initDataUnsafe && TG.initDataUnsafe.user) || {}; $("un").textContent = u.username ? "@" + u.username : (u.first_name || "O'yinchi");
   $("dcl").innerHTML = $("dcr").innerHTML = DECO();
   if (u.photo_url) { var im = new Image(); im.onload = function () { $("av").innerHTML = ""; $("av").appendChild(im); }; im.src = u.photo_url; } else $("av").textContent = (u.first_name || "A").charAt(0).toUpperCase();
+  $("av").onclick = function () { var o = ["", "aurora", "royal"], i = 0; try { i = (o.indexOf(localStorage.getItem("th") || "") + 1) % 3; localStorage.setItem("th", o[i]); } catch (e) { i = 1; } document.documentElement.setAttribute("data-theme", o[i]); toast("🎨 Mavzu: " + (o[i] || "classic")); };
   document.querySelectorAll("#nav button").forEach(function (b) { b.onclick = function () { setTab(b.dataset.t); haptic("soft"); }; });
   $("tbtn").onclick = function () { act("turbo").then(function (r) { if (r.ok) toast("🔥 TURBO boshlandi!"); }); };
   $("ban").onclick = $("tbtn").onclick;
@@ -157,4 +158,4 @@ function boot() {
   })();
   document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); else sync(); });
   addEventListener("pagehide", flush);
-}
+  }
