@@ -221,39 +221,16 @@ nav button.on{background:linear-gradient(#7a4dff55,#ff3b6e22);box-shadow:inset 0
 </div>
 <div id="toast"></div>
 <div id="ld"><div class="sp"></div><div id="ldt">ARCO Coin yuklanmoqda…</div></div>
+<script src="coin.js?v=3"></script>
+<script src="core.js?v=3"></script>
+<script src="tabs.js?v=3"></script>
 <script>
-(function () {
-  var SK = {
-    ice: ["#c4d0de", "#2f3846", "#ffe28a", "#b8791a", "#ff4d5e", "#a50f27", "#0d1224"],
-    gold: ["#fff3c4", "#8a5a10", "#fff0a0", "#d99a00", "#ffd34d", "#b36b00", "#1f1608"],
-    neon: ["#ffd1e0", "#5a1230", "#ff5c8a", "#c2185b", "#ff2e63", "#8b0030", "#14050b"],
-    emerald: ["#d6ffe9", "#1d4b34", "#8dffb8", "#1b8f5a", "#3ddc84", "#0a6b3a", "#07160e"],
-    diamond: ["#ffffff", "#5f86c8", "#bfe0ff", "#4b86d6", "#8fd3ff", "#2b5fb8", "#0a1424"],
-    cosmic: ["#e3d4ff", "#33286a", "#c18bff", "#5a2db0", "#ff6bf0", "#5b1fb3", "#0a0620"]
-  };
-  function flake(x, y, s, o) {
-    var d = "";
-    for (var a = 0; a < 3; a++) {
-      var r = (a * 60 * Math.PI) / 180, dx = Math.cos(r) * s, dy = Math.sin(r) * s;
-      d += "M" + (x - dx).toFixed(1) + " " + (y - dy).toFixed(1) + "L" + (x + dx).toFixed(1) + " " + (y + dy).toFixed(1);
-      var bx = Math.cos(r) * s * .6, by = Math.sin(r) * s * .6, px = -Math.sin(r) * s * .3, py = Math.cos(r) * s * .3;
-      [1, -1].forEach(function (k) {
-        d += "M" + (x + k * bx).toFixed(1) + " " + (y + k * by).toFixed(1) + "l" + (k * bx * .3 + px).toFixed(1) + " " + (k * by * .3 + py).toFixed(1) +
-          "M" + (x + k * bx).toFixed(1) + " " + (y + k * by).toFixed(1) + "l" + (k * bx * .3 - px).toFixed(1) + " " + (k * by * .3 - py).toFixed(1);
-      });
-    }
-    return '<path d="' + d + '" stroke="#cfeaff" stroke-width="2" stroke-linecap="round" fill="none" opacity="' + o + '"/>';
-  }
-  function icicles() {
-    var out = "";
-    for (var a = 195; a <= 345; a += 9) {
-      var r = (a * Math.PI) / 180, nx = 150 + Math.cos(r) * 144, ny = 150 - Math.sin(r) * 144, len = 14 + ((a * 7) % 22);
-      out += '<path d="M' + (nx - 5).toFixed(1) + " " + (ny - 4).toFixed(1) + "L" + nx.toFixed(1) + " " + (ny + len).toFixed(1) + "L" + (nx + 5).toFixed(1) + " " + (ny - 4).toFixed(1) + 'Z" fill="#dff1ff" opacity=".9"/>';
-    }
-    return out;
-  }
-  function frost() {
-    var o = '<path d="M16 100A148 148 0 0 1 284 100" fill="none" stroke="#f4fbff" stroke-width="7" stroke-linecap="round" opacity=".95"/>';
-    for (var a = 28; a <= 152; a += 12) {
-      var r = (a * Math.PI) / 180;
-      o += '<circle cx="' + (150 + Math.cos(r) * 147).toFixed(1) + '" cy="' + (150 - Math.sin(r) * 147).toFixed(1) + '" r="' + (4 + (a % 4)) + '" fill="#f4fbff"
+var miss = [];
+if (typeof COIN_SVG !== "function") miss.push("coin.js");
+if (typeof boot !== "function") miss.push("core.js");
+if (typeof TABS === "undefined") miss.push("tabs.js");
+if (miss.length) { document.querySelector("#ld .sp").style.display = "none"; document.getElementById("ldt").textContent = "GitHub'da fayl yetishmayapti: " + miss.join(", "); } else boot();
+</script>
+</body>
+</html>
+ 
