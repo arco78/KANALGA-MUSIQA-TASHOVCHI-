@@ -507,3 +507,5 @@ def poll():
 def contest_loop():
     while not state["stop"]:
         time.sleep(30)
+if __name__ == "__main__":
+    main()
