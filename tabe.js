@@ -114,4 +114,3 @@ bindLater(function () {
     act("skin", k).then(function (r) { if (r.ok) { skin(); toast("🎨 Tayyor!"); } });
   });
 });
-
