@@ -22,18 +22,116 @@ CARDS = [("santa", "Santa ustaxonasi", "🎅", 500, 100), ("elf", "Elf jamoasi",
          ("exch", "Shimol birjasi", "📈", 800_000, 95_000), ("tree", "Kripto archa", "🎄", 1_800_000, 200_000),
          ("aur", "Aurora tuguni", "🌌", 4_000_000, 420_000), ("sleigh", "Mega chana", "🛷", 9_000_000, 900_000)]
 CARD_MAX, CARD_GROW = 25, 1.4
+
+# 5 ta Xarita: (id, nomi, emoji, ochish_narxi, xarita_daromad_koeffitsienti)
+MAPS = [
+    ("m_snow", "Qorli Vodiy", "❄️", 0, 1.0),
+    ("m_neon", "Neon Shahar", "🔴", 500_000, 1.25),
+    ("m_magma", "Vulqon Vodiysi", "🌋", 5_000_000, 1.5),
+    ("m_orbit", "Kosmik Stansiya", "🌌", 50_000_000, 1.85),
+    ("m_citadel", "ARCO Imperiyasi", "👑", 250_000_000, 2.25),
+]
+
+# Har bir xarita ichida 10 tadan pribor/karta:
+# map_id: [(card_id, nomi, emoji, boshlangich_narx, soatlik_daromad), ...]
+MAP_CARDS = {
+    "m_snow": [
+        ("sn1", "Qor burg'ulagich", " drill" if False else "🧊", 1_000, 250),
+        ("sn2", "Termo-stansiya", "🌡️", 2_500, 550),
+        ("sn3", "Muz generatori", "❄️", 6_000, 1_200),
+        ("sn4", "Shamol turbinasi", "💨", 14_000, 2_700),
+        ("sn5", "Qorli radar", "📡", 32_000, 6_000),
+        ("sn6", "Kristal stansiya", "💠", 75_000, 13_500),
+        ("sn7", "Chana yo'li", "🛷", 170_000, 30_000),
+        ("sn8", "Muz ombori", "🏭", 380_000, 66_000),
+        ("sn9", "Qorli mayoq", "🗼", 850_000, 145_000),
+        ("sn10", "Arktika markazi", "🏔️", 1_900_000, 320_000),
+    ],
+    "m_neon": [
+        ("nn1", "Neon reaktor", "⚡", 25_000, 5_500),
+        ("nn2", "Kiber-kassa", "💳", 55_000, 12_000),
+        ("nn3", "Lazer minorasi", "🔴", 120_000, 26_000),
+        ("nn4", "Reklama ekrani", "📺", 260_000, 56_000),
+        ("nn5", "Tranzit stansiyasi", "🚇", 580_000, 125_000),
+        ("nn6", "Server markazi", "🖥️", 1_300_000, 275_000),
+        ("nn7", "Drondrom", "🛸", 2_900_000, 600_000),
+        ("nn8", "Neon zavodi", "🏭", 6_500_000, 1_300_000),
+        ("nn9", "Impuls qalqoni", "🛡️", 14_500_000, 2_850_000),
+        ("nn10", "Mega-gumbaz", "🌆", 32_000_000, 6_200_000),
+    ],
+    "m_magma": [
+        ("mg1", "Magma nasosi", "🔥", 300_000, 65_000),
+        ("mg2", "Issiqlik pechi", "♨️", 650_000, 140_000),
+        ("mg3", "Bazalt koni", "🪨", 1_450_000, 310_000),
+        ("mg4", "Bug' turbinasi", "⚙️", 3_200_000, 680_000),
+        ("mg5", "Lava ko'prigi", "🌉", 7_100_000, 1_500_000),
+        ("mg6", "Geotermal stansiya", "🌋", 15_800_000, 3_300_000),
+        ("mg7", "Kul filtri", "🌫️", 35_000_000, 7_200_000),
+        ("mg8", "Magma yadrosi", "☢️", 78_000_000, 15_800_000),
+        ("mg9", "Olovli qalqon", "🛡️", 175_000_000, 34_500_000),
+        ("mg10", "Krater markazi", "💥", 390_000_000, 76_000_000),
+    ],
+    "m_orbit": [
+        ("ob1", "Quyosh paneli", "☀️", 3_500_000, 750_000),
+        ("ob2", "Kislorod moduli", "🫧", 7_800_000, 1_650_000),
+        ("ob3", "Antennali tarmoq", "🛰️", 17_500_000, 3_600_000),
+        ("ob4", "Meteorit qalqoni", "☄️", 39_000_000, 8_000_000),
+        ("ob5", "Gravitatsiya halqasi", "🪐", 86_000_000, 17_500_000),
+        ("ob6", "Kosmik dok", "🚀", 190_000_000, 38_500_000),
+        ("ob7", "Kvant kompyuteri", "💻", 420_000_000, 85_000_000),
+        ("ob8", "Yoqilg'i baki", "⛽", 930_000_000, 188_000_000),
+        ("ob9", "Orbita laboratoriyasi", "🔬", 2_050_000_000, 415_000_000),
+        ("ob10", "Yulduzli darvoza", "🌌", 4_500_000_000, 910_000_000),
+    ],
+    "m_citadel": [
+        ("ct1", "ARCO markazi", "🅰️", 40_000_000, 8_500_000),
+        ("ct2", "Tanga zarb sexi", "🪙", 90_000_000, 19_000_000),
+        ("ct3", "VIP xazina", "💰", 200_000_000, 42_000_000),
+        ("ct4", "Xavfsizlik tizimi", "🔐", 440_000_000, 92_000_000),
+        ("ct5", "Global birja", "📊", 980_000_000, 205_000_000),
+        ("ct6", "Turnir arenasi", "🏟️", 2_150_000_000, 450_000_000),
+        ("ct7", "Legendalar zali", "🏛️", 4_750_000_000, 990_000_000),
+        ("ct8", "Kripto-xob", "🌐", 10_500_000_000, 2_180_000_000),
+        ("ct9", "Tizim yadrosi", "🧠", 23_000_000_000, 4_800_000_000),
+        ("ct10", "Imperator taxti", "👑", 50_000_000_000, 10_500_000_000),
+    ],
+}
+
 TIERS = [("t10", "10K TIER", "Basic Pack", 10_000, 5_000, "🎁"), ("t100", "100K TIER", "Active Pack", 100_000, 25_000, "🎀"),
          ("t200", "200K TIER", "Advanced", 200_000, 60_000, "🎗️"), ("t1m", "1M TIER", "Champion", 1_000_000, 500_000, "👑")]
-SKINS = [("ice", "Classic Ice", 0), ("gold", "Gold Rush", 50_000), ("neon", "Neon Red", 250_000), ("emerald", "Emerald", 500_000),
-         ("diamond", "Diamond Ice", 2_000_000), ("cosmic", "Cosmic", 10_000_000),
-         ("ruby", "Ruby Flame", 1_000_000), ("aurora", "Aurora", 5_000_000), ("sunset", "Sunset", 20_000_000), ("obsidian", "Obsidian", 50_000_000)]
+
+# 22 ta Skin: (id, nomi, narxi, uslub_turi)
+SKINS = [
+    ("ice", "Classic Ice", 0, "coin"),
+    ("gold", "Gold Rush", 50_000, "coin"),
+    ("neon", "Neon Red", 250_000, "coin"),
+    ("emerald", "Emerald", 500_000, "coin"),
+    ("diamond", "Diamond Ice", 2_000_000, "coin"),
+    ("cosmic", "Cosmic", 10_000_000, "coin"),
+    ("ruby", "Ruby Flame", 1_000_000, "coin"),
+    ("aurora", "Aurora", 5_000_000, "coin"),
+    ("sunset", "Sunset", 20_000_000, "coin"),
+    ("obsidian", "Obsidian", 50_000_000, "coin"),
+    ("arco_crimson", "ARCO Crimson", 1_500_000, "neon"),
+    ("dark_glass", "Dark Glass", 3_500_000, "glass"),
+    ("cyber_samurai", "Cyber Samurai", 8_000_000, "neon"),
+    ("magma_core", "Magma Core", 15_000_000, "fire"),
+    ("blood_moon", "Blood Moon", 25_000_000, "neon"),
+    ("arctic_crown", "Arctic Crown", 40_000_000, "ice"),
+    ("shadow_viper", "Shadow Viper", 65_000_000, "dark"),
+    ("plasma_blue", "Plasma Blue", 90_000_000, "cyber"),
+    ("toxic_lime", "Toxic Lime", 120_000_000, "cyber"),
+    ("royal_purple", "Royal Purple", 160_000_000, "vip"),
+    ("solar_flare", "Solar Flare", 220_000_000, "fire"),
+    ("zero_gravity", "Zero Gravity", 300_000_000, "space"),
+]
+
 DAILY = [500, 1000, 2000, 4000, 8000, 15_000, 25_000, 50_000, 100_000, 250_000]
 TASKS = [("ch", "Kanalga obuna bo'ling", 25_000, "channel", 0), ("r3", "3 ta do'st taklif qiling", 50_000, "refs", 3),
          ("r10", "10 ta do'st taklif qiling", 250_000, "refs", 10), ("r50", "50 ta do'st taklif qiling", 1_500_000, "refs", 50),
          ("c1", "Birinchi kartani oling", 5_000, "cards", 1), ("c5", "5 ta kartani oching", 50_000, "cards", 5),
          ("lg", "Snow Silver ligasiga yeting", 25_000, "league", 1)]
-# Mukofot do'koni: (id, toifa, nomi, narxi $ARCO). ml = Mobile Legends, pubg = PUBG Mobile, tk = konkurs bileti.
-# Narxlarni shu yerda o'zgartirasiz.
+
 REWARDS = [("ml11", "ml", "11 💎", 200_000), ("ml56", "ml", "56 💎", 1_000_000), ("ml86", "ml", "86 💎", 1_500_000),
            ("ml172", "ml", "172 💎", 3_000_000), ("ml257", "ml", "257 💎", 4_500_000), ("ml429", "ml", "429 💎", 7_500_000),
            ("ml706", "ml", "706 💎", 12_000_000),
@@ -48,6 +146,8 @@ CARD_BY = {c[0]: c for c in CARDS}
 TIER_BY = {t[0]: t for t in TIERS}
 TASK_BY = {t[0]: t for t in TASKS}
 SKIN_BY = {s[0]: s for s in SKINS}
+MAP_BY = {m[0]: m for m in MAPS}
+MAP_CARD_BY = {c[0]: (mid, c) for mid, lst in MAP_CARDS.items() for c in lst}
 
 
 def day_of(t):
@@ -74,8 +174,24 @@ def tapv(u):
     return 1 + u["mt"]
 
 
+def current_map(u):
+    mp = u.get("mp", "m_snow")
+    return mp if mp in MAP_BY else "m_snow"
+
+
+def map_mult(u):
+    return MAP_BY[current_map(u)][4]
+
+
+def map_card_cost(cid, lvl):
+    _, c = MAP_CARD_BY[cid]
+    return int(c[3] * CARD_GROW ** lvl)
+
+
 def pph(u):
-    return sum(CARD_BY[k][4] * v for k, v in u["cd"].items() if k in CARD_BY) + u.get("bp", 0)
+    base = sum(CARD_BY[k][4] * v for k, v in u["cd"].items() if k in CARD_BY)
+    mcards = sum(MAP_CARD_BY[k][1][4] * v for k, v in u.get("mcd", {}).items() if k in MAP_CARD_BY)
+    return (base + mcards) * map_mult(u) + u.get("bp", 0)
 
 
 def card_cost(cid, lvl):
@@ -96,7 +212,8 @@ def league_idx(total):
 
 def new_user(uid, name, username, t):
     return {"id": uid, "n": name, "un": username, "b": 0.0, "t": 0.0, "mt": 0, "el": 0, "rl": 0, "en": 1000.0, "ent": t,
-            "tkn": float(TAP_BURST), "tkt": t, "last": t, "tu": 0, "tr": 0, "cd": {}, "rb": 0, "r1": 0, "r2": 0, "re": 0.0,
+            "tkn": float(TAP_BURST), "tkt": t, "last": t, "tu": 0, "tr": 0, "cd": {}, "mcd": {},
+            "mp": "m_snow", "mps": ["m_snow"], "rb": 0, "r1": 0, "r2": 0, "re": 0.0,
             "dy": 0, "dd": -1, "tasks": [], "tiers": [], "sk": "ice", "sks": ["ice"], "ce": 0.0, "ci": contest_id(t),
             "fe": 0, "fd": day_of(t), "taps": 0, "j": int(t), "ban": 0}
 
@@ -111,7 +228,6 @@ def _contest(u, amt, t):
 
 
 def add_bonus(u, amt):
-    """Bonus (mukofot): balansga va umumiy hisobga qo'shiladi, konkurs va referal foiziga kirmaydi."""
     u["b"] += amt
     u["t"] += amt
 
@@ -134,7 +250,6 @@ def add_earn(db, u, amt, t):
 
 
 def register(db, u, start_param, t):
-    """Yangi foydalanuvchini taklif qilgan odamga bog'laydi (faqat bir marta)."""
     if not start_param or not start_param.startswith("ref_") or u["rb"]:
         return
     pid = start_param[4:]
@@ -152,7 +267,6 @@ def register(db, u, start_param, t):
 
 
 def tick(db, u, t):
-    """Vaqt bo'yicha hisob: passiv daromad, energiya, bosish chegarasi. Offlayn daromadni qaytaradi."""
     dt = max(0.0, t - u["last"])
     gain = 0.0
     rate = pph(u)
@@ -189,7 +303,6 @@ def do_taps(db, u, n, prev, t):
 
 
 def _daily_next(u, t):
-    """Bugun olinadigan (yoki keyingi) kunlik mukofotning tartib raqami (0 dan)."""
     today = day_of(t)
     if u["dd"] == today:
         return u["dy"] % len(DAILY)
@@ -204,19 +317,30 @@ def view(db, u, t):
     if u["fd"] != day_of(t):
         u["fd"], u["fe"] = day_of(t), 0
     cid = contest_id(t)
+    mcd_u = u.setdefault("mcd", {})
+    mps_u = u.setdefault("mps", ["m_snow"])
+    mult = map_mult(u)
+    mcd_view = {}
+    for _, lst in MAP_CARDS.items():
+        for c in lst:
+            lvl = mcd_u.get(c[0], 0)
+            mcd_view[c[0]] = [lvl, map_card_cost(c[0], lvl), int(c[4] * mult)]
     return {"b": int(u["b"]), "t": int(u["t"]), "tap": tapv(u), "pph": int(pph(u)), "en": int(u["en"]), "emax": emax(u),
             "regen": regen(u), "tu": u["tu"], "tr": u["tr"], "lg": idx, "lgp": round(min(1.0, max(0.0, prog)), 4),
             "mt": u["mt"], "el": u["el"], "rl": u["rl"], "bc": {k: boost_cost(k, u[k]) for k in BOOSTS},
             "cd": {c[0]: [u["cd"].get(c[0], 0), card_cost(c[0], u["cd"].get(c[0], 0)),
                           c[4] * (u["cd"].get(c[0], 0) + 1) - c[4] * u["cd"].get(c[0], 0)] for c in CARDS},
+            "mp": current_map(u), "mps": mps_u, "mcd": mcd_view,
             "dy": u["dy"], "dok": u["dd"] != day_of(t), "dn": _daily_next(u, t),
             "tiers": u["tiers"], "tasks": u["tasks"], "sk": u["sk"], "sks": u["sks"], "r1": u["r1"], "r2": u["r2"],
             "re": int(u["re"]), "fe": FULL_ENERGY_DAY - u["fe"], "ce": int(u["ce"] if u["ci"] == cid else 0),
-            "tk": u.get("tk", 0), "cend": contest_end(t), "cards": sum(1 for v in u["cd"].values() if v > 0), "now": t}
+            "tk": u.get("tk", 0), "cend": contest_end(t),
+            "cards": sum(1 for v in u["cd"].values() if v > 0) + sum(1 for v in mcd_u.values() if v > 0), "now": t}
 
 
 def config():
     return {"leagues": LEAGUES, "boosts": {k: list(v) for k, v in BOOSTS.items()}, "cards": [list(c) for c in CARDS],
+            "maps": [list(m) for m in MAPS], "map_cards": {k: [list(x) for x in v] for k, v in MAP_CARDS.items()},
             "tiers": [list(x) for x in TIERS], "skins": [list(s) for s in SKINS], "daily": DAILY,
             "tasks": [list(x) for x in TASKS], "cmax": CARD_MAX, "turbo": [TURBO_SEC, TURBO_CD, TURBO_MULT],
             "ref": [REF_PCT[0], REF_PCT[1], REF_JOIN, REF_JOIN_NEW], "prizes": list(PRIZES), "rewards": [list(r) for r in REWARDS]}
@@ -252,6 +376,35 @@ def act_card(db, u, cid):
         return err("coins")
     u["b"] -= cost
     u["cd"][cid] = lvl + 1
+    return {"ok": True}
+
+
+def act_map(db, u, mid):
+    m = MAP_BY.get(mid)
+    if not m:
+        return err("bad")
+    mps = u.setdefault("mps", ["m_snow"])
+    if mid not in mps:
+        if u["b"] < m[3]:
+            return err("coins")
+        u["b"] -= m[3]
+        mps.append(mid)
+    u["mp"] = mid
+    return {"ok": True}
+
+
+def act_map_card(db, u, cid):
+    if cid not in MAP_CARD_BY:
+        return err("bad")
+    mcd = u.setdefault("mcd", {})
+    lvl = mcd.get(cid, 0)
+    if lvl >= CARD_MAX:
+        return err("max")
+    cost = map_card_cost(cid, lvl)
+    if u["b"] < cost:
+        return err("coins")
+    u["b"] -= cost
+    mcd[cid] = lvl + 1
     return {"ok": True}
 
 
@@ -303,7 +456,8 @@ def _task_ok(u, task, member):
     if kind == "refs":
         return u["r1"] >= need
     if kind == "cards":
-        return sum(1 for v in u["cd"].values() if v > 0) >= need
+        total_cards = sum(1 for v in u["cd"].values() if v > 0) + sum(1 for v in u.get("mcd", {}).values() if v > 0)
+        return total_cards >= need
     if kind == "league":
         return league_idx(u["t"]) >= need
     return False
@@ -385,67 +539,4 @@ def contest(db, u, t):
     cid = contest_id(t)
     rows = sorted((x for x in db["u"].values() if x["ci"] == cid and x["ce"] > 0 and not x["ban"]), key=lambda x: -x["ce"])
     mine = next((i + 1 for i, x in enumerate(rows) if x["id"] == u["id"]), 0)
-    return {"ok": True, "top": [{"n": x["n"], "c": int(x["ce"]), "me": x["id"] == u["id"]} for x in rows[:20]], "rank": mine,
-            "end": contest_end(t), "prize": db["meta"].get("prize", "5 000 000 $ARCO"), "prizes": list(PRIZES),
-            "last": db["meta"].get("last")}
-
-
-def friends(db, u, t):
-    rows = [x for x in db["u"].values() if x["rb"] == u["id"]]
-    rows.sort(key=lambda x: -x["t"])
-    return {"ok": True, "list": [{"n": x["n"], "t": int(x["t"])} for x in rows[:30]]}
-
-
-def finalize_contest(db, cid):
-    """Tugagan konkurs g'oliblarini aniqlaydi va mukofot beradi. Xabarlar ro'yxatini qaytaradi."""
-    rows = sorted((x for x in db["u"].values() if x["ci"] == cid and x["ce"] > 0 and not x["ban"]), key=lambda x: -x["ce"])[:3]
-    out, top3 = [], []
-    for i, x in enumerate(rows):
-        add_bonus(x, PRIZES[i])
-        top3.append({"n": x["n"], "c": int(x["ce"])})
-        out.append((x["id"], f"🏆 Konkurs yakunlandi! Siz {i + 1}-o'rinni egalladingiz.\nMukofot: +{PRIZES[i]:,} $ARCO".replace(",", " ")))
-    db["meta"]["last"] = {"id": cid, "top": top3}
-    return out
-
-
-def handle(db, u, t, req):
-    """Bitta so'rovni bajaradi. req: dict (a = amal)."""
-    a = req.get("a")
-    prev = u["last"]
-    off = tick(db, u, t)
-    taps = do_taps(db, u, req.get("n", 0), prev, t) if a in ("sync", "init") else 0
-    res = {"ok": True}
-    if a == "boost":
-        res = act_boost(db, u, req.get("k"))
-    elif a == "card":
-        res = act_card(db, u, req.get("k"))
-    elif a == "turbo":
-        res = act_turbo(db, u, t)
-    elif a == "energy":
-        res = act_energy(db, u, t)
-    elif a == "daily":
-        res = act_daily(db, u, t)
-    elif a == "tier":
-        res = act_tier(db, u, req.get("k"))
-    elif a == "task":
-        res = act_task(db, u, req.get("k"), req.get("_m"))
-    elif a == "skin":
-        res = act_skin(db, u, req.get("k"))
-    elif a == "order":
-        res = act_order(db, u, req.get("k"), req.get("g"), t)
-    elif a == "orders":
-        res = my_orders(db, u)
-    elif a == "top":
-        res = top(db, u, t)
-    elif a == "contest":
-        res = contest(db, u, t)
-    elif a == "friends":
-        res = friends(db, u, t)
-    elif a not in ("sync", "init"):
-        res = err("bad")
-    res["s"] = view(db, u, t)
-    res["taps"] = taps
-    if a == "init":
-        res["cfg"] = config()
-        res["off"] = int(off) if (t - prev) > 60 else 0
-    return res
+    return {"ok": True, "top": [{"n": x["n"], "c": int(x["ce"]), "me": x["id"] == u["id"]} for x in rows[:20
