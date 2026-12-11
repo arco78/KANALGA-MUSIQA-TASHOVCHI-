@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ARCO Coin — Winter Edition</title>
+  <title>ARCO Coin — Winter Edition (@Arcocoin_app)</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
-      --bg-deep: #051124;
-      --ice-border: rgba(186, 230, 253, 0.52);
-      --glass-card: rgba(10, 27, 54, 0.46);
+      --ice-border: rgba(186, 230, 253, 0.68);
+      --glass-card: rgba(7, 24, 52, 0.56);
       --cyan: #38bdf8;
-      --cyan-bright: #7dd3fc;
+      --cyan-bright: #bae6fd;
       --gold: #fbbf24;
-      --red-glow: #ef4444;
+      --red: #ef4444;
+      --danger: #ff3b5c;
       --text-main: #ffffff;
-      --text-dim: #cbd5e1;
+      --text-dim: #e2e8f0;
     }
 
     * {
@@ -29,7 +29,7 @@
     }
 
     body {
-      background: #040d1b;
+      background: #030914;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -44,12 +44,14 @@
       max-width: 460px;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 22%, rgba(29, 78, 216, 0.25), transparent 58%),
-        linear-gradient(180deg, #071933 0%, #0b264d 45%, #07172e 82%, #040c18 100%);
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.24), transparent 52%),
+        radial-gradient(circle at 18% 68%, rgba(34, 197, 94, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(180deg, #06162e 0%, #0b2954 38%, #0d3263 66%, #061326 100%);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
     }
 
     .winter-scenery {
@@ -57,7 +59,6 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      overflow: hidden;
     }
 
     #snow-canvas {
@@ -81,12 +82,13 @@
 
     .snow-panel {
       position: relative;
-      background: var(--glass-card);
+      background: linear-gradient(160deg, rgba(13, 39, 79, 0.62), rgba(5, 17, 38, 0.52));
       border: 1.5px solid var(--ice-border);
       border-radius: 18px;
       box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        0 10px 24px rgba(0, 0, 0, 0.52),
+        0 0 14px rgba(125, 211, 252, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
     .snow-panel::before {
@@ -97,8 +99,8 @@
       right: 10px;
       height: 7px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 85%, rgba(186, 230, 253, 0.2) 100%);
-      box-shadow: 0 2px 6px rgba(186, 230, 253, 0.45);
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 70%, rgba(186, 230, 253, 0.25) 100%);
+      box-shadow: 0 2px 8px rgba(224, 242, 254, 0.6);
       pointer-events: none;
     }
 
@@ -116,9 +118,10 @@
       align-items: center;
       gap: 9px;
       padding: 6px 12px 6px 8px;
-      background: rgba(9, 24, 48, 0.65);
+      background: rgba(8, 24, 49, 0.72);
       border: 1.5px solid var(--ice-border);
       border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
     .brand-pill::before {
@@ -137,8 +140,8 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #38bdf8, #0c4a6e);
-      border: 2px solid #e0f2fe;
+      background: radial-gradient(circle at 35% 28%, #7dd3fc, #0284c7 60%, #082f49);
+      border: 2px solid #f0f9ff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -146,7 +149,8 @@
       font-weight: 900;
       font-size: 16px;
       color: #fff;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      flex-shrink: 0;
     }
 
     .santa-hat-mini {
@@ -162,20 +166,28 @@
     .brand-name {
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      line-height: 1.1;
+    }
+
+    .brand-handle {
+      font-size: 10px;
+      color: var(--cyan-bright);
+      font-weight: 600;
     }
 
     .verified-badge {
       width: 17px;
       height: 17px;
       border-radius: 50%;
-      background: #2563eb;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 9px;
-      border: 1px solid #93c5fd;
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
     }
 
     .top-icon-btns {
@@ -185,23 +197,29 @@
     }
 
     .circle-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(9, 24, 48, 0.72);
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(9, 26, 54, 0.78);
       border: 1.5px solid var(--ice-border);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.5);
     }
 
     .circle-btn.gold { color: var(--gold); }
-    .circle-btn.muted { opacity: 0.55; }
+    .circle-btn.music-on {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+      background: rgba(2, 132, 199, 0.28);
+    }
 
     .sub-card {
       padding: 10px 12px;
@@ -209,7 +227,6 @@
       align-items: stretch;
       justify-content: space-between;
       gap: 8px;
-      background: linear-gradient(120deg, rgba(12, 34, 68, 0.62), rgba(7, 20, 42, 0.48));
     }
 
     .sub-left {
@@ -237,13 +254,14 @@
       font-size: 16px;
       color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
     }
 
     .sub-title {
       font-size: 13px;
       font-weight: 700;
       line-height: 1.25;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
 
     .sub-reward {
@@ -251,6 +269,7 @@
       font-weight: 800;
       color: var(--gold);
       margin-top: 1px;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
     }
 
     .sub-btns {
@@ -262,8 +281,8 @@
       flex: 1.15;
       padding: 7px 10px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(37, 99, 235, 0.55), rgba(15, 23, 42, 0.75));
-      border: 1px solid rgba(125, 211, 252, 0.7);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.72), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(125, 211, 252, 0.8);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -272,15 +291,16 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
     }
 
     .btn-sub-check {
       flex: 0.85;
       padding: 7px 10px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.35);
+      color: #f1f5f9;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -291,7 +311,7 @@
     }
 
     .santa-box {
-      width: 96px;
+      width: 100px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -310,11 +330,51 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
+    }
+
+    .prof-avatar-box {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #7dd3fc, #0284c7 65%, #082f49);
+      border: 2px solid #f0f9ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    }
+
+    .prof-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .prof-name {
       font-size: 13px;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nick-mini-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      color: var(--cyan-bright);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .prof-meta {
@@ -328,7 +388,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
-      min-width: 112px;
+      min-width: 114px;
     }
 
     .rank-title {
@@ -342,16 +402,17 @@
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(186, 230, 253, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(186, 230, 253, 0.45);
       overflow: hidden;
     }
 
     .rank-fill {
       height: 100%;
-      width: 62%;
+      width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
       transition: width 0.25s ease;
     }
 
@@ -380,9 +441,14 @@
       font-weight: 800;
       color: #4ade80;
       margin-top: 2px;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.3);
     }
 
-    .stat-num.blue { color: var(--cyan-bright); }
+    .stat-num.blue {
+      color: var(--cyan-bright);
+      text-shadow: 0 0 8px rgba(125, 211, 252, 0.35);
+    }
+
     .stat-num.white { color: #fff; }
 
     .balance-block {
@@ -403,40 +469,40 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 31px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: #ffffff;
       text-shadow:
-        0 0 18px rgba(56, 189, 248, 0.55),
-        0 3px 10px rgba(0, 0, 0, 0.85);
+        0 0 22px rgba(56, 189, 248, 0.7),
+        0 3px 12px rgba(0, 0, 0, 0.9);
     }
 
     .balance-caption {
       font-size: 11px;
       font-weight: 700;
       color: #e0f2fe;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
     }
 
     .turbo-ribbon {
       margin-top: 2px;
-      padding: 5px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(153, 27, 27, 0.85), rgba(180, 83, 9, 0.85), rgba(153, 27, 27, 0.85));
-      border: 1.5px solid rgba(251, 191, 36, 0.75);
-      color: #fef08a;
+      background: linear-gradient(90deg, #b91c1c, #d97706, #b91c1c);
+      border: 1.5px solid #fde047;
+      color: #fef9c3;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45), 0 0 12px rgba(239, 68, 68, 0.35);
     }
 
     .arena-box {
       position: relative;
       flex: 1;
-      min-height: 235px;
+      min-height: 245px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -446,25 +512,27 @@
     .scenery-left,
     .scenery-right {
       position: absolute;
-      bottom: 8px;
+      bottom: 6px;
       pointer-events: none;
       z-index: 1;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
     }
 
-    .scenery-left { left: 2px; width: 118px; }
-    .scenery-right { right: 0px; width: 124px; }
+    .scenery-left { left: 0px; width: 124px; }
+    .scenery-right { right: 0px; width: 130px; }
 
     .coin-tap-zone {
       position: relative;
       z-index: 4;
-      width: 196px;
-      height: 196px;
+      width: 204px;
+      height: 204px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.08s ease;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.45)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.7));
     }
 
     .coin-tap-zone:active {
@@ -497,12 +565,13 @@
 
     .tier-card {
       position: relative;
-      background: rgba(11, 30, 58, 0.62);
+      background: linear-gradient(180deg, rgba(16, 44, 88, 0.72), rgba(7, 20, 42, 0.65));
       border: 1.5px solid var(--ice-border);
-      border-radius: 12px;
-      padding: 6px 3px 5px;
+      border-radius: 13px;
+      padding: 6px 3px 6px;
       text-align: center;
       cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
     .tier-card::before {
@@ -517,8 +586,8 @@
     }
 
     .tier-card.active {
-      border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+      border-color: #fde047;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
     }
 
     .tier-card-title {
@@ -530,7 +599,7 @@
     }
 
     .tier-card-icon {
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1.2;
     }
 
@@ -540,10 +609,11 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       padding: 6px 6px 4px;
-      background: rgba(7, 20, 40, 0.78);
+      background: rgba(6, 18, 38, 0.84);
       border: 1.5px solid var(--ice-border);
       border-radius: 20px;
       z-index: 10;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
     }
 
     .bottom-nav-wrap::before {
@@ -576,31 +646,31 @@
 
     .nav-tab.active {
       color: #fff;
-      background: radial-gradient(circle at 50% 60%, rgba(239, 68, 68, 0.35), rgba(15, 23, 42, 0.45));
-      border: 1px solid rgba(252, 165, 165, 0.45);
+      background: radial-gradient(circle at 50% 60%, rgba(239, 68, 68, 0.45), rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(254, 202, 202, 0.55);
     }
 
-    .nav-tab.active i { color: #fca5a5; }
+    .nav-tab.active i { color: #fecaca; }
 
     .lv-tag {
       position: absolute;
       top: -4px;
       right: 2px;
-      background: #e11d48;
+      background: linear-gradient(135deg, #f43f5e, #be123c);
       color: #fff;
       font-size: 8px;
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .footer-arco-banner {
       margin-top: 2px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 14px;
-      background: rgba(6, 16, 32, 0.85);
-      border: 1.5px solid rgba(186, 230, 253, 0.45);
+      background: linear-gradient(90deg, rgba(6, 16, 34, 0.92), rgba(15, 35, 68, 0.88), rgba(6, 16, 34, 0.92));
+      border: 1.5px solid rgba(186, 230, 253, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -610,7 +680,7 @@
       font-weight: 900;
       letter-spacing: 2px;
       color: #ef4444;
-      text-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
     }
 
     .footer-arco-banner span.flake {
@@ -627,15 +697,62 @@
 
     .drawer-view.open { display: flex; }
 
+    .ref-code-box {
+      background: rgba(2, 12, 27, 0.65);
+      border: 1px dashed rgba(125, 211, 252, 0.65);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--cyan-bright);
+      word-break: break-all;
+      margin: 6px 0;
+    }
+
     .action-btn {
       padding: 7px 12px;
       border-radius: 10px;
       border: 1px solid var(--ice-border);
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.25);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 18, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #07172b;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
     }
 
     .toast-banner {
@@ -643,7 +760,7 @@
       top: 56px;
       left: 50%;
       transform: translateX(-50%) translateY(-12px);
-      background: rgba(14, 165, 233, 0.95);
+      background: rgba(14, 165, 233, 0.96);
       color: #031122;
       font-size: 11px;
       font-weight: 800;
@@ -668,21 +785,41 @@
     <svg class="winter-scenery" viewBox="0 0 460 920" preserveAspectRatio="none">
       <defs>
         <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#071a36" />
-          <stop offset="55%" stop-color="#0e2c59" />
-          <stop offset="100%" stop-color="#061224" />
+          <stop offset="0%" stop-color="#051329" />
+          <stop offset="48%" stop-color="#0b2852" />
+          <stop offset="82%" stop-color="#0d3161" />
+          <stop offset="100%" stop-color="#051122" />
         </linearGradient>
-        <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dbeafe" />
-          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35" />
+        <linearGradient id="treeDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#15803d" />
+          <stop offset="100%" stop-color="#052e16" />
+        </linearGradient>
+        <linearGradient id="snowSlope" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.18" />
         </linearGradient>
       </defs>
       <rect width="460" height="920" fill="url(#nightSky)" />
-      <polygon points="48,180 18,320 78,320" fill="#0b3b2e" opacity="0.7" />
-      <polygon points="48,220 12,370 84,370" fill="#0f5132" opacity="0.7" />
-      <polygon points="415,170 382,315 448,315" fill="#0b3b2e" opacity="0.7" />
-      <polygon points="415,215 376,370 454,370" fill="#0f5132" opacity="0.7" />
-      <path d="M0,560 Q140,515 260,555 T460,535 L460,920 L0,920 Z" fill="url(#snowHill)" opacity="0.28" />
+
+      <polygon points="36,165 8,310 64,310" fill="url(#treeDark)" opacity="0.72" />
+      <polygon points="36,205 2,360 70,360" fill="url(#treeDark)" opacity="0.78" />
+      <polygon points="92,230 70,350 114,350" fill="url(#treeDark)" opacity="0.58" />
+
+      <polygon points="424,155 392,305 456,305" fill="url(#treeDark)" opacity="0.72" />
+      <polygon points="424,198 386,355 460,355" fill="url(#treeDark)" opacity="0.78" />
+      <polygon points="368,225 344,348 392,348" fill="url(#treeDark)" opacity="0.58" />
+
+      <path d="M0,550 Q135,505 265,548 T460,525 L460,920 L0,920 Z" fill="url(#snowSlope)" />
+
+      <path d="M18,548 Q62,566 108,546" fill="none" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="34" cy="555" r="4" fill="#ef4444" />
+      <circle cx="62" cy="560" r="4" fill="#fbbf24" />
+      <circle cx="90" cy="553" r="4" fill="#38bdf8" />
+
+      <path d="M352,544 Q398,564 444,544" fill="none" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="368" cy="552" r="4" fill="#22c55e" />
+      <circle cx="398" cy="558" r="4" fill="#f43f5e" />
+      <circle cx="428" cy="550" r="4" fill="#facc15" />
     </svg>
 
     <canvas id="snow-canvas"></canvas>
@@ -698,17 +835,19 @@
             </svg>
             A
           </div>
-          <span class="brand-name">ARCO Coin</span>
-          <span class="verified-badge"><i class="fas fa-check"></i></span>
+          <div>
+            <div class="brand-name">ARCO Coin <span class="verified-badge"><i class="fas fa-check"></i></span></div>
+            <div class="brand-handle">@Arcocoin_app</div>
+          </div>
         </div>
 
         <div class="top-icon-btns">
-          <button class="circle-btn gold" onclick="showToast('VIP ARCO reytingi')" title="Top">
-            <i class="fas fa-crown"></i>
+          <button class="circle-btn gold" onclick="openAdminModal()" title="Boshqaruv">
+            <i class="fas fa-shield-halved"></i>
           </button>
           <button class="circle-btn" onclick="showToast('Til: O‘zbekcha (UZ)')">UZ</button>
-          <button class="circle-btn" id="sound-toggle" onclick="toggleSound()">
-            <i class="fas fa-volume-up" id="sound-icon"></i>
+          <button class="circle-btn" id="jingle-btn" onclick="toggleJingleMusic()">
+            <i class="fas fa-music"></i> <span id="jingle-label">OFF</span>
           </button>
         </div>
       </header>
@@ -718,7 +857,7 @@
           <div class="sub-head">
             <div class="tg-circle"><i class="fab fa-telegram-plane"></i></div>
             <div>
-              <div class="sub-title">Majburiy obuna: @arco_muzzz</div>
+              <div class="sub-title">Majburiy obuna: @Arcocoin_app</div>
               <div class="sub-reward">+100K $ARCO</div>
             </div>
           </div>
@@ -733,30 +872,51 @@
         </div>
 
         <div class="santa-box">
-          <svg viewBox="0 0 110 112" width="94" height="96">
-            <ellipse cx="55" cy="98" rx="34" ry="12" fill="#dc2626" />
-            <rect x="24" y="84" width="62" height="9" rx="4" fill="#1e293b" />
-            <rect x="48" y="83" width="14" height="11" rx="2" fill="#fbbf24" />
-            <circle cx="55" cy="54" r="21" fill="#fde68a" />
-            <rect x="36" y="45" width="17" height="10" rx="3" fill="#0f172a" />
-            <rect x="57" y="45" width="17" height="10" rx="3" fill="#0f172a" />
-            <line x1="53" y1="49" x2="57" y2="49" stroke="#0f172a" stroke-width="2.5" />
-            <path d="M35,58 Q55,84 75,58 Q68,78 55,80 Q42,78 35,58 Z" fill="#ffffff" />
-            <path d="M33,42 Q46,12 82,22 L72,43 Z" fill="#ef4444" />
-            <rect x="31" y="38" width="44" height="8" rx="4" fill="#ffffff" />
-            <circle cx="83" cy="23" r="5" fill="#ffffff" />
-            <circle cx="83" cy="74" r="15" fill="#f59e0b" stroke="#fef08a" stroke-width="2" />
-            <text x="83" y="79" text-anchor="middle" fill="#78350f" font-family="Orbitron" font-weight="900" font-size="14">A</text>
+          <svg viewBox="0 0 116 116" width="98" height="98">
+            <defs>
+              <radialGradient id="santaCoat" cx="40%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f87171" />
+                <stop offset="65%" stop-color="#dc2626" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </radialGradient>
+              <radialGradient id="goldMedal" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#92400e" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="56" cy="100" rx="36" ry="13" fill="url(#santaCoat)" />
+            <rect x="22" y="85" width="66" height="9" rx="4" fill="#0f172a" />
+            <rect x="48" y="84" width="14" height="11" rx="2" fill="#fbbf24" />
+            <circle cx="56" cy="54" r="21" fill="#fde68a" />
+            <rect x="36" y="45" width="18" height="10" rx="3" fill="#090d16" stroke="#94a3b8" stroke-width="0.8" />
+            <rect x="58" y="45" width="18" height="10" rx="3" fill="#090d16" stroke="#94a3b8" stroke-width="0.8" />
+            <line x1="54" y1="49" x2="58" y2="49" stroke="#cbd5e1" stroke-width="2" />
+            <path d="M35,58 Q56,86 77,58 Q69,80 56,82 Q43,80 35,58 Z" fill="#ffffff" />
+            <path d="M33,42 Q47,10 85,22 L74,43 Z" fill="#ef4444" />
+            <rect x="31" y="38" width="46" height="8" rx="4" fill="#ffffff" />
+            <circle cx="86" cy="23" r="5.5" fill="#ffffff" />
+            <circle cx="85" cy="76" r="16" fill="url(#goldMedal)" stroke="#fef9c3" stroke-width="2" />
+            <text x="85" y="81.5" text-anchor="middle" fill="#78350f" font-family="Orbitron" font-weight="900" font-size="14">A</text>
           </svg>
         </div>
       </section>
 
+      <!-- PROFIL: Haqiqiy Telegram username va profil rasmi -->
       <section class="snow-panel profile-card">
         <div class="prof-user">
-          <div class="mini-coin-wrap" style="width:32px;height:32px;font-size:14px;">A</div>
+          <div class="prof-avatar-box" id="prof-avatar-box">
+            <img id="prof-avatar-img" alt="Profil rasmi" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+            <span id="prof-avatar-letter">A</span>
+          </div>
           <div>
-            <div class="prof-name">@abdurahim</div>
-            <div class="prof-meta"><i class="far fa-clock"></i> <span id="time-inline">1s 30d 58s</span> • <span id="taps-inline">109</span> tap</div>
+            <div class="prof-name-row">
+              <span class="prof-name" id="prof-username">ARKO</span>
+              <button class="nick-mini-btn" onclick="editNickname()">Nik</button>
+            </div>
+            <div class="prof-meta">
+              <i class="far fa-clock"></i> <span id="time-inline">00s</span> • <span id="taps-inline">00</span> tap • ID: <span id="id-inline">000000</span>
+            </div>
           </div>
         </div>
         <div class="rank-side">
@@ -770,75 +930,97 @@
       <section class="stats-3">
         <div class="snow-panel stat-item">
           <div class="stat-top-row"><i class="far fa-calendar-alt" style="color:#60a5fa"></i> Har tap</div>
-          <div class="stat-num" id="tap-stat">+15 / tap</div>
+          <div class="stat-num" id="tap-stat">+01 / tap</div>
         </div>
         <div class="snow-panel stat-item">
-          <div class="stat-top-row"><i class="fas fa-chart-line" style="color:#f472b6"></i> Soatlik</div>
-          <div class="stat-num blue" id="hour-stat">+49.5K</div>
+          <div class="stat-top-row"><i class="fas fa-chart-line" style="color:#f472b6"></i> Referal</div>
+          <div class="stat-num blue" id="ref-stat">10% / 5%</div>
         </div>
         <div class="snow-panel stat-item">
           <div class="stat-top-row"><i class="far fa-clock" style="color:#fbbf24"></i> O'ynagan vaqt</div>
-          <div class="stat-num white" id="time-stat">1s 30d 58s</div>
+          <div class="stat-num white" id="time-stat">00s</div>
         </div>
       </section>
 
       <section class="balance-block">
         <div class="balance-main-row">
           <div class="mini-coin-wrap" style="width:30px;height:30px;font-size:14px;">A</div>
-          <div class="balance-digits" id="balance-num">1,222,214</div>
+          <div class="balance-digits" id="balance-num">00</div>
         </div>
-        <div class="balance-caption"><i class="far fa-snowflake"></i> ARCO • Yangi Qishki Skin <i class="far fa-snowflake"></i></div>
+        <div class="balance-caption"><i class="far fa-snowflake"></i> ARCO • @Arcocoin_app <i class="far fa-snowflake"></i></div>
         <button class="turbo-ribbon" onclick="triggerTurbo()">
-          <i class="fas fa-gift"></i> HOLIDAY TURBO x5 TAYYOR! (<span id="turbo-count">3</span>) <i class="fas fa-chevron-right"></i>
+          <i class="fas fa-gift"></i> HOLIDAY TURBO x5 TAYYOR! (<span id="turbo-count">03</span>) <i class="fas fa-chevron-right"></i>
         </button>
       </section>
 
       <section class="arena-box" id="arena-box">
-        <svg class="scenery-left" viewBox="0 0 120 140">
-          <polygon points="20,130 5,65 35,65" fill="#0f5132" />
-          <polygon points="20,95 8,40 32,40" fill="#146c43" />
-          <circle cx="64" cy="96" r="24" fill="#f1f5f9" />
-          <circle cx="64" cy="63" r="16" fill="#f8fafc" />
-          <rect x="49" y="45" width="30" height="5" rx="2" fill="#1e293b" />
-          <rect x="54" y="30" width="20" height="16" rx="2" fill="#1e293b" />
-          <polygon points="64,64 75,67 64,70" fill="#f97316" />
-          <rect x="28" y="106" width="24" height="22" rx="4" fill="#ef4444" />
-          <rect x="78" y="108" width="22" height="20" rx="4" fill="#16a34a" />
+        <svg class="scenery-left" viewBox="0 0 126 144">
+          <defs>
+            <radialGradient id="snowBallGrad" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="75%" stop-color="#e2e8f0" />
+              <stop offset="100%" stop-color="#94a3b8" />
+            </radialGradient>
+          </defs>
+          <polygon points="18,134 2,62 34,62" fill="#14532d" />
+          <polygon points="18,96 5,36 31,36" fill="#166534" />
+          <circle cx="64" cy="98" r="25" fill="url(#snowBallGrad)" />
+          <circle cx="64" cy="63" r="16.5" fill="url(#snowBallGrad)" />
+          <path d="M48,74 Q64,82 80,74 L78,80 Q64,87 50,80 Z" fill="#dc2626" />
+          <circle cx="59" cy="59" r="2" fill="#0f172a" />
+          <circle cx="69" cy="59" r="2" fill="#0f172a" />
+          <polygon points="64,63 76,66 64,69" fill="#f97316" />
+          <rect x="25" y="108" width="25" height="22" rx="4" fill="#dc2626" stroke="#fca5a5" stroke-width="1" />
+          <rect x="78" y="110" width="22" height="20" rx="4" fill="#15803d" stroke="#86efac" stroke-width="1" />
         </svg>
 
-        <svg class="scenery-right" viewBox="0 0 125 140">
-          <rect x="34" y="64" width="68" height="46" rx="4" fill="#78350f" />
-          <polygon points="26,66 68,32 110,66" fill="#1e3a8a" />
-          <path d="M24,66 Q68,36 112,66 L106,71 Q68,45 30,71 Z" fill="#ffffff" />
-          <rect x="46" y="76" width="14" height="14" rx="2" fill="#fbbf24" />
-          <rect x="74" y="76" width="14" height="14" rx="2" fill="#fbbf24" />
-          <rect x="52" y="106" width="24" height="22" rx="4" fill="#16a34a" />
-          <rect x="82" y="108" width="22" height="20" rx="4" fill="#ef4444" />
+        <svg class="scenery-right" viewBox="0 0 132 144">
+          <defs>
+            <linearGradient id="cabinWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#92400e" />
+              <stop offset="100%" stop-color="#451a03" />
+            </linearGradient>
+            <radialGradient id="warmWindow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="70%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </radialGradient>
+          </defs>
+          <rect x="86" y="24" width="12" height="24" rx="2" fill="#78350f" />
+          <path d="M84,24 Q92,16 100,24 Z" fill="#ffffff" />
+          <rect x="34" y="64" width="72" height="46" rx="4" fill="url(#cabinWall)" />
+          <polygon points="25,66 70,30 115,66" fill="#1e3a8a" />
+          <path d="M23,66 Q70,34 117,66 L110,72 Q70,44 30,72 Z" fill="#f8fafc" />
+          <rect x="46" y="76" width="15" height="15" rx="2" fill="url(#warmWindow)" />
+          <rect x="76" y="76" width="15" height="15" rx="2" fill="url(#warmWindow)" />
+          <rect x="52" y="108" width="24" height="22" rx="4" fill="#15803d" stroke="#86efac" stroke-width="1" />
+          <rect x="84" y="110" width="22" height="20" rx="4" fill="#dc2626" stroke="#fca5a5" stroke-width="1" />
         </svg>
 
         <div class="coin-tap-zone" id="coin-tap-zone" onclick="tapCoin(event)">
-          <svg viewBox="0 0 220 220" width="196" height="196">
+          <svg viewBox="0 0 220 220" width="204" height="204">
             <defs>
-              <radialGradient id="arcoCoinGrad" cx="45%" cy="35%" r="60%">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="55%" stop-color="#0369a1" />
-                <stop offset="100%" stop-color="#082f49" />
+              <radialGradient id="arcoCoinGrad" cx="42%" cy="32%" r="62%">
+                <stop offset="0%" stop-color="#7dd3fc" />
+                <stop offset="38%" stop-color="#0284c7" />
+                <stop offset="78%" stop-color="#0c4a6e" />
+                <stop offset="100%" stop-color="#041e33" />
               </radialGradient>
               <linearGradient id="letterAGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e0f2fe" />
-                <stop offset="50%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#0284c7" />
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0369a1" />
               </linearGradient>
             </defs>
-            <circle cx="110" cy="112" r="92" fill="url(#arcoCoinGrad)" stroke="#e2e8f0" stroke-width="6" />
-            <circle cx="110" cy="112" r="76" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 4" opacity="0.7" />
+            <circle cx="110" cy="112" r="93" fill="url(#arcoCoinGrad)" stroke="#f0f9ff" stroke-width="6.5" />
+            <circle cx="110" cy="112" r="77" fill="none" stroke="#bae6fd" stroke-width="2" stroke-dasharray="6 4" opacity="0.8" />
             <path d="M52,38 Q88,6 156,22 L136,48 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" />
             <rect x="48" y="34" width="92" height="13" rx="6.5" fill="#ffffff" />
             <circle cx="159" cy="24" r="9" fill="#ffffff" />
-            <text x="110" y="64" text-anchor="middle" fill="#e0f2fe" font-family="Orbitron" font-weight="800" font-size="14" letter-spacing="3">ARCO</text>
-            <text x="110" y="182" text-anchor="middle" fill="#e0f2fe" font-family="Orbitron" font-weight="800" font-size="13" letter-spacing="3">COIN</text>
+            <text x="110" y="64" text-anchor="middle" fill="#f0f9ff" font-family="Orbitron" font-weight="800" font-size="14" letter-spacing="3">ARCO</text>
+            <text x="110" y="182" text-anchor="middle" fill="#f0f9ff" font-family="Orbitron" font-weight="800" font-size="13" letter-spacing="3">COIN</text>
             <polygon points="110,74 148,162 128,162 120,141 100,141 92,162 72,162" fill="url(#letterAGrad)" stroke="#ffffff" stroke-width="2" />
-            <polygon points="110,98 116,125 104,125" fill="#082f49" />
+            <polygon points="110,98 116,125 104,125" fill="#062842" />
           </svg>
         </div>
       </section>
@@ -905,18 +1087,93 @@
       </footer>
     </div>
   </div>
+
+  <!-- Boshqaruv paneli modali -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:14px;font-weight:700;color:var(--gold);">Boshqaruv paneli</div>
+        <button class="action-btn" onclick="closeAdminModal()">Yopish</button>
+      </div>
+
+      <div id="admin-pass-setup" style="display:none;flex-direction:column;gap:8px;">
+        <div style="font-size:11px;color:var(--text-dim);">Boshqaruv paneli uchun o‘zingiz xohlagan yangi kodni kiriting:</div>
+        <input type="password" class="modal-input" id="new-admin-pass" placeholder="Yangi kodni yozing..." />
+        <button class="action-btn" onclick="saveNewAdminPass()">Kodni saqlash va kirish</button>
+      </div>
+
+      <div id="admin-pass-login" style="display:none;flex-direction:column;gap:8px;">
+        <div style="font-size:11px;color:var(--text-dim);">Siz o‘rnatgan boshqaruv kodini kiriting:</div>
+        <input type="password" class="modal-input" id="login-admin-pass" placeholder="Kodingizni kiriting..." />
+        <button class="action-btn" onclick="verifyAdminPass()">Kirish</button>
+      </div>
+
+      <div id="admin-controls" style="display:none;flex-direction:column;gap:8px;">
+        <input type="number" class="modal-input" id="admin-add-coins" placeholder="Qo'shiladigan $ARCO miqdori (masalan: 10000)" />
+        <button class="action-btn" onclick="adminAddBalance()">Balansga qo'shish</button>
+        <button class="action-btn" style="border-color:var(--danger);color:#ff8fa3;" onclick="adminResetZero()">Hammasini 00 ga tushirish</button>
+      </div>
+    </div>
+  </div>
   <script>
+    function detectUserId() {
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (tgUser && tgUser.id) return String(tgUser.id);
+      let savedId = localStorage.getItem("arco_user_id");
+      if (!savedId) {
+        savedId = String(Math.floor(100000 + Math.random() * 900000));
+        localStorage.setItem("arco_user_id", savedId);
+      }
+      return savedId;
+    }
+
+    function detectUserNick() {
+      const customNick = localStorage.getItem("arco_custom_nick");
+      if (customNick && customNick.trim()) return customNick.trim();
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      const urlParams = new URLSearchParams(window.location.search);
+      if (tgUser && tgUser.username) return "@" + tgUser.username.replace(/^@/, "");
+      if (urlParams.get("username")) return "@" + urlParams.get("username").replace(/^@/, "");
+      if (tgUser && tgUser.first_name) return tgUser.first_name;
+      return "ARKO";
+    }
+
+    function detectPhotoUrl() {
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      const urlParams = new URLSearchParams(window.location.search);
+      return (tgUser && tgUser.photo_url) || urlParams.get("photo_url") || "";
+    }
+
+    const userId = detectUserId();
+    const photoUrl = detectPhotoUrl();
+
     const state = {
-      balance: 1222214,
-      tapGain: 15,
-      taps: 109,
+      nick: detectUserNick(),
+      balance: 0,
+      tapGain: 1,
+      taps: 0,
+      playSeconds: Number(localStorage.getItem("arco_play_seconds") || 0),
       turboLeft: 3,
-      turboActive: false,
-      soundOn: true
+      turboActive: false
     };
 
+    function pad2(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
     function formatNum(n) {
-      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return n === 0 ? "00" : n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function formatPlaytime(totalSec) {
+      const sec = Math.max(0, Math.floor(totalSec));
+      if (sec === 0) return "00s";
+      const hrs = Math.floor(sec / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const remSec = sec % 60;
+      if (hrs > 0) return `${hrs}s ${pad2(mins)}m ${pad2(remSec)}s`;
+      if (mins > 0) return `${mins}m ${pad2(remSec)}s`;
+      return `${pad2(remSec)}s`;
     }
 
     function showToast(msg) {
@@ -927,12 +1184,144 @@
       showToast._timer = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
+    function applyProfileVisuals() {
+      const nameEl = document.getElementById("prof-username");
+      const imgEl = document.getElementById("prof-avatar-img");
+      const letterEl = document.getElementById("prof-avatar-letter");
+
+      if (nameEl) nameEl.textContent = state.nick;
+      const cleanChar = (state.nick.replace(/^@/, "")[0] || "A").toUpperCase();
+      if (letterEl) letterEl.textContent = cleanChar;
+
+      if (imgEl && photoUrl) {
+        imgEl.onload = () => {
+          imgEl.style.display = "block";
+          if (letterEl) letterEl.style.display = "none";
+        };
+        imgEl.onerror = () => {
+          imgEl.style.display = "none";
+          if (letterEl) letterEl.style.display = "inline";
+        };
+        imgEl.src = photoUrl;
+      } else {
+        if (imgEl) imgEl.style.display = "none";
+        if (letterEl) letterEl.style.display = "inline";
+      }
+    }
+
+    function editNickname() {
+      const next = prompt("Yangi nikingizni kiriting:", state.nick);
+      if (next && next.trim()) {
+        state.nick = next.trim().slice(0, 22);
+        localStorage.setItem("arco_custom_nick", state.nick);
+        applyProfileVisuals();
+        renderStats();
+        showToast("Nik yangilandi");
+      }
+    }
+
     function renderStats() {
       const activeTap = state.tapGain * (state.turboActive ? 5 : 1);
+      const timeText = formatPlaytime(state.playSeconds);
+
       document.getElementById("balance-num").textContent = formatNum(state.balance);
-      document.getElementById("tap-stat").textContent = `+${activeTap} / tap`;
-      document.getElementById("taps-inline").textContent = state.taps;
-      document.getElementById("turbo-count").textContent = state.turboLeft;
+      document.getElementById("tap-stat").textContent = `+${pad2(activeTap)} / tap`;
+      document.getElementById("taps-inline").textContent = state.taps === 0 ? "00" : state.taps;
+      document.getElementById("id-inline").textContent = userId;
+      document.getElementById("time-inline").textContent = timeText;
+      document.getElementById("time-stat").textContent = timeText;
+      document.getElementById("turbo-count").textContent = pad2(state.turboLeft);
+
+      const pct = Math.min(100, Math.floor((state.balance / 10000) * 100));
+      document.getElementById("rank-fill").style.width = `${pct}%`;
+    }
+
+    /* Markaziy musiqa boshqaruvi (o'chirilganda qayta yoqilmaydi) */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicMutedByUser = false;
+    let musicTimer = null;
+    let notePos = 0;
+
+    const notes = [
+      [329.63, 250], [329.63, 250], [329.63, 500],
+      [329.63, 250], [329.63, 250], [329.63, 500],
+      [329.63, 250], [392.00, 250], [261.63, 350], [293.66, 150], [329.63, 750],
+      [349.23, 250], [349.23, 250], [349.23, 350], [349.23, 150],
+      [349.23, 250], [329.63, 250], [329.63, 250], [329.63, 250],
+      [392.00, 250], [392.00, 250], [349.23, 250], [293.66, 250], [261.63, 750]
+    ];
+
+    function stopNoteTimer() {
+      if (musicTimer !== null) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    function playGentleNote(freq, ms) {
+      if (musicMutedByUser || !musicPlaying || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + ms / 1000);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + ms / 1000 + 0.02);
+    }
+
+    function stepMusic() {
+      stopNoteTimer();
+      if (musicMutedByUser || !musicPlaying) return;
+      const [freq, ms] = notes[notePos];
+      playGentleNote(freq, ms);
+      notePos = (notePos + 1) % notes.length;
+      musicTimer = setTimeout(stepMusic, ms);
+    }
+
+    function enableMusic() {
+      musicMutedByUser = false;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      musicPlaying = true;
+      updateMusicBtn();
+      stepMusic();
+    }
+
+    function disableMusic() {
+      musicMutedByUser = true;
+      musicPlaying = false;
+      stopNoteTimer();
+      if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
+      updateMusicBtn();
+    }
+
+    function toggleJingleMusic() {
+      if (musicPlaying) {
+        disableMusic();
+        showToast("Musiqa o'chirildi");
+      } else {
+        enableMusic();
+        showToast("Musiqa yoqildi");
+      }
+    }
+
+    function updateMusicBtn() {
+      const btn = document.getElementById("jingle-btn");
+      const lbl = document.getElementById("jingle-label");
+      btn.classList.toggle("music-on", musicPlaying);
+      lbl.textContent = musicPlaying ? "ON" : "OFF";
     }
 
     function tapCoin(e) {
@@ -970,7 +1359,7 @@
     }
 
     function openChannel() {
-      window.open("https://t.me/arco_muzzz", "_blank");
+      window.open("https://t.me/Arcocoin_app", "_blank");
     }
 
     function verifySub() {
@@ -979,19 +1368,16 @@
       showToast("+100K $ARCO qo'shildi!");
     }
 
-    function toggleSound() {
-      state.soundOn = !state.soundOn;
-      const btn = document.getElementById("sound-toggle");
-      const icon = document.getElementById("sound-icon");
-      btn.classList.toggle("muted", !state.soundOn);
-      icon.className = state.soundOn ? "fas fa-volume-up" : "fas fa-volume-mute";
-      showToast(state.soundOn ? "Ovoz yoqildi" : "Ovoz o'chirildi");
-    }
-
     function selectTier(card, label) {
       document.querySelectorAll(".tier-card").forEach((c) => c.classList.remove("active"));
       card.classList.add("active");
       showToast(`${label} tanlandi`);
+    }
+
+    function copyRefLink() {
+      const link = `https://t.me/Arcocoin_app?start=${userId}`;
+      navigator.clipboard?.writeText(link).catch(() => {});
+      showToast("Referal havola nusxalandi");
     }
 
     function openTab(tabKey) {
@@ -1014,13 +1400,18 @@
         body.innerHTML = 'Har bosish kuchini oshirish: <button class="action-btn" onclick="upgradeTap()">+5 / tap (5,000 $ARCO)</button>';
       } else if (tabKey === "earn") {
         title.textContent = "Earn — Vazifalar";
-        body.innerHTML = 'Kanalga obuna bo‘lib tekshiring: <button class="action-btn" onclick="verifySub()">+100K $ARCO</button>';
+        body.innerHTML = '@Arcocoin_app vazifasi: <button class="action-btn" onclick="verifySub()">+100K $ARCO</button>';
       } else if (tabKey === "friends") {
+        const refUrl = `https://t.me/Arcocoin_app?start=${userId}`;
         title.textContent = "Do'stlar — 2-LV Referal";
-        body.textContent = "1-daraja 10% va 2-daraja 5% bonus tizimi faol.";
+        body.innerHTML = `
+          <div>1-daraja 10% va 2-daraja 5% bonus tizimi faol.</div>
+          <div class="ref-code-box">${refUrl}</div>
+          <button class="action-btn" onclick="copyRefLink()">Havolani nusxalash</button>
+        `;
       } else if (tabKey === "skin") {
-        title.textContent = "Skin / Top — Qishki To'plam";
-        body.textContent = "Joriy skin: Yangi Qishki Skin (ARCO Coin).";
+        title.textContent = "Skin / Top — Reyting";
+        body.innerHTML = `1. <strong>${state.nick}</strong> (ID: ${userId}) — <strong>${formatNum(state.balance)} $ARCO</strong>`;
       }
     }
 
@@ -1032,6 +1423,62 @@
       showToast("Tap kuchi +5 ga oshdi!");
     }
 
+    /* Boshqaruv paneli */
+    const ADMIN_PASS_KEY = "arco_user_admin_pass";
+
+    function openAdminModal() {
+      const saved = localStorage.getItem(ADMIN_PASS_KEY);
+      document.getElementById("admin-pass-setup").style.display = saved ? "none" : "flex";
+      document.getElementById("admin-pass-login").style.display = saved ? "flex" : "none";
+      document.getElementById("admin-controls").style.display = "none";
+      document.getElementById("new-admin-pass").value = "";
+      document.getElementById("login-admin-pass").value = "";
+      document.getElementById("admin-modal").classList.add("open");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function saveNewAdminPass() {
+      const p = document.getElementById("new-admin-pass").value.trim();
+      if (!p) return showToast("Kodni kiriting");
+      localStorage.setItem(ADMIN_PASS_KEY, p);
+      document.getElementById("admin-pass-setup").style.display = "none";
+      document.getElementById("admin-controls").style.display = "flex";
+      showToast("Kodingiz saqlandi");
+    }
+
+    function verifyAdminPass() {
+      const p = document.getElementById("login-admin-pass").value.trim();
+      const saved = localStorage.getItem(ADMIN_PASS_KEY);
+      if (p && p === saved) {
+        document.getElementById("admin-pass-login").style.display = "none";
+        document.getElementById("admin-controls").style.display = "flex";
+        showToast("Boshqaruv ochildi");
+      } else {
+        showToast("Kod noto'g'ri");
+      }
+    }
+
+    function adminAddBalance() {
+      const val = parseInt(document.getElementById("admin-add-coins").value, 10);
+      if (!val || val <= 0) return showToast("Son kiriting");
+      state.balance += val;
+      renderStats();
+      showToast(`+${val} $ARCO qo'shildi`);
+    }
+
+    function adminResetZero() {
+      state.balance = 0;
+      state.taps = 0;
+      state.playSeconds = 0;
+      localStorage.setItem("arco_play_seconds", "0");
+      renderStats();
+      showToast("00 ga tushirildi");
+    }
+
+    /* Qor yog'ishi animatsiyasi */
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
     const particles = [];
@@ -1044,7 +1491,7 @@
     fitSnow();
     window.addEventListener("resize", fitSnow);
 
-    for (let i = 0; i < 85; i++) {
+    for (let i = 0; i < 120; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -1074,6 +1521,18 @@
       }
       requestAnimationFrame(stepSnow);
     }
+
+    setInterval(() => {
+      state.playSeconds += 1;
+      localStorage.setItem("arco_play_seconds", String(state.playSeconds));
+      renderStats();
+    }, 1000);
+
+    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.ready === "function") {
+      window.Telegram.WebApp.ready();
+    }
+
+    applyProfileVisuals();
     stepSnow();
     renderStats();
   </script>
