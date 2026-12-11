@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ARCO Coin — Winter Edition (@Arcocoin_app)</title>
+  <title>ARCO Coin — Winter Edition</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
-      --ice-border: rgba(186, 230, 253, 0.68);
-      --glass-card: rgba(7, 24, 52, 0.56);
+      --ice-border: rgba(186, 230, 253, 0.72);
       --cyan: #38bdf8;
       --cyan-bright: #bae6fd;
       --gold: #fbbf24;
       --red: #ef4444;
-      --danger: #ff3b5c;
       --text-main: #ffffff;
       --text-dim: #e2e8f0;
     }
@@ -29,7 +27,7 @@
     }
 
     body {
-      background: #030914;
+      background: #020813;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -44,14 +42,14 @@
       max-width: 460px;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.24), transparent 52%),
-        radial-gradient(circle at 18% 68%, rgba(34, 197, 94, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 65%, rgba(251, 191, 36, 0.16), transparent 45%),
-        linear-gradient(180deg, #06162e 0%, #0b2954 38%, #0d3263 66%, #061326 100%);
+        radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.25), transparent 52%),
+        radial-gradient(circle at 12% 66%, rgba(34, 197, 94, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 66%, rgba(251, 191, 36, 0.18), transparent 45%),
+        linear-gradient(180deg, #041024 0%, #09244d 38%, #0c3163 68%, #040f21 100%);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
     }
 
     .winter-scenery {
@@ -77,18 +75,18 @@
       display: flex;
       flex-direction: column;
       padding: 10px 12px 12px;
-      gap: 9px;
+      gap: 8px;
     }
 
     .snow-panel {
       position: relative;
-      background: linear-gradient(160deg, rgba(13, 39, 79, 0.62), rgba(5, 17, 38, 0.52));
+      background: linear-gradient(160deg, rgba(13, 41, 84, 0.65), rgba(5, 17, 38, 0.56));
       border: 1.5px solid var(--ice-border);
       border-radius: 18px;
       box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.52),
-        0 0 14px rgba(125, 211, 252, 0.16),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        0 0 14px rgba(125, 211, 252, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48);
     }
 
     .snow-panel::before {
@@ -99,8 +97,8 @@
       right: 10px;
       height: 7px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 70%, rgba(186, 230, 253, 0.25) 100%);
-      box-shadow: 0 2px 8px rgba(224, 242, 254, 0.6);
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 72%, rgba(186, 230, 253, 0.25) 100%);
+      box-shadow: 0 2px 8px rgba(224, 242, 254, 0.65);
       pointer-events: none;
     }
 
@@ -118,10 +116,10 @@
       align-items: center;
       gap: 9px;
       padding: 6px 12px 6px 8px;
-      background: rgba(8, 24, 49, 0.72);
+      background: rgba(7, 22, 46, 0.78);
       border: 1.5px solid var(--ice-border);
       border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
     .brand-pill::before {
@@ -166,14 +164,7 @@
     .brand-name {
       font-size: 15px;
       font-weight: 800;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
-      line-height: 1.1;
-    }
-
-    .brand-handle {
-      font-size: 10px;
-      color: var(--cyan-bright);
-      font-weight: 600;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     .verified-badge {
@@ -197,29 +188,23 @@
     }
 
     .circle-btn {
-      height: 34px;
-      min-width: 34px;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: rgba(9, 26, 54, 0.78);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(8, 25, 52, 0.82);
       border: 1.5px solid var(--ice-border);
       color: #fff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
     }
 
     .circle-btn.gold { color: var(--gold); }
-    .circle-btn.music-on {
-      border-color: var(--cyan);
-      color: var(--cyan-bright);
-      background: rgba(2, 132, 199, 0.28);
-    }
+    .circle-btn.muted { opacity: 0.55; }
 
     .sub-card {
       padding: 10px 12px;
@@ -261,7 +246,7 @@
       font-size: 13px;
       font-weight: 700;
       line-height: 1.25;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     }
 
     .sub-reward {
@@ -281,8 +266,8 @@
       flex: 1.15;
       padding: 7px 10px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(37, 99, 235, 0.72), rgba(15, 23, 42, 0.85));
-      border: 1px solid rgba(125, 211, 252, 0.8);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.78), rgba(15, 23, 42, 0.88));
+      border: 1px solid rgba(125, 211, 252, 0.85);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -291,15 +276,15 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.38);
     }
 
     .btn-sub-check {
       flex: 0.85;
       padding: 7px 10px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(226, 232, 240, 0.35);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(226, 232, 240, 0.38);
       color: #f1f5f9;
       font-size: 11px;
       font-weight: 700;
@@ -352,29 +337,12 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
     }
 
-    .prof-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .prof-name {
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .nick-mini-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(186, 230, 253, 0.4);
-      color: var(--cyan-bright);
-      border-radius: 7px;
-      padding: 1px 6px;
-      font-size: 9.5px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .prof-meta {
@@ -409,11 +377,10 @@
 
     .rank-fill {
       height: 100%;
-      width: 0%;
+      width: 65%;
       border-radius: 999px;
       background: linear-gradient(90deg, #38bdf8, #a855f7);
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
-      transition: width 0.25s ease;
     }
 
     .stats-3 {
@@ -472,7 +439,7 @@
       letter-spacing: 0.6px;
       color: #ffffff;
       text-shadow:
-        0 0 22px rgba(56, 189, 248, 0.7),
+        0 0 22px rgba(56, 189, 248, 0.72),
         0 3px 12px rgba(0, 0, 0, 0.9);
     }
 
@@ -515,7 +482,7 @@
       bottom: 6px;
       pointer-events: none;
       z-index: 1;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
     }
 
     .scenery-left { left: 0px; width: 124px; }
@@ -609,11 +576,11 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       padding: 6px 6px 4px;
-      background: rgba(6, 18, 38, 0.84);
+      background: rgba(6, 18, 38, 0.86);
       border: 1.5px solid var(--ice-border);
       border-radius: 20px;
       z-index: 10;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
     }
 
     .bottom-nav-wrap::before {
@@ -646,8 +613,8 @@
 
     .nav-tab.active {
       color: #fff;
-      background: radial-gradient(circle at 50% 60%, rgba(239, 68, 68, 0.45), rgba(15, 23, 42, 0.55));
-      border: 1px solid rgba(254, 202, 202, 0.55);
+      background: radial-gradient(circle at 50% 60%, rgba(239, 68, 68, 0.48), rgba(15, 23, 42, 0.58));
+      border: 1px solid rgba(254, 202, 202, 0.58);
     }
 
     .nav-tab.active i { color: #fecaca; }
@@ -669,8 +636,8 @@
       margin-top: 2px;
       padding: 6px 12px;
       border-radius: 14px;
-      background: linear-gradient(90deg, rgba(6, 16, 34, 0.92), rgba(15, 35, 68, 0.88), rgba(6, 16, 34, 0.92));
-      border: 1.5px solid rgba(186, 230, 253, 0.55);
+      background: linear-gradient(90deg, rgba(6, 16, 34, 0.94), rgba(15, 35, 68, 0.9), rgba(6, 16, 34, 0.94));
+      border: 1.5px solid rgba(186, 230, 253, 0.58);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -680,7 +647,7 @@
       font-weight: 900;
       letter-spacing: 2px;
       color: #ef4444;
-      text-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.72);
     }
 
     .footer-arco-banner span.flake {
@@ -697,17 +664,6 @@
 
     .drawer-view.open { display: flex; }
 
-    .ref-code-box {
-      background: rgba(2, 12, 27, 0.65);
-      border: 1px dashed rgba(125, 211, 252, 0.65);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      color: var(--cyan-bright);
-      word-break: break-all;
-      margin: 6px 0;
-    }
-
     .action-btn {
       padding: 7px 12px;
       border-radius: 10px;
@@ -717,42 +673,6 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 8, 18, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #07172b;
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-input {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 10px;
-      padding: 9px 11px;
-      color: #fff;
-      font-size: 12px;
-      outline: none;
     }
 
     .toast-banner {
@@ -785,17 +705,17 @@
     <svg class="winter-scenery" viewBox="0 0 460 920" preserveAspectRatio="none">
       <defs>
         <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#051329" />
-          <stop offset="48%" stop-color="#0b2852" />
-          <stop offset="82%" stop-color="#0d3161" />
-          <stop offset="100%" stop-color="#051122" />
+          <stop offset="0%" stop-color="#041024" />
+          <stop offset="48%" stop-color="#09244d" />
+          <stop offset="82%" stop-color="#0c3163" />
+          <stop offset="100%" stop-color="#040f21" />
         </linearGradient>
         <linearGradient id="treeDark" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#15803d" />
           <stop offset="100%" stop-color="#052e16" />
         </linearGradient>
         <linearGradient id="snowSlope" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.48" />
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.5" />
           <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.18" />
         </linearGradient>
       </defs>
@@ -835,19 +755,17 @@
             </svg>
             A
           </div>
-          <div>
-            <div class="brand-name">ARCO Coin <span class="verified-badge"><i class="fas fa-check"></i></span></div>
-            <div class="brand-handle">@Arcocoin_app</div>
-          </div>
+          <span class="brand-name">ARCO Coin</span>
+          <span class="verified-badge"><i class="fas fa-check"></i></span>
         </div>
 
         <div class="top-icon-btns">
-          <button class="circle-btn gold" onclick="openAdminModal()" title="Boshqaruv">
-            <i class="fas fa-shield-halved"></i>
+          <button class="circle-btn gold" onclick="showToast('VIP ARCO reytingi')" title="Top">
+            <i class="fas fa-crown"></i>
           </button>
           <button class="circle-btn" onclick="showToast('Til: O‘zbekcha (UZ)')">UZ</button>
-          <button class="circle-btn" id="jingle-btn" onclick="toggleJingleMusic()">
-            <i class="fas fa-music"></i> <span id="jingle-label">OFF</span>
+          <button class="circle-btn" id="sound-toggle" onclick="toggleSound()">
+            <i class="fas fa-volume-up" id="sound-icon"></i>
           </button>
         </div>
       </header>
@@ -857,7 +775,7 @@
           <div class="sub-head">
             <div class="tg-circle"><i class="fab fa-telegram-plane"></i></div>
             <div>
-              <div class="sub-title">Majburiy obuna: @Arcocoin_app</div>
+              <div class="sub-title">Majburiy obuna: @arco_muzzz</div>
               <div class="sub-reward">+100K $ARCO</div>
             </div>
           </div>
@@ -902,7 +820,6 @@
         </div>
       </section>
 
-      <!-- PROFIL: Haqiqiy Telegram username va profil rasmi -->
       <section class="snow-panel profile-card">
         <div class="prof-user">
           <div class="prof-avatar-box" id="prof-avatar-box">
@@ -910,13 +827,8 @@
             <span id="prof-avatar-letter">A</span>
           </div>
           <div>
-            <div class="prof-name-row">
-              <span class="prof-name" id="prof-username">ARKO</span>
-              <button class="nick-mini-btn" onclick="editNickname()">Nik</button>
-            </div>
-            <div class="prof-meta">
-              <i class="far fa-clock"></i> <span id="time-inline">00s</span> • <span id="taps-inline">00</span> tap • ID: <span id="id-inline">000000</span>
-            </div>
+            <div class="prof-name" id="prof-username">@abdurahim</div>
+            <div class="prof-meta"><i class="far fa-clock"></i> <span id="time-inline">1s 30d 58s</span> • <span id="taps-inline">109</span> tap</div>
           </div>
         </div>
         <div class="rank-side">
@@ -930,26 +842,26 @@
       <section class="stats-3">
         <div class="snow-panel stat-item">
           <div class="stat-top-row"><i class="far fa-calendar-alt" style="color:#60a5fa"></i> Har tap</div>
-          <div class="stat-num" id="tap-stat">+01 / tap</div>
+          <div class="stat-num" id="tap-stat">+15 / tap</div>
         </div>
         <div class="snow-panel stat-item">
-          <div class="stat-top-row"><i class="fas fa-chart-line" style="color:#f472b6"></i> Referal</div>
-          <div class="stat-num blue" id="ref-stat">10% / 5%</div>
+          <div class="stat-top-row"><i class="fas fa-chart-line" style="color:#f472b6"></i> Soatlik</div>
+          <div class="stat-num blue" id="hour-stat">+49.5K</div>
         </div>
         <div class="snow-panel stat-item">
           <div class="stat-top-row"><i class="far fa-clock" style="color:#fbbf24"></i> O'ynagan vaqt</div>
-          <div class="stat-num white" id="time-stat">00s</div>
+          <div class="stat-num white" id="time-stat">1s 30d 58s</div>
         </div>
       </section>
 
       <section class="balance-block">
         <div class="balance-main-row">
           <div class="mini-coin-wrap" style="width:30px;height:30px;font-size:14px;">A</div>
-          <div class="balance-digits" id="balance-num">00</div>
+          <div class="balance-digits" id="balance-num">1,222,214</div>
         </div>
-        <div class="balance-caption"><i class="far fa-snowflake"></i> ARCO • @Arcocoin_app <i class="far fa-snowflake"></i></div>
+        <div class="balance-caption"><i class="far fa-snowflake"></i> ARCO • Yangi Qishki Skin <i class="far fa-snowflake"></i></div>
         <button class="turbo-ribbon" onclick="triggerTurbo()">
-          <i class="fas fa-gift"></i> HOLIDAY TURBO x5 TAYYOR! (<span id="turbo-count">03</span>) <i class="fas fa-chevron-right"></i>
+          <i class="fas fa-gift"></i> HOLIDAY TURBO x5 TAYYOR! (<span id="turbo-count">3</span>) <i class="fas fa-chevron-right"></i>
         </button>
       </section>
 
@@ -1087,93 +999,18 @@
       </footer>
     </div>
   </div>
-
-  <!-- Boshqaruv paneli modali -->
-  <div class="modal-backdrop" id="admin-modal">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="font-size:14px;font-weight:700;color:var(--gold);">Boshqaruv paneli</div>
-        <button class="action-btn" onclick="closeAdminModal()">Yopish</button>
-      </div>
-
-      <div id="admin-pass-setup" style="display:none;flex-direction:column;gap:8px;">
-        <div style="font-size:11px;color:var(--text-dim);">Boshqaruv paneli uchun o‘zingiz xohlagan yangi kodni kiriting:</div>
-        <input type="password" class="modal-input" id="new-admin-pass" placeholder="Yangi kodni yozing..." />
-        <button class="action-btn" onclick="saveNewAdminPass()">Kodni saqlash va kirish</button>
-      </div>
-
-      <div id="admin-pass-login" style="display:none;flex-direction:column;gap:8px;">
-        <div style="font-size:11px;color:var(--text-dim);">Siz o‘rnatgan boshqaruv kodini kiriting:</div>
-        <input type="password" class="modal-input" id="login-admin-pass" placeholder="Kodingizni kiriting..." />
-        <button class="action-btn" onclick="verifyAdminPass()">Kirish</button>
-      </div>
-
-      <div id="admin-controls" style="display:none;flex-direction:column;gap:8px;">
-        <input type="number" class="modal-input" id="admin-add-coins" placeholder="Qo'shiladigan $ARCO miqdori (masalan: 10000)" />
-        <button class="action-btn" onclick="adminAddBalance()">Balansga qo'shish</button>
-        <button class="action-btn" style="border-color:var(--danger);color:#ff8fa3;" onclick="adminResetZero()">Hammasini 00 ga tushirish</button>
-      </div>
-    </div>
-  </div>
   <script>
-    function detectUserId() {
-      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      if (tgUser && tgUser.id) return String(tgUser.id);
-      let savedId = localStorage.getItem("arco_user_id");
-      if (!savedId) {
-        savedId = String(Math.floor(100000 + Math.random() * 900000));
-        localStorage.setItem("arco_user_id", savedId);
-      }
-      return savedId;
-    }
-
-    function detectUserNick() {
-      const customNick = localStorage.getItem("arco_custom_nick");
-      if (customNick && customNick.trim()) return customNick.trim();
-      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      const urlParams = new URLSearchParams(window.location.search);
-      if (tgUser && tgUser.username) return "@" + tgUser.username.replace(/^@/, "");
-      if (urlParams.get("username")) return "@" + urlParams.get("username").replace(/^@/, "");
-      if (tgUser && tgUser.first_name) return tgUser.first_name;
-      return "ARKO";
-    }
-
-    function detectPhotoUrl() {
-      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      const urlParams = new URLSearchParams(window.location.search);
-      return (tgUser && tgUser.photo_url) || urlParams.get("photo_url") || "";
-    }
-
-    const userId = detectUserId();
-    const photoUrl = detectPhotoUrl();
-
     const state = {
-      nick: detectUserNick(),
-      balance: 0,
-      tapGain: 1,
-      taps: 0,
-      playSeconds: Number(localStorage.getItem("arco_play_seconds") || 0),
+      balance: 1222214,
+      tapGain: 15,
+      taps: 109,
       turboLeft: 3,
-      turboActive: false
+      turboActive: false,
+      soundOn: true
     };
 
-    function pad2(n) {
-      return n < 10 ? "0" + n : String(n);
-    }
-
     function formatNum(n) {
-      return n === 0 ? "00" : n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    }
-
-    function formatPlaytime(totalSec) {
-      const sec = Math.max(0, Math.floor(totalSec));
-      if (sec === 0) return "00s";
-      const hrs = Math.floor(sec / 3600);
-      const mins = Math.floor((sec % 3600) / 60);
-      const remSec = sec % 60;
-      if (hrs > 0) return `${hrs}s ${pad2(mins)}m ${pad2(remSec)}s`;
-      if (mins > 0) return `${mins}m ${pad2(remSec)}s`;
-      return `${pad2(remSec)}s`;
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
 
     function showToast(msg) {
@@ -1184,14 +1021,39 @@
       showToast._timer = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    function applyProfileVisuals() {
+    function renderStats() {
+      const activeTap = state.tapGain * (state.turboActive ? 5 : 1);
+      document.getElementById("balance-num").textContent = formatNum(state.balance);
+      document.getElementById("tap-stat").textContent = `+${activeTap} / tap`;
+      document.getElementById("taps-inline").textContent = state.taps;
+      document.getElementById("turbo-count").textContent = state.turboLeft;
+    }
+
+    function applyTelegramProfile() {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && typeof tg.ready === "function") {
+        tg.ready();
+      }
+      const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      const urlParams = new URLSearchParams(window.location.search);
+
+      let username = "@abdurahim";
+      if (tgUser && tgUser.username) {
+        username = "@" + tgUser.username.replace(/^@/, "");
+      } else if (urlParams.get("username")) {
+        username = "@" + urlParams.get("username").replace(/^@/, "");
+      } else if (tgUser && tgUser.first_name) {
+        username = tgUser.first_name;
+      }
+
+      const photoUrl = (tgUser && tgUser.photo_url) || urlParams.get("photo_url") || "";
       const nameEl = document.getElementById("prof-username");
       const imgEl = document.getElementById("prof-avatar-img");
       const letterEl = document.getElementById("prof-avatar-letter");
 
-      if (nameEl) nameEl.textContent = state.nick;
-      const cleanChar = (state.nick.replace(/^@/, "")[0] || "A").toUpperCase();
-      if (letterEl) letterEl.textContent = cleanChar;
+      if (nameEl) nameEl.textContent = username;
+      const firstChar = (username.replace(/^@/, "")[0] || "A").toUpperCase();
+      if (letterEl) letterEl.textContent = firstChar;
 
       if (imgEl && photoUrl) {
         imgEl.onload = () => {
@@ -1207,121 +1069,6 @@
         if (imgEl) imgEl.style.display = "none";
         if (letterEl) letterEl.style.display = "inline";
       }
-    }
-
-    function editNickname() {
-      const next = prompt("Yangi nikingizni kiriting:", state.nick);
-      if (next && next.trim()) {
-        state.nick = next.trim().slice(0, 22);
-        localStorage.setItem("arco_custom_nick", state.nick);
-        applyProfileVisuals();
-        renderStats();
-        showToast("Nik yangilandi");
-      }
-    }
-
-    function renderStats() {
-      const activeTap = state.tapGain * (state.turboActive ? 5 : 1);
-      const timeText = formatPlaytime(state.playSeconds);
-
-      document.getElementById("balance-num").textContent = formatNum(state.balance);
-      document.getElementById("tap-stat").textContent = `+${pad2(activeTap)} / tap`;
-      document.getElementById("taps-inline").textContent = state.taps === 0 ? "00" : state.taps;
-      document.getElementById("id-inline").textContent = userId;
-      document.getElementById("time-inline").textContent = timeText;
-      document.getElementById("time-stat").textContent = timeText;
-      document.getElementById("turbo-count").textContent = pad2(state.turboLeft);
-
-      const pct = Math.min(100, Math.floor((state.balance / 10000) * 100));
-      document.getElementById("rank-fill").style.width = `${pct}%`;
-    }
-
-    /* Markaziy musiqa boshqaruvi (o'chirilganda qayta yoqilmaydi) */
-    let audioCtx = null;
-    let musicPlaying = false;
-    let musicMutedByUser = false;
-    let musicTimer = null;
-    let notePos = 0;
-
-    const notes = [
-      [329.63, 250], [329.63, 250], [329.63, 500],
-      [329.63, 250], [329.63, 250], [329.63, 500],
-      [329.63, 250], [392.00, 250], [261.63, 350], [293.66, 150], [329.63, 750],
-      [349.23, 250], [349.23, 250], [349.23, 350], [349.23, 150],
-      [349.23, 250], [329.63, 250], [329.63, 250], [329.63, 250],
-      [392.00, 250], [392.00, 250], [349.23, 250], [293.66, 250], [261.63, 750]
-    ];
-
-    function stopNoteTimer() {
-      if (musicTimer !== null) {
-        clearTimeout(musicTimer);
-        musicTimer = null;
-      }
-    }
-
-    function playGentleNote(freq, ms) {
-      if (musicMutedByUser || !musicPlaying || !audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + ms / 1000);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + ms / 1000 + 0.02);
-    }
-
-    function stepMusic() {
-      stopNoteTimer();
-      if (musicMutedByUser || !musicPlaying) return;
-      const [freq, ms] = notes[notePos];
-      playGentleNote(freq, ms);
-      notePos = (notePos + 1) % notes.length;
-      musicTimer = setTimeout(stepMusic, ms);
-    }
-
-    function enableMusic() {
-      musicMutedByUser = false;
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      musicPlaying = true;
-      updateMusicBtn();
-      stepMusic();
-    }
-
-    function disableMusic() {
-      musicMutedByUser = true;
-      musicPlaying = false;
-      stopNoteTimer();
-      if (audioCtx && audioCtx.state === "running") {
-        audioCtx.suspend().catch(() => {});
-      }
-      updateMusicBtn();
-    }
-
-    function toggleJingleMusic() {
-      if (musicPlaying) {
-        disableMusic();
-        showToast("Musiqa o'chirildi");
-      } else {
-        enableMusic();
-        showToast("Musiqa yoqildi");
-      }
-    }
-
-    function updateMusicBtn() {
-      const btn = document.getElementById("jingle-btn");
-      const lbl = document.getElementById("jingle-label");
-      btn.classList.toggle("music-on", musicPlaying);
-      lbl.textContent = musicPlaying ? "ON" : "OFF";
     }
 
     function tapCoin(e) {
@@ -1359,7 +1106,7 @@
     }
 
     function openChannel() {
-      window.open("https://t.me/Arcocoin_app", "_blank");
+      window.open("https://t.me/arco_muzzz", "_blank");
     }
 
     function verifySub() {
@@ -1368,16 +1115,19 @@
       showToast("+100K $ARCO qo'shildi!");
     }
 
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const btn = document.getElementById("sound-toggle");
+      const icon = document.getElementById("sound-icon");
+      btn.classList.toggle("muted", !state.soundOn);
+      icon.className = state.soundOn ? "fas fa-volume-up" : "fas fa-volume-mute";
+      showToast(state.soundOn ? "Ovoz yoqildi" : "Ovoz o'chirildi");
+    }
+
     function selectTier(card, label) {
       document.querySelectorAll(".tier-card").forEach((c) => c.classList.remove("active"));
       card.classList.add("active");
       showToast(`${label} tanlandi`);
-    }
-
-    function copyRefLink() {
-      const link = `https://t.me/Arcocoin_app?start=${userId}`;
-      navigator.clipboard?.writeText(link).catch(() => {});
-      showToast("Referal havola nusxalandi");
     }
 
     function openTab(tabKey) {
@@ -1400,18 +1150,13 @@
         body.innerHTML = 'Har bosish kuchini oshirish: <button class="action-btn" onclick="upgradeTap()">+5 / tap (5,000 $ARCO)</button>';
       } else if (tabKey === "earn") {
         title.textContent = "Earn — Vazifalar";
-        body.innerHTML = '@Arcocoin_app vazifasi: <button class="action-btn" onclick="verifySub()">+100K $ARCO</button>';
+        body.innerHTML = 'Kanalga obuna bo‘lib tekshiring: <button class="action-btn" onclick="verifySub()">+100K $ARCO</button>';
       } else if (tabKey === "friends") {
-        const refUrl = `https://t.me/Arcocoin_app?start=${userId}`;
         title.textContent = "Do'stlar — 2-LV Referal";
-        body.innerHTML = `
-          <div>1-daraja 10% va 2-daraja 5% bonus tizimi faol.</div>
-          <div class="ref-code-box">${refUrl}</div>
-          <button class="action-btn" onclick="copyRefLink()">Havolani nusxalash</button>
-        `;
+        body.textContent = "1-daraja 10% va 2-daraja 5% bonus tizimi faol.";
       } else if (tabKey === "skin") {
-        title.textContent = "Skin / Top — Reyting";
-        body.innerHTML = `1. <strong>${state.nick}</strong> (ID: ${userId}) — <strong>${formatNum(state.balance)} $ARCO</strong>`;
+        title.textContent = "Skin / Top — Qishki To'plam";
+        body.textContent = "Joriy skin: Yangi Qishki Skin (ARCO Coin).";
       }
     }
 
@@ -1423,62 +1168,6 @@
       showToast("Tap kuchi +5 ga oshdi!");
     }
 
-    /* Boshqaruv paneli */
-    const ADMIN_PASS_KEY = "arco_user_admin_pass";
-
-    function openAdminModal() {
-      const saved = localStorage.getItem(ADMIN_PASS_KEY);
-      document.getElementById("admin-pass-setup").style.display = saved ? "none" : "flex";
-      document.getElementById("admin-pass-login").style.display = saved ? "flex" : "none";
-      document.getElementById("admin-controls").style.display = "none";
-      document.getElementById("new-admin-pass").value = "";
-      document.getElementById("login-admin-pass").value = "";
-      document.getElementById("admin-modal").classList.add("open");
-    }
-
-    function closeAdminModal() {
-      document.getElementById("admin-modal").classList.remove("open");
-    }
-
-    function saveNewAdminPass() {
-      const p = document.getElementById("new-admin-pass").value.trim();
-      if (!p) return showToast("Kodni kiriting");
-      localStorage.setItem(ADMIN_PASS_KEY, p);
-      document.getElementById("admin-pass-setup").style.display = "none";
-      document.getElementById("admin-controls").style.display = "flex";
-      showToast("Kodingiz saqlandi");
-    }
-
-    function verifyAdminPass() {
-      const p = document.getElementById("login-admin-pass").value.trim();
-      const saved = localStorage.getItem(ADMIN_PASS_KEY);
-      if (p && p === saved) {
-        document.getElementById("admin-pass-login").style.display = "none";
-        document.getElementById("admin-controls").style.display = "flex";
-        showToast("Boshqaruv ochildi");
-      } else {
-        showToast("Kod noto'g'ri");
-      }
-    }
-
-    function adminAddBalance() {
-      const val = parseInt(document.getElementById("admin-add-coins").value, 10);
-      if (!val || val <= 0) return showToast("Son kiriting");
-      state.balance += val;
-      renderStats();
-      showToast(`+${val} $ARCO qo'shildi`);
-    }
-
-    function adminResetZero() {
-      state.balance = 0;
-      state.taps = 0;
-      state.playSeconds = 0;
-      localStorage.setItem("arco_play_seconds", "0");
-      renderStats();
-      showToast("00 ga tushirildi");
-    }
-
-    /* Qor yog'ishi animatsiyasi */
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
     const particles = [];
@@ -1491,7 +1180,7 @@
     fitSnow();
     window.addEventListener("resize", fitSnow);
 
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < 110; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -1522,17 +1211,7 @@
       requestAnimationFrame(stepSnow);
     }
 
-    setInterval(() => {
-      state.playSeconds += 1;
-      localStorage.setItem("arco_play_seconds", String(state.playSeconds));
-      renderStats();
-    }, 1000);
-
-    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.ready === "function") {
-      window.Telegram.WebApp.ready();
-    }
-
-    applyProfileVisuals();
+    applyTelegramProfile();
     stepSnow();
     renderStats();
   </script>
