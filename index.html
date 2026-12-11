@@ -2,930 +2,771 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ARCO Coin — Qishki Mavsum (1000% Shaffof)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ARCO COIN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --accent:#67e8f9;
-  --gold:#ffd65a;
-  --emerald:#4ade80;
-  --crimson:#fb7185;
-  --glass-border:rgba(255,255,255,.32);
-  --glass-shine:rgba(255,255,255,.16);
-  --txt-shadow:0 1px 8px rgba(0,0,0,.92),0 0 2px rgba(0,0,0,.95);
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{min-height:100%;background:#040d1f;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-input{user-select:text;-webkit-user-select:text;font:inherit;color:#fff}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+/* ========== 1. TOKENS ========== */
+:root{--ink:#eef6ff;--mut:#9db4d6;--accent:#39a8ff;--accent2:#1550c8;--glow:rgba(57,168,255,.65);--gold:#ffd35c;--red:#ff4059;--glass:rgba(18,38,74,.55);--line:rgba(170,215,255,.22);color-scheme:dark}
+body.admin{--accent:#2dffa6;--accent2:#046b46;--glow:rgba(45,255,166,.6);--glass:rgba(5,25,18,.78);--line:rgba(45,255,166,.38);--mut:#8fd9bb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#06101f}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:600;color:var(--ink);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:rgba(4,14,30,.7);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0;user-select:text;-webkit-user-select:text}
 
-/* Bayramona Qorli Archazor Orqa Foni */
-.bg-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 50% 18%,#13396b 0%,#091b3a 52%,#040b18 100%)}
-.bg-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.96}
-.bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,24,.10) 0%,rgba(4,10,24,.03) 48%,rgba(4,10,24,.22) 100%)}
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* ========== 2. BACKGROUNDS ========== */
+.bg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.bg svg{width:100%;height:100%;display:block}
+body[data-bg="0"] #bg0,body[data-bg="1"] #bg1{opacity:1}
+#bg1{background:radial-gradient(ellipse 80% 45% at 20% 12%,rgba(0,255,190,.28),transparent 70%),radial-gradient(ellipse 80% 45% at 85% 30%,rgba(150,60,255,.35),transparent 70%),linear-gradient(#050313,#0a0a24)}
+#bg1::after{content:"";position:absolute;left:-60%;right:-60%;bottom:0;height:48%;background:repeating-linear-gradient(90deg,rgba(80,200,255,.35) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,rgba(255,70,200,.35) 0 1px,transparent 1px 34px);transform:perspective(300px) rotateX(62deg);transform-origin:bottom}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
 
-/* 1000% Kristall Shaffoflik */
-.glass{
-  background:transparent !important;
-  backdrop-filter:none !important;
-  -webkit-backdrop-filter:none !important;
-  border:1px solid var(--glass-border);
-  box-shadow:inset 0 1px 0 var(--glass-shine),0 6px 24px rgba(0,0,0,.22);
-  border-radius:20px;
-}
-.glass-pill{
-  background:transparent !important;
-  backdrop-filter:none !important;
-  -webkit-backdrop-filter:none !important;
-  border:1px solid rgba(255,255,255,.36);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 16px rgba(0,0,0,.25);
-  border-radius:999px;
-}
-.tsh{text-shadow:var(--txt-shadow)}
+/* ========== 3. LAYOUT ========== */
+#app{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom))}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,8,25,.35)}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:11px}
+.btn{background:linear-gradient(160deg,var(--accent),var(--accent2));border-radius:12px;padding:9px 12px;font-weight:900;font-size:12px;box-shadow:0 0 14px var(--glow);white-space:nowrap}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--line)}
+.btn.red{background:linear-gradient(160deg,var(--red),#a30f2c);box-shadow:0 0 14px rgba(255,64,89,.55)}
+.wide{width:100%;margin-top:8px;padding:12px;font-size:14px}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#b9f1ff);box-shadow:0 0 10px var(--glow);transition:width .25s}
 
-#app{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:10px 12px 104px}
+header{padding:8px 10px}
+.brand{font-weight:900;font-size:17px;letter-spacing:.5px;white-space:nowrap;text-align:left}
+.tick{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--accent);font-size:10px;margin-left:4px;vertical-align:2px}
+.chip{padding:6px 9px;border-radius:20px;border:1px solid var(--line);font-size:11px;font-weight:800;white-space:nowrap}
+.sub{margin-top:8px;padding:10px;flex-wrap:wrap;border-color:rgba(255,211,92,.5)}
+.sub .grow{min-width:130px}
+.sub b{font-size:12px;display:block}
+.sub .btn{padding:8px 9px;font-size:11px}
+.profile{margin-top:8px;padding:9px 10px;width:100%;text-align:left}
+.ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--glow);flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.stat{padding:8px 3px;text-align:center}
+.stat span{display:block;font-size:10px;color:var(--mut)}
+.stat b{font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
+.balance{text-align:center;margin-top:6px;font-size:32px;font-weight:900;text-shadow:0 0 20px var(--glow);font-variant-numeric:tabular-nums}
+.balance small{font-size:16px;color:var(--accent);margin-right:7px}
+#coin{display:block;width:min(80vw,40vh,320px);min-width:230px;margin:0 auto;touch-action:none;transition:transform .08s,filter .15s;filter:drop-shadow(0 0 18px var(--glow))}
+#coin.hit{transform:scale(.955);filter:drop-shadow(0 0 38px var(--glow))}
+#coin.turbo{filter:drop-shadow(0 0 40px #ffc532)}
+#coin svg,.preview svg{width:100%;height:auto;display:block;pointer-events:none}
+.tw{animation:tw 1.4s infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+.pop{position:fixed;z-index:60;pointer-events:none;font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 2px 8px #000;animation:pop .85s ease-out forwards}
+@keyframes pop{to{transform:translateY(-100px);opacity:0}}
+.energy{padding:9px 11px;margin-top:8px}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.tiers button{padding:8px 1px;font-size:9px;font-weight:900;min-width:0}
+.tiers em{display:block;font-style:normal;font-size:18px}
+.tiers .ready{border-color:var(--gold);box-shadow:0 0 12px rgba(255,211,92,.6)}
 
-/* Header */
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.brand{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;font-weight:800;font-size:15px}
-.mini-logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;border:2px solid var(--accent);box-shadow:0 0 12px rgba(103,232,249,.55);color:#fff}
-.verified{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#38bdf8;color:#041124;font-size:10px;font-weight:900;margin-left:3px}
-.top-btns{display:flex;gap:6px;align-items:center}
-.icon-btn{min-width:36px;height:36px;padding:0 9px;border-radius:12px;border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-shine);display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:800;text-shadow:var(--txt-shadow);transition:.15s}
-.icon-btn:active{transform:scale(.93)}
-.icon-btn.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(255,214,90,.35)}
-
-/* Subscribe banner */
-.sub-card{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px}
-.tg-ic{width:36px;height:36px;border-radius:12px;border:1px solid rgba(56,189,248,.6);display:grid;place-items:center;font-size:18px;flex-shrink:0}
-.sub-mid{flex:1;min-width:0}
-.sub-mid b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub-mid span{font-size:12px;font-weight:800;color:var(--gold)}
-.sub-acts{display:flex;flex-direction:column;gap:4px}
-.btn-xs{padding:5px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.38);font-size:11px;font-weight:800;text-shadow:var(--txt-shadow)}
-.btn-xs.ok{border-color:var(--emerald);color:var(--emerald)}
-
-/* Profile & Stats */
-.profile{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px}
-.prof-info{flex:1;min-width:0}
-.prof-info b{display:block;font-size:14px}
-.prof-info small{font-size:11px;color:#e0f2fe}
-.rank-box{text-align:right;min-width:112px}
-.rank-box b{display:block;font-size:11px;color:var(--accent);margin-bottom:4px}
-.prog{height:6px;border-radius:99px;border:1px solid rgba(255,255,255,.32);overflow:hidden}
-.prog span{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#ffd65a);width:35%;transition:width .3s}
-
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.stat{padding:9px 6px;text-align:center}
-.stat small{display:block;font-size:10px;color:#cbd5e1;margin:2px 0}
-.stat b{font-size:13px;font-weight:900}
-.green{color:var(--emerald)}
-
-/* Balance + Turbo */
-.bal-card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:10px}
-.coin-mini{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;border:3px solid var(--accent);box-shadow:0 0 18px rgba(103,232,249,.45);flex-shrink:0}
-.bal-num{font-size:clamp(26px,7vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.5px}
-.bal-sub{font-size:12px;color:#e0f2fe;margin-top:4px;font-weight:700}
-
-.turbo-btn{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:999px;border:2px solid var(--gold);box-shadow:0 0 18px rgba(251,113,133,.45),inset 0 0 14px rgba(255,214,90,.22);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;text-shadow:var(--txt-shadow);transition:.15s}
-.turbo-btn:active{transform:scale(.97)}
-.turbo-btn.active{border-color:var(--emerald);box-shadow:0 0 22px rgba(74,222,128,.65);animation:pulse 1s infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.015)}}
-
-/* Hero Coin Arena */
-.hero{position:relative;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px 14px;margin-bottom:12px;overflow:hidden}
-.coin-outer{width:210px;height:210px;border-radius:50%;padding:10px;border:5px solid var(--c1,#67e8f9);box-shadow:0 0 32px var(--glow,rgba(103,232,249,.55)),inset 0 0 20px rgba(255,255,255,.2);position:relative;transition:transform .08s;display:grid;place-items:center}
-.coin-outer:active{transform:scale(.93)}
-.coin-inner{width:100%;height:100%;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px 8px;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.16),transparent 65%)}
-.coin-top{font-size:12px;font-weight:900;letter-spacing:3px;color:var(--c2,#ffd65a)}
-.coin-glyph{font-size:74px;font-weight:900;line-height:1;color:var(--c1,#e0f2fe);text-shadow:0 0 22px var(--glow,#38bdf8),0 2px 10px rgba(0,0,0,.85)}
-.coin-tier-lbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f8fafc}
-.hat{position:absolute;top:-22px;right:-10px;font-size:44px;transform:rotate(18deg);pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
-.decor-l{position:absolute;left:10px;bottom:48px;font-size:38px;pointer-events:none;opacity:.9}
-.decor-r{position:absolute;right:10px;bottom:48px;font-size:38px;pointer-events:none;opacity:.9}
-
-.energy-wrap{width:100%;margin-top:14px}
-.energy-row{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:5px}
-.energy-bar{height:8px;border-radius:99px;border:1px solid rgba(255,255,255,.35);overflow:hidden}
-.energy-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#4ade80);transition:width .2s}
-
-.floater{position:fixed;font-size:20px;font-weight:900;color:var(--gold);pointer-events:none;z-index:50;text-shadow:0 2px 10px rgba(0,0,0,.95);animation:floatUp .75s ease-out forwards}
-@keyframes floatUp{0%{opacity:1;transform:translate(-50%,0) scale(.9)}100%{opacity:0;transform:translate(-50%,-68px) scale(1.2)}}
-
-/* Rewards strip */
-.rewards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
-.reward{padding:8px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:14px;border:1px solid var(--glass-border)}
-.reward.claimed{border-color:var(--emerald);box-shadow:0 0 12px rgba(74,222,128,.35)}
-.reward b{font-size:9px;letter-spacing:.3px}
-.reward span{font-size:22px}
-.reward small{font-size:9px;color:var(--gold);font-weight:800}
-
-/* Subpages / Catalogs */
-.sec-head{padding:12px;margin-bottom:10px}
-.sec-head h2{font-size:16px;font-weight:900;margin-bottom:4px}
-.sec-head p{font-size:12px;color:#dbeafe}
-.search-in{width:100%;margin-top:9px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.38);background:rgba(0,0,0,.18);outline:none;font-size:13px}
-.search-in::placeholder{color:rgba(255,255,255,.65)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-size:11px;font-weight:800}
-.chip.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(255,214,90,.35)}
-
-.grid-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.item-card{padding:10px;border-radius:16px;border:1px solid var(--glass-border);display:flex;flex-direction:column;justify-content:space-between;gap:7px;position:relative}
-.item-top{display:flex;align-items:center;gap:8px}
-.skin-badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;border:2px solid #fff;flex-shrink:0}
-.item-title{font-size:12px;font-weight:900;line-height:1.2}
-.item-rank{font-size:10px;font-weight:800;margin-top:2px}
-.item-meta{font-size:11px;color:#e0f2fe;display:flex;justify-content:space-between}
-.buy-btn{width:100%;padding:7px 8px;border-radius:11px;border:1px solid rgba(255,255,255,.42);font-size:11px;font-weight:900;text-align:center}
-.buy-btn.equipped{border-color:var(--emerald);color:var(--emerald)}
-.buy-btn.afford{border-color:var(--gold);color:var(--gold)}
-
-.pager{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:12px}
-.pager span{font-size:12px;font-weight:800}
-
-/* Task / Friends / Modal */
-.task-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;margin-bottom:8px}
-.task-row b{display:block;font-size:13px}
-.task-row small{font-size:11px;color:var(--gold);font-weight:700}
-
-.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(2,6,18,.52);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}
-.modal-box{width:100%;max-width:400px;max-height:85vh;overflow-y:auto;padding:16px;border-radius:22px;border:1px solid rgba(255,255,255,.42);background:rgba(6,18,44,.72)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.owner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-
-/* Bottom Navigation */
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:calc(100% - 20px);max-width:440px;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;padding:5px 2px;border-radius:14px;color:#e2e8f0}
-.nav button span{font-size:20px}
-.nav button.active{color:var(--gold);border:1px solid rgba(255,214,90,.48);box-shadow:0 0 12px rgba(255,214,90,.28)}
-
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;padding:8px 14px;border-radius:99px;border:1px solid var(--gold);background:rgba(4,12,28,.82);font-size:12px;font-weight:800;color:#fff;display:none;text-align:center;max-width:90%}
-.toast.show{display:block}
-.hidden{display:none !important}
+.page{display:none}.page.on{display:block}
+h2{font-size:18px;margin:14px 2px 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs button{padding:7px 12px;border-radius:20px;border:1px solid var(--line);font-size:12px;white-space:nowrap;background:var(--glass)}
+.tabs button.on{background:var(--accent2);border-color:var(--accent)}
+.item{padding:10px;margin-bottom:7px}
+.item .grow b{font-size:13px;display:block}
+.ico{font-size:24px;width:36px;text-align:center;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;border-width:2px;min-width:0}
+.card b{font-size:12px;line-height:1.25;min-height:30px;display:grid;place-items:center}
+.card .big{font-size:32px}
+.dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;border:4px solid}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0;font-size:12px}
+nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100% - 18px);max-width:444px;display:grid;grid-template-columns:repeat(5,1fr);padding:5px}
+nav button{position:relative;padding:6px 0;font-size:10px;border-radius:13px;color:var(--mut)}
+nav em{display:block;font-style:normal;font-size:19px}
+nav button.on{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent),0 0 12px var(--glow)}
+#lvlBadge{position:absolute;top:2px;right:8px;background:var(--red);color:#fff;border-radius:9px;font-size:9px;padding:0 5px}
+#modal{position:fixed;inset:0;z-index:40;background:rgba(0,6,18,.76);display:none;place-items:center;padding:16px}
+#modal.on{display:grid}
+#box{width:100%;max-width:390px;max-height:86vh;overflow:auto;padding:16px;background:#0c1c3a}
+body.admin #box{background:#041710;font-family:ui-monospace,monospace}
+.preview{width:min(100%,260px);margin:0 auto}
+#toast{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-200%);background:#12294f;border:1px solid var(--accent);border-radius:12px;padding:10px 16px;font-size:13px;width:max-content;max-width:92%;transition:transform .25s}
+#toast.on{transform:translate(-50%,0)}
+#adminFab{position:fixed;z-index:11;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;font-size:20px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-
-<!-- Bayramona Qorli Archazor Orqa Fon -->
-<div class="bg-wrap">
-  <svg class="bg-svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#051329"/>
-        <stop offset="45%" stop-color="#0d2f5e"/>
-        <stop offset="100%" stop-color="#071832"/>
-      </linearGradient>
-      <radialGradient id="aurora" cx="50%" cy="22%" r="55%">
-        <stop offset="0%" stop-color="#38bdf8" stop-opacity=".35"/>
-        <stop offset="55%" stop-color="#22c55e" stop-opacity=".14"/>
-        <stop offset="100%" stop-color="#051329" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="moon" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fffbeb" stop-opacity="1"/>
-        <stop offset="45%" stop-color="#fde68a" stop-opacity=".75"/>
-        <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="800" height="1200" fill="url(#sky)"/>
-    <rect width="800" height="1200" fill="url(#aurora)"/>
-    <circle cx="640" cy="175" r="115" fill="url(#moon)"/>
-    <circle cx="640" cy="175" r="42" fill="#fffbeb"/>
-    <!-- Yulduzlar -->
-    <g fill="#fff" opacity=".85">
-      <circle cx="95" cy="88" r="2.2"/><circle cx="195" cy="145" r="1.6"/><circle cx="310" cy="65" r="2.5"/>
-      <circle cx="430" cy="120" r="1.8"/><circle cx="520" cy="70" r="2.1"/><circle cx="720" cy="95" r="1.9"/>
-      <circle cx="140" cy="240" r="1.5"/><circle cx="280" cy="210" r="2.3"/><circle cx="490" cy="230" r="1.7"/>
-    </g>
-    <!-- Qorli tog'lar -->
-    <path d="M0 780 L180 540 L340 690 L520 490 L700 660 L800 570 L800 1200 L0 1200 Z" fill="#0d2547"/>
-    <path d="M180 540 L235 612 L195 604 L165 628 L128 605 Z" fill="#dbeafe" opacity=".65"/>
-    <path d="M520 490 L585 575 L542 560 L506 588 L462 562 Z" fill="#e0f2fe" opacity=".72"/>
-    <!-- Qorli archazorlar (chap va o'ng) -->
-    <g fill="#082e2b">
-      <polygon points="90,640 15,870 165,870"/>
-      <polygon points="90,560 30,760 150,760"/>
-      <polygon points="90,490 45,650 135,650"/>
-      <polygon points="710,630 630,870 790,870"/>
-      <polygon points="710,550 645,760 775,760"/>
-      <polygon points="710,480 662,650 758,650"/>
-      <polygon points="240,700 175,920 305,920"/>
-      <polygon points="560,700 495,920 625,920"/>
-    </g>
-    <!-- Archalardagi bayramona chiroqlar -->
-    <g>
-      <circle cx="75" cy="610" r="5" fill="#facc15"/><circle cx="110" cy="670" r="5" fill="#fb7185"/>
-      <circle cx="62" cy="735" r="5" fill="#38bdf8"/><circle cx="122" cy="795" r="5" fill="#4ade80"/>
-      <circle cx="695" cy="605" r="5" fill="#fb7185"/><circle cx="732" cy="675" r="5" fill="#facc15"/>
-      <circle cx="685" cy="740" r="5" fill="#4ade80"/><circle cx="744" cy="805" r="5" fill="#38bdf8"/>
-      <circle cx="240" cy="790" r="5" fill="#facc15"/><circle cx="560" cy="790" r="5" fill="#fb7185"/>
-    </g>
-    <!-- Qor tepaliklari -->
-    <path d="M0 910 Q220 845 430 900 T800 880 L800 1200 L0 1200 Z" fill="#0b2244" opacity=".88"/>
-    <path d="M0 975 Q260 925 510 980 T800 960 L800 1200 L0 1200 Z" fill="#06142b"/>
-  </svg>
-  <div class="bg-scrim"></div>
-</div>
-<canvas id="snowCanvas"></canvas>
-
-<div id="toast" class="toast tsh"></div>
+<body data-bg="0">
+<div class="bg" id="bg0"></div>
+<div class="bg" id="bg1"></div>
+<canvas id="fx"></canvas>
+<div id="toast" role="status"></div>
+<div id="modal"><div class="glass" id="box"></div></div>
 
 <div id="app">
-  <!-- Header -->
-  <header class="top">
-    <div class="brand glass-pill tsh">
-      <div class="mini-logo" id="hdrLogo">A</div>
-      <span>ARCO Coin <span class="verified">✓</span></span>
-    </div>
-    <div class="top-btns">
-      <button class="icon-btn tsh" onclick="openOwner()" title="Owner Panel">👑</button>
-      <button class="icon-btn tsh" id="langBtn" onclick="cycleLang()">UZ</button>
-      <button class="icon-btn tsh on" id="musicBtn" onclick="toggleMusic()">🔔</button>
-    </div>
+  <header class="glass row">
+    <button class="brand grow" data-act="brand">ARCO COIN<span class="tick">✓</span></button>
+    <span class="chip" id="rankChip"></span>
+    <button class="chip" data-act="lang" id="langBtn"></button>
+    <button class="chip" data-act="sound" id="soundBtn" aria-label="Sound"></button>
+    <button class="chip" data-act="bg" id="bgBtn" aria-label="Background">🖼️</button>
   </header>
 
-  <!-- TAB: MINE -->
-  <div id="tab-mine">
-    <section class="sub-card glass tsh">
-      <div class="tg-ic">✈️</div>
-      <div class="sub-mid">
-        <b id="t-subTitle">Majburiy obuna: @arco_muzzz</b>
-        <span>+100K $ARCO</span>
-      </div>
-      <div class="sub-acts">
-        <button class="btn-xs" onclick="openChannel()">🔗 Obuna</button>
-        <button class="btn-xs ok" id="subVerifyBtn" onclick="verifyChannel()">✓ Tekshirish</button>
-      </div>
-    </section>
-
-    <section class="profile glass tsh">
-      <div class="mini-logo" id="profLogo">A</div>
-      <div class="prof-info">
-        <b id="userHandle">@abdurahim</b>
-        <small>◷ <span id="playTimeLbl">0s 0d 0s</span> · <span id="tapCountLbl">0</span> tap</small>
-      </div>
-      <div class="rank-box">
-        <b id="rankTitle">QOR KUMUSHI ❄️</b>
-        <div class="prog"><span id="rankProg"></span></div>
-      </div>
-    </section>
-
-    <section class="stats tsh">
-      <div class="stat glass"><small id="t-perTap">Har tap</small><b id="statTap">+15</b></div>
-      <div class="stat glass"><small id="t-perHour">Soatlik</small><b class="green" id="statHour">+0</b></div>
-      <div class="stat glass"><small id="t-skinsOwned">Tanga / Karta</small><b id="statColl">1 / 0</b></div>
-    </section>
-
-    <section class="bal-card glass tsh">
-      <div class="coin-mini" id="balIcon">A</div>
-      <div>
-        <div class="bal-num" id="balanceLbl">0</div>
-        <div class="bal-sub" id="equippedLbl">❄️ Qishki Kristall · 1000% Shaffof</div>
-      </div>
-    </section>
-
-    <button class="turbo-btn glass-pill" id="turboBtn" onclick="activateTurbo()">
-      🎁 HOLIDAY TURBO x5 TAYYOR! <span id="turboLeft">(3)</span> ❯
+  <section class="page on" id="p-mine">
+    <div class="glass sub row" id="subBox">
+      <div class="grow"><b data-t="subTitle"></b><div class="mut">+100K $ARCO</div></div>
+      <button class="btn" data-act="subscribe" data-t="subscribe"></button>
+      <button class="btn ghost" data-act="check" data-t="check"></button>
+    </div>
+    <button class="glass profile row" data-act="profile">
+      <div class="ava" id="ava">A</div>
+      <div class="grow"><b id="uname"></b><div class="mut" id="tierName"></div><div class="bar"><i id="tierBar"></i></div></div>
+      <div class="mut" id="tierNext"></div>
     </button>
-
-    <section class="hero glass tsh">
-      <div class="decor-l">🎄</div>
-      <div class="decor-r">⛄</div>
-      <button class="coin-outer" id="mainCoinBtn" onclick="tapCoin(event)">
-        <div class="coin-inner">
-          <div class="coin-top" id="coinTopLbl">★ ARCO ★</div>
-          <div class="coin-glyph" id="coinGlyph">A</div>
-          <div class="coin-tier-lbl" id="coinTierLbl">RARE</div>
-        </div>
-        <div class="hat">🎅</div>
-      </button>
-      <div class="energy-wrap">
-        <div class="energy-row">
-          <span>⚡ Energiya</span>
-          <span id="energyLbl">1000 / 1000</span>
-        </div>
-        <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
-      </div>
-    </section>
-
-    <section class="rewards tsh" id="tierStrip"></section>
-  </div>
-
-  <!-- TAB: BOOST (1000 ta karta) -->
-  <div id="tab-boost" class="hidden">
-    <div class="sec-head glass tsh">
-      <h2>🃏 1,000 ta Karta — Ko'rinishiga qarab baholangan</h2>
-      <p>Har bir karta darajasi va ko'rinishiga mos daromad va narxga ega</p>
-      <input class="search-in" id="cardSearch" placeholder="Karta nomi yoki darajasini qidiring..." oninput="onCardSearch(this.value)">
-      <div class="chips" id="cardCats"></div>
+    <div class="stats">
+      <div class="stat glass"><span data-t="perTap"></span><b id="sTap"></b></div>
+      <div class="stat glass"><span data-t="perHour"></span><b id="sHour"></b></div>
+      <div class="stat glass"><span data-t="playTime"></span><b id="sTime"></b></div>
     </div>
-    <div class="grid-list" id="cardList"></div>
-    <div class="pager glass tsh">
-      <button class="btn-xs" onclick="cardPageStep(-1)">⬅ Oldingi</button>
-      <span id="cardPageLbl">1 / 1</span>
-      <button class="btn-xs" onclick="cardPageStep(1)">Keyingi ➡</button>
-    </div>
-  </div>
+    <div class="balance"><small>$ARCO</small><span id="bal"></span></div>
+    <div id="coin" role="button" aria-label="Tap ARCO coin"></div>
+    <button class="btn red wide" data-act="turbo" id="turboBtn"></button>
+    <div class="energy glass"><div class="row"><b class="grow">⚡ <span id="en"></span></b><span class="mut">+3/s</span></div><div class="bar"><i id="enBar"></i></div></div>
+    <div class="tiers" id="tierBtns"></div>
+  </section>
 
-  <!-- TAB: SKINS (1000 ta tanga) -->
-  <div id="tab-skins" class="hidden">
-    <div class="sec-head glass tsh">
-      <h2>🪙 1,000 ta Tanga — Ko'rinishiga qarab baholangan</h2>
-      <p>Oddiydan Mif va Qirollikkacha: rang, nur va kuch narxga mos</p>
-      <input class="search-in" id="skinSearch" placeholder="Tanga nomi yoki darajasini qidiring..." oninput="onSkinSearch(this.value)">
-      <div class="chips" id="skinFilters"></div>
-    </div>
-    <div class="grid-list" id="skinList"></div>
-    <div class="pager glass tsh">
-      <button class="btn-xs" onclick="skinPageStep(-1)">⬅ Oldingi</button>
-      <span id="skinPageLbl">1 / 1</span>
-      <button class="btn-xs" onclick="skinPageStep(1)">Keyingi ➡</button>
-    </div>
-  </div>
+  <section class="page" id="p-boost">
+    <h2 data-t="boosts"></h2><div id="boosts"></div>
+    <h2 id="cardsTitle"></h2>
+    <input id="search" autocomplete="off">
+    <div class="tabs" id="catTabs" style="margin-top:8px"></div>
+    <div class="row" style="margin-bottom:8px"><select id="rarSel" aria-label="Rarity"></select><select id="ownSel" aria-label="Owned"></select></div>
+    <div class="grid" id="cards"></div>
+    <div class="pager" id="cardPager"></div>
+  </section>
 
-  <!-- TAB: EARN -->
-  <div id="tab-earn" class="hidden">
-    <div class="sec-head glass tsh">
-      <h2>🎁 Vazifalar va Promokod</h2>
-      <p>Har kunlik sovrinlarlet state = (() => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if (!raw || typeof raw !== 'object') return structuredClone(DEFAULT_STATE);
-    return {
-      ...DEFAULT_STATE,
-      ...raw,
-      unlocked: Array.isArray(raw.unlocked) && raw.unlocked.length ? raw.unlocked : ['skin_0'],
-      cards: raw.cards && typeof raw.cards === 'object' ? raw.cards : {},
-      promos: Array.isArray(raw.promos) ? raw.promos : [],
-      claimedTiers: Array.isArray(raw.claimedTiers) ? raw.claimedTiers : []
-    };
-  } catch(e) {
-    return structuredClone(DEFAULT_STATE);
-  }
-})();
+  <section class="page" id="p-earn"><h2 data-t="earn"></h2><div id="tasks"></div></section>
 
-let turboUntil = 0;
-let cardCat = 'all', cardQuery = '', cardPage = 0;
-let skinFilter = 'all', skinQuery = '', skinPage = 0;
-const PAGE_SIZE = 12;
+  <section class="page" id="p-friends">
+    <h2 data-t="friends"></h2>
+    <div class="glass item"><b data-t="refTitle"></b><div class="mut" data-t="refText"></div></div>
+    <div class="glass item"><div id="refLink" style="font-size:13px;word-break:break-all"></div>
+      <button class="btn wide" data-act="copyRef" data-t="copy"></button>
+      <button class="btn ghost wide" data-act="shareRef" data-t="share"></button></div>
+    <p class="mut" data-t="refNote"></p>
+  </section>
 
-function saveState() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e) {}
-}
+  <section class="page" id="p-skins">
+    <div class="tabs" id="skinTabs" style="margin-top:10px"></div>
+    <div class="tabs" id="themeTabs"></div>
+    <div id="skinBody"></div>
+    <div class="pager" id="skinPager"></div>
+  </section>
+</div>
 
-function fmt(n) {
-  n = Math.floor(Number(n) || 0);
-  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.00$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.00$/, '') + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
-  return String(n);
-}
+<button class="glass" id="adminFab" data-act="admin" hidden aria-label="Admin">🛠️</button>
+<nav class="glass" id="nav">
+  <button class="on" data-act="go" data-v="mine"><em>⛏️</em>Mine</button>
+  <button data-act="go" data-v="boost"><em>🚀</em>Boost</button>
+  <button data-act="go" data-v="earn"><em>💰</em>Earn</button>
+  <button data-act="go" data-v="friends"><em>👥</em><span data-t="friendsNav"></span><span id="lvlBadge"></span></button>
+  <button data-act="go" data-v="skins"><em>🎨</em>Skin / Top</button>
+</nav>
 
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
-}
+<script>
+"use strict";
+/* ========== A. SOZLAMALAR ========== */
+const CONFIG = {
+  BOT_USERNAME: "BOT_USERNAME",          // botingiz username'i (@ belgisisiz)
+  CHANNEL: "arco_muzzz",
+  CHECK_URL: "",                         // obunani tekshiradigan server manzili (bo'sh = tekshiruvsiz demo)
+  OWNER_USERNAMES: ["ra1kxim"],
+  OWNER_IDS: [],                         // masalan [123456789] (username'dan ishonchliroq)
+  START_BALANCE: 1222214,                // yangi o'yinchi balansi
+  BASE_TAP: 15,
+  BASE_HOUR: 49500
+};
 
-function getEquippedSkin() {
-  return SKINS.find(s => s.id === state.equipped) || SKINS[0];
-}
+/* ========== B. TELEGRAM VA YORDAMCHILAR ========== */
+const tg = window.Telegram && window.Telegram.WebApp;
+const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#06101f"); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {} }
+const $ = id => document.getElementById(id);
+const fmt = n => Math.floor(n).toLocaleString("en-US");
+const short = n => n >= 1e9 ? (n/1e9).toFixed(2)+"B" : n >= 1e6 ? (n/1e6).toFixed(2)+"M" : n >= 1e4 ? (n/1e3).toFixed(1)+"K" : fmt(n);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => new Date().toLocaleDateString("en-CA");
+const isOwner = !!user && (CONFIG.OWNER_IDS.includes(user.id) || CONFIG.OWNER_USERNAMES.includes(String(user.username || "").toLowerCase()));
+// Telegramdan tashqarida (oddiy brauzerda) sinov uchun: sarlavhani 7 marta bosing
+const canDemoAdmin = !user && (!tg || tg.platform === "unknown");
 
-function getStats() {
-  const sk = getEquippedSkin();
-  let tap = 10 + sk.tapBonus;
-  let hour = sk.hourBonus;
-  let maxEnergy = 1000;
-  for (const id in state.cards) {
-    const lvl = state.cards[id] || 0;
-    if (!lvl) continue;
-    const idx = Number(id.replace('card_', ''));
-    const c = CARDS[idx];
-    if (!c) continue;
-    tap += c.tapGain * lvl;
-    hour += c.hourGain * lvl;
-    maxEnergy += c.energyGain * lvl;
-  }
-  return { tap, hour, maxEnergy };
-}
+/* ========== C. TILLAR ========== */
+const I18N = {
+ uz:{subTitle:"Majburiy obuna: @arco_muzzz",subscribe:"Obuna bo‘lish",check:"Tekshirish",perTap:"Har tap",perHour:"Soatlik",playTime:"O‘ynagan vaqt",boosts:"Kuchaytirgichlar",cards:"Kartalar",search:"Nomi yoki raqami...",all:"Barchasi",anyRar:"Barcha noyoblik",mineOnly:"Mening kartalarim",notOwned:"Olinmaganlar",earn:"Topshiriqlar",friends:"Do‘stlar",friendsNav:"Do‘stlar",refTitle:"2 bosqichli taklif tizimi",refText:"1-daraja do‘st: 10% · 2-daraja do‘st: 5%",copy:"Havolani nusxalash",share:"Do‘stga yuborish",refNote:"Taklif mukofotlari bot serveri ulangandan keyin hisoblanadi.",turboReady:"HOLIDAY TURBO x5 TAYYOR!",turboOn:"TURBO x5",turboNone:"Turbo tugadi, ertaga 3 ta yangilanadi",noMoney:"Yetarli $ARCO yo‘q",noEnergy:"Energiya tugadi",buy:"Sotib olish",upgrade:"Kuchaytirish",max:"MAKS",level:"Daraja",hour:"/soat",tap:"/tap",close:"Yopish",get:"Olish",got:"Olindi",equip:"Kiyish",equipped:"Kiyilgan",preview:"Ko‘rish",skins:"Skinlar",top:"Reyting",unlocked:"Ochildi",newTier:"Yangi daraja",daily:"10 kunlik mukofot",day:"kun",copied:"Nusxalandi",copyFail:"Nusxalab bo‘lmadi",openFirst:"Avval kanalga obuna bo‘ling",subOk:"Obuna mukofoti berildi",subNo:"Siz hali obuna bo‘lmagansiz",subErr:"Tekshirib bo‘lmadi, qayta urinib ko‘ring",done:"Bajarildi",demoTop:"Namunaviy reyting: boshqa o‘yinchilar uydirma. Haqiqiy reyting uchun server kerak.",multitap:"Multitap",battery:"Energiya limiti",refill:"Energiyani to‘ldirish",free:"Bugun bepul",taps:"Bosishlar",total:"Jami ishlangan",owned:"Kartalar",profile:"Profil",cmd:"Buyruq...",send:"Yuborish",empty:"Karta topilmadi",mined:"O‘yinda ishlangan",need:"Kerak",tTap:"marta bosing",tCard:"ta karta oling",tSkin:"ta skin yig‘ing",tMin:"daqiqa o‘ynang"},
+ en:{subTitle:"Required channel: @arco_muzzz",subscribe:"Subscribe",check:"Verify",perTap:"Per tap",perHour:"Per hour",playTime:"Play time",boosts:"Boosters",cards:"Cards",search:"Name or number...",all:"All",anyRar:"All rarities",mineOnly:"My cards",notOwned:"Not owned",earn:"Tasks",friends:"Friends",friendsNav:"Friends",refTitle:"2-level referrals",refText:"Level 1 friend: 10% · Level 2 friend: 5%",copy:"Copy link",share:"Send to a friend",refNote:"Referral rewards are counted once the bot server is connected.",turboReady:"HOLIDAY TURBO x5 READY!",turboOn:"TURBO x5",turboNone:"No turbo left, 3 new ones tomorrow",noMoney:"Not enough $ARCO",noEnergy:"Out of energy",buy:"Buy",upgrade:"Upgrade",max:"MAX",level:"Level",hour:"/hour",tap:"/tap",close:"Close",get:"Claim",got:"Claimed",equip:"Equip",equipped:"Equipped",preview:"Preview",skins:"Skins",top:"Leaderboard",unlocked:"Unlocked",newTier:"New tier",daily:"10-day reward",day:"day",copied:"Copied",copyFail:"Could not copy",openFirst:"Subscribe to the channel first",subOk:"Subscription reward added",subNo:"You have not subscribed yet",subErr:"Could not verify, try again",done:"Done",demoTop:"Sample leaderboard: other players are made up. A real one needs a server.",multitap:"Multitap",battery:"Energy limit",refill:"Refill energy",free:"Free today",taps:"Taps",total:"Total earned",owned:"Cards",profile:"Profile",cmd:"Command...",send:"Send",empty:"No cards found",mined:"Earned by playing",need:"Needed",tTap:"taps",tCard:"cards owned",tSkin:"skins collected",tMin:"minutes played"}
+};
+const t = k => I18N[S.lang][k];
+const L = pair => pair[S.lang === "uz" ? 0 : 1];
 
-function cardCost(c, lvl) {
-  return Math.round(c.baseCost * Math.pow(1.42, lvl));
-}
+/* ========== D. KATALOGLAR ========== */
+// 2000 karta
+// 2000 karta
+const CATS = [
+  {e:"🎄",n:["Bayram va Qish","Holiday & Winter"],w:"Archa:Pine,Chana:Sled,Qorbobo:Snowman,Bug‘u:Reindeer,Sovg‘a:Gift,Shamcha:Candle,Qo‘ng‘iroq:Bell,Yulduz:Star,Kulba:Cabin,Gulchambar:Wreath,Konfet:Candy,Paypoq:Stocking,Chiroq:Lantern,Muzmaydon:Rink,Pechka:Fireplace,Bozor:Market,Karnaval:Carnival"},
+  {e:"🌐",n:["Kiber Neon","Cyber Neon"],w:"Chip:Chip,Robot:Robot,Server:Server,Dron:Drone,Reaktor:Reactor,Lazer:Laser,Portal:Portal,Matritsa:Matrix,Yadro:Core,Antenna:Antenna,Gologramma:Hologram,Protsessor:Processor,Tarmoq:Network,Skaner:Scanner,Sun’iy yo‘ldosh:Satellite,Terminal:Terminal,Kod:Code"},
+  {e:"🏦",n:["Qirol Xazinasi","Royal Vault"],w:"Toj:Crown,Taxt:Throne,Uzuk:Ring,Xazina:Treasure,Sandiq:Chest,Tilla quyma:Gold Bar,Qal’a:Castle,Muhr:Seal,Asо:Scepter,Qalqon:Shield,Qilich:Sword,Olmos:Diamond,Saroy:Palace,Seyf:Safe,Medal:Medal,Kubok:Cup,Bayroq:Banner"},
+  {e:"🚀",n:["Kuchaytirgich","Boosters"],w:"Qo‘lqop:Glove,Bolg‘a:Hammer,Raketa:Rocket,Dvigatel:Engine,Turbina:Turbine,Porshen:Piston,Prujina:Spring,Nitro:Nitro,Uchqun:Spark,Magnit:Magnet,Pichoq:Blade,Zarba:Strike,Impuls:Impulse,Qanot:Wing,Akkumulyator:Battery,Generator:Generator,Kompressor:Compressor"},
+  {e:"✨",n:["Maxsus Nashr","Special Editions"],w:"Feniks:Phoenix,Ajdar:Dragon,Sher:Lion,Bo‘ri:Wolf,Burgut:Eagle,Kometa:Comet,Tumanlik:Nebula,Galaktika:Galaxy,Quyosh:Sun,Oy:Moon,Shafaq:Aurora,Kristall:Crystal,Afsona:Legend,Relikviya:Relic,Totem:Totem,Prizma:Prism,Meteor:Meteor"},
+  {e:"💎",n:["VIP","VIP"],w:"Chipta:Pass,Klub:Club,Yaxta:Yacht,Villa:Villa,Limuzin:Limousine,Samolyot:Jet,Orol:Island,Restoran:Restaurant,Lounj:Lounge,Penthaus:Penthouse,Soat:Watch,Karta:Card,Gala:Gala,Konsyerj:Concierge,Mehmonxona:Hotel,Galereya:Gallery,Studiya:Studio"}
+].map(c => (c.w = c.w.split(",").map(x => x.split(":")), c));
+const ADJ = "Qorli:Snowy,Muzli:Icy,Ayozli:Frosty,Kumush:Silver,Moviy:Azure,Yorqin:Bright,Sehrli:Magic,Neon:Neon,Billur:Crystal,Olovli:Fiery,Zarhal:Gilded,Tungi:Midnight,Samoviy:Celestial,Kuchli:Mighty,Tezkor:Swift,Nodir:Rare-cut,Ulug‘:Grand,Qirollik:Royal,Afsonaviy:Mythic,Cheksiz:Infinite".split(",").map(x => x.split(":"));
+const RAR = [
+  {n:["Oddiy","Common"],c:"#8fb8d8"},{n:["Noyob","Rare"],c:"#35c8ff"},{n:["Epik","Epic"],c:"#b66bff"},
+  {n:["Afsonaviy","Legendary"],c:"#ffc13b"},{n:["Mifik","Mythic"],c:"#ff4fd8"}
+];
+const CARD_MAX = 20;
+const CARDS = Array.from({length:2000}, (_, i) => {
+  const c = i % 6, k = Math.floor(i / 6), r = Math.min(4, Math.floor(k / 67));
+  const a = ADJ[Math.floor(k / 17)], w = CATS[c].w[k % 17];
+  const cost = Math.round(1000 * Math.pow(k + 1, 1.7) * (1 + r * .15) + c * 150);
+  const tapType = c === 3;
+  const gain = tapType ? Math.max(1, Math.round(cost / 3000)) : Math.max(60, Math.round(cost / (9 + k / 25)));
+  return {id:i+1, c, r, cost, gain, tapType, names:[a[0] + " " + w[0], a[1] + " " + w[1]]};
+});
+const cardPrice = (c, l) => Math.round(c.cost * Math.pow(1.6, l));
+const cardValue = (c, l) => l ? Math.round(c.gain * l * (1 + .07 * (l - 1))) : 0;
+const gainText = (c, v) => "+" + short(v) + t(c.tapType ? "tap" : "hour");
 
-function getRank(bal) {
-  if (bal >= 500000000) return { title:'ARCO QIROLLIGI 👑', pct:100 };
-  if (bal >= 100000000) return { title:'MIF YULDUZI 🌌', pct:86 };
-  if (bal >= 20000000)  return { title:'AFSONAVIY QOR 🏆', pct:70 };
-  if (bal >= 3000000)   return { title:'KRISTALL ZARGAR 💎', pct:54 };
-  if (bal >= 500000)    return { title:'SHIMOL YO‘LI ❄️', pct:38 };
-  if (bal >= 50000)     return { title:'QOR KUMUSHI ⛄', pct:22 };
-  return { title:'YANGI MEHMON 🎄', pct:10 };
-}
-
-function fmtTime(sec) {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  return `${h}s ${m}d ${s}s`;
-}
-
-// === CHRISTMAS WEB AUDIO MUSIC ENGINE ===
-const XmasAudio = (() => {
-  let ctx = null, timer = null, step = 0;
-  const NOTES = {
-    C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, Bb4:466.16, B4:493.88,
-    C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00
+// 100 skin: 10 mavzu x 10 variant
+const THEMES = [
+  {n:["Ayoz","Frost"],h:205,e:"❄"},{n:["Qish","Winter"],h:188,e:"☃"},{n:["Neon Qizil","Neon Red"],h:350,e:"⚡"},
+  {n:["Neon Ko‘k","Neon Blue"],h:228,e:"✦"},{n:["Oltin Toj","Golden Crown"],h:43,e:"♛"},{n:["Kiber","Cyber"],h:165,e:"⌬"},
+  {n:["Anime","Anime"],h:322,e:"✿"},{n:["Shafaq","Aurora"],h:135,e:"✺"},{n:["Qirollik","Royal"],h:270,e:"♚"},{n:["Galaktika","Galaxy"],h:250,e:"★"}
+];
+const VARIANTS = [["Uchqun","Spark"],["Parcha","Shard"],["Bo‘ri","Wolf"],["Kometa","Comet"],["Qalqon","Shield"],["Ajdar","Dragon"],["Feniks","Phoenix"],["Titan","Titan"],["Hukmdor","Emperor"],["Afsona","Legend"]];
+const SKINS = Array.from({length:100}, (_, i) => {
+  const th = Math.floor(i / 10), v = i % 10, step = v * 10 + th;   // narx tartibi: variant bo'yicha
+  return {
+    id:i, th, r:Math.min(4, Math.floor(v / 2)),
+    h: i === 0 ? 212 : (THEMES[th].h + v * 4) % 360, e:THEMES[th].e,
+    names:[THEMES[th].n[0] + " " + VARIANTS[v][0], THEMES[th].n[1] + " " + VARIANTS[v][1]],
+    price: i === 0 ? 0 : Math.round(20000 + 900 * Math.pow(step, 2.2)),
+    tap: i === 0 ? 0 : Math.ceil(step / 3) + 1,
+    hour: i === 0 ? 0 : 500 + step * step * 15
   };
-  const MELODY = [
-    ['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2],
-    ['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
-    ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],
-    ['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
-    ['D5',1],['G5',1],['G5',.5],['A5',.5],['G5',.5],['F5',.5],
-    ['E5',1],['E5',1],['E5',1], ['E5',1],['A5',1],['A5',.5],['B4',.5],['A5',.5],['G5',.5],
-    ['F5',1],['D5',1],['D5',1],['G5',1],['E5',1],['F5',1],['D5',2],['C5',2]
-  ];
-  function ensure() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
-    }
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
-    return ctx;
-  }
-  function playBell(freq, durSec, vol) {
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const o1 = ctx.createOscillator();
-    const o2 = ctx.createOscillator();
-    const g = ctx.createGain();
-    o1.type = 'triangle';
-    o2.type = 'sine';
-    o1.frequency.setValueAtTime(freq, now);
-    o2.frequency.setValueAtTime(freq * 2, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(vol, now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
-    o1.connect(g); o2.connect(g); g.connect(ctx.destination);
-    o1.start(now); o2.start(now);
-    o1.stop(now + durSec + 0.02); o2.stop(now + durSec + 0.02);
-  }
-  function tick() {
-    if (!state.music) return;
-    ensure();
-    const item = MELODY[step % MELODY.length];
-    step++;
-    const freq = NOTES[item[0]] || 523.25;
-    const ms = item[1] * 280;
-    playBell(freq, Math.max(0.22, item[1] * 0.25), 0.055);
-    if (step % 4 === 1) playBell(freq / 2, 0.45, 0.028);
-    timer = setTimeout(tick, ms);
-  }
-  function start() {
-    if (timer) return;
-    ensure();
-    tick();
-  }
-  function stop() {
-    clearTimeout(timer);
-    timer = null;
-  }
-  function tapSfx(turbo) {
-    if (!state.music) return;
-    ensure();
-    if (!ctx) return;
-    playBell(turbo ? 1046.5 : 880, 0.09, 0.03);
-  }
-  return { start, stop, ensure, tapSfx };
-})();
+});
 
-window.addEventListener('pointerdown', () => {
-  if (state.music) XmasAudio.start();
-}, { once: true });
+// Darajalar (jami ishlangan $ARCO bo'yicha)
+const TIERS = [
+  [0,"QOR BRONZASI","SNOW BRONZE"],[1000000,"QOR KUMUSHI","SNOW SILVER"],[5000000,"QOR OLTINI","SNOW GOLD"],
+  [25000000,"MUZ PLATINASI","ICE PLATINUM"],[100000000,"AYOZ OLMOSI","FROST DIAMOND"],[500000000,"NEON USTASI","NEON MASTER"],
+  [2000000000,"QIROL","ROYAL"],[10000000000,"ARCO KING","ARCO KING"]
+];
+// O'yinda ishlab olingan summa uchun bosqich mukofotlari
+const MILESTONES = [["10K",1e4,2000],["100K",1e5,15000],["200K",2e5,30000],["1M",1e6,150000]];
 
-function toggleMusic() {
-  state.music = !state.music;
-  if (state.music) XmasAudio.start(); else XmasAudio.stop();
-  saveState();
-  renderHeader();
-  showToast(state.music ? '🔔 Rojdestvo muzikasi yoqildi!' : '🔇 Muzika o‘chirildi');
+/* ========== E. HOLAT VA SAQLASH ========== */
+const KEY = "arco_v2_" + (user ? "tg" + user.id : "guest");
+const fresh = () => ({bal:CONFIG.START_BALANCE, total:CONFIG.START_BALANCE, mined:0, taps:0, play:0, energy:1000, ts:Date.now(),
+  cards:{}, skins:[0], skin:0, multi:0, batt:0, turbo:3, turboDay:today(), turboEnd:0, refillDay:"", refills:0,
+  claimed:[], daily:"", streak:0, subbed:false, lang:"uz", sound:true, bg:0, admin:false, demo:false});
+function sanitize(raw) {
+  const f = fresh();
+  if (!raw || typeof raw !== "object") return f;
+  const s = Object.assign(fresh(), raw);
+  for (const k in f) {
+    if (typeof f[k] === "number" && (!Number.isFinite(s[k]) || s[k] < 0)) s[k] = f[k];
+    if (typeof f[k] === "string" && typeof s[k] !== "string") s[k] = f[k];
+  }
+  const cards = {};
+  if (s.cards && typeof s.cards === "object") for (const id in s.cards)
+    if (CARDS[id - 1] && s.cards[id] > 0) cards[id] = Math.min(CARD_MAX, Math.floor(s.cards[id]));
+  s.cards = cards;
+  s.skins = [...new Set([0].concat(Array.isArray(s.skins) ? s.skins : []))].filter(i => SKINS[i]);
+  if (!s.skins.includes(s.skin)) s.skin = 0;
+  if (!Array.isArray(s.claimed)) s.claimed = [];
+  if (!I18N[s.lang]) s.lang = "uz";
+  s.bg = s.bg === 1 ? 1 : 0;
+  return s;
 }
-
-// === CONTINUOUS SNOWFALL ===
-(() => {
-  const canvas = document.getElementById('snowCanvas');
-  const c2d = canvas.getContext('2d');
-  let W = 0, H = 0;
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  const flakes = Array.from({ length: 115 }, (_, idx) => ({
-    x: Math.random() * (window.innerWidth || 400),
-    y: Math.random() * (window.innerHeight || 800),
-    r: 1.2 + Math.random() * 3.1,
-    vy: 0.65 + Math.random() * 1.45,
-    vx: (Math.random() - 0.5) * 0.6,
-    glint: idx % 7 === 0,
-    a: 0.45 + Math.random() * 0.55
+function readLocal() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+let S = sanitize(readLocal());
+const cloud = tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
+let cloudReady = false, cloudBusy = false, slot = "a";
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function saveCloud() {
+  if (!cloud || !cloudReady || cloudBusy) return;
+  const parts = JSON.stringify(S).match(/[\s\S]{1,4000}/g), next = slot === "a" ? "b" : "a";
+  let left = parts.length, bad = false;
+  cloudBusy = true;
+  const free = setTimeout(() => cloudBusy = false, 8000);
+  const end = () => { clearTimeout(free); cloudBusy = false; };
+  parts.forEach((p, i) => cloud.setItem("v2" + next + i, p, err => {
+    if (err) bad = true;
+    if (--left) return;
+    if (bad) return end();
+    cloud.setItem("v2meta", JSON.stringify({s:next, n:parts.length}), e => { if (!e) slot = next; end(); });
   }));
-  function loop() {
-    c2d.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.y += f.vy;
-      f.x += f.vx + Math.sin(f.y * 0.015) * 0.35;
-      if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
-      if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
-      c2d.fillStyle = `rgba(255,255,255,${f.a})`;
-      c2d.beginPath();
-      c2d.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      c2d.fill();
-      if (f.glint) {
-        c2d.strokeStyle = `rgba(186,230,253,${f.a * 0.7})`;
-        c2d.lineWidth = 1;
-        c2d.beginPath();
-        c2d.moveTo(f.x - f.r * 2.1, f.y); c2d.lineTo(f.x + f.r * 2.1, f.y);
-        c2d.moveTo(f.x, f.y - f.r * 2.1); c2d.lineTo(f.x, f.y + f.r * 2.1);
-        c2d.stroke();
-      }
-    }
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
+}
+function loadCloud(done) {
+  if (!cloud) return done();
+  let called = false;
+  const finish = () => { if (!called) { called = true; done(); } };
+  setTimeout(finish, 3000);
+  try {
+    cloud.getItem("v2meta", (err, m) => {
+      if (err) return finish();
+      if (!m) { cloudReady = true; return finish(); }
+      try {
+        const meta = JSON.parse(m), keys = Array.from({length:meta.n}, (_, i) => "v2" + meta.s + i);
+        slot = meta.s;
+        cloud.getItems(keys, (e2, vals) => {
+          if (!e2) try {
+            const remote = sanitize(JSON.parse(keys.map(k => vals[k]).join("")));
+            const local = readLocal();
+            if (!local || remote.ts > local.ts) { S = remote; if (called) applyAll(); }
+            cloudReady = true;
+          } catch (e) {}
+          finish();
+        });
+      } catch (e) { finish(); }
+    });
+  } catch (e) { finish(); }
+}
 
-// === GAME ACTIONS ===
-function tapCoin(ev) {
-  const st = getStats();
-  if (state.energy < 1) {
-    showToast('⚡ Energiya tugadi! Biroz kuting yoki Boost oling');
+/* ========== F. HISOBLAR ========== */
+let D = {tap:0, hour:0, cap:1000};
+function recalc() {
+  const sk = SKINS[S.skin];
+  let tap = CONFIG.BASE_TAP + sk.tap + S.multi, hour = CONFIG.BASE_HOUR + sk.hour;
+  for (const id in S.cards) {
+    const c = CARDS[id - 1], v = cardValue(c, S.cards[id]);
+    if (c.tapType) tap += v; else hour += v;
+  }
+  D = {tap, hour, cap: 1000 + S.batt * 500};
+}
+const tierIndex = () => TIERS.reduce((a, x, i) => S.total >= x[0] ? i : a, 0);
+function earn(v) { S.bal += v; S.total += v; S.mined += v; }
+const turboActive = () => Date.now() < S.turboEnd;
+
+/* ========== G. SAHNA CHIZMALARI ========== */
+function drawBackground() {
+  const pine = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-90L26-48H14L36-16H22L46 22H-46L-22-16H-36L-14-48H-26Z" fill="${f}"/><path d="M0-90L13-69 4-72-4-66-13-70Z" fill="#dcefff"/></g>`;
+  let stars = "", trees = "";
+  for (let i = 0; i < 60; i++) stars += `<circle cx="${(i*83)%400}" cy="${(i*47)%420}" r="${i%7 ? .9 : 1.8}" fill="#fff" opacity="${.35 + (i%5)*.12}"/>`;
+  for (let i = 0; i < 11; i++) trees += pine(i*42 - 10, 610 + (i%3)*14, .8 + (i%4)*.12, "#123a63");
+  $("bg0").innerHTML = `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1c"/><stop offset=".6" stop-color="#0d2a55"/><stop offset="1" stop-color="#3d6f9e"/></linearGradient></defs>
+  <rect width="400" height="800" fill="url(#sky)"/>${stars}
+  <circle cx="330" cy="175" r="34" fill="#eaf4ff"/><circle cx="318" cy="166" r="30" fill="#c4dbf2" opacity=".55"/>
+  <g transform="translate(40 200)" fill="#071026"><path d="M0 0q10 14 40 8l6-12H20L14-8H4ZM8 12h40M56-2q14-8 28 0l8-10 3 3-7 12-4 12h-3v-9H65l-4 9h-3l1-12ZM46 0h12" stroke="#071026" stroke-width="3"/><circle cx="28" cy="-10" r="7"/></g>
+  <path d="M0 560L70 450l60 80 80-120 90 125 50-70 50 75v260H0Z" fill="#1d4a7a"/><path d="M70 450l-19 30 18-7 20 13ZM210 410l-26 39 24-10 29 18ZM350 465l-18 25 17-7 19 16Z" fill="#e6f3ff"/>
+  ${trees}<path d="M0 650q100-45 200-8t200-10v168H0Z" fill="#a9cbe8"/>
+  <g transform="translate(36 640)"><rect y="22" width="94" height="60" fill="#5a3526"/><path d="M-12 26L47-22l59 48Z" fill="#3b2019"/><path d="M-14 24L47-28l61 52-9 3-52-42-52 42Z" fill="#f4faff"/><rect x="68" y="-20" width="14" height="26" fill="#3b2019"/><rect x="38" y="48" width="20" height="34" fill="#2a1610"/><g fill="#ffd36a" class="tw"><rect x="10" y="40" width="19" height="19" rx="2"/><rect x="68" y="40" width="19" height="19" rx="2"/></g></g>
+  <g transform="translate(335 665)" fill="#f7fbff"><circle cy="42" r="28"/><circle cy="5" r="19"/><circle cy="-23" r="13"/><rect x="-11" y="-48" width="22" height="16" fill="#111c33"/><rect x="-17" y="-35" width="34" height="5" fill="#111c33"/><path d="M0-23l17 4-17 3Z" fill="#ff8a2a"/><circle cx="-5" cy="-27" r="2" fill="#111"/><circle cx="5" cy="-27" r="2" fill="#111"/><path d="M-15-9q15 8 30 0l-2 8q-13 6-26 0ZM8-3l6 22-8 2-4-21Z" fill="#e5344c"/></g>
+  <path d="M0 735q120-35 220 0t180-12v77H0Z" fill="#d9ecfb"/>${pine(14,760,1.3,"#0d2f4f")}${pine(390,770,1.4,"#0d2f4f")}</svg>`;
+}
+let uid = 0;
+function coinSVG(sk) {
+  const n = ++uid, h = sk.h, c = (l, s, d) => `hsl(${(h + (d||0)) % 360},${s === undefined ? 90 : s}%,${l}%)`;
+  const hat = sk.th === 2 ? "#12162b" : sk.th === 4 ? "#7a1fa8" : "#e02440";
+  let leaves = "", lights = "", flakes = "";
+  for (let i = 0; i < 44; i++) leaves += `<path d="M180 22q16 12 0 40q-16-28 0-40" fill="${i%2 ? "#14603f" : "#1d7d50"}" transform="rotate(${i*360/44 + (i%2?9:-9)} 180 190) translate(0 8)"/>`;
+  for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + .2; lights += `<circle class="tw" style="animation-delay:${(i%5)*.25}s" cx="${180+150*Math.cos(a)}" cy="${190+150*Math.sin(a)}" r="6" fill="${["#ff4d63","#ffd45e","#6fe3ff","#fff"][i%4]}"/>`; }
+  for (let i = 0; i < 12; i++) flakes += `<text x="180" y="82" text-anchor="middle" font-size="11" fill="#fff" opacity=".7" transform="rotate(${i*30} 180 190)">❄</text>`;
+  const gift = (x, y, s, box, rib) => `<g transform="translate(${x} ${y}) scale(${s})"><rect width="54" height="44" rx="4" fill="${box}"/><rect x="-4" y="-8" width="62" height="14" rx="3" fill="${box}" stroke="#fff" stroke-opacity=".4"/><path d="M22-8h10v52H22Z" fill="${rib}"/><path d="M27-8q-26-4-18-17t18 17q10-30 18-17t-18 17" fill="none" stroke="${rib}" stroke-width="5"/></g>`;
+  return `<svg viewBox="0 0 360 360"><defs>
+  <linearGradient id="rim${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="${c(70)}"/><stop offset=".48" stop-color="${c(28)}"/><stop offset=".7" stop-color="${c(82)}"/><stop offset="1" stop-color="${c(32)}"/></linearGradient>
+  <radialGradient id="face${n}" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${c(58)}"/><stop offset=".55" stop-color="${c(30)}"/><stop offset="1" stop-color="${c(10)}"/></radialGradient></defs>
+  ${leaves}${lights}
+  <circle cx="180" cy="194" r="128" fill="${c(14)}"/><circle cx="180" cy="190" r="128" fill="url(#rim${n})"/>
+  <circle cx="180" cy="190" r="108" fill="${c(12)}"/><circle cx="180" cy="190" r="101" fill="url(#face${n})"/>
+  <circle cx="180" cy="190" r="117" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" opacity=".7"/>${flakes}
+  <g stroke="#e9fbff" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M180 112L118 258h34l28-76Z" fill="${c(74,100)}"/><path d="M180 112v70l-28 76 28-116Z" fill="${c(92,100)}"/>
+    <path d="M180 112l62 146h-34l-28-76Z" fill="${c(48,95)}"/><path d="M180 112v70l28 76-14-82Z" fill="${c(62,100)}"/>
+    <path d="M158 220h44l10 22h-64Z" fill="${c(66,100)}"/></g>
+  <text x="180" y="281" text-anchor="middle" font-family="Nunito,Arial" font-size="17" font-weight="900" letter-spacing="3" fill="#fff">ARCO COIN</text>
+  <text x="180" y="108" text-anchor="middle" font-size="19" fill="${c(85,100,40)}">${sk.e}</text>
+  <g transform="rotate(20 262 82)"><path d="M215 104q20-86 74-70q30 12 28 54l-18-22q-8 18-6 38Z" fill="${hat}"/><path d="M215 104q20-86 74-70q-40 10-48 66Z" fill="#fff" opacity=".18"/><rect x="204" y="92" width="102" height="24" rx="12" fill="#fff"/><circle cx="317" cy="94" r="15" fill="#fff"/></g>
+  ${gift(24,286,1.15,"#d9223f","#ffd45e")}${gift(80,312,.75,c(45),"#fff")}${gift(274,290,1.05,c(40,90,150),"#fff")}</svg>`;
+}
+function applySkin() {
+  const adminOn = S.admin && adminAllowed();
+  const sk = adminOn ? {h:152, th:5, e:"🛠"} : SKINS[S.skin];   // Admin Panel skini
+  $("coin").innerHTML = coinSVG(sk);
+  const st = document.body.style;
+  if (adminOn) ["--accent","--accent2","--glow"].forEach(p => st.removeProperty(p));
+  else {
+    st.setProperty("--accent", `hsl(${sk.h},100%,61%)`);
+    st.setProperty("--accent2", `hsl(${sk.h},80%,38%)`);
+    st.setProperty("--glow", `hsla(${sk.h},100%,60%,.6)`);
+  }
+}
+
+/* ========== H. EFFEKTLAR VA OVOZ ========== */
+const cv = $("fx"), cx = cv.getContext("2d");
+let W = 0, H = 0, sparks = [];
+function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener("resize", resize); resize();
+const flakes = Array.from({length:75}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.2+.6, v:Math.random()*.8+.25, p:Math.random()*6}));
+function animate() {
+  cx.clearRect(0, 0, W, H); cx.fillStyle = "rgba(235,246,255,.75)"; cx.beginPath();
+  for (const f of flakes) {
+    f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3;
+    if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+    cx.moveTo(f.x + f.r, f.y); cx.arc(f.x, f.y, f.r, 0, 7);
+  }
+  cx.fill();
+  sparks = sparks.filter(p => p.life > 0);
+  for (const p of sparks) {
+    p.x += p.vx; p.y += p.vy; p.vy += .18; p.life -= .028;
+    cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c;
+    cx.beginPath(); cx.arc(p.x, p.y, 3.2, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+let actx = null;
+function beep(freq, dur) {
+  if (!S.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain(), now = actx.currentTime;
+    o.type = "triangle"; o.frequency.setValueAtTime(freq, now); o.frequency.exponentialRampToValueAtTime(freq * 1.6, now + dur);
+    g.gain.setValueAtTime(.09, now); g.gain.exponentialRampToValueAtTime(.001, now + dur);
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + dur);
+  } catch (e) {}
+}
+function haptic(ok) { const h = tg && tg.HapticFeedback; if (h) try { ok ? h.notificationOccurred("success") : h.impactOccurred("light"); } catch (e) {} }
+let toastTimer;
+function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 2200); }
+
+/* ========== I. MODAL ========== */
+let modalView = null;                          // qayta chizish funksiyasi
+function openModal(view) { modalView = view; renderModal(); $("modal").classList.add("on"); }
+function renderModal() { if (modalView) $("box").innerHTML = modalView() + `<button class="btn ghost wide" data-act="close">${t("close")}</button>`; }
+function closeModal() { modalView = null; $("modal").classList.remove("on"); }
+
+const cardModal = id => () => {
+  const c = CARDS[id - 1], l = S.cards[id] || 0, add = cardValue(c, l+1) - cardValue(c, l);
+  return `<div style="text-align:center"><div style="font-size:56px">${CATS[c.c].e}</div><h2>#${c.id} ${L(c.names)}</h2>
+  <p style="color:${RAR[c.r].c}">${L(RAR[c.r].n)} · ${L(CATS[c.c].n)}</p>
+  <p>${t("level")}: ${l}/${CARD_MAX}</p><p>${gainText(c, cardValue(c, l))}${l < CARD_MAX ? " → " + gainText(c, cardValue(c, l) + add) : ""}</p></div>
+  <button class="btn wide" data-act="buyCard" data-v="${id}" ${l >= CARD_MAX ? "disabled" : ""}>${l >= CARD_MAX ? t("max") : t(l ? "upgrade" : "buy") + " · " + short(cardPrice(c, l))}</button>`;
+};
+const skinModal = id => () => {
+  const s = SKINS[id], own = S.skins.includes(id), on = S.skin === id;
+  return `<div style="text-align:center"><div class="preview">${coinSVG(s)}</div><h2>${L(s.names)}</h2>
+  <p style="color:${RAR[s.r].c}">${L(RAR[s.r].n)}</p><p class="mut">+${s.tap}${t("tap")} · +${short(s.hour)}${t("hour")}</p></div>
+  <button class="btn wide" data-act="useSkin" data-v="${id}" ${on ? "disabled" : ""}>${on ? t("equipped") : own ? t("equip") : t("buy") + " · " + short(s.price)}</button>`;
+};
+const dailyModal = () => {
+  const got = S.daily === today(), yest = new Date(Date.now() - 864e5).toLocaleDateString("en-CA");
+  const next = got ? S.streak : (S.daily === yest ? S.streak % 10 + 1 : 1);
+  return `<h2>🎁 ${t("daily")}</h2><div class="grid">${Array.from({length:10}, (_, i) => `<div class="glass card" style="${i+1 === next ? "border-color:var(--gold)" : ""}"><b>${i+1}-${t("day")}</b><span>+${short((i+1)*10000)}</span>${i+1 < next || (got && i+1 === next) ? "✅" : "🎁"}</div>`).join("")}</div>
+  <button class="btn wide" data-act="daily" data-v="${next}" ${got ? "disabled" : ""}>${got ? t("got") : t("get")}</button>`;
+};
+const mileModal = i => () => {
+  const [name, need, reward] = MILESTONES[i], cl = S.claimed.includes("m" + i);
+  return `<h2>🏔️ ${name} TIER</h2><p>${t("mined")}: ${fmt(Math.min(S.mined, need))} / ${fmt(need)}</p>
+  <div class="bar"><i style="width:${Math.min(100, S.mined / need * 100)}%"></i></div><p style="margin-top:8px">+${fmt(reward)} $ARCO</p>
+  <button class="btn wide" data-act="mile" data-v="${i}" ${cl || S.mined < need ? "disabled" : ""}>${cl ? t("got") : t("get")}</button>`;
+};
+let statsOut = false;
+const profileModal = () => `<h2>👤 ${t("profile")}</h2>
+  <p>${t("total")}: ${fmt(S.total)} $ARCO<br>${t("taps")}: ${fmt(S.taps)}<br>${t("owned")}: ${Object.keys(S.cards).length}/2000 · Skin: ${S.skins.length}/100</p>
+  <input id="cmd" placeholder="${t("cmd")}" autocomplete="off" style="margin-top:10px"><button class="btn wide" data-act="cmd">${t("send")}</button>
+  ${statsOut && isOwner ? statsHTML() : ""}`;
+function statsHTML() {
+  const name = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "Demo";
+  return `<div class="glass item" style="margin-top:8px;font-size:13px">📊 <b>OWNER STATISTIKASI</b><br>Nick: ${esc(user && user.username ? "@" + user.username : name)}<br>ID: ${user ? esc(user.id) : "-"}<br>
+  Balans: ${fmt(S.bal)}<br>Har tap: ${fmt(D.tap)} · Soatlik: ${fmt(D.hour)}<br>Kartalar: ${Object.keys(S.cards).length} · Skinlar: ${S.skins.length}<br>Bosishlar: ${fmt(S.taps)} · Vaqt: ${clock(S.play)}</div>`;
+}
+
+/* ========== J. ADMIN PANEL ========== */
+let brandTaps = 0, resetArmed = false;
+const adminAllowed = () => isOwner || (canDemoAdmin && S.demo);
+const adminModal = () => `<h2>🛠️ Admin Panel</h2>
+  <button class="btn wide" data-act="aSkin">Admin skin: ${S.admin ? "ON ✅" : "OFF"}</button>
+  <button class="btn ghost wide" data-act="bg">Fon: ${S.bg ? "Neon tun" : "Qishki o‘rmon"} 🔁</button>
+  <h2>Balans</h2><input id="aBal" type="number" min="0" inputmode="numeric" placeholder="Miqdor">
+  <div class="agrid"><button class="btn" data-act="aAdd">Qo‘shish</button><button class="btn" data-act="aSet">O‘rnatish</button></div>
+  <h2>Karta berish</h2><input id="aCard" type="number" min="1" max="2000" inputmode="numeric" placeholder="Karta raqami 1-2000">
+  <div class="agrid"><button class="btn" data-act="aGive">Berish (+1)</button><button class="btn" data-act="aAllCards">Hammasi</button></div>
+  <h2>Skin berish</h2><input id="aSkinNo" type="number" min="1" max="100" inputmode="numeric" placeholder="Skin raqami 1-100">
+  <div class="agrid"><button class="btn" data-act="aGiveSkin">Berish</button><button class="btn" data-act="aAllSkins">Hammasi</button></div>
+  ${statsHTML()}
+  <button class="btn red wide" data-act="aReset">${resetArmed ? "Tasdiqlash: hammasi o‘chadi!" : "Progressni tozalash"}</button>`;
+
+/* ========== K. SAHIFALARNI CHIZISH ========== */
+const view = {page:"mine", cat:-1, rar:-1, own:"all", q:"", cp:0, stab:"skins", theme:-1, sp:0};
+const pager = (act, page, pages, extra) => `<button class="btn ghost" data-act="${act}" data-v="-1" ${page ? "" : "disabled"}>◀</button><span>${page+1} / ${pages}${extra || ""}</span><button class="btn ghost" data-act="${act}" data-v="1" ${page < pages-1 ? "" : "disabled"}>▶</button>`;
+const tabs = (act, list, cur) => list.map(([v, n]) => `<button class="${v === cur ? "on" : ""}" data-act="${act}" data-v="${v}">${n}</button>`).join("");
+
+function renderBoost() {
+  const price = (base, l) => Math.round(base * Math.pow(1.55, l));
+  const used = S.refillDay === today() ? S.refills : 0;
+  const item = (e, name, desc, btn) => `<div class="glass item row"><div class="ico">${e}</div><div class="grow"><b>${name}</b><div class="mut">${desc}</div></div>${btn}</div>`;
+  $("boosts").innerHTML =
+    item("👆", `${t("multitap")} · ${S.multi}`, "+1" + t("tap"), `<button class="btn" data-act="multi" ${S.multi >= 50 ? "disabled" : ""}>${S.multi >= 50 ? t("max") : short(price(5000, S.multi))}</button>`) +
+    item("🔋", `${t("battery")} · ${S.batt}`, "+500 ⚡", `<button class="btn" data-act="batt" ${S.batt >= 30 ? "disabled" : ""}>${S.batt >= 30 ? t("max") : short(price(8000, S.batt))}</button>`) +
+    item("⚡", t("refill"), `${t("free")}: ${6 - used}/6`, `<button class="btn" data-act="refill" ${used >= 6 ? "disabled" : ""}>${t("get")}</button>`);
+  $("catTabs").innerHTML = tabs("cat", [[-1, t("all")]].concat(CATS.map((c, i) => [i, c.e + " " + L(c.n)])), view.cat);
+  $("rarSel").innerHTML = [t("anyRar")].concat(RAR.map(r => L(r.n))).map((n, i) => `<option value="${i-1}" ${i-1 === view.rar ? "selected" : ""}>${n}</option>`).join("");
+  $("ownSel").innerHTML = [["all", t("all")], ["mine", t("mineOnly")], ["new", t("notOwned")]].map(([v, n]) => `<option value="${v}" ${v === view.own ? "selected" : ""}>${n}</option>`).join("");
+  renderCards();
+}
+function renderCards() {
+  const q = view.q.trim().toLowerCase().replace(/^#/, "");
+  const list = CARDS.filter(c =>
+    (view.cat < 0 || c.c === view.cat) && (view.rar < 0 || c.r === view.rar) &&
+    (view.own === "all" || (view.own === "mine") === !!S.cards[c.id]) &&
+    (!q || (/^\d+$/.test(q) ? c.id === +q : L(c.names).toLowerCase().includes(q))));
+  const pages = Math.max(1, Math.ceil(list.length / 20));
+  view.cp = Math.max(0, Math.min(view.cp, pages - 1));
+  $("cardsTitle").textContent = `🃏 ${t("cards")} (${Object.keys(S.cards).length}/2000)`;
+  $("cards").innerHTML = list.slice(view.cp * 20, view.cp * 20 + 20).map(c => {
+    const l = S.cards[c.id] || 0;
+    return `<div class="glass card" style="border-color:${RAR[c.r].c}77">
+      <button data-act="card" data-v="${c.id}" aria-label="${L(c.names)}"><div class="big">${CATS[c.c].e}</div><b>${L(c.names)}</b></button>
+      <span class="mut">#${c.id} · <span style="color:${RAR[c.r].c}">${L(RAR[c.r].n)}</span> · ${l}/${CARD_MAX}</span>
+      <span class="mut">${gainText(c, cardValue(c, l + (l < CARD_MAX ? 1 : 0)) - (l < CARD_MAX ? cardValue(c, l) : 0))}</span>
+      <button class="btn" style="width:100%" data-act="buyCard" data-v="${c.id}" ${l >= CARD_MAX ? "disabled" : ""}>${l >= CARD_MAX ? t("max") : short(cardPrice(c, l))}</button></div>`;
+  }).join("") || `<p class="mut">${t("empty")}</p>`;
+  $("cardPager").innerHTML = pager("cpage", view.cp, pages, ` (${list.length})`);
+}
+const TASKS = [
+  ["t1","👆",100,"tTap",() => S.taps,5000],["t2","✊",1000,"tTap",() => S.taps,50000],["t3","💥",10000,"tTap",() => S.taps,500000],
+  ["c1","🃏",10,"tCard",() => Object.keys(S.cards).length,30000],["c2","📚",100,"tCard",() => Object.keys(S.cards).length,1000000],
+  ["s1","🎨",5,"tSkin",() => S.skins.length,50000],
+  ["p1","⏱️",10,"tMin",() => Math.floor(S.play / 60),20000],["p2","⌛",60,"tMin",() => Math.floor(S.play / 60),200000]
+];
+function renderEarn() {
+  $("tasks").innerHTML = TASKS.map(([id, e, need, key, val, reward]) => {
+    const v = val(), cl = S.claimed.includes(id);
+    return `<div class="glass item row"><div class="ico">${e}</div><div class="grow"><b>${fmt(need)} ${t(key)}</b><div class="mut">${fmt(Math.min(v, need))}/${fmt(need)} · +${short(reward)}</div></div><button class="btn" data-act="task" data-v="${id}" ${cl || v < need ? "disabled" : ""}>${cl ? "✔" : t("get")}</button></div>`;
+  }).join("");
+}
+function renderSkins() {
+  $("skinTabs").innerHTML = tabs("stab", [["skins", "🎨 " + t("skins") + ` (${S.skins.length}/100)`], ["top", "🏆 " + t("top")]], view.stab);
+  const isTop = view.stab === "top";
+  $("themeTabs").innerHTML = isTop ? "" : tabs("theme", [[-1, t("all")]].concat(THEMES.map((x, i) => [i, x.e + " " + L(x.n)])), view.theme);
+  $("skinPager").innerHTML = "";
+  if (isTop) {
+    const rows = [["SantaBot",9e8],["IceKing",12e7],["NeonFox",31e6],["SnowWolf",8e6],["FrostGirl",24e5],["PineBoy",9e5],["Rookie",15e4]]
+      .map(([n, v]) => ({n, v})).concat({n:$("uname").textContent, v:S.total, me:true}).sort((a, b) => b.v - a.v);
+    $("skinBody").innerHTML = `<p class="mut" style="margin-bottom:8px">${t("demoTop")}</p>` + rows.map((r, i) =>
+      `<div class="glass item row" style="${r.me ? "border-color:var(--accent)" : ""}"><div class="ico">${["🥇","🥈","🥉"][i] || i+1}</div><b class="grow">${esc(r.n)}</b><b>${short(r.v)}</b></div>`).join("");
     return;
   }
-  const isTurbo = Date.now() < turboUntil;
-  const gain = st.tap * (isTurbo ? 5 : 1);
-  state.balance += gain;
-  state.taps += 1;
-  state.energy = Math.max(0, state.energy - (isTurbo ? 0 : 1));
-  XmasAudio.tapSfx(isTurbo);
-  if (navigator.vibrate) { try { navigator.vibrate(15); } catch(e){} }
-
-  const f = document.createElement('div');
-  f.className = 'floater';
-  f.textContent = '+' + fmt(gain);
-  const rect = document.getElementById('mainCoinBtn').getBoundingClientRect();
-  const x = (ev && ev.clientX) ? ev.clientX : rect.left + rect.width / 2;
-  const y = (ev && ev.clientY) ? ev.clientY : rect.top + rect.height / 3;
-  f.style.left = x + 'px';
-  f.style.top = y + 'px';
-  document.body.appendChild(f);
-  setTimeout(() => f.remove(), 750);
-
-  saveState();
-  renderMain();
+  const list = SKINS.filter(s => view.theme < 0 || s.th === view.theme), pages = Math.ceil(list.length / 10);
+  view.sp = Math.max(0, Math.min(view.sp, pages - 1));
+  $("skinBody").innerHTML = '<div class="grid">' + list.slice(view.sp * 10, view.sp * 10 + 10).map(s => {
+    const own = S.skins.includes(s.id), on = S.skin === s.id;
+    return `<div class="glass card" style="border-color:${on ? "var(--gold)" : RAR[s.r].c + "77"}">
+      <div class="dot" style="border-color:${RAR[s.r].c};background:radial-gradient(circle at 35% 30%,hsl(${s.h},100%,68%),hsl(${s.h},85%,15%))">A</div>
+      <b>${L(s.names)}</b><span class="mut">${s.e} <span style="color:${RAR[s.r].c}">${L(RAR[s.r].n)}</span><br>+${s.tap}${t("tap")} · +${short(s.hour)}${t("hour")}</span>
+      <button class="btn ${own ? "ghost" : ""}" style="width:100%" data-act="skin" data-v="${s.id}">${on ? "✔ " + t("equipped") : own ? t("equip") : "🔒 " + short(s.price)}</button></div>`;
+  }).join("") + "</div>";
+  $("skinPager").innerHTML = pager("spage", view.sp, pages);
+}
+const refUrl = () => `https://t.me/${CONFIG.BOT_USERNAME}?start=ref_${user ? user.id : "guest"}`;
+function renderPage() {
+  if (view.page === "boost") renderBoost();
+  if (view.page === "earn") renderEarn();
+  if (view.page === "skins") renderSkins();
+  $("refLink").textContent = refUrl();
+}
+function renderStatic() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("search").placeholder = t("search");
+  $("langBtn").textContent = S.lang.toUpperCase();
+  $("soundBtn").textContent = S.sound ? "🔊" : "🔇";
+  $("subBox").hidden = S.subbed;
+  $("subBox").style.display = S.subbed ? "none" : "";
+  document.body.dataset.bg = S.bg;
+  document.body.classList.toggle("admin", S.admin && adminAllowed());
+  $("adminFab").hidden = !adminAllowed();
+}
+const clock = s => (s >= 3600 ? Math.floor(s/3600) + ":" + String(Math.floor(s/60)%60).padStart(2,"0") : Math.floor(s/60)) + ":" + String(Math.floor(s%60)).padStart(2,"0");
+function paint() {
+  const i = tierIndex(), cur = TIERS[i], next = TIERS[i+1], turbo = turboActive();
+  $("bal").textContent = fmt(S.bal);
+  $("tierName").textContent = "❄️ " + (S.lang === "uz" ? cur[1] : cur[2]);
+  $("tierBar").style.width = (next ? Math.min(100, (S.total - cur[0]) / (next[0] - cur[0]) * 100) : 100) + "%";
+  $("tierNext").textContent = next ? short(next[0]) : "MAX";
+  $("rankChip").textContent = "👑 " + (i + 1);
+  $("lvlBadge").textContent = i + 1;
+  $("sTap").textContent = "+" + short(D.tap * (turbo ? 5 : 1)) + " / tap";
+  $("sHour").textContent = "+" + short(D.hour);
+  $("sTime").textContent = clock(S.play);
+  $("en").textContent = fmt(S.energy) + " / " + fmt(D.cap);
+  $("enBar").style.width = Math.min(100, S.energy / D.cap * 100) + "%";
+  $("turboBtn").textContent = turbo ? `🔥 ${t("turboOn")} · ${Math.ceil((S.turboEnd - Date.now())/1000)}s` : `🚀 ${t("turboReady")} (${S.turbo})`;
+  $("turboBtn").disabled = turbo || S.turbo < 1;
+  $("coin").classList.toggle("turbo", turbo);
+  updateMilestones();
+}
+let mileKey = "";
+function updateMilestones() {
+  const ready = MILESTONES.map(([, need], i) => S.mined >= need && !S.claimed.includes("m" + i));
+  const key = ready.join() + S.lang + (S.daily === today()) + S.claimed.length;
+  if (key === mileKey) return;               // faqat o'zgarganda qayta chiziladi
+  mileKey = key;
+  $("tierBtns").innerHTML = MILESTONES.map(([n], i) => `<button class="glass ${ready[i] ? "ready" : ""}" data-act="tier" data-v="${i}"><em>${S.claimed.includes("m"+i) ? "✅" : ["🥉","🥈","🥇","💎"][i]}</em>${n} TIER</button>`).join("") +
+    `<button class="glass ${S.daily !== today() ? "ready" : ""}" data-act="dailyOpen"><em>🎁</em>10-KUNLIK</button>`;
+}
+function applyAll() { recalc(); applySkin(); renderStatic(); renderPage(); renderModal(); mileKey = ""; paint(); }
+function commit(msg) {
+  recalc(); saveLocal(); saveCloud(); renderStatic(); renderPage(); renderModal(); paint();
+  if (msg) { toast(msg); haptic(true); beep(660, .15); }
+}
+function pay(cost) {
+  if (S.bal < cost) { toast(`${t("noMoney")}: ${short(cost)}`); return false; }
+  S.bal -= cost; return true;
 }
 
-function activateTurbo() {
-  if (Date.now() < turboUntil) { showToast('🔥 Turbo allaqachon faol!'); return; }
-  if (state.turboLeft <= 0) { showToast('🎁 Bugungi Turbo tugadi! Owner paneldan to‘ldirish mumkin'); return; }
-  state.turboLeft -= 1;
-  turboUntil = Date.now() + 10000;
-  saveState();
-  renderMain();
-  showToast('🎁 HOLIDAY TURBO x5 YOQILDI (10 soniya)!');
-}
-
-function openChannel() {
-  if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me/arco_muzzz');
-  else window.open('https://t.me/arco_muzzz', '_blank');
-}
-
-function verifyChannel() {
-  if (state.subClaimed) { showToast('✓ @arco_muzzz bonusi allaqachon olingan'); return; }
-  state.subClaimed = true;
-  state.balance += 100000;
-  saveState();
-  renderMain();
-  showToast('🎉 +100,000 $ARCO qo‘shildi!');
-}
-
-function claimDaily() {
-  const today = new Date().toISOString().slice(0, 10);
-  if (state.dailyDate === today) { showToast('Bugungi bonus allaqachon olingan'); return; }
-  state.dailyDate = today;
-  state.balance += 50000;
-  saveState();
-  renderMain();
-  showToast('📅 +50,000 $ARCO kunlik bonus olindi!');
-}
-
-function claimTapQuest() {
-  if (state.tapQuestDone) { showToast('Vazifa bajarilgan'); return; }
-  if (state.taps < 100) { showToast(`Yana ${100 - state.taps} marta bosing!`); return; }
-  state.tapQuestDone = true;
-  state.balance += 25000;
-  saveState();
-  renderMain();
-  showToast('🔥 +25,000 $ARCO olindi!');
-}
-
-function redeemPromo() {
-  const code = (document.getElementById('promoIn').value || '').trim().toUpperCase();
-  const MAP = { ARCO2026:150000, QISH100K:100000, SANTA500K:500000 };
-  if (!MAP[code]) { showToast('❌ Noto‘g‘ri promokod'); return; }
-  if (state.promos.includes(code)) { showToast('Bu kod avval ishlatilgan'); return; }
-  state.promos.push(code);
-  state.balance += MAP[code];
-  document.getElementById('promoIn').value = '';
-  saveState();
-  renderMain();
-  showToast(`🎟️ ${code}: +${fmt(MAP[code])} $ARCO!`);
-}
-
-function claimTier(idx, req, reward) {
-  if (state.claimedTiers.includes(idx)) { showToast('Bu daraja sovg‘asi olingan'); return; }
-  if (state.balance < req) { showToast(`Kamida ${fmt(req)} $ARCO yig‘ing!`); return; }
-  state.claimedTiers.push(idx);
-  state.balance += reward;
-  saveState();
-  renderMain();
-  showToast(`🎁 +${fmt(reward)} $ARCO tier bonusi!`);
-}
-
-function copyInvite() {
-  const link = 'https://t.me/arco_muzzz?start=ref_' + (tg?.initDataUnsafe?.user?.id || 'arco78');
-  if (navigator.clipboard) navigator.clipboard.writeText(link).catch(()=>{});
-  state.refs += 1;
-  state.balance += 50000;
-  saveState();
-  renderMain();
-  showToast('📋 Taklif havolasi nusxalandi (+50K bonus)');
-}
-
-function shareInvite() {
-  const link = encodeURIComponent('https://t.me/arco_muzzz');
-  const txt = encodeURIComponent('❄️ ARCO Coin Qishki Mavsum — 1000 ta tanga va 1000 ta karta!');
-  window.open(`https://t.me/share/url?url=${link}&text=${txt}`, '_blank');
-}
-
-// === CARDS & SKINS CATALOGS ===
-function renderCardCats() {
-  const cats = [{ key:'all', label:'Barchasi (1000)' }, ...CARD_CATS];
-  document.getElementById('cardCats').innerHTML = cats.map(c =>
-    `<button class="chip ${cardCat === c.key ? 'active' : ''}" onclick="setCardCat('${c.key}')">${c.label}</button>`
-  ).join('');
-}
-function setCardCat(k) { cardCat = k; cardPage = 0; renderCardCats(); renderCardList(); }
-function onCardSearch(v) { cardQuery = v.trim().toLowerCase(); cardPage = 0; renderCardList(); }
-function cardPageStep(d) { cardPage = Math.max(0, cardPage + d); renderCardList(); }
-
-function buyCard(idx) {
-  const c = CARDS[idx];
-  const lvl = state.cards[c.id] || 0;
-  const cost = cardCost(c, lvl);
-  if (state.balance < cost) { showToast(`Yetarli emas! Kerak: ${fmt(cost)}`); return; }
-  state.balance -= cost;
-  state.cards[c.id] = lvl + 1;
-  saveState();
-  renderMain();
-  renderCardList();
-  showToast(`✅ ${c.name} -> Lvl ${lvl + 1}`);
-}
-
-function renderCardList() {
-  const filtered = CARDS.filter(c =>
-    (cardCat === 'all' || c.cat === cardCat) &&
-    (!cardQuery || c.name.toLowerCase().includes(cardQuery) || c.rankName.toLowerCase().includes(cardQuery))
-  );
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  if (cardPage >= totalPages) cardPage = totalPages - 1;
-  const slice = filtered.slice(cardPage * PAGE_SIZE, (cardPage + 1) * PAGE_SIZE);
-  document.getElementById('cardList').innerHTML = slice.map(c => {
-    const lvl = state.cards[c.id] || 0;
-    const cost = cardCost(c, lvl);
-    const can = state.balance >= cost;
-    const bonusTxt = c.cat === 'tap' ? `+${c.tapGain} tap` : c.cat === 'energy' ? `+${fmt(c.energyGain)}⚡` : `+${fmt(c.hourGain)}/s`;
-    return `
-      <div class="item-card glass tsh" style="border-color:${c.rankColor}66">
-        <div class="item-top">
-          <div class="skin-badge" style="border-color:${c.rankColor};box-shadow:0 0 12px ${c.rankColor}55">${c.emoji}</div>
-          <div>
-            <div class="item-title">${c.name}</div>
-            <div class="item-rank" style="color:${c.rankColor}">${c.rankName} · Lvl ${lvl}</div>
-          </div>
-        </div>
-        <div class="item-meta"><span>Foyda:</span><b>${bonusTxt}</b></div>
-        <button class="buy-btn ${can ? 'afford' : ''}" onclick="buyCard(${c.idx})">🪙 ${fmt(cost)}</button>
-      </div>`;
-  }).join('') || '<div class="glass tsh" style="grid-column:1/-1;padding:16px;text-align:center">Hech narsa topilmadi</div>';
-  document.getElementById('cardPageLbl').textContent = `${cardPage + 1} / ${totalPages} (${filtered.length} ta)`;
-}
-
-function renderSkinFilters() {
-  const list = [
-    { key:'all', label:'Barchasi (1000)' },
-    { key:'unlocked', label:`Ochilgan (${state.unlocked.length})` },
-    ...SKIN_TIERS.map(t => ({ key:t.key, label:t.key }))
-  ];
-  document.getElementById('skinFilters').innerHTML = list.map(f =>
-    `<button class="chip ${skinFilter === f.key ? 'active' : ''}" onclick="setSkinFilter('${f.key}')">${f.label}</button>`
-  ).join('');
-}
-function setSkinFilter(k) { skinFilter = k; skinPage = 0; renderSkinFilters(); renderSkinList(); }
-function onSkinSearch(v) { skinQuery = v.trim().toLowerCase(); skinPage = 0; renderSkinList(); }
-function skinPageStep(d) { skinPage = Math.max(0, skinPage + d); renderSkinList(); }
-
-function pickSkin(idx) {
-  const sk = SKINS[idx];
-  if (state.unlocked.includes(sk.id)) {
-    state.equipped = sk.id;
-    saveState();
-    renderMain();
-    renderSkinList();
-    showToast(`🪙 ${sk.name} taqildi!`);
-    return;
+/* ========== L. O'YIN HARAKATLARI ========== */
+ function tapCoin(x, y) {
+  const turbo = turboActive();
+  let v = D.tap * (turbo ? 5 : 1);
+  if (!turbo) {
+    if (S.energy < 1) return toast(t("noEnergy"));
+    const used = Math.min(D.tap, Math.floor(S.energy));
+    S.energy -= used; v = used;
   }
-  if (state.balance < sk.price) { showToast(`Yetarli emas! Narxi: ${fmt(sk.price)}`); return; }
-  state.balance -= sk.price;
-  state.unlocked.push(sk.id);
-  state.equipped = sk.id;
-  saveState();
-  renderMain();
-  renderSkinFilters();
-  renderSkinList();
-  showToast(`🎉 ${sk.name} sotib olindi va taqildi!`);
+  earn(v); S.taps++;
+  const el = document.createElement("div");
+  el.className = "pop"; el.textContent = "+" + fmt(v);
+  el.style.left = x - 20 + (Math.random()*30 - 15) + "px"; el.style.top = y - 34 + "px";
+  document.body.appendChild(el); setTimeout(() => el.remove(), 850);
+  const hue = SKINS[S.skin].h;
+  for (let i = 0; i < 9 && sparks.length < 150; i++) sparks.push({x, y, vx:Math.random()*8-4, vy:-Math.random()*6, life:1, c: i%3 ? `hsl(${hue},100%,70%)` : "#ffd45e"});
+  const coin = $("coin"); coin.classList.add("hit"); setTimeout(() => coin.classList.remove("hit"), 90);
+  beep(turbo ? 740 : 520, .07); haptic(); paint();
+}
+$("coin").addEventListener("pointerdown", e => { e.preventDefault(); tapCoin(e.clientX, e.clientY); });
+
+async function checkSubscription() {
+  if (S.subbed) return;
+  if (CONFIG.CHECK_URL) {
+    try {
+      const res = await fetch(CONFIG.CHECK_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({initData: tg ? tg.initData : ""})});
+      if (!res.ok) throw new Error(res.status);
+      if (!(await res.json()).subscribed) return toast(t("subNo"));
+    } catch (e) { return toast(t("subErr")); }
+  } else if (!openedChannel) return toast(t("openFirst"));
+  if (S.subbed) return;
+  S.subbed = true; S.bal += 100000; S.total += 100000;
+  commit(t("subOk") + ": +100K");
+}
+let openedChannel = false;
+const adminActions = {
+  aSkin: () => { S.admin = !S.admin; applySkin(); },
+  aAdd: () => adminBalance(false),
+  aSet: () => adminBalance(true),
+  aGive: () => { const id = Math.floor(+$("aCard").value); if (!CARDS[id-1]) return false; S.cards[id] = Math.min(CARD_MAX, (S.cards[id] || 0) + 1); },
+  aAllCards: () => { CARDS.forEach(c => S.cards[c.id] = S.cards[c.id] || 1); },
+  aGiveSkin: () => { const n = Math.floor(+$("aSkinNo").value); if (!SKINS[n-1]) return false; if (!S.skins.includes(n-1)) S.skins.push(n-1); },
+  aAllSkins: () => { S.skins = SKINS.map(s => s.id); },
+  aReset: () => {
+    if (!resetArmed) { resetArmed = true; return; }
+    const keep = {lang:S.lang, sound:S.sound, bg:S.bg, admin:S.admin, demo:S.demo};
+    S = Object.assign(fresh(), keep); resetArmed = false; applySkin();
+  }
+};
+function adminBalance(set) {
+  const raw = $("aBal").value, n = Math.floor(+raw);
+  if (raw === "" || !Number.isFinite(n) || n < 0 || n > 1e15) return false;
+  const diff = (set ? n : S.bal + n) - S.bal;
+  S.bal += diff; if (diff > 0) S.total += diff;
 }
 
-function renderSkinList() {
-  const filtered = SKINS.filter(s => {
-    const okF = skinFilter === 'all' || (skinFilter === 'unlocked' ? state.unlocked.includes(s.id) : s.tier === skinFilter);
-    const okQ = !skinQuery || s.name.toLowerCase().includes(skinQuery) || s.tier.toLowerCase().includes(skinQuery);
-    return okF && okQ;
-  });
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  if (skinPage >= totalPages) skinPage = totalPages - 1;
-  const slice = filtered.slice(skinPage * PAGE_SIZE, (skinPage + 1) * PAGE_SIZE);
-  document.getElementById('skinList').innerHTML = slice.map(s => {
-    const own = state.unlocked.includes(s.id);
-    const eq = state.equipped === s.id;
-    const can = state.balance >= s.price;
-    const btnCls = eq ? 'equipped' : (!own && can) ? 'afford' : '';
-    const btnTxt = eq ? '✓ Taqilgan' : own ? 'Taqish' : `🪙 ${fmt(s.price)}`;
-    return `
-      <div class="item-card glass tsh" style="border-color:${s.c1}88">
-        <div class="item-top">
-          <div class="skin-badge" style="border-color:${s.c1};color:${s.c1};box-shadow:0 0 14px ${s.glow}">${s.icon}</div>
-          <div>
-            <div class="item-title">${s.name}</div>
-            <div class="item-rank" style="color:${s.c2}">${s.tierLabel}</div>
-          </div>
-        </div>
-        <div class="item-meta"><span>+${s.tapBonus} tap</span><b>+${fmt(s.hourBonus)}/s</b></div>
-        <button class="buy-btn ${btnCls}" onclick="pickSkin(${s.idx})">${btnTxt}</button>
-      </div>`;
-  }).join('') || '<div class="glass tsh" style="grid-column:1/-1;padding:16px;text-align:center">Tanga topilmadi</div>';
-  document.getElementById('skinPageLbl').textContent = `${skinPage + 1} / ${totalPages} (${filtered.length} ta)`;
+const actions = {
+  go: v => { view.page = v; document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + v)); document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); renderPage(); scrollTo(0, 0); },
+  lang: () => { S.lang = S.lang === "uz" ? "en" : "uz"; commit(); },
+  sound: () => { S.sound = !S.sound; commit(); beep(600, .1); },
+  bg: () => { S.bg = S.bg ? 0 : 1; commit(); },
+  brand: () => { if (canDemoAdmin && !S.demo && ++brandTaps >= 7) { S.demo = true; applySkin(); commit("Admin (demo) 🛠️"); } },
+  close: () => closeModal(),
+  profile: () => { statsOut = false; openModal(profileModal); },
+  cmd: () => { const v = $("cmd").value.trim().toLowerCase(); statsOut = isOwner && (v === "/stats" || v === "stats"); renderModal(); },
+  subscribe: () => { openedChannel = true; const u = "https://t.me/" + CONFIG.CHANNEL; if (tg && tg.openTelegramLink && tg.platform !== "unknown") tg.openTelegramLink(u); else window.open(u, "_blank"); },
+  check: () => checkSubscription(),
+  turbo: () => { if (turboActive() || S.turbo < 1) return toast(t("turboNone")); S.turbo--; S.turboEnd = Date.now() + 20000; commit(t("turboOn") + " 🔥"); },
+  tier: v => openModal(mileModal(+v)),
+  dailyOpen: () => openModal(dailyModal),
+  mile: v => { const i = +v; if (S.mined < MILESTONES[i][1] || S.claimed.includes("m" + i)) return; S.claimed.push("m" + i); S.bal += MILESTONES[i][2]; S.total += MILESTONES[i][2]; commit("+" + fmt(MILESTONES[i][2]) + " $ARCO"); },
+  daily: v => { if (S.daily === today()) return; S.streak = +v; S.daily = today(); S.bal += S.streak * 10000; S.total += S.streak * 10000; commit("+" + fmt(S.streak * 10000) + " $ARCO"); },
+  task: v => { const x = TASKS.find(a => a[0] === v); if (x[4]() < x[2] || S.claimed.includes(v)) return; S.claimed.push(v); S.bal += x[5]; S.total += x[5]; commit("+" + fmt(x[5]) + " $ARCO"); },
+  multi: () => { if (S.multi < 50 && pay(Math.round(5000 * Math.pow(1.55, S.multi)))) { S.multi++; commit(t("done")); } },
+  batt: () => { if (S.batt < 30 && pay(Math.round(8000 * Math.pow(1.55, S.batt)))) { S.batt++; commit(t("done")); } },
+  refill: () => { if (S.refillDay !== today()) { S.refillDay = today(); S.refills = 0; } if (S.refills < 6) { S.refills++; S.energy = D.cap; commit("⚡ " + t("done")); } },
+  cat: v => { view.cat = +v; view.cp = 0; renderBoost(); },
+  cpage: v => { view.cp += +v; renderCards(); },
+  card: v => openModal(cardModal(+v)),
+  buyCard: v => { const c = CARDS[v - 1], l = S.cards[c.id] || 0; if (l < CARD_MAX && pay(cardPrice(c, l))) { S.cards[c.id] = l + 1; commit(`✅ ${L(c.names)} · ${l + 1}`); } },
+  stab: v => { view.stab = v; renderSkins(); },
+  theme: v => { view.theme = +v; view.sp = 0; renderSkins(); },
+  spage: v => { view.sp += +v; renderSkins(); },
+  skin: v => openModal(skinModal(+v)),
+  useSkin: v => { const s = SKINS[+v]; if (!S.skins.includes(s.id)) { if (!pay(s.price)) return; S.skins.push(s.id); } S.skin = s.id; applySkin(); closeModal(); commit("🎨 " + L(s.names)); },
+  copyRef: () => navigator.clipboard ? navigator.clipboard.writeText(refUrl()).then(() => toast(t("copied")), () => toast(t("copyFail"))) : toast(t("copyFail")),
+  shareRef: () => { const u = "https://t.me/share/url?url=" + encodeURIComponent(refUrl()) + "&text=ARCO%20COIN"; if (tg && tg.openTelegramLink && user) tg.openTelegramLink(u); else window.open(u, "_blank"); },
+  admin: () => { if (adminAllowed()) { resetArmed = false; openModal(adminModal); } }
+};
+document.addEventListener("click", e => {
+  if (e.target.id === "modal") return closeModal();
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const act = el.dataset.act;
+  if (adminActions[act]) {
+    if (!adminAllowed()) return;
+    if (act !== "aReset") resetArmed = false;
+    if (adminActions[act]() === false) return toast("Noto‘g‘ri qiymat");
+    commit(resetArmed ? "" : "✅ Admin");
+  } else if (actions[act]) actions[act](el.dataset.v);
+});
+let searchTimer;
+$("search").addEventListener("input", e => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { view.q = e.target.value; view.cp = 0; renderCards(); }, 150); });
+$("rarSel").addEventListener("change", e => { view.rar = +e.target.value; view.cp = 0; renderCards(); });
+$("ownSel").addEventListener("change", e => { view.own = e.target.value; view.cp = 0; renderCards(); });
+
+/* ========== M. ASOSIY SIKL ========== */
+let lastTier = 0, lastFrame = Date.now();
+function tick() {
+  const now = Date.now();
+  const away = Math.max(0, (now - S.ts) / 1000), live = Math.max(0, (now - lastFrame) / 1000);
+  S.ts = now; lastFrame = now;
+  earn(D.hour / 3600 * Math.min(away, 3 * 3600));             // oflayn daromad: ko'pi bilan 3 soat
+  S.energy = Math.min(D.cap, S.energy + away * 3);
+  if (!document.hidden && live < 5) S.play += live;           // faqat ochiq turgan vaqt
+  if (S.turboDay !== today()) { S.turboDay = today(); S.turbo = 3; }
+  const i = tierIndex();
+  if (i > lastTier) { toast(`🎉 ${t("newTier")}: ${S.lang === "uz" ? TIERS[i][1] : TIERS[i][2]}`); haptic(true); }
+  lastTier = i;
+  paint();
 }
+const flush = () => { saveLocal(); saveCloud(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); else lastFrame = Date.now(); });
+addEventListener("pagehide", flush);
 
-// === TABS, LANGUAGE, OWNER MODAL ===
-function switchTab(name, btn) {
-  ['mine','boost','earn','friends','skins'].forEach(t => {
-    document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
-  });
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  if (name === 'boost') { renderCardCats(); renderCardList(); }
-  if (name === 'skins') { renderSkinFilters(); renderSkinList(); }
-}
-
-function cycleLang() {
-  const langs = ['UZ', 'RU', 'EN'];
-  state.lang = langs[(langs.indexOf(state.lang) + 1) % langs.length];
-  saveState();
-  renderHeader();
-}
-
-function openOwner() { document.getElementById('ownerModal').classList.add('open'); }
-function closeOwner() { document.getElementById('ownerModal').classList.remove('open'); }
-function unlockOwner() {
-  const v = document.getElementById('pinInput').value.trim();
-  if (v !== state.pin) { showToast('❌ Noto‘g‘ri PIN'); return; }
-  document.getElementById('ownerLockBox').classList.add('hidden');
-  document.getElementById('ownerCtrlBox').classList.remove('hidden');
-  showToast('👑 Owner panel ochildi!');
-}
-function ownerAdd(amt) { state.balance += amt; saveState(); renderMain(); showToast(`+${fmt(amt)} $ARCO qo‘shildi`); }
-function ownerUnlockAll() {
-  state.unlocked = SKINS.map(s => s.id);
-  saveState(); renderMain(); renderSkinFilters(); renderSkinList();
-  showToast('🪙 Barcha 1,000 ta tanga ochildi!');
-}
-function ownerRefill() {
-  state.energy = getStats().maxEnergy;
-  state.turboLeft += 5;
-  saveState(); renderMain();
-  showToast('⚡ Energiya va Turbo to‘ldirildi!');
-}
-function ownerReset() {
-  localStorage.removeItem(SAVE_KEY);
-  state = structuredClone(DEFAULT_STATE);
-  saveState(); renderMain(); renderCardList(); renderSkinList();
-  showToast('🗑 O‘yin noldan boshlandi');
-}
-function changePin() {
-  const np = document.getElementById('newPinIn').value.trim();
-  if (np.length < 4) { showToast('PIN kamida 4 belgi bo‘lsin'); return; }
-  state.pin = np;
-  document.getElementById('newPinIn').value = '';
-  saveState();
-  showToast('✅ Yangi PIN saqlandi');
-}
-
-// === RENDERING & TIMERS ===
-function renderHeader() {
-  document.getElementById('langBtn').textContent = state.lang;
-  const mb = document.getElementById('musicBtn');
-  mb.textContent = state.music ? '🔔' : '🔇';
-  mb.classList.toggle('on', state.music);
-}
-
-function renderMain() {
-  const st = getStats();
-  const sk = getEquippedSkin();
-  const rank = getRank(state.balance);
-  const tgUser = tg?.initDataUnsafe?.user;
-  document.getElementById('userHandle').textContent = tgUser?.username ? '@' + tgUser.username : '@abdurahim';
-  document.getElementById('playTimeLbl').textContent = fmtTime(state.playSec);
-  document.getElementById('tapCountLbl').textContent = state.taps.toLocaleString('en-US');
-  document.getElementById('rankTitle').textContent = rank.title;
-  document.getElementById('rankProg').style.width = rank.pct + '%';
-
-  document.getElementById('statTap').textContent = '+' + fmt(st.tap);
-  document.getElementById('statHour').textContent = '+' + fmt(st.hour);
-  document.getElementById('statColl').textContent = `${state.unlocked.length} / ${Object.keys(state.cards).length}`;
-  document.getElementById('balanceLbl').textContent = Math.floor(state.balance).toLocaleString('en-US');
-  document.getElementById('equippedLbl').textContent = `${sk.icon} ${sk.name} · 1000% Shaffof`;
-
-  const coinBtn = document.getElementById('mainCoinBtn');
-  coinBtn.style.setProperty('--c1', sk.c1);
-  coinBtn.style.setProperty('--c2', sk.c2);
-  coinBtn.style.setProperty('--glow', sk.glow);
-  document.getElementById('coinGlyph').textContent = sk.glyph;
-  document.getElementById('coinTierLbl').textContent = sk.tier;
-  document.getElementById('balIcon').textContent = sk.icon;
-  document.getElementById('hdrLogo').textContent = sk.icon;
-  document.getElementById('profLogo').textContent = sk.icon;
-
-  const isTurbo = Date.now() < turboUntil;
-  const tb = document.getElementById('turboBtn');
-  tb.classList.toggle('active', isTurbo);
-  tb.innerHTML = isTurbo
-    ? `🔥 TURBO x5 FAOL (${Math.ceil((turboUntil - Date.now()) / 1000)}s)!`
-    : `🎁 HOLIDAY TURBO x5 TAYYOR! <span>(${state.turboLeft})</span> ❯`;
-
-  const ePct = Math.min(100, Math.round((state.energy / st.maxEnergy) * 100));
-  document.getElementById('energyLbl').textContent = `${Math.floor(state.energy)} / ${st.maxEnergy}`;
-  document.getElementById('energyFill').style.width = ePct + '%';
-
-  const TIERS = [
-    { req:10000,   rew:5000,    lbl:'10K',  ic:'🎁' },
-    { req:100000,  rew:25000,   lbl:'100K', ic:'💎' },
-    { req:500000,  rew:100000,  lbl:'500K', ic:'👑' },
-    { req:2000000, rew:350000,  lbl:'2M',   ic:'⭐' },
-    { req:10000000,rew:1500000, lbl:'10M',  ic:'🏆' }
-  ];
-  document.getElementById('tierStrip').innerHTML = TIERS.map((t, i) => {
-    const done = state.claimedTiers.includes(i);
-    return `<button class="reward ${done ? 'claimed' : ''}" onclick="claimTier(${i},${t.req},${t.rew})">
-      <b>${t.lbl}</b><span>${t.ic}</span><small>${done ? '✓' : '+' + fmt(t.rew)}</small>
-    </button>`;
-  }).join('');
-
-  document.getElementById('subVerifyBtn').textContent = state.subClaimed ? '✓ Olingan' : '✓ Tekshirish';
-  document.getElementById('refCountLbl').textContent = `${state.refs} ta do‘st`;
-  document.getElementById('refBonusLbl').textContent = `+${fmt(state.refs * 50000)} $ARCO`;
-}
-
-setInterval(() => {
-  const st = getStats();
-  state.playSec += 1;
-  state.balance += st.hour / 3600;
-  state.energy = Math.min(st.maxEnergy, state.energy + Math.max(2, Math.round(st.maxEnergy / 400)));
-  if (state.playSec % 5 === 0) saveState();
-  renderMain();
-}, 1000);
-
-renderHeader();
-renderMain();
+$("uname").textContent = user ? (user.username ? "@" + user.username : user.first_name || "ID " + user.id) : "@abdurahim";
+$("ava").textContent = $("uname").textContent.replace("@", "").charAt(0).toUpperCase();
+drawBackground();
+recalc(); applySkin(); renderStatic(); paint(); animate();
+loadCloud(() => {
+  applyAll(); lastTier = tierIndex(); tick();
+  setInterval(tick, 250);
+  setInterval(saveLocal, 2000);
+  setInterval(saveCloud, 15000);
+});
 </script>
 </body>
-  </html>
+</html>
