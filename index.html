@@ -1,1466 +1,1081 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ARCO Coin - Winter Edition</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-color: #030a14;
-            --card-bg: rgba(10, 25, 47, 0.22); /* Kristall shaffof fon */
-            --card-border: rgba(255, 255, 255, 0.16);
-            --neon-blue: #00d2ff;
-            --gold: #ffb703;
-            --text-primary: #ffffff;
-            --text-secondary: #cbd5e1;
-            --gradient-button-skin: linear-gradient(90deg, #ffb703, #fb8500, #e63946);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            /* Qorli archazor tungi foni + zaxira vektorli gradient/SVG archazor */
-            background-image: 
-                linear-gradient(to bottom, rgba(3, 12, 26, 0.35), rgba(3, 12, 26, 0.65)),
-                url('https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1080&q=85'),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1200'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23041226'/%3E%3Cstop offset='100%25' stop-color='%230b2948'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='1200' fill='url(%23sky)'/%3E%3Cpolygon points='150,750 80,1050 220,1050' fill='%23082038'/%3E%3Cpolygon points='150,650 95,900 205,900' fill='%230b2c4d'/%3E%3Cpolygon points='620,700 530,1080 710,1080' fill='%23082038'/%3E%3Cpolygon points='620,600 550,920 690,920' fill='%230b2c4d'/%3E%3Cpolygon points='380,820 310,1150 450,1150' fill='%2306182b'/%3E%3C/svg%3E");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--text-primary);
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* 120 ta kristall qor uchqunlari uchun Canvas */
-        #snow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* Kristall shaffof konteyner (xiralik 0px) */
-        .app-container {
-            width: 100%;
-            max-width: 480px;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            background: transparent;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            z-index: 5;
-            overflow: hidden;
-        }
-
-        /* Top Bar - Kristall shaffof */
-        .top-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 16px;
-            background: rgba(5, 16, 32, 0.25);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            z-index: 10;
-        }
-
-        .user-logo-section {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .avatar-coin {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #00d2ff, #005f73);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            font-size: 16px;
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
-        }
-
-        .app-title {
-            font-size: 16px;
-            font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-        }
-
-        .top-controls {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .top-badge {
-            background: rgba(10, 25, 47, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 16px;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            transition: all 0.2s;
-            color: #fff;
-        }
-
-        .top-badge.crown { color: var(--gold); }
-        
-        .top-badge.jingle-active {
-            background: rgba(0, 210, 255, 0.25);
-            border-color: #00d2ff;
-            color: #00e5ff;
-            box-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
-        }
-
-        /* Content Area */
-        .content-scrollable {
-            flex: 1;
-            overflow-y: auto;
-            padding: 14px 16px 85px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .content-scrollable::-webkit-scrollbar {
-            display: none;
-        }
-
-        .screen {
-            display: none;
-            flex-direction: column;
-            gap: 12px;
-            width: 100%;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
-        .screen.active {
-            display: flex;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Banner / Majburiy Obuna - 100% Kristall Shaffof (blur: 0px) */
-        .banner-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(10, 28, 52, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 12px 14px;
-            border-radius: 16px;
-            gap: 10px;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        .banner-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .banner-icon {
-            background: rgba(0, 136, 204, 0.8);
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            border: 1px solid rgba(255,255,255,0.25);
-        }
-
-        .banner-text h4 {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 2px;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
-        }
-
-        .banner-text p {
-            font-size: 11px;
-            color: #00e5ff;
-            font-weight: bold;
-        }
-
-        .banner-actions {
-            display: flex;
-            gap: 6px;
-        }
-
-        .btn-sm {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: white;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .btn-sm.primary {
-            background: rgba(0, 210, 255, 0.2);
-            border-color: #00d2ff;
-            color: #00e5ff;
-        }
-
-        /* User Profile Summary - Shaffof */
-        .profile-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 14px;
-            background: rgba(10, 25, 47, 0.22);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-        }
-
-        .profile-user-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .user-avatar-circle {
-            width: 30px;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-        }
-
-        .profile-meta h5 {
-            font-size: 12px;
-            font-weight: 700;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
-        }
-
-        .profile-meta span {
-            font-size: 10px;
-            color: var(--text-secondary);
-        }
-
-        .tier-indicator {
-            text-align: right;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-        }
-
-        .tier-name {
-            font-size: 11px;
-            font-weight: bold;
-            color: #00e5ff;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .tier-progress-bar {
-            width: 70px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .tier-progress-fill {
-            width: 65%;
-            height: 100%;
-            background: #00d2ff;
-            box-shadow: 0 0 6px #00d2ff;
-        }
-
-        /* Stats Grid - Shaffof */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .stat-box {
-            background: rgba(10, 25, 47, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-            padding: 8px;
-            text-align: center;
-        }
-
-        .stat-label {
-            font-size: 9px;
-            color: var(--text-secondary);
-            margin-bottom: 2px;
-        }
-
-        .stat-value {
-            font-size: 11px;
-            font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-        }
-
-        .stat-value.highlight {
-            color: #00e5ff;
-        }
-
-        /* Balance Section */
-        .balance-container {
-            text-align: center;
-            margin: 6px 0;
-        }
-
-        .coin-balance-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .main-coin-icon {
-            width: 32px;
-            height: 32px;
-            animation: pulseCoin 2s infinite;
-        }
-
-        @keyframes pulseCoin {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(0, 210, 255, 0.6)); }
-            50% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.9)); }
-        }
-
-        .balance-num {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 32px;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 210, 255, 0.4);
-        }
-
-        .sub-balance-info {
-            font-size: 11px;
-            color: #e2e8f0;
-            margin-top: 2px;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
-        }
-
-        /* Turbo Button */
-        .turbo-banner {
-            background: rgba(247, 127, 0, 0.22);
-            border: 1px solid rgba(255, 159, 28, 0.55);
-            border-radius: 20px;
-            padding: 6px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 10px;
-            font-weight: bold;
-            color: #ffbe0b;
-            margin: 2px auto;
-            width: fit-content;
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(247, 127, 0, 0.35);
-        }
-
-        /* Clicker Coin Center */
-        .clicker-area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            padding: 6px 0;
-            min-height: 230px;
-        }
-
-        .coin-wrapper {
-            position: relative;
-            width: 205px;
-            height: 205px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.08s ease;
-            touch-action: manipulation;
-        }
-
-        .coin-wrapper:active {
-            transform: scale(0.94);
-        }
-
-        .coin-outer-ring {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(16, 52, 92, 0.85) 0%, rgba(8, 28, 52, 0.92) 100%);
-            border: 5px solid rgba(56, 189, 248, 0.6);
-            box-shadow: 0 0 30px rgba(0, 168, 255, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.7);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .coin-inner-design {
-            width: 82%;
-            height: 82%;
-            border-radius: 50%;
-            border: 2px dashed rgba(0, 210, 255, 0.6);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: radial-gradient(circle, #0e3b63 0%, #061d36 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .coin-letter {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 76px;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 0 0 20px rgba(0, 210, 255, 0.85), 0 4px 10px rgba(0, 0, 0, 0.6);
-            z-index: 2;
-        }
-
-        .coin-top-text, .coin-bottom-text {
-            position: absolute;
-            font-size: 9px;
-            font-weight: bold;
-            letter-spacing: 3px;
-            color: #00e5ff;
-            z-index: 2;
-        }
-
-        .coin-top-text { top: 12px; }
-        .coin-bottom-text { bottom: 12px; }
-
-        .coin-decor-snow {
-            position: absolute;
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.45);
-            z-index: 1;
-        }
-
-        .tap-number {
-            position: absolute;
-            font-size: 22px;
-            font-weight: 800;
-            color: #00e5ff;
-            font-family: 'Orbitron', sans-serif;
-            pointer-events: none;
-            animation: floatUp 0.8s ease-out forwards;
-            text-shadow: 0 0 8px rgba(0, 229, 255, 0.9);
-            z-index: 100;
-        }
-
-        @keyframes floatUp {
-            0% { opacity: 1; transform: translateY(0) scale(1); }
-            100% { opacity: 0; transform: translateY(-100px) scale(0.8); }
-        }
-
-        .change-skin-btn {
-            background: rgba(10, 25, 47, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 20px;
-            padding: 8px 16px;
-            font-size: 11px;
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-
-        /* Tier Sliders / Tabs */
-        .tier-tabs {
-            display: flex;
-            justify-content: space-between;
-            gap: 4px;
-            margin-top: 6px;
-        }
-
-        .tier-tab-item {
-            flex: 1;
-            background: rgba(10, 25, 47, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 8px;
-            padding: 6px 2px;
-            text-align: center;
-            font-size: 8px;
-            color: var(--text-secondary);
-            cursor: pointer;
-        }
-
-        .tier-tab-item.active {
-            background: rgba(0, 210, 255, 0.22);
-            border-color: #00d2ff;
-            color: white;
-            font-weight: bold;
-        }
-
-        /* Boshqa sahifa kartalari - 100% Kristall Shaffof */
-        .section-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
-        }
-
-        .section-subtitle {
-            font-size: 11px;
-            color: var(--text-secondary);
-            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-        }
-
-        .task-card, .referral-header, .friend-row, .skin-card, .boost-card {
-            background: rgba(10, 25, 47, 0.24);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 16px;
-            padding: 12px;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        .task-list, .friends-list-container, .skin-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .task-header, .skin-info-row, .boost-left, .friend-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .task-icon-box, .boost-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .task-icon-box.telegram { background: rgba(0, 136, 204, 0.85); color: #fff; }
-        .task-icon-box.instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #fff; }
-        .boost-icon { background: rgba(255, 183, 3, 0.2); color: var(--gold); border: 1px solid rgba(255,183,3,0.3); }
-
-        .task-body, .skin-meta { flex: 1; }
-        .task-tag { font-size: 9px; color: var(--text-secondary); font-weight: bold; }
-        .task-name, .skin-title, .boost-info h4, .friend-name { font-size: 12px; font-weight: 700; }
-        .task-reward, .friend-reward { font-size: 11px; color: #00e5ff; font-weight: bold; }
-        .skin-desc, .boost-info p, .friend-sub { font-size: 10px; color: var(--text-secondary); }
-
-        .task-input-row {
-            display: flex;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .task-input {
-            flex: 1;
-            background: rgba(0, 0, 0, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 10px;
-            padding: 8px 12px;
-            color: white;
-            font-size: 11px;
-            outline: none;
-        }
-
-        .btn-action {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-action.claim {
-            background: linear-gradient(90deg, #00d2ff, #0088cc);
-            border: none;
-            font-weight: bold;
-        }
-
-        .referral-rates {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .rate-box {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 10px;
-        }
-
-        .rate-label { font-size: 10px; color: var(--text-secondary); }
-        .rate-val { font-size: 18px; font-weight: bold; color: #ff4d6d; margin-top: 2px; }
-        .rate-val.blue { color: #00e5ff; }
-
-        .btn-invite {
-            display: flex;
-            align-items: center;
-                       justify-content: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            border-radius: 12px;
-            padding: 10px;
-            font-size: 12px;
-            font-weight: 600;
-            width: 100%;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .friends-count-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            color: var(--text-secondary);
-        }
-
-        .friend-row, .boost-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .friend-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .skins-categories {
-            display: flex;
-            gap: 8px;
-        }
-
-        .skin-cat-tab {
-            flex: 1;
-            padding: 8px;
-            border-radius: 20px;
-            background: rgba(10, 25, 47, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 11px;
-            font-weight: 600;
-            text-align: center;
-            color: var(--text-secondary);
-            cursor: pointer;
-        }
-
-        .skin-cat-tab.active {
-            background: rgba(0, 210, 255, 0.22);
-            border-color: #00d2ff;
-            color: white;
-        }
-
-        .skin-preview-circle {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 2px solid #00d2ff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .skin-rarity { font-size: 9px; text-transform: uppercase; font-weight: bold; }
-        .skin-perk { font-size: 9px; color: #00e5ff; font-weight: bold; }
-
-        .btn-buy-skin {
-            width: 100%;
-            margin-top: 8px;
-            background: var(--gradient-button-skin);
-            border: none;
-            border-radius: 12px;
-            padding: 9px;
-            color: white;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-buy-skin.selected {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: #00e5ff;
-        }
-
-        /* Bottom Nav - Kristall Shaffof (xiralik 0px) */
-        .bottom-nav {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 70px;
-            background: rgba(5, 16, 32, 0.35);
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 0 10px;
-            z-index: 20;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        .nav-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            color: #cbd5e1;
-            font-size: 10px;
-            font-weight: 500;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .nav-item i { font-size: 18px; }
-        .nav-item.active { color: #ffffff; font-weight: 700; }
-        .nav-item.active i { color: #00e5ff; transform: translateY(-2px); }
-
-        .badge-nav {
-            position: absolute;
-            top: -2px;
-            right: 14px;
-            background: #ff3366;
-            color: white;
-            font-size: 8px;
-            font-weight: bold;
-            padding: 1px 5px;
-            border-radius: 8px;
-        }
-
-        .toast-notification {
-            position: absolute;
-            top: 66px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-20px);
-            background: rgba(0, 210, 255, 0.95);
-            color: #040c18;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
-        }
-
-        .toast-notification.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARCO Coin — Winter Edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-deep: #051124;
+      --ice-border: rgba(186, 230, 253, 0.52);
+      --glass-card: rgba(10, 27, 54, 0.46);
+      --cyan: #38bdf8;
+      --cyan-bright: #7dd3fc;
+      --gold: #fbbf24;
+      --red-glow: #ef4444;
+      --text-main: #ffffff;
+      --text-dim: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background: #040d1b;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      color: var(--text-main);
+    }
+
+    .app-frame {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(29, 78, 216, 0.25), transparent 58%),
+        linear-gradient(180deg, #071933 0%, #0b264d 45%, #07172e 82%, #040c18 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .winter-scenery {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    #snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .app-content {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px 12px;
+      gap: 9px;
+    }
+
+    .snow-panel {
+      position: relative;
+      background: var(--glass-card);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 18px;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .snow-panel::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 10px;
+      right: 10px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 85%, rgba(186, 230, 253, 0.2) 100%);
+      box-shadow: 0 2px 6px rgba(186, 230, 253, 0.45);
+      pointer-events: none;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px 6px 8px;
+      background: rgba(9, 24, 48, 0.65);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 999px;
+    }
+
+    .brand-pill::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 16px;
+      right: 16px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #bae6fd);
+    }
+
+    .mini-coin-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #38bdf8, #0c4a6e);
+      border: 2px solid #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    }
+
+    .santa-hat-mini {
+      position: absolute;
+      top: -8px;
+      left: -4px;
+      width: 22px;
+      height: 15px;
+      transform: rotate(-22deg);
+      pointer-events: none;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .verified-badge {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      border: 1px solid #93c5fd;
+    }
+
+    .top-icon-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(9, 24, 48, 0.72);
+      border: 1.5px solid var(--ice-border);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .circle-btn.gold { color: var(--gold); }
+    .circle-btn.muted { opacity: 0.55; }
+
+    .sub-card {
+      padding: 10px 12px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(120deg, rgba(12, 34, 68, 0.62), rgba(7, 20, 42, 0.48));
+    }
+
+    .sub-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .tg-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .sub-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sub-reward {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+
+    .sub-btns {
+      display: flex;
+      gap: 7px;
+    }
+
+    .btn-sub-link {
+      flex: 1.15;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.55), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(125, 211, 252, 0.7);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-sub-check {
+      flex: 0.85;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .santa-box {
+      width: 96px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-card {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prof-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prof-name {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .prof-meta {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .rank-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 112px;
+    }
+
+    .rank-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan-bright);
+      letter-spacing: 0.3px;
+    }
+
+    .rank-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      overflow: hidden;
+    }
+
+    .rank-fill {
+      height: 100%;
+      width: 62%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.25s ease;
+    }
+
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .stat-item {
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .stat-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .stat-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4ade80;
+      margin-top: 2px;
+    }
+
+    .stat-num.blue { color: var(--cyan-bright); }
+    .stat-num.white { color: #fff; }
+
+    .balance-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .balance-main-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .balance-digits {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-shadow:
+        0 0 18px rgba(56, 189, 248, 0.55),
+        0 3px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .balance-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e0f2fe;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .turbo-ribbon {
+      margin-top: 2px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.85), rgba(180, 83, 9, 0.85), rgba(153, 27, 27, 0.85));
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .arena-box {
+      position: relative;
+      flex: 1;
+      min-height: 235px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+
+    .scenery-left,
+    .scenery-right {
+      position: absolute;
+      bottom: 8px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .scenery-left { left: 2px; width: 118px; }
+    .scenery-right { right: 0px; width: 124px; }
+
+    .coin-tap-zone {
+      position: relative;
+      z-index: 4;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease;
+    }
+
+    .coin-tap-zone:active {
+      transform: scale(0.94);
+    }
+
+    .floating-gain {
+      position: absolute;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #7dd3fc;
+      pointer-events: none;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.95), 0 2px 6px #000;
+      animation: floatUpGain 0.75s ease-out forwards;
+      z-index: 20;
+    }
+
+    @keyframes floatUpGain {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -82px) scale(0.85); }
+    }
+
+    .tiers-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      z-index: 5;
+    }
+
+    .tier-card {
+      position: relative;
+      background: rgba(11, 30, 58, 0.62);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 12px;
+      padding: 6px 3px 5px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tier-card::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 5px;
+      right: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #bae6fd);
+    }
+
+    .tier-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .tier-card-title {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .tier-card-icon {
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .bottom-nav-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 6px 6px 4px;
+      background: rgba(7, 20, 40, 0.78);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .bottom-nav-wrap::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 14px;
+      right: 14px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #bae6fd);
+    }
+
+    .nav-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 14px;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-tab i { font-size: 16px; }
+
+    .nav-tab.active {
+      color: #fff;
+      background: radial-gradient(circle at 50% 60%, rgba(239, 68, 68, 0.35), rgba(15, 23, 42, 0.45));
+      border: 1px solid rgba(252, 165, 165, 0.45);
+    }
+
+    .nav-tab.active i { color: #fca5a5; }
+
+    .lv-tag {
+      position: absolute;
+      top: -4px;
+      right: 2px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-arco-banner {
+      margin-top: 2px;
+      padding: 5px 12px;
+      border-radius: 14px;
+      background: rgba(6, 16, 32, 0.85);
+      border: 1.5px solid rgba(186, 230, 253, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ef4444;
+      text-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+    }
+
+    .footer-arco-banner span.flake {
+      color: #7dd3fc;
+      font-size: 12px;
+    }
+
+    .drawer-view {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .drawer-view.open { display: flex; }
+
+    .action-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--ice-border);
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: rgba(14, 165, 233, 0.95);
+      color: #031122;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
+  <div id="toast" class="toast-banner"></div>
 
-    <!-- 120 ta kristall qor uchqunlari -->
+  <div class="app-frame">
+    <svg class="winter-scenery" viewBox="0 0 460 920" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#071a36" />
+          <stop offset="55%" stop-color="#0e2c59" />
+          <stop offset="100%" stop-color="#061224" />
+        </linearGradient>
+        <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dbeafe" />
+          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+      <rect width="460" height="920" fill="url(#nightSky)" />
+      <polygon points="48,180 18,320 78,320" fill="#0b3b2e" opacity="0.7" />
+      <polygon points="48,220 12,370 84,370" fill="#0f5132" opacity="0.7" />
+      <polygon points="415,170 382,315 448,315" fill="#0b3b2e" opacity="0.7" />
+      <polygon points="415,215 376,370 454,370" fill="#0f5132" opacity="0.7" />
+      <path d="M0,560 Q140,515 260,555 T460,535 L460,920 L0,920 Z" fill="url(#snowHill)" opacity="0.28" />
+    </svg>
+
     <canvas id="snow-canvas"></canvas>
 
-    <div class="app-container">
-        <div id="toast" class="toast-notification">Muvaffaqiyatli!</div>
-
-        <!-- Top Header -->
-        <div class="top-header">
-            <div class="user-logo-section">
-                <div class="avatar-coin" id="headerCoinIcon">A</div>
-                <div class="app-title">ARCO Coin</div>
-            </div>
-            <div class="top-controls">
-                <!-- Jingle musiqa tugmasi -->
-                <div class="top-badge" id="jingle-btn" onclick="toggleChristmasMusic()">
-                    <i class="fas fa-music"></i> <span id="jingle-text">Jingle</span>
-                </div>
-                <div class="top-badge crown">
-                    <i class="fas fa-crown"></i>
-                </div>
-                <div class="top-badge">UZ</div>
-            </div>
+    <div class="app-content">
+      <header class="top-header">
+        <div class="brand-pill">
+          <div class="mini-coin-wrap">
+            <svg class="santa-hat-mini" viewBox="0 0 36 24">
+              <path d="M4,20 Q12,2 30,8 L25,20 Z" fill="#ef4444" />
+              <rect x="3" y="17" width="24" height="5" rx="2.5" fill="#ffffff" />
+              <circle cx="31" cy="9" r="3.5" fill="#ffffff" />
+            </svg>
+            A
+          </div>
+          <span class="brand-name">ARCO Coin</span>
+          <span class="verified-badge"><i class="fas fa-check"></i></span>
         </div>
 
-        <!-- Main Content -->
-        <div class="content-scrollable">
+        <div class="top-icon-btns">
+          <button class="circle-btn gold" onclick="showToast('VIP ARCO reytingi')" title="Top">
+            <i class="fas fa-crown"></i>
+          </button>
+          <button class="circle-btn" onclick="showToast('Til: O‘zbekcha (UZ)')">UZ</button>
+          <button class="circle-btn" id="sound-toggle" onclick="toggleSound()">
+            <i class="fas fa-volume-up" id="sound-icon"></i>
+          </button>
+        </div>
+      </header>
 
-            <!-- SCREEN 1: MINE -->
-            <div id="screen-mine" class="screen active">
-                <div class="banner-box">
-                    <div class="banner-info">
-                        <div class="banner-icon"><i class="fab fa-telegram-plane"></i></div>
-                        <div class="banner-text">
-                            <h4>Majburiy obuna: @arco_muzzz</h4>
-                            <p>+100K $ARCO</p>
-                        </div>
-                    </div>
-                    <div class="banner-actions">
-                        <button class="btn-sm" onclick="openLink('https://t.me/arco_muzzz')">Obuna bo'lish</button>
-                        <button class="btn-sm primary" onclick="checkSubscription()">Tekshirish</button>
-                    </div>
-                </div>
-
-                <div class="profile-bar">
-                    <div class="profile-user-left">
-                        <div class="user-avatar-circle">A</div>
-                        <div class="profile-meta">
-                            <h5>@abdurahim</h5>
-                            <span>1s 30d 58s • 109 tap</span>
-                        </div>
-                    </div>
-                    <div class="tier-indicator">
-                        <div class="tier-name">QOR KUMUSHI <i class="fas fa-snowflake"></i></div>
-                        <div class="tier-progress-bar"><div class="tier-progress-fill"></div></div>
-                    </div>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-label">Har tap</div>
-                        <div class="stat-value highlight" id="stat-tap">+15 / tap</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Soatlik</div>
-                        <div class="stat-value highlight" id="stat-hourly">+49.5K</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">O'ynagan vaqt</div>
-                        <div class="stat-value">1s 30d 58s</div>
-                    </div>
-                </div>
-
-                <div class="balance-container">
-                    <div class="coin-balance-row">
-                        <img src="https://img.icons8.com/fluency/96/000000/coin.png" class="main-coin-icon" alt="ARCO Coin">
-                        <div class="balance-num" id="balance-display">1,222,214</div>
-                    </div>
-                    <div class="sub-balance-info">$ARCO • Yangi Qishki Skin</div>
-                </div>
-
-                <div class="turbo-banner" onclick="activateTurbo()">
-                    <i class="fas fa-bolt"></i> HOLIDAY TURBO x5 TAYYOR! (3)
-                </div>
-
-                <div class="clicker-area">
-                    <div class="coin-wrapper" id="coin-btn">
-                        <div class="coin-outer-ring">
-                            <div class="coin-inner-design" id="coin-visual">
-                                <span class="coin-decor-snow" style="top: 25px; left: 35px;"><i class="fas fa-snowflake"></i></span>
-                                <span class="coin-decor-snow" style="top: 25px; right: 35px;"><i class="fas fa-snowflake"></i></span>
-                                <span class="coin-decor-snow" style="bottom: 30px; left: 45px;"><i class="fas fa-snowflake"></i></span>
-                                <span class="coin-decor-snow" style="bottom: 30px; right: 45px;"><i class="fas fa-snowflake"></i></span>
-                                <span class="coin-top-text">ARCO</span>
-                                <div class="coin-letter" id="coin-letter-display">A</div>
-                                <span class="coin-bottom-text">COIN</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button class="change-skin-btn" onclick="switchTab('skin')">
-                        <i class="fas fa-palette"></i> Tanga skinini o'zgartirish
-                    </button>
-                </div>
-
-                <div class="tier-tabs">
-                    <div class="tier-tab-item">10K TIER</div>
-                    <div class="tier-tab-item">100K TIER</div>
-                    <div class="tier-tab-item">200K TIER</div>
-                    <div class="tier-tab-item active">1M TIER</div>
-                    <div class="tier-tab-item">10-KUNLIK</div>
-                </div>
+      <section class="snow-panel sub-card">
+        <div class="sub-left">
+          <div class="sub-head">
+            <div class="tg-circle"><i class="fab fa-telegram-plane"></i></div>
+            <div>
+              <div class="sub-title">Majburiy obuna: @arco_muzzz</div>
+              <div class="sub-reward">+100K $ARCO</div>
             </div>
-
-            <!-- SCREEN 2: BOOST -->
-            <div id="screen-boost" class="screen">
-                <div>
-                    <h3 class="section-title">Tezlatgichlar (Boosters)</h3>
-                    <p class="section-subtitle">Tanga ishlash tezligini oshiring</p>
-                </div>
-                <div class="boost-card">
-                    <div class="boost-left">
-                        <div class="boost-icon"><i class="fas fa-mouse-pointer"></i></div>
-                        <div class="boost-info">
-                            <h4>Multitap</h4>
-                            <p>Har tapda +2 ARCO</p>
-                        </div>
-                    </div>
-                    <button class="btn-sm primary" onclick="upgradeBoost('multitap', 5000)">5K $ARCO</button>
-                </div>
-                <div class="boost-card">
-                    <div class="boost-left">
-                        <div class="boost-icon"><i class="fas fa-battery-full"></i></div>
-                        <div class="boost-info">
-                            <h4>Energy Limit</h4>
-                            <p>+500 energiya sig'imi</p>
-                        </div>
-                    </div>
-                    <button class="btn-sm primary" onclick="upgradeBoost('energy', 8000)">8K $ARCO</button>
-                </div>
-            </div>
-
-            <!-- SCREEN 3: EARN -->
-            <div id="screen-earn" class="screen">
-                <div>
-                    <h3 class="section-title">Majburiy Obuna & Istoriya Mukofotlari</h3>
-                    <p class="section-subtitle">Vazifalarni bajaring va katta $ARCO oling</p>
-                </div>
-
-                <div class="task-list">
-                    <div class="task-card">
-                        <div class="task-header">
-                            <div class="task-icon-box telegram"><i class="fab fa-telegram-plane"></i></div>
-                            <div class="task-body">
-                                <div class="task-tag">MAJBURIY OBUNA</div>
-                                <div class="task-name">@arco_muzzz</div>
-                                <div class="task-reward">+100K $ARCO</div>
-                            </div>
-                        </div>
-                        <div class="task-input-row">
-                            <button class="btn-action" style="flex:1" onclick="openLink('https://t.me/arco_muzzz')">Obuna bo'lish</button>
-                            <button class="btn-action claim" onclick="checkSubscription()">Tekshirish</button>
-                        </div>
-                    </div>
-
-                    <div class="task-card">
-                        <div class="task-header">
-                            <div class="task-icon-box telegram"><i class="fas fa-star"></i></div>
-                            <div class="task-body">
-                                <div class="task-tag">TELEGRAM ISTORIYA</div>
-                                <div class="task-name">@arco_muzzz belgilab joylang</div>
-                                <div class="task-reward">+1M $ARCO</div>
-                            </div>
-                        </div>
-                        <div class="task-input-row">
-                            <input type="text" class="task-input" id="tg-story-input" placeholder="Telegram @username yoki havola">
-                            <button class="btn-action claim" onclick="claimStory('tg-story-input', 1000000)">+1M Olish</button>
-                        </div>
-                    </div>
-
-                    <div class="task-card">
-                        <div class="task-header">
-                            <div class="task-icon-box instagram"><i class="fab fa-instagram"></i></div>
-                            <div class="task-body">
-                                <div class="task-tag">INSTAGRAM ISTORIYA</div>
-                                <div class="task-name">@arco_muzzz belgilab qo'ying</div>
-                                <div class="task-reward">+10M $ARCO</div>
-                            </div>
-                        </div>
-                        <div class="task-input-row">
-                            <input type="text" class="task-input" id="ig-story-input" placeholder="Instagram @akkaunt yoki havola">
-                            <button class="btn-action claim" onclick="claimStory('ig-story-input', 10000000)">+10M Olish</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SCREEN 4: FRIENDS -->
-            <div id="screen-friends" class="screen">
-                <div class="referral-header">
-                    <h3 class="section-title">2-Darajali Referal Tizimi</h3>
-                    <p class="section-subtitle">1-darajadan 10% va 2-darajadan 5% doimiy bonus</p>
-                    <div class="referral-rates">
-                        <div class="rate-box">
-                            <div class="rate-label">1-Daraja Bonus</div>
-                            <div class="rate-val">10%</div>
-                        </div>
-                        <div class="rate-box">
-                            <div class="rate-label">2-Daraja Bonus</div>
-                            <div class="rate-val blue">5%</div>
-                        </div>
-                    </div>
-                    <button class="btn-invite" onclick="copyInviteLink()">
-                        <i class="fas fa-copy"></i> Taklif havolasini nusxalash
-                    </button>
-                </div>
-
-                <div class="friends-list-container">
-                    <div class="friends-count-row"><span>Faol do'stlar</span><span>4 ta</span></div>
-                    <div class="friend-row">
-                        <div class="friend-left">
-                            <div class="friend-avatar"><i class="fas fa-user"></i></div>
-                            <div><div class="friend-name">@jasur_snow</div><div class="friend-sub">Muzli Oltin • Lv.1</div></div>
-                        </div>
-                        <div class="friend-reward">+142.5K</div>
-                    </div>
-                    <div class="friend-row">
-                        <div class="friend-left">
-                            <div class="friend-avatar"><i class="fas fa-user"></i></div>
-                            <div><div class="friend-name">@madina_arco</div><div class="friend-sub">Qor Kumushi • Lv.1</div></div>
-                        </div>
-                        <div class="friend-reward">+89.4K</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SCREEN 5: SKIN -->
-            <div id="screen-skin" class="screen">
-                <div>
-                    <h3 class="section-title">Qishki Tanga Skinlari</h3>
-                    <p class="section-subtitle">Tashqi ko'rinish va har tap bonusi</p>
-                </div>
-
-                <div class="skin-list">
-                    <div class="skin-card">
-                        <div class="skin-info-row">
-                            <div class="skin-preview-circle" style="background: radial-gradient(circle, #e63946, #800f2f); border-color: #ff4d6d;">A</div>
-                            <div class="skin-meta">
-                                <div class="skin-rarity" style="color:#ff4d6d;">Boshlang'ich</div>
-                                <div class="skin-title">Qishki Yoqut</div>
-                                <div class="skin-desc">Muzli qirrali klassik qizil ARCO</div>
-                            </div>
-                        </div>
-                        <button class="btn-buy-skin selected" onclick="selectSkin('ruby', 'A', 'radial-gradient(circle, #e63946, #800f2f)', 15)">
-                            <i class="fas fa-check-circle"></i> Tanlangan
-                        </button>
-                    </div>
-
-                    <div class="skin-card">
-                        <div class="skin-info-row">
-                            <div class="skin-preview-circle" style="background: radial-gradient(circle, #00b4d8, #03045e); border-color: #00d2ff;">A</div>
-                            <div class="skin-meta">
-                                <div class="skin-rarity" style="color:#00e5ff;">Noyob • +2/tap</div>
-                                <div class="skin-title">Muzli Safir</div>
-                                <div class="skin-desc">Arktika olmosi va xrom hoshiya</div>
-                            </div>
-                        </div>
-                        <button class="btn-buy-skin" onclick="buySkin('safir', 25000, 'A', 'radial-gradient(circle, #00b4d8, #03045e)', 17)">
-                            <i class="fas fa-snowflake"></i> 25K $ARCO
-                        </button>
-                    </div>
-
-                    <div class="skin-card">
-                        <div class="skin-info-row">
-                            <div class="skin-preview-circle" style="background: radial-gradient(circle, #2a9d8f, #13403a); border-color: #2a9d8f;">A</div>
-                            <div class="skin-meta">
-                                <div class="skin-rarity" style="color:#2a9d8f;">Epik • +4/tap</div>
-                                <div class="skin-title">Shimoliy Yog'du</div>
-                                <div class="skin-desc">Qutb yog'dusi va zumrad prizma</div>
-                            </div>
-                        </div>
-                        <button class="btn-buy-skin" onclick="buySkin('aurora', 85000, 'A', 'radial-gradient(circle, #2a9d8f, #13403a)', 19)">
-                            <i class="fas fa-bolt"></i> 85K $ARCO
-                        </button>
-                    </div>
-                      </div>
-            </div>
+          </div>
+          <div class="sub-btns">
+            <button class="btn-sub-link" onclick="openChannel()">
+              <i class="fas fa-external-link-alt"></i> Obuna bo'lish
+            </button>
+            <button class="btn-sub-check" onclick="verifySub()">
+              <i class="fas fa-check"></i> Tekshirish
+            </button>
+          </div>
         </div>
 
-        <!-- Bottom Navigation -->
-        <div class="bottom-nav">
-            <div class="nav-item active" id="nav-mine" onclick="switchTab('mine')"><i class="fas fa-hammer"></i><span>Mine</span></div>
-            <div class="nav-item" id="nav-boost" onclick="switchTab('boost')"><i class="fas fa-rocket"></i><span>Boost</span></div>
-            <div class="nav-item" id="nav-earn" onclick="switchTab('earn')"><i class="fas fa-gift"></i><span>Earn</span></div>
-            <div class="nav-item" id="nav-friends" onclick="switchTab('friends')"><i class="fas fa-users"></i><span class="badge-nav">2-Lv</span><span>Do'stlar</span></div>
-            <div class="nav-item" id="nav-skin" onclick="switchTab('skin')"><i class="fas fa-shopping-bag"></i><span>Skin/Top</span></div>
+        <div class="santa-box">
+          <svg viewBox="0 0 110 112" width="94" height="96">
+            <ellipse cx="55" cy="98" rx="34" ry="12" fill="#dc2626" />
+            <rect x="24" y="84" width="62" height="9" rx="4" fill="#1e293b" />
+            <rect x="48" y="83" width="14" height="11" rx="2" fill="#fbbf24" />
+            <circle cx="55" cy="54" r="21" fill="#fde68a" />
+            <rect x="36" y="45" width="17" height="10" rx="3" fill="#0f172a" />
+            <rect x="57" y="45" width="17" height="10" rx="3" fill="#0f172a" />
+            <line x1="53" y1="49" x2="57" y2="49" stroke="#0f172a" stroke-width="2.5" />
+            <path d="M35,58 Q55,84 75,58 Q68,78 55,80 Q42,78 35,58 Z" fill="#ffffff" />
+            <path d="M33,42 Q46,12 82,22 L72,43 Z" fill="#ef4444" />
+            <rect x="31" y="38" width="44" height="8" rx="4" fill="#ffffff" />
+            <circle cx="83" cy="23" r="5" fill="#ffffff" />
+            <circle cx="83" cy="74" r="15" fill="#f59e0b" stroke="#fef08a" stroke-width="2" />
+            <text x="83" y="79" text-anchor="middle" fill="#78350f" font-family="Orbitron" font-weight="900" font-size="14">A</text>
+          </svg>
         </div>
+      </section>
+
+      <section class="snow-panel profile-card">
+        <div class="prof-user">
+          <div class="mini-coin-wrap" style="width:32px;height:32px;font-size:14px;">A</div>
+          <div>
+            <div class="prof-name">@abdurahim</div>
+            <div class="prof-meta"><i class="far fa-clock"></i> <span id="time-inline">1s 30d 58s</span> • <span id="taps-inline">109</span> tap</div>
+          </div>
+        </div>
+        <div class="rank-side">
+          <div class="rank-title">QOR KUMUSHI <i class="far fa-snowflake"></i></div>
+          <div class="rank-track">
+            <div class="rank-fill" id="rank-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-3">
+        <div class="snow-panel stat-item">
+          <div class="stat-top-row"><i class="far fa-calendar-alt" style="color:#60a5fa"></i> Har tap</div>
+          <div class="stat-num" id="tap-stat">+15 / tap</div>
+        </div>
+        <div class="snow-panel stat-item">
+          <div class="stat-top-row"><i class="fas fa-chart-line" style="color:#f472b6"></i> Soatlik</div>
+          <div class="stat-num blue" id="hour-stat">+49.5K</div>
+        </div>
+        <div class="snow-panel stat-item">
+          <div class="stat-top-row"><i class="far fa-clock" style="color:#fbbf24"></i> O'ynagan vaqt</div>
+          <div class="stat-num white" id="time-stat">1s 30d 58s</div>
+        </div>
+      </section>
+
+      <section class="balance-block">
+        <div class="balance-main-row">
+          <div class="mini-coin-wrap" style="width:30px;height:30px;font-size:14px;">A</div>
+          <div class="balance-digits" id="balance-num">1,222,214</div>
+        </div>
+        <div class="balance-caption"><i class="far fa-snowflake"></i> ARCO • Yangi Qishki Skin <i class="far fa-snowflake"></i></div>
+        <button class="turbo-ribbon" onclick="triggerTurbo()">
+          <i class="fas fa-gift"></i> HOLIDAY TURBO x5 TAYYOR! (<span id="turbo-count">3</span>) <i class="fas fa-chevron-right"></i>
+        </button>
+      </section>
+
+      <section class="arena-box" id="arena-box">
+        <svg class="scenery-left" viewBox="0 0 120 140">
+          <polygon points="20,130 5,65 35,65" fill="#0f5132" />
+          <polygon points="20,95 8,40 32,40" fill="#146c43" />
+          <circle cx="64" cy="96" r="24" fill="#f1f5f9" />
+          <circle cx="64" cy="63" r="16" fill="#f8fafc" />
+          <rect x="49" y="45" width="30" height="5" rx="2" fill="#1e293b" />
+          <rect x="54" y="30" width="20" height="16" rx="2" fill="#1e293b" />
+          <polygon points="64,64 75,67 64,70" fill="#f97316" />
+          <rect x="28" y="106" width="24" height="22" rx="4" fill="#ef4444" />
+          <rect x="78" y="108" width="22" height="20" rx="4" fill="#16a34a" />
+        </svg>
+
+        <svg class="scenery-right" viewBox="0 0 125 140">
+          <rect x="34" y="64" width="68" height="46" rx="4" fill="#78350f" />
+          <polygon points="26,66 68,32 110,66" fill="#1e3a8a" />
+          <path d="M24,66 Q68,36 112,66 L106,71 Q68,45 30,71 Z" fill="#ffffff" />
+          <rect x="46" y="76" width="14" height="14" rx="2" fill="#fbbf24" />
+          <rect x="74" y="76" width="14" height="14" rx="2" fill="#fbbf24" />
+          <rect x="52" y="106" width="24" height="22" rx="4" fill="#16a34a" />
+          <rect x="82" y="108" width="22" height="20" rx="4" fill="#ef4444" />
+        </svg>
+
+        <div class="coin-tap-zone" id="coin-tap-zone" onclick="tapCoin(event)">
+          <svg viewBox="0 0 220 220" width="196" height="196">
+            <defs>
+              <radialGradient id="arcoCoinGrad" cx="45%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#0369a1" />
+                <stop offset="100%" stop-color="#082f49" />
+              </radialGradient>
+              <linearGradient id="letterAGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="50%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="112" r="92" fill="url(#arcoCoinGrad)" stroke="#e2e8f0" stroke-width="6" />
+            <circle cx="110" cy="112" r="76" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 4" opacity="0.7" />
+            <path d="M52,38 Q88,6 156,22 L136,48 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" />
+            <rect x="48" y="34" width="92" height="13" rx="6.5" fill="#ffffff" />
+            <circle cx="159" cy="24" r="9" fill="#ffffff" />
+            <text x="110" y="64" text-anchor="middle" fill="#e0f2fe" font-family="Orbitron" font-weight="800" font-size="14" letter-spacing="3">ARCO</text>
+            <text x="110" y="182" text-anchor="middle" fill="#e0f2fe" font-family="Orbitron" font-weight="800" font-size="13" letter-spacing="3">COIN</text>
+            <polygon points="110,74 148,162 128,162 120,141 100,141 92,162 72,162" fill="url(#letterAGrad)" stroke="#ffffff" stroke-width="2" />
+            <polygon points="110,98 116,125 104,125" fill="#082f49" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="tiers-row">
+        <div class="tier-card" onclick="selectTier(this, '10K TIER')">
+          <div class="tier-card-title">10K TIER</div>
+          <div class="tier-card-icon">🎁</div>
+        </div>
+        <div class="tier-card" onclick="selectTier(this, '100K TIER')">
+          <div class="tier-card-title">100K TIER</div>
+          <div class="tier-card-icon" style="color:#f43f5e;">♦</div>
+        </div>
+        <div class="tier-card" onclick="selectTier(this, '200K TIER')">
+          <div class="tier-card-title">200K TIER</div>
+          <div class="tier-card-icon" style="color:#fbbf24;"><i class="fas fa-crown"></i></div>
+        </div>
+        <div class="tier-card active" onclick="selectTier(this, '1M TIER')">
+          <div class="tier-card-title">1M TIER</div>
+          <div class="tier-card-icon" style="color:#c084fc;"><i class="fas fa-star"></i></div>
+        </div>
+        <div class="tier-card" onclick="selectTier(this, '10-KUNLIK')">
+          <div class="tier-card-title">10-KUNLIK</div>
+          <div class="tier-card-icon" style="color:#facc15;"><i class="far fa-calendar-check"></i></div>
+        </div>
+      </section>
+
+      <nav class="bottom-nav-wrap">
+        <div class="nav-tab active" id="tab-mine" onclick="openTab('mine')">
+          <i class="fas fa-home"></i>
+          <span>Mine</span>
+        </div>
+        <div class="nav-tab" id="tab-boost" onclick="openTab('boost')">
+          <i class="fas fa-rocket"></i>
+          <span>Boost</span>
+        </div>
+        <div class="nav-tab" id="tab-earn" onclick="openTab('earn')">
+          <i class="fas fa-gift"></i>
+          <span>Earn</span>
+        </div>
+        <div class="nav-tab" id="tab-friends" onclick="openTab('friends')">
+          <span class="lv-tag">2-LV</span>
+          <i class="fas fa-user-friends"></i>
+          <span>Do'stlar</span>
+        </div>
+        <div class="nav-tab" id="tab-skin" onclick="openTab('skin')">
+          <i class="fas fa-tshirt"></i>
+          <span>Skin / Top</span>
+        </div>
+      </nav>
+
+      <section class="snow-panel drawer-view" id="extra-drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="drawer-title" style="font-size:13px;">Bo'lim</strong>
+          <button class="action-btn" onclick="openTab('mine')">Minega qaytish</button>
+        </div>
+        <div id="drawer-body" style="font-size:12px;color:var(--text-dim);"></div>
+      </section>
+
+      <footer class="footer-arco-banner">
+        <span class="flake"><i class="far fa-snowflake"></i></span>
+        <span>ARCO</span>
+        <span class="flake"><i class="far fa-snowflake"></i></span>
+      </footer>
     </div>
+  </div>
+  <script>
+    const state = {
+      balance: 1222214,
+      tapGain: 15,
+      taps: 109,
+      turboLeft: 3,
+      turboActive: false,
+      soundOn: true
+    };
 
-    <script>
-        /* ==============================================================
-           1. 120 TA KRISTALL QOR UCHQUNLARI ANIMATSIYASI
-           ============================================================== */
-        const canvas = document.getElementById('snow-canvas');
-        const ctx = canvas.getContext('2d');
-        let snowflakes = [];
-        const SNOW_COUNT = 120;
+    function formatNum(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function renderStats() {
+      const activeTap = state.tapGain * (state.turboActive ? 5 : 1);
+      document.getElementById("balance-num").textContent = formatNum(state.balance);
+      document.getElementById("tap-stat").textContent = `+${activeTap} / tap`;
+      document.getElementById("taps-inline").textContent = state.taps;
+      document.getElementById("turbo-count").textContent = state.turboLeft;
+    }
+
+    function tapCoin(e) {
+      const mult = state.turboActive ? 5 : 1;
+      const gain = state.tapGain * mult;
+      state.balance += gain;
+      state.taps += 1;
+      renderStats();
+
+      const arena = document.getElementById("arena-box");
+      const rect = arena.getBoundingClientRect();
+      const x = e && e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const y = e && e.clientY ? e.clientY - rect.top : rect.height / 2;
+
+      const pop = document.createElement("div");
+      pop.className = "floating-gain";
+      pop.textContent = `+${gain}`;
+      pop.style.left = `${x}px`;
+      pop.style.top = `${y}px`;
+      arena.appendChild(pop);
+      setTimeout(() => pop.remove(), 750);
+    }
+
+    function triggerTurbo() {
+      if (state.turboActive) return showToast("Turbo allaqachon faol!");
+      if (state.turboLeft <= 0) return showToast("Turbo tugadi!");
+      state.turboLeft -= 1;
+      state.turboActive = true;
+      renderStats();
+      showToast("HOLIDAY TURBO x5 yoqildi (10s)!");
+      setTimeout(() => {
+        state.turboActive = false;
+        renderStats();
+      }, 10000);
+    }
+
+    function openChannel() {
+      window.open("https://t.me/arco_muzzz", "_blank");
+    }
+
+    function verifySub() {
+      state.balance += 100000;
+      renderStats();
+      showToast("+100K $ARCO qo'shildi!");
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const btn = document.getElementById("sound-toggle");
+      const icon = document.getElementById("sound-icon");
+      btn.classList.toggle("muted", !state.soundOn);
+      icon.className = state.soundOn ? "fas fa-volume-up" : "fas fa-volume-mute";
+      showToast(state.soundOn ? "Ovoz yoqildi" : "Ovoz o'chirildi");
+    }
+
+    function selectTier(card, label) {
+      document.querySelectorAll(".tier-card").forEach((c) => c.classList.remove("active"));
+      card.classList.add("active");
+      showToast(`${label} tanlandi`);
+    }
+
+    function openTab(tabKey) {
+      document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+      const target = document.getElementById(`tab-${tabKey}`);
+      if (target) target.classList.add("active");
+
+      const drawer = document.getElementById("extra-drawer");
+      const title = document.getElementById("drawer-title");
+      const body = document.getElementById("drawer-body");
+
+      if (tabKey === "mine") {
+        drawer.classList.remove("open");
+        return;
+      }
+
+      drawer.classList.add("open");
+      if (tabKey === "boost") {
+        title.textContent = "Boost — Tezlatgichlar";
+        body.innerHTML = 'Har bosish kuchini oshirish: <button class="action-btn" onclick="upgradeTap()">+5 / tap (5,000 $ARCO)</button>';
+      } else if (tabKey === "earn") {
+        title.textContent = "Earn — Vazifalar";
+        body.innerHTML = 'Kanalga obuna bo‘lib tekshiring: <button class="action-btn" onclick="verifySub()">+100K $ARCO</button>';
+      } else if (tabKey === "friends") {
+        title.textContent = "Do'stlar — 2-LV Referal";
+        body.textContent = "1-daraja 10% va 2-daraja 5% bonus tizimi faol.";
+      } else if (tabKey === "skin") {
+        title.textContent = "Skin / Top — Qishki To'plam";
+        body.textContent = "Joriy skin: Yangi Qishki Skin (ARCO Coin).";
+      }
+    }
+
+    function upgradeTap() {
+      if (state.balance < 5000) return showToast("5,000 $ARCO yetarli emas!");
+      state.balance -= 5000;
+      state.tapGain += 5;
+      renderStats();
+      showToast("Tap kuchi +5 ga oshdi!");
+    }
+
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+
+    function fitSnow() {
+      const frame = document.querySelector(".app-frame");
+      canvas.width = frame.clientWidth;
+      canvas.height = frame.clientHeight;
+    }
+    fitSnow();
+    window.addEventListener("resize", fitSnow);
+
+    for (let i = 0; i < 85; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        vy: Math.random() * 1.1 + 0.4,
+        vx: (Math.random() - 0.5) * 0.5,
+        op: Math.random() * 0.65 + 0.25
+      });
+    }
+
+    function stepSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y > canvas.height) {
+          p.y = -6;
+          p.x = Math.random() * canvas.width;
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Snowflake {
-            constructor() {
-                this.reset(true);
-            }
-            reset(initial = false) {
-                this.x = Math.random() * canvas.width;
-                this.y = initial ? Math.random() * canvas.height : -10;
-                this.radius = Math.random() * 2.8 + 1.2;
-                this.speedY = Math.random() * 1.4 + 0.6;
-                this.speedX = (Math.random() - 0.5) * 0.7;
-                this.opacity = Math.random() * 0.65 + 0.35;
-                this.isCrystal = Math.random() > 0.65;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX + Math.sin(this.y * 0.015) * 0.3;
-                if (this.y > canvas.height + 10) {
-                    this.reset(false);
-                }
-            }
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = this.opacity;
-                ctx.fillStyle = '#ffffff';
-                ctx.shadowColor = '#00e5ff';
-                ctx.shadowBlur = this.isCrystal ? 6 : 2;
-                
-                if (this.isCrystal) {
-                    ctx.translate(this.x, this.y);
-                    ctx.strokeStyle = '#e0f7fa';
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(-this.radius * 1.4, 0);
-                    ctx.lineTo(this.radius * 1.4, 0);
-                    ctx.moveTo(0, -this.radius * 1.4);
-                    ctx.lineTo(0, this.radius * 1.4);
-                    ctx.stroke();
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-        }
-
-        for (let i = 0; i < SNOW_COUNT; i++) {
-            snowflakes.push(new Snowflake());
-        }
-
-        function animateSnow() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            snowflakes.forEach(flake => {
-                flake.update();
-                flake.draw();
-            });
-            requestAnimationFrame(animateSnow);
-        }
-        animateSnow();
-
-        /* ==============================================================
-           2. WEB AUDIO CHRISTMAS MUSIQASI (Jingle Bells & We Wish You)
-           ============================================================== */
-        let audioCtx = null;
-        let isMusicPlaying = false;
-        let musicTimer = null;
-        let noteIndex = 0;
-        let userInteracted = false;
-
-        const N = {
-            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, R: 0
-        };
-
-        const christmasMelody = [
-            [N.E4, 240], [N.E4, 240], [N.E4, 480],
-            [N.E4, 240], [N.E4, 240], [N.E4, 480],
-            [N.E4, 240], [N.G4, 240], [N.C4, 340], [N.D4, 140], [N.E4, 800],
-            [N.F4, 240], [N.F4, 240], [N.F4, 340], [N.F4, 140],
-            [N.F4, 240], [N.E4, 240], [N.E4, 240], [N.E4, 120], [N.E4, 120],
-            [N.E4, 240], [N.D4, 240], [N.D4, 240], [N.E4, 240], [N.D4, 480], [N.G4, 480],
-            [N.R, 300],
-            [N.D4, 260], [N.G4, 260], [N.G4, 130], [N.A4, 130], [N.G4, 130], [N.F4, 130],
-            [N.E4, 260], [N.E4, 260], [N.E4, 260],
-            [N.A4, 260], [N.A4, 130], [N.B4, 130], [N.A4, 130], [N.G4, 130],
-            [N.F4, 260], [N.D4, 260], [N.D4, 260],
-            [N.B4, 260], [N.B4, 130], [N.C5, 130], [N.B4, 130], [N.A4, 130],
-            [N.G4, 260], [N.E4, 260], [N.D4, 130], [N.D4, 130],
-            [N.E4, 260], [N.A4, 260], [N.F4, 260], [N.G4, 650],
-            [N.R, 500]
-        ];
-
-        function playBellNote(freq, duration) {
-            if (!audioCtx || freq === 0) return;
-            const now = audioCtx.currentTime;
-            
-            const osc = audioCtx.createOscillator();
-            const overtone = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-
-            overtone.type = 'triangle';
-            overtone.frequency.setValueAtTime(freq * 2, now);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + (duration / 1000) * 1.4);
-
-            osc.connect(gain);
-            overtone.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(now);
-            overtone.start(now);
-            osc.stop(now + (duration / 1000) * 1.45);
-            overtone.stop(now + (duration / 1000) * 1.45);
-        }
-
-        function scheduleNextNote() {
-            if (!isMusicPlaying) return;
-            const [freq, dur] = christmasMelody[noteIndex];
-            playBellNote(freq, dur);
-            noteIndex = (noteIndex + 1) % christmasMelody.length;
-            musicTimer = setTimeout(scheduleNextNote, dur);
-        }
-
-        function startChristmasMusic() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            if (!isMusicPlaying) {
-                isMusicPlaying = true;
-                updateJingleUI();
-                scheduleNextNote();
-            }
-        }
-
-        function stopChristmasMusic() {
-            isMusicPlaying = false;
-            clearTimeout(musicTimer);
-            updateJingleUI();
-        }
-
-        function toggleChristmasMusic() {
-            userInteracted = true;
-            if (isMusicPlaying) {
-                stopChristmasMusic();
-                showToast("Musiqa o'chirildi");
-            } else {
-                startChristmasMusic();
-                showToast("Christmas Jingle yoqildi 🎄");
-            }
-        }
-
-        function updateJingleUI() {
-            const btn = document.getElementById('jingle-btn');
-            const txt = document.getElementById('jingle-text');
-            if (isMusicPlaying) {
-                btn.classList.add('jingle-active');
-                txt.innerText = 'Jingle ON';
-            } else {
-                btn.classList.remove('jingle-active');
-                txt.innerText = 'Jingle';
-            }
-        }
-
-        document.addEventListener('pointerdown', function autoStartMusic() {
-            if (!userInteracted) {
-                userInteracted = true;
-                startChristmasMusic();
-            }
-        }, { once: true });
-
-        /* ==============================================================
-           3. ASOSIY O'YIN LOGIKASI
-           ============================================================== */
-        let balance = 1222214;
-        let tapValue = 15;
-        let turboMultiplier = 1;
-        let turboActive = false;
-        let turboCount = 3;
-        let ownedSkins = ['ruby'];
-
-        const balanceDisplay = document.getElementById('balance-display');
-        const coinBtn = document.getElementById('coin-btn');
-        const coinVisual = document.getElementById('coin-visual');
-        const coinLetterDisplay = document.getElementById('coin-letter-display');
-        const statTapDisplay = document.getElementById('stat-tap');
-        const toast = document.getElementById('toast');
-
-        function formatNumber(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
-
-        function updateUI() {
-            balanceDisplay.innerText = formatNumber(balance);
-            statTapDisplay.innerText = `+${tapValue * turboMultiplier} / tap`;
-        }
-
-        function showToast(message, isSuccess = true) {
-            toast.innerText = message;
-            toast.style.background = isSuccess ? 'rgba(0, 210, 255, 0.95)' : '#e63946';
-            toast.style.color = isSuccess ? '#040c18' : '#ffffff';
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2000);
-        }
-
-        coinBtn.addEventListener('click', function(e) {
-            const currentEarn = tapValue * turboMultiplier;
-            balance += currentEarn;
-            updateUI();
-
-            const rect = coinBtn.getBoundingClientRect();
-            const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
-            const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
-
-            const floatingNum = document.createElement('div');
-            floatingNum.className = 'tap-number';
-            floatingNum.innerText = `+${currentEarn}`;
-            floatingNum.style.left = `${x}px`;
-            floatingNum.style.top = `${y}px`;
-            if (turboActive) floatingNum.style.color = '#ffbe0b';
-
-            coinBtn.appendChild(floatingNum);
-            setTimeout(() => floatingNum.remove(), 800);
-        });
-
-        function switchTab(tabName) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(`screen-${tabName}`).classList.add('active');
-            document.getElementById(`nav-${tabName}`).classList.add('active');
-        }
-
-        function activateTurbo() {
-            if (turboCount <= 0) return showToast("Bugungi turbolar tugadi!", false);
-            if (turboActive) return;
-
-            turboActive = true;
-            turboCount--;
-            turboMultiplier = 5;
-            updateUI();
-            showToast("HOLIDAY TURBO x5 FAOL!");
-            coinVisual.style.border = "3px solid #ffbe0b";
-
-            setTimeout(() => {
-                turboActive = false;
-                turboMultiplier = 1;
-                updateUI();
-                coinVisual.style.border = "2px dashed rgba(0, 210, 255, 0.6)";
-            }, 15000);
-        }
-
-        function openLink(url) {
-            window.open(url, '_blank');
-        }
-
-        function checkSubscription() {
-            balance += 100000;
-            updateUI();
-            showToast("Obuna tasdiqlandi! +100K $ARCO");
-        }
-
-        function claimStory(inputId, reward) {
-            const val = document.getElementById(inputId).value.trim();
-            if (val.length < 3) return showToast("Havola yoki username kiriting!", false);
-            balance += reward;
-            updateUI();
-            showToast(`+${formatNumber(reward)} $ARCO qo'shildi!`);
-            document.getElementById(inputId).value = '';
-        }
-
-        function copyInviteLink() {
-            navigator.clipboard.writeText("https://t.me/arco_coin_bot?start=r_abdurahim");
-            showToast("Referal havola nusxalandi!");
-        }
-
-        function upgradeBoost(type, cost) {
-            if (balance >= cost) {
-                balance -= cost;
-                if (type === 'multitap') tapValue += 2;
-                updateUI();
-                showToast("Tezlatgich kuchaytirildi!");
-            } else {
-                showToast("Mablag' yetarli emas!", false);
-            }
-        }
-
-        function buySkin(skinId, cost, letter, gradient, newTap) {
-            if (ownedSkins.includes(skinId)) return selectSkin(skinId, letter, gradient, newTap);
-            if (balance >= cost) {
-                balance -= cost;
-                ownedSkins.push(skinId);
-                updateUI();
-                showToast("Yangi skin sotib olindi!");
-                selectSkin(skinId, letter, gradient, newTap);
-            } else {
-                showToast("Mablag' yetarli emas!", false);
-            }
-        }
-
-        function selectSkin(skinId, letter, gradient, newTap) {
-            tapValue = newTap;
-            coinVisual.style.background = gradient;
-            coinLetterDisplay.innerText = letter;
-            document.getElementById('headerCoinIcon').style.background = gradient;
-            updateUI();
-            switchTab('mine');
-        }
-
-        updateUI();
-    </script>
+        ctx.save();
+        ctx.globalAlpha = p.op;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(stepSnow);
+    }
+    stepSnow();
+    renderStats();
+  </script>
 </body>
 </html>
