@@ -2,8 +2,8 @@ import html
 
 # bot = telebot.TeleBot(...) shu koddan OLDIN yaratilgan bo'lishi kerak.
 # Owner Telegram raqamli ID
-OWNER_IDS = [6546431946]
-OWNER_USERNAMES = ["ra1kxim", "arco78"]  # username egasi o'zgarishi mumkin: ID ishonchliroq
+OWNER_IDS = []  # ra1kxim raqamli ID (ixtiyoriy, masalan [123456789])
+OWNER_USERNAMES = ["ra1kxim"]  # username o'zgarsa, shu yerni ham o'zgartiring
 
 
 def is_owner_user(user) -> bool:
