@@ -19,6 +19,7 @@ db = sqlite3.connect(DB_PATH, check_same_thread=False)
 db.execute("""CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY, username TEXT, name TEXT,
     joined INTEGER, seen INTEGER, ref_by INTEGER)""")
+db.execute("CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT)")
 db.commit()
 
 
@@ -60,14 +61,14 @@ def premium(text):
 
 CHANNEL = "arco_muzzz"
 REQUIRED = ["arco_muzzz", "arcocoin_news"]     # majburiy obuna kanallari (bot ikkalasida ADMIN bo'lishi shart)
-MENU = {"👥 Do'stlarim": "ref", "📢 Kanal": "channel", "🆘 Yordam": "help"}
+MENU = {"👥 Do'stlarim": "ref", "📢 Kanal": "channel", "🆘 Yordam": "help", "📖 Qo'llanma": "guide"}
 
 
 def menu_keyboard():
     """Pastdagi doimiy tugmalar (eski musiqa tugmalari shu bilan almashadi)."""
     return {"keyboard": [[{"text": "🎮 ARCO Coin o'ynash", "web_app": {"url": WEBAPP_URL}}],
                          [{"text": "👥 Do'stlarim"}, {"text": "📢 Kanal"}],
-                         [{"text": "🆘 Yordam"}]],
+                         [{"text": "📖 Qo'llanma"}, {"text": "🆘 Yordam"}]],
             "resize_keyboard": True, "is_persistent": True}
 
 
@@ -175,7 +176,7 @@ def handle(update):
     if update.get("callback_query"):
         return handle_callback(update["callback_query"])
     msg = update.get("message") or {}
-    user, text = msg.get("from"), (msg.get("text") or "").strip()
+    user, text = msg.get("from"), (msg.get("text") or msg.get("caption") or "").strip()
     if not user or not text or msg["chat"].get("type") != "private":
         return
     chat = msg["chat"]["id"]
@@ -200,6 +201,19 @@ def handle(update):
             row = db.execute("SELECT ref_by FROM users WHERE id=?", (user["id"],)).fetchone()
             if row and row[0]:
                 send(row[0], f"👥 Yangi do'stingiz qo'shildi: <b>{html.escape(user.get('first_name') or '')}</b> 🎉")
+    elif cmd == "qollanma" and is_owner(user) and (msg.get("video") or msg.get("animation") or msg.get("photo") or msg.get("document") or len(parts) > 1 or msg.get("reply_to_message")):
+        src = msg.get("reply_to_message") or msg      # egasi: video/rasm/matn + "/qollanma" (yoki unga reply)
+        db.execute("REPLACE INTO kv VALUES('guide', ?)", (json.dumps([src["chat"]["id"], src["message_id"]]),))
+        db.commit()
+        send(chat, "✅ Qo'llanma saqlandi. Endi foydalanuvchilar «📖 Qo'llanma» ni bosganda shu xabar yuboriladi.")
+    elif cmd in ("guide", "qollanma"):
+        row = db.execute("SELECT v FROM kv WHERE k='guide'").fetchone()
+        ok = False
+        if row:
+            cid, mid = json.loads(row[0])
+            ok = api("copyMessage", {"chat_id": chat, "from_chat_id": cid, "message_id": mid}).get("ok")
+        if not ok:
+            send(chat, "📖 Qo'llanma tez orada qo'shiladi.\n🆘 Savol bo'lsa: @" + OWNER_USERNAME)
     elif cmd == "channel":
         send(chat, "📢 Rasmiy kanallar:\n" + "\n".join(f"https://t.me/{c}" for c in REQUIRED))
     elif cmd == "help":
