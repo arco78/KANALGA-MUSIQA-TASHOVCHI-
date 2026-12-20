@@ -167,7 +167,7 @@ input{user-select:text;-webkit-user-select:text}
 .tier-tag{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.3px}
 .pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0}
 /* Theme Gallery Cards */
-.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
+ .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
 .theme-card{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,235,175,.32);background:#081612;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .14s,border-color .2s,box-shadow .2s}
 .theme-card:active{transform:scale(.97)}
 .theme-card.active{border-color:#ffe58a;box-shadow:0 0 18px rgba(245,208,97,.48),inset 0 0 0 1px rgba(255,244,200,.4)}
@@ -392,7 +392,7 @@ input{user-select:text;-webkit-user-select:text}
     <section class="view" id="v-shop">
       <div class="tools" style="gap:5px">
         <button class="chip active" id="stSkins" onclick="setShopMode('skins')">🎨 1,000 Skin</button>
-        <button class="chip" id="stThemes" onclick="setShopMode('themes')">🎭 Temalar (13)</button>
+        <button class="chip" id="stThemes" onclick="setShopMode('themes')">🎭 Temalar (176)</button>
         <button class="chip" id="stTop" onclick="setShopMode('top')">🏆 Top</button>
       </div>
       <div id="shopSkinsPane" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
@@ -411,10 +411,12 @@ input{user-select:text;-webkit-user-select:text}
         </div>
         <div class="theme-grid" id="seasonList"></div>
         <div class="gcard" style="padding:10px">
-          <div class="sec-h"><div class="sec-t">🎨 Doimiy Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
+          <div class="sec-h"><div class="sec-t">🎨 Doimiy Temalar (172 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
           <div class="sec-s" style="margin-top:4px">Istalgan temani tanlang — fon, qorbobo, tanga va barcha ranglar 1 ga 1 o‘zgaradi!</div>
         </div>
+        <div class="tools"><input class="search" id="themeSearch" placeholder="Tema qidirish..." oninput="onThemeSearch(this.value)"></div>
         <div class="theme-grid" id="themeList"></div>
+        <div class="pager"><button class="btn" onclick="themePageMove(-1)">◀</button><span class="sec-s" id="themePg">1 / 1</span><button class="btn" onclick="themePageMove(1)">▶</button></div>
       </div>
       <div id="shopTopPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
         <div class="gcard" style="padding:10px">
@@ -441,7 +443,7 @@ input{user-select:text;-webkit-user-select:text}
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
-const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arco_muzzz',PAGE_SIZE=12;
+const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arcocoin_app',PAGE_SIZE=12;
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{},myId=tgUser.id?String(tgUser.id):'local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})()),myName=tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player'),myPhoto=(tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:'';
 const isOwner=(tgUser.id&&String(tgUser.id)===OWNER_ID)||(String(tgUser.username||'').toLowerCase()===OWNER_USER);
 const SAVE_KEY='arco_emerald_v7_'+myId;
@@ -475,6 +477,21 @@ const THEMES=[
   {id:'aurora',emoji:'🌌',name:'Shimoliy Yog‘du',sub:'Yashil & binafsha osmon',bg:'./assets/theme_aurora_bg.jpg',santa:'./assets/theme_aurora_santa.jpg',coin:'./assets/theme_aurora_coin.webp',hdr:'#081824',dark:'#05121c',glass:'rgba(16,44,58,.48)',glassHi:'rgba(28,78,88,.4)',line:'rgba(134,239,172,.34)',lineEm:'rgba(94,234,212,.42)',gold:'#7cf5d0',goldLt:'#e6fff7',goldDk:'#0f766e',glow:'#2dd4bf',enGrad:'linear-gradient(90deg,#10b981 0%,#2dd4bf 45%,#a78bfa 100%)',enGlow:'rgba(45,212,191,.58)',fx:'snow'},
   {id:'steampunk',emoji:'⚙️',name:'Bronza Mexanika',sub:'Steampunk shesternya',bg:'./assets/theme_steampunk_bg.jpg',santa:'./assets/theme_steampunk_santa.jpg',coin:'./assets/theme_steampunk_coin.webp',hdr:'#1f140a',dark:'#170f07',glass:'rgba(52,36,20,.56)',glassHi:'rgba(84,58,32,.46)',line:'rgba(217,168,108,.4)',lineEm:'rgba(217,155,78,.36)',gold:'#e5b56d',goldLt:'#ffecc7',goldDk:'#8a5a1e',glow:'#d97706',enGrad:'linear-gradient(90deg,#92400e 0%,#d97706 52%,#fde68a 100%)',enGlow:'rgba(217,119,6,.58)',fx:'sun'},
 ];
+/* ===== 163 ta qo'shimcha tema: mavjud 9 rasmning rangi o'zgartiriladi ===== */
+const THEME_BASE_HUE={emerald:155,gold:43,amethyst:275,cabin:25,hacker:0,frost:200,holiday:215,aurora:170,steampunk:35};
+const HUE_NAMES=[[15,'Qizil'],[40,'To‘q sariq'],[65,'Oltin'],[95,'Limon'],[150,'Yashil'],[185,'Zumrad'],[215,'Moviy'],[250,'Ko‘k'],[290,'Binafsha'],[335,'Pushti'],[361,'Qizil']];
+const hueName=h=>(HUE_NAMES.find(x=>h<x[0])||HUE_NAMES[0])[1];
+function hslHex(h,sa,l){sa/=100;l/=100;const a=sa*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12,c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(255*c).toString(16).padStart(2,'0');};return '#'+f(0)+f(8)+f(4);}
+(function(){
+  const bases=THEMES.slice(),n=163;
+  for(let i=0;i<n;i++){
+    const b=bases[i%9],k=Math.floor(i/9)+1,rot=Math.round(k*360/20)%360||18,h=((THEME_BASE_HUE[b.id]||0)+rot)%360,H=h;
+    THEMES.push({id:'gen_'+(i+1),emoji:b.emoji,name:hueName(H)+' '+b.name+' '+k,sub:'№'+(i+1)+' · '+b.sub,bg:b.bg,santa:b.santa,coin:b.coin,rot:rot,
+      hdr:hslHex(H,60,9),dark:hslHex(H,60,6),glass:`hsla(${H},55%,16%,.5)`,glassHi:`hsla(${H},55%,26%,.42)`,line:`hsla(${H},80%,75%,.4)`,lineEm:`hsla(${H},85%,65%,.42)`,
+      gold:`hsl(${H},85%,68%)`,goldLt:`hsl(${H},90%,92%)`,goldDk:`hsl(${H},70%,34%)`,glow:`hsl(${H},85%,58%)`,
+      enGrad:`linear-gradient(90deg,hsl(${H},75%,36%) 0%,hsl(${H},85%,60%) 55%,hsl(${H},90%,88%) 100%)`,enGlow:`hsla(${H},85%,60%,.6)`,fx:b.fx});
+  }
+})();
 const ALL_THEMES=[...SEASON_THEMES,...THEMES];
 const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),cards:{},tasks:{},subDone:false,claimedTiers:[],streak:0,lastDaily:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
 let S=(()=>{try{const r=localStorage.getItem(SAVE_KEY);const s=r?Object.assign(defaultState(),JSON.parse(r)):defaultState();if(!s.fbUrl)s.fbUrl=DEFAULT_FB_URL;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();if(s.autoSeason&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||!ALL_THEMES.some(t=>t.id===s.theme))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
@@ -543,7 +560,7 @@ const TASKS=[
   {id:'bn_bot5',cat:'Bonus',ico:'🦾',t:'Auto-Tap Bot Lv 5',r:45000,target:5,diff:'EPIK',val:()=>S.botLevel},
   {id:'bn_str3',cat:'Bonus',ico:'📅',t:'Kunlik Streak 3 kun',r:10000,target:3,diff:'O‘RTA',val:()=>S.streak},
   {id:'bn_str7',cat:'Bonus',ico:'🎄',t:'Kunlik Streak 7 kun',r:50000,target:7,diff:'QIYIN',val:()=>S.streak},
-  {id:'bn_share',cat:'Bonus',ico:'📤',t:'O‘yinni do‘stga ulashing',r:5000,url:'https://t.me/share/url?url='+encodeURIComponent('https://t.me/arco_muzzz')+'&text='+encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsum! 🎄'),diff:'OSON'},
+  {id:'bn_share',cat:'Bonus',ico:'📤',t:'O‘yinni do‘stga ulashing',r:5000,url:'https://t.me/share/url?url='+encodeURIComponent('https://t.me/arcocoin_app')+'&text='+encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsum! 🎄'),diff:'OSON'},
 ];
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('en-US'),fmtS=n=>{n=Math.floor(n);if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return String(n);},fmtTime=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}s ${m}d ${sc}s`:m>0?`${m}d ${sc}s`:`${sc}s`;},save=()=>{try{S.lastTick=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}},esc=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 let toastT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200);}
@@ -562,8 +579,9 @@ function applyTheme(id){
   r.setProperty('--em-dark',t.dark);r.setProperty('--glass',t.glass);r.setProperty('--glass-hi',t.glassHi);
   r.setProperty('--line',t.line);r.setProperty('--line-em',t.lineEm);
   r.setProperty('--gold',t.gold);r.setProperty('--gold-lt',t.goldLt);r.setProperty('--gold-dk',t.goldDk);r.setProperty('--em-glow',t.glow);
-  const bg=$('bgImg');if(bg){bg.style.display='block';bg.src=t.bg;}
-  const sa=$('santaImg');if(sa){sa.style.display='block';sa.src=t.santa;}
+  const hf=t.rot?`hue-rotate(${t.rot}deg)`:'';
+  const bg=$('bgImg');if(bg){bg.style.display='block';bg.src=t.bg;bg.style.filter=hf;}
+  const sa=$('santaImg');if(sa){sa.style.display='block';sa.src=t.santa;sa.style.filter=hf;}
   const ci=$('coinImg');if(ci){ci.src=t.coin;}
   const ef=$('enFill');if(ef){ef.style.background=t.enGrad;ef.style.boxShadow='0 0 16px '+t.enGlow;}
   const tl=$('themeCurLbl');if(tl)tl.textContent=t.name;
@@ -599,16 +617,22 @@ function toggleAutoSeason(){
   else toast('⏸ Avto-fasl o‘chirildi.');
   renderSeasons();renderThemes();save();
 }
-function renderThemes(){
-  renderSeasons();
+let themePg=0,themeQ='';
+function onThemeSearch(v){themeQ=(v||'').trim().toLowerCase();themePg=0;renderThemeList();}
+function themePageMove(d){themePg+=d;renderThemeList();}
+function renderThemes(){renderSeasons();renderThemeList();}
+function renderThemeList(){
   const el=$('themeList');if(!el)return;
-  el.innerHTML=THEMES.map(t=>{
-    const act=S.theme===t.id;
-    return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"><div class="theme-badge">${act?'✓ FAOL':'BEPUL'}</div></div><div class="theme-info"><div class="theme-name">${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:5px 8px;font-size:10.5px">${act?'FAOL TEMA':"QO'LLASH"}</button></div></div>`;
-  }).join('');
+  const list=THEMES.filter(t=>!themeQ||(t.name+' '+t.sub+' '+t.id).toLowerCase().includes(themeQ));
+  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));themePg=Math.max(0,Math.min(themePg,pages-1));
+  el.innerHTML=list.slice(themePg*PAGE_SIZE,themePg*PAGE_SIZE+PAGE_SIZE).map(t=>{
+    const act=S.theme===t.id,hf=t.rot?` style="filter:hue-rotate(${t.rot}deg)"`:'';
+    return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"${hf}><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"${hf}><div class="theme-badge">${act?'✓ FAOL':'BEPUL'}</div></div><div class="theme-info"><div class="theme-name">${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:5px 8px;font-size:10.5px">${act?'FAOL TEMA':"QO'LLASH"}</button></div></div>`;
+  }).join('')||'<div class="sec-s">Tema topilmadi</div>';
+  const pg=$('themePg');if(pg)pg.textContent=(themePg+1)+' / '+pages+' ('+list.length+')';
 }
 function setTheme(id){applyTheme(id);renderThemes();save();const t=getTheme();toast(`${t.emoji||'🎭'} Tema: ${t.name} yoqildi!`);}
-function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');if(img)img.style.filter=sk.id==='skin_0'?`drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`:`hue-rotate(${sk.hue}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;$('activeSkinLbl').textContent=`${em} ARCO • ${sk.id==='skin_0'?t.name:sk.name} ${em}`;}
+function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');const tr=t.rot||0;if(img)img.style.filter=sk.id==='skin_0'?`${tr?`hue-rotate(${tr}deg) `:''}drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`:`hue-rotate(${sk.hue+tr}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;$('activeSkinLbl').textContent=`${em} ARCO • ${sk.id==='skin_0'?t.name:sk.name} ${em}`;}
 function renderTop(){const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);$('userName').textContent=myName;$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent='1000% BOOST';}if(S.subDone){$('verifyBtn').textContent='✓ Tasdiqlandi';$('verifyBtn').className='pill-btn done';$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}$('boostLeft').textContent=`Turbo: ${S.turboCharges}/3`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;}
 (()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0){const g=pph*(dt/3600);S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!`),500);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));})();
 $('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
@@ -659,7 +683,7 @@ function claimQuest(id){
   toast(`🎉 ${q.t}: +${fmt(q.r)} $ARCO!`);
   renderTop();renderTasks();save();
 }
-function renderCardChips(){$('cardChips').innerHTML=CARD_CATS.map(c=>`<button class="chip ${cardFilter===c?'active':''}" onclick="setCardFilter('${c}')">${c}</button>`).join('');}
+  function renderCardChips(){$('cardChips').innerHTML=CARD_CATS.map(c=>`<button class="chip ${cardFilter===c?'active':''}" onclick="setCardFilter('${c}')">${c}</button>`).join('');}
 function setCardFilter(c){cardFilter=c;cardPgNum=1;renderCardChips();renderCards();}function onCardSearch(v){cardQ=v.trim().toLowerCase();cardPgNum=1;renderCards();}function cardPage(d){const t=Math.max(1,Math.ceil(fCards().length/PAGE_SIZE));cardPgNum=Math.min(t,Math.max(1,cardPgNum+d));renderCards();}
 const fCards=()=>CARDS.filter(c=>(cardFilter==='ALL'||c.cat===cardFilter)&&(!cardQ||c.name.toLowerCase().includes(cardQ)));
 function renderCards(){const l=fCards(),t=Math.max(1,Math.ceil(l.length/PAGE_SIZE));if(cardPgNum>t)cardPgNum=t;$('cardCount').textContent=fmt(l.length);$('cardPg').textContent=`${cardPgNum} / ${t}`;const sl=l.slice((cardPgNum-1)*PAGE_SIZE,cardPgNum*PAGE_SIZE);$('cardList').innerHTML=sl.length?sl.map(c=>{const lv=S.cards[c.id]||0,cost=Math.round(c.cost*Math.pow(1.45,lv));return `<div class="gcard cat-card"><div class="cat-top"><div class="row-ico" style="width:30px;height:30px;font-size:15px">${c.icon}</div><div style="min-width:0"><div class="tier-tag">${c.tier} · Lv ${lv}</div><div class="cat-name">${c.name}</div></div></div><div class="cat-meta">+${fmtS(c.pph)} / hr</div><button class="btn" onclick="buyCard('${c.id}')">${fmtS(cost)} $ARCO</button></div>`;}).join(''):`<div class="empty" style="grid-column:span 2">Topilmadi</div>`;}
