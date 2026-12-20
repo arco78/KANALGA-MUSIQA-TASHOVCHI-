@@ -167,7 +167,7 @@ input{user-select:text;-webkit-user-select:text}
 .tier-tag{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.3px}
 .pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0}
 /* Theme Gallery Cards */
- .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
 .theme-card{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,235,175,.32);background:#081612;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .14s,border-color .2s,box-shadow .2s}
 .theme-card:active{transform:scale(.97)}
 .theme-card.active{border-color:#ffe58a;box-shadow:0 0 18px rgba(245,208,97,.48),inset 0 0 0 1px rgba(255,244,200,.4)}
@@ -683,7 +683,7 @@ function claimQuest(id){
   toast(`🎉 ${q.t}: +${fmt(q.r)} $ARCO!`);
   renderTop();renderTasks();save();
 }
-  function renderCardChips(){$('cardChips').innerHTML=CARD_CATS.map(c=>`<button class="chip ${cardFilter===c?'active':''}" onclick="setCardFilter('${c}')">${c}</button>`).join('');}
+function renderCardChips(){$('cardChips').innerHTML=CARD_CATS.map(c=>`<button class="chip ${cardFilter===c?'active':''}" onclick="setCardFilter('${c}')">${c}</button>`).join('');}
 function setCardFilter(c){cardFilter=c;cardPgNum=1;renderCardChips();renderCards();}function onCardSearch(v){cardQ=v.trim().toLowerCase();cardPgNum=1;renderCards();}function cardPage(d){const t=Math.max(1,Math.ceil(fCards().length/PAGE_SIZE));cardPgNum=Math.min(t,Math.max(1,cardPgNum+d));renderCards();}
 const fCards=()=>CARDS.filter(c=>(cardFilter==='ALL'||c.cat===cardFilter)&&(!cardQ||c.name.toLowerCase().includes(cardQ)));
 function renderCards(){const l=fCards(),t=Math.max(1,Math.ceil(l.length/PAGE_SIZE));if(cardPgNum>t)cardPgNum=t;$('cardCount').textContent=fmt(l.length);$('cardPg').textContent=`${cardPgNum} / ${t}`;const sl=l.slice((cardPgNum-1)*PAGE_SIZE,cardPgNum*PAGE_SIZE);$('cardList').innerHTML=sl.length?sl.map(c=>{const lv=S.cards[c.id]||0,cost=Math.round(c.cost*Math.pow(1.45,lv));return `<div class="gcard cat-card"><div class="cat-top"><div class="row-ico" style="width:30px;height:30px;font-size:15px">${c.icon}</div><div style="min-width:0"><div class="tier-tag">${c.tier} · Lv ${lv}</div><div class="cat-name">${c.name}</div></div></div><div class="cat-meta">+${fmtS(c.pph)} / hr</div><button class="btn" onclick="buyCard('${c.id}')">${fmtS(cost)} $ARCO</button></div>`;}).join(''):`<div class="empty" style="grid-column:span 2">Topilmadi</div>`;}
