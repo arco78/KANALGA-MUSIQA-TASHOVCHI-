@@ -104,27 +104,61 @@ input{user-select:text;-webkit-user-select:text}
 .tab{background:transparent;border:1px solid transparent;border-radius:15px;color:rgba(228,246,236,.78);padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
 .tab.active{color:#fff;background:radial-gradient(circle at 50% 40%,rgba(240,204,108,.28),rgba(18,72,52,.78));border-color:rgba(240,204,108,.55);box-shadow:0 0 16px rgba(240,204,108,.25),inset 0 1px 0 rgba(255,245,205,.35)}
 /* Secondary Views */
-.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0;flex-shrink:0}
 .sec-t{font-size:14px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .sec-s{font-size:11px;color:var(--sub)}
-.row{padding:10px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.row-l{display:flex;align-items:center;gap:10px;min-width:0}
+.row{padding:10px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.row-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .row-ico{width:36px;height:36px;border-radius:11px;background:rgba(16,58,44,.7);border:1px solid rgba(240,204,108,.35);display:grid;place-items:center;font-size:17px;flex-shrink:0;overflow:hidden}
 .row-ico img{width:100%;height:100%;object-fit:cover;display:block}
 .row-t{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-s{font-size:10.5px;color:var(--sub);margin-top:2px}
-.btn{border:1px solid rgba(240,204,108,.75);background:linear-gradient(180deg,rgba(224,184,84,.32),rgba(116,84,22,.42));color:var(--gold-lt);border-radius:11px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+/* 1-to-1 Festive Framed Task Cards Grid */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding:6px 0 4px;flex-shrink:0}
+.tcard{position:relative;aspect-ratio:1/1.02;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:19% 13% 11.5%;text-align:center;min-width:0;transition:transform .14s,filter .2s}
+.tcard:active{transform:scale(.97)}
+.tcard.ready{filter:drop-shadow(0 0 12px rgba(255,216,110,.55))}
+.tcard.done{opacity:.88;filter:saturate(.82)}
+.tcard-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.tcard-pill{position:absolute;top:1.5%;left:50%;transform:translateX(-50%);z-index:3;padding:2.5px 9px;border-radius:999px;font-size:7.6px;font-weight:900;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap;color:#fff;background:linear-gradient(180deg,#2d5575,#142e44);border:1px solid rgba(255,238,185,.72);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.tcard.crimson .tcard-pill{background:linear-gradient(180deg,#a6242d,#5c1015)}
+.tcard.emerald .tcard-pill{background:linear-gradient(180deg,#1a7a52,#0a3b26)}
+.tcard.ice .tcard-pill{background:linear-gradient(180deg,#2a6b96,#10344d);border-color:rgba(210,242,255,.85)}
+.tcard.canal .tcard-pill{background:linear-gradient(180deg,#274f63,#102733);border-color:rgba(215,240,250,.8)}
+.tcard.forest .tcard-pill{background:linear-gradient(180deg,#216640,#0c2e1c)}
+.tcard.royal .tcard-pill{background:linear-gradient(180deg,#b07d1e,#5e3d06);border-color:rgba(255,242,185,.9);color:#fff8dc}
+.tcard-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;flex:1;min-height:0}
+.tcard-t{font-size:9.8px;font-weight:900;line-height:1.18;color:#fff;text-transform:uppercase;text-shadow:0 1.5px 4px rgba(0,0,0,.92);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.tcard-ico{font-size:26px;line-height:1;filter:drop-shadow(0 0 10px rgba(255,222,120,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.6));margin:1px 0}
+.tcard-rew{font-size:11.5px;font-weight:900;color:#ffe694;text-shadow:0 1.5px 4px rgba(0,0,0,.95);letter-spacing:-.1px;white-space:nowrap}
+.tcard-sub{font-size:8px;color:rgba(242,250,246,.88);text-shadow:0 1px 3px rgba(0,0,0,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tcard-prog{width:84%;height:6px;border-radius:999px;background:rgba(0,0,0,.48);border:1px solid rgba(255,235,175,.38);overflow:hidden;margin-top:1px}
+.tcard-pfill{height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ffe58a)}
+.fbtn{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);z-index:3;min-width:62%;max-width:86%;padding:5px 10px;border-radius:999px;font-size:8.6px;font-weight:900;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap;cursor:pointer;color:#fff;border:1.5px solid rgba(255,244,204,.82);box-shadow:0 3px 8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fbtn.blue{background:linear-gradient(180deg,#2d7dd2,#164b8a)}
+.fbtn.red{background:linear-gradient(180deg,#d63c35,#8a1c17)}
+.fbtn.orange{background:linear-gradient(180deg,#e06d2e,#9c3a10)}
+.fbtn.gold{background:linear-gradient(180deg,#f5ca5c,#b87d14);color:#2b1903;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.fbtn.em{background:linear-gradient(180deg,#2eb87e,#126643)}
+.fbtn.done{background:linear-gradient(180deg,#1e6e50,#0d3d2b);border-color:rgba(134,239,172,.75);color:#bbf7d0}
+.fbtn.lock{background:linear-gradient(180deg,#b08a38,#6e5014);border-color:rgba(255,232,168,.62);color:#fef3c7}
+.task-diff{font-size:7px;font-weight:900;padding:1px 5px;border-radius:999px;letter-spacing:.25px;border:1px solid rgba(240,204,108,.5);color:var(--gold-lt);background:rgba(0,0,0,.38)}
+.task-diff.hard{border-color:rgba(251,146,60,.7);color:#fed7aa}
+.task-diff.epic{border-color:rgba(192,132,252,.75);color:#e9d5ff}
+.task-diff.leg{border-color:rgba(253,224,71,.9);color:#fef9c3}
+.btn{border:1px solid rgba(240,204,108,.75);background:linear-gradient(180deg,rgba(224,184,84,.32),rgba(116,84,22,.42));color:var(--gold-lt);border-radius:11px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .btn.em{border-color:rgba(82,227,164,.7);background:linear-gradient(180deg,rgba(32,126,90,.66),rgba(12,56,40,.76));color:#e6fff3}
 .btn.red{border-color:rgba(248,113,113,.7);background:rgba(127,29,29,.5);color:#fecaca}
 .btn.done{border-color:rgba(82,227,164,.65);color:#a7f3d0;opacity:.88}
-.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn.lock{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:rgba(228,246,236,.62)}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-shrink:0}
 .search{flex:1;min-width:140px;height:36px;border-radius:12px;background:rgba(6,24,18,.74);border:1px solid rgba(235,215,148,.34);color:#fff;padding:0 11px;font-size:12.5px;outline:none}
 .search::placeholder{color:rgba(225,244,234,.5)}
-.chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0;flex-shrink:0;min-height:30px;align-items:center}
 .chips::-webkit-scrollbar{display:none}
-.chip{border:1px solid rgba(235,215,148,.3);background:rgba(10,38,29,.68);color:var(--sub);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip{border:1px solid rgba(235,215,148,.3);background:rgba(10,38,29,.68);color:var(--sub);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .chip.active{color:#1f1303;background:linear-gradient(180deg,#f5d87e,#c49133);border-color:#fff2bd}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex-shrink:0}
 .cat-card{padding:10px;display:flex;flex-direction:column;gap:7px}
 .cat-top{display:flex;align-items:center;gap:8px;min-width:0}
 .skin-orb{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-weight:900;font-size:14px;flex-shrink:0}
@@ -255,14 +289,68 @@ input{user-select:text;-webkit-user-select:text}
 
     <section class="view" id="v-earn">
       <div class="sec-h"><div class="sec-t" data-i="earnTitle">🎁 Bonus & Vazifalar</div><div class="sec-s" id="streakTxt">Streak: 0</div></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">📅</div><div><div class="row-t">Kunlik Qishki Bonus</div><div class="row-s">+250 ~ +2,500 $ARCO</div></div></div><button class="btn" id="dailyBtn" onclick="claimDaily()">CLAIM</button></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">📢</div><div><div class="row-t">@arco_muzzz kanali</div><div class="row-s">+100K $ARCO</div></div></div><button class="btn em" id="tChan" onclick="verifySub()">OLISH</button></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">⭐</div><div><div class="row-t">Support (@arcoxan)</div><div class="row-s">+500 $ARCO</div></div></div><button class="btn em" id="tSup" onclick="doTask('sup','https://t.me/arcoxan',500)">+500</button></div>
-      <div class="sec-h" style="margin-top:4px"><div class="sec-t">🃏 1,000 ta Karta</div><div class="sec-s" id="cardCount">1,000</div></div>
-      <div class="tools"><input class="search" id="cardSearch" placeholder="Karta qidirish..." oninput="onCardSearch(this.value)"></div>
-      <div class="chips" id="cardChips"></div>
-      <div class="grid2" id="cardList"></div>
-      <div class="pager"><button class="btn" onclick="cardPage(-1)">◀</button><span class="sec-s" id="cardPg">1 / 1</span><button class="btn" onclick="cardPage(1)">▶</button></div>
+      <div class="tools">
+        <button class="chip active" id="etTasks" onclick="setEarnMode('tasks')">📋 Vazifalar (56)</button>
+        <button class="chip" id="etCards" onclick="setEarnMode('cards')">🃏 1,000 Karta</button>
+      </div>
+      <div id="earnTasksPane" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+        <div class="tgrid">
+          <div class="tcard crimson">
+            <img class="tcard-bg" src="./assets/frame_crimson.webp" alt="">
+            <div class="tcard-pill">KUNLIK KIRISH</div>
+            <div class="tcard-in">
+              <div class="tcard-t">Kunlik Qishki Bonus</div>
+              <div class="tcard-ico">🎁</div>
+              <div class="tcard-rew">+250 ~ 2.5K</div>
+              <div class="tcard-sub">Har kuni bonus oling</div>
+            </div>
+            <button class="fbtn blue" id="dailyBtn" onclick="claimDaily()">QABUL QILISH</button>
+          </div>
+          <div class="tcard emerald">
+            <img class="tcard-bg" src="./assets/frame_emerald.webp" alt="">
+            <div class="tcard-pill">DO'STLAR BONUSI</div>
+            <div class="tcard-in">
+              <div class="tcard-t">Do'stlarni Taklif Qilish</div>
+              <div class="tcard-ico">👥</div>
+              <div class="tcard-rew">10% + 5%</div>
+              <div class="tcard-sub">2-darajali referal</div>
+            </div>
+            <button class="fbtn red" onclick="shareRef()">ULASHISH</button>
+          </div>
+          <div class="tcard canal">
+            <img class="tcard-bg" src="./assets/frame_canal.webp" alt="">
+            <div class="tcard-pill">TELEGRAM KANAL</div>
+            <div class="tcard-in">
+              <div class="tcard-t">@arco_muzzz Obunasi</div>
+              <div class="tcard-ico">✈️</div>
+              <div class="tcard-rew">+100K $ARCO</div>
+              <div class="tcard-sub">Rasmiy kanal</div>
+            </div>
+            <button class="fbtn blue" id="tChan" onclick="verifySub()">OBUNA BO'LISH</button>
+          </div>
+          <div class="tcard forest">
+            <img class="tcard-bg" src="./assets/frame_forest.webp" alt="">
+            <div class="tcard-pill">QO'LLAB-QUVVAT</div>
+            <div class="tcard-in">
+              <div class="tcard-t">Support (@arcoxan)</div>
+              <div class="tcard-ico">⭐</div>
+              <div class="tcard-rew">+500 $ARCO</div>
+              <div class="tcard-sub">Rasmiy aloqa</div>
+            </div>
+            <button class="fbtn red" id="tSup" onclick="doTask('sup','https://t.me/arcoxan',500)">KO'RISH</button>
+          </div>
+        </div>
+        <div class="sec-h" style="margin-top:2px"><div class="sec-t">🏆 Barcha Vazifalar</div><div class="sec-s" id="taskDoneTxt">0 / 56</div></div>
+        <div class="chips" id="taskChips"></div>
+        <div class="tgrid" id="taskList"></div>
+      </div>
+      <div id="earnCardsPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
+        <div class="sec-h"><div class="sec-t">🃏 1,000 ta Karta</div><div class="sec-s" id="cardCount">1,000</div></div>
+        <div class="tools"><input class="search" id="cardSearch" placeholder="Karta qidirish..." oninput="onCardSearch(this.value)"></div>
+        <div class="chips" id="cardChips"></div>
+        <div class="grid2" id="cardList"></div>
+        <div class="pager"><button class="btn" onclick="cardPage(-1)">◀</button><span class="sec-s" id="cardPg">1 / 1</span><button class="btn" onclick="cardPage(1)">▶</button></div>
+      </div>
     </section>
 
     <section class="view" id="v-friends">
@@ -315,7 +403,7 @@ input{user-select:text;-webkit-user-select:text}
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
-const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arco_muzzz',PAGE_SIZE=12;
+const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arco_muzzz',PAGE_SIZE=12;
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{},myId=tgUser.id?String(tgUser.id):'local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})()),myName=tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player'),myPhoto=(tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:'';
 const isOwner=(tgUser.id&&String(tgUser.id)===OWNER_ID)||(String(tgUser.username||'').toLowerCase()===OWNER_USER);
 const SAVE_KEY='arco_emerald_v7_'+myId;
@@ -324,9 +412,75 @@ const TIERS=['ALL','COMMON','RARE','EPIC','LEGEND','MYTHIC'],CARD_CATS=['ALL','W
 const ADJ=['Emerald','Frost','Golden','Aurora','Pine','Velvet','Crystal','Arctic','Solar','Lunar','Titan','Royal','Jade','Nebula','Polar','Apex','Winter','Forest','Crown','Garnet'],NOUN=['Star','Core','Crown','Pulse','Vault','Edge','Crest','Shard','Flame','Comet','Node','Gem','Blade','Shield','Aegis','Orbit','Halo','Peak','Ring','Mint'];
 const SKINS=Array.from({length:1000},(_,i)=>{if(i===0)return{id:'skin_0',name:'Yangi Qishki Skin',tier:'COMMON',price:0,tapBonus:0,hourBonus:0,c1:'#2fa875',hue:0};const tier=i<250?'COMMON':i<550?'RARE':i<800?'EPIC':i<950?'LEGEND':'MYTHIC',base=tier==='COMMON'?500:tier==='RARE'?5000:tier==='EPIC'?45000:tier==='LEGEND'?280000:1500000,price=Math.round(base*(1+(i%50)*.08)),h=(i*37)%360;return{id:'skin_'+i,name:`${ADJ[i%ADJ.length]} ${NOUN[(i*7)%NOUN.length]} #${i+1}`,tier,price,tapBonus:Math.max(1,Math.round(Math.pow(i,.85)/6)),hourBonus:Math.round(price*.06),c1:`hsl(${h},78%,50%)`,hue:h};});
 const CARDS=Array.from({length:1000},(_,i)=>{const cat=CARD_CATS[1+(i%5)],tier=i<250?'COMMON':i<550?'RARE':i<800?'EPIC':i<950?'LEGEND':'MYTHIC',baseCost=tier==='COMMON'?250:tier==='RARE'?2500:tier==='EPIC'?22000:tier==='LEGEND'?140000:850000,cost=Math.round(baseCost*(1+(i%40)*.11));return{id:'c_'+i,name:`${cat} ${ADJ[(i*3)%ADJ.length]} ${NOUN[(i*5)%NOUN.length]} #${i+1}`,cat,tier,cost,pph:Math.max(15,Math.round(cost*.09)),icon:['🎄','💎','❄️','👑','🔥','🚀','⚡','🎁','🌟','🪙'][i%10]};});
-const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],cards:{},tasks:{},subDone:false,claimedTiers:[],streak:0,lastDaily:0,lang:'UZ',musicOn:true,fbUrl:'',ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
-let S=(()=>{try{const r=localStorage.getItem(SAVE_KEY);return r?Object.assign(defaultState(),JSON.parse(r)):defaultState();}catch(e){return defaultState();}})();
-let skinFilter='ALL',skinQ='',skinPgNum=1,cardFilter='ALL',cardQ='',cardPgNum=1,lbData=[];
+const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],cards:{},tasks:{},subDone:false,claimedTiers:[],streak:0,lastDaily:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
+let S=(()=>{try{const r=localStorage.getItem(SAVE_KEY);const s=r?Object.assign(defaultState(),JSON.parse(r)):defaultState();if(!s.fbUrl)s.fbUrl=DEFAULT_FB_URL;return s;}catch(e){return defaultState();}})();
+let skinFilter='ALL',skinQ='',skinPgNum=1,cardFilter='ALL',cardQ='',cardPgNum=1,taskFilter='ALL',earnMode='tasks',lbData=[];
+const TASK_CATS=['ALL','Tap','Balans','Karta','Skin','Vaqt','Bonus'];
+const totalCardsLv=()=>Object.values(S.cards||{}).reduce((a,b)=>a+(Number(b)||0),0);
+const TASKS=[
+  // TAP (10)
+  {id:'tap_50',cat:'Tap',ico:'👆',t:'Ilk 50 ta tap',r:500,target:50,diff:'OSON',val:()=>S.totalTaps},
+  {id:'tap_150',cat:'Tap',ico:'✨',t:'150 ta tap yig‘ing',r:1500,target:150,diff:'OSON',val:()=>S.totalTaps},
+  {id:'tap_500',cat:'Tap',ico:'⚡',t:'500 ta tap marafoni',r:4500,target:500,diff:'OSON',val:()=>S.totalTaps},
+  {id:'tap_1k',cat:'Tap',ico:'🔥',t:'1,000 ta tap ustasi',r:12000,target:1000,diff:'O‘RTA',val:()=>S.totalTaps},
+  {id:'tap_2500',cat:'Tap',ico:'💥',t:'2,500 ta tap zarbasi',r:28000,target:2500,diff:'O‘RTA',val:()=>S.totalTaps},
+  {id:'tap_5k',cat:'Tap',ico:'🌟',t:'5,000 ta tap qahramoni',r:55000,target:5000,diff:'QIYIN',val:()=>S.totalTaps},
+  {id:'tap_10k',cat:'Tap',ico:'🚀',t:'10,000 ta tap qiroli',r:110000,target:10000,diff:'QIYIN',val:()=>S.totalTaps},
+  {id:'tap_25k',cat:'Tap',ico:'💎',t:'25,000 ta tap epik',r:260000,target:25000,diff:'EPIK',val:()=>S.totalTaps},
+  {id:'tap_50k',cat:'Tap',ico:'👑',t:'50,000 ta tap afsona',r:500000,target:50000,diff:'AFSONA',val:()=>S.totalTaps},
+  {id:'tap_100k',cat:'Tap',ico:'🏆',t:'100,000 ta tap imperator',r:1000000,target:100000,diff:'AFSONA',val:()=>S.totalTaps},
+  // BALANS (9)
+  {id:'bal_1k',cat:'Balans',ico:'🪙',t:'1,000 $ARCO to‘plang',r:400,target:1000,diff:'OSON',val:()=>S.totalEarned},
+  {id:'bal_5k',cat:'Balans',ico:'💰',t:'5,000 $ARCO boylik',r:1500,target:5000,diff:'OSON',val:()=>S.totalEarned},
+  {id:'bal_25k',cat:'Balans',ico:'💵',t:'25,000 $ARCO daromad',r:6000,target:25000,diff:'O‘RTA',val:()=>S.totalEarned},
+  {id:'bal_100k',cat:'Balans',ico:'💎',t:'100,000 $ARCO to‘plang',r:20000,target:100000,diff:'O‘RTA',val:()=>S.totalEarned},
+  {id:'bal_250k',cat:'Balans',ico:'🏅',t:'250,000 $ARCO sarmoya',r:45000,target:250000,diff:'QIYIN',val:()=>S.totalEarned},
+  {id:'bal_1m',cat:'Balans',ico:'🤑',t:'1,000,000 $ARCO millioner',r:150000,target:1000000,diff:'QIYIN',val:()=>S.totalEarned},
+  {id:'bal_2500k',cat:'Balans',ico:'🌟',t:'2.5M $ARCO yirik fond',r:350000,target:2500000,diff:'EPIK',val:()=>S.totalEarned},
+  {id:'bal_10m',cat:'Balans',ico:'👑',t:'10M $ARCO magnat',r:1200000,target:10000000,diff:'AFSONA',val:()=>S.totalEarned},
+  {id:'bal_50m',cat:'Balans',ico:'🌌',t:'50M $ARCO imperator',r:3500000,target:50000000,diff:'AFSONA',val:()=>S.totalEarned},
+  // KARTA (8)
+  {id:'crd_1',cat:'Karta',ico:'🃏',t:'1 ta karta sotib oling',r:750,target:1,diff:'OSON',val:totalCardsLv},
+  {id:'crd_3',cat:'Karta',ico:'🎴',t:'3 ta karta darajasi',r:2000,target:3,diff:'OSON',val:totalCardsLv},
+  {id:'crd_5',cat:'Karta',ico:'🧩',t:'5 ta karta darajasi',r:4500,target:5,diff:'O‘RTA',val:totalCardsLv},
+  {id:'crd_10',cat:'Karta',ico:'📈',t:'10 ta karta darajasi',r:12000,target:10,diff:'O‘RTA',val:totalCardsLv},
+  {id:'crd_25',cat:'Karta',ico:'🏗️',t:'25 ta karta darajasi',r:35000,target:25,diff:'QIYIN',val:totalCardsLv},
+  {id:'crd_50',cat:'Karta',ico:'🏰',t:'50 ta karta darajasi',r:90000,target:50,diff:'QIYIN',val:totalCardsLv},
+  {id:'crd_100',cat:'Karta',ico:'🌆',t:'100 ta karta darajasi',r:220000,target:100,diff:'EPIK',val:totalCardsLv},
+  {id:'crd_250',cat:'Karta',ico:'🗽',t:'250 ta karta darajasi',r:750000,target:250,diff:'AFSONA',val:totalCardsLv},
+  // SKIN (6)
+  {id:'sk_2',cat:'Skin',ico:'🎨',t:'2 ta skin yig‘ing',r:1500,target:2,diff:'OSON',val:()=>S.ownedSkins.length},
+  {id:'sk_4',cat:'Skin',ico:'🖌️',t:'4 ta skin kolleksiya',r:6000,target:4,diff:'O‘RTA',val:()=>S.ownedSkins.length},
+  {id:'sk_8',cat:'Skin',ico:'🎭',t:'8 ta skin kolleksiya',r:22000,target:8,diff:'QIYIN',val:()=>S.ownedSkins.length},
+  {id:'sk_15',cat:'Skin',ico:'🦚',t:'15 ta skin egasi',r:65000,target:15,diff:'QIYIN',val:()=>S.ownedSkins.length},
+  {id:'sk_30',cat:'Skin',ico:'💫',t:'30 ta skin galereya',r:180000,target:30,diff:'EPIK',val:()=>S.ownedSkins.length},
+  {id:'sk_60',cat:'Skin',ico:'👑',t:'60 ta skin muzeyi',r:600000,target:60,diff:'AFSONA',val:()=>S.ownedSkins.length},
+  // VAQT (7)
+  {id:'tm_2m',cat:'Vaqt',ico:'⏱️',t:'2 daqiqa o‘ynang',r:500,target:120,diff:'OSON',isTime:1,val:()=>S.playTime},
+  {id:'tm_10m',cat:'Vaqt',ico:'⌛',t:'10 daqiqa faollik',r:2500,target:600,diff:'OSON',isTime:1,val:()=>S.playTime},
+  {id:'tm_30m',cat:'Vaqt',ico:'🕐',t:'30 daqiqa faollik',r:8000,target:1800,diff:'O‘RTA',isTime:1,val:()=>S.playTime},
+  {id:'tm_1h',cat:'Vaqt',ico:'🕒',t:'1 soat o‘yinda bo‘ling',r:20000,target:3600,diff:'O‘RTA',isTime:1,val:()=>S.playTime},
+  {id:'tm_3h',cat:'Vaqt',ico:'🕕',t:'3 soat sodiq o‘yinchi',r:60000,target:10800,diff:'QIYIN',isTime:1,val:()=>S.playTime},
+  {id:'tm_6h',cat:'Vaqt',ico:'🌙',t:'6 soat qishki marafon',r:140000,target:21600,diff:'EPIK',isTime:1,val:()=>S.playTime},
+  {id:'tm_12h',cat:'Vaqt',ico:'☀️',t:'12 soat legenda',r:350000,target:43200,diff:'AFSONA',isTime:1,val:()=>S.playTime},
+  // BONUS & SOZLAMALAR (16)
+  {id:'bn_sub',cat:'Bonus',ico:'📢',t:'Kanalga obuna tekshirish',r:2500,target:1,diff:'OSON',val:()=>S.subDone?1:0},
+  {id:'bn_pph500',cat:'Bonus',ico:'⚙️',t:'Soatlik +500 / hr',r:2000,target:500,diff:'OSON',val:()=>getPPH()},
+  {id:'bn_pph5k',cat:'Bonus',ico:'🏭',t:'Soatlik +5,000 / hr',r:15000,target:5000,diff:'O‘RTA',val:()=>getPPH()},
+  {id:'bn_pph25k',cat:'Bonus',ico:'💹',t:'Soatlik +25,000 / hr',r:60000,target:25000,diff:'QIYIN',val:()=>getPPH()},
+  {id:'bn_pph100k',cat:'Bonus',ico:'🏦',t:'Soatlik +100,000 / hr',r:220000,target:100000,diff:'EPIK',val:()=>getPPH()},
+  {id:'bn_pph1m',cat:'Bonus',ico:'🚀',t:'Soatlik +1M / hr',r:1200000,target:1000000,diff:'AFSONA',val:()=>getPPH()},
+  {id:'bn_mt3',cat:'Bonus',ico:'🖐️',t:'Multitap Lv 3 ga yeting',r:4000,target:3,diff:'OSON',val:()=>S.tapLevel},
+  {id:'bn_mt5',cat:'Bonus',ico:'✊',t:'Multitap Lv 5 ga yeting',r:18000,target:5,diff:'O‘RTA',val:()=>S.tapLevel},
+  {id:'bn_mt10',cat:'Bonus',ico:'⚡',t:'Multitap Lv 10 ga yeting',r:120000,target:10,diff:'QIYIN',val:()=>S.tapLevel},
+  {id:'bn_en3',cat:'Bonus',ico:'🔋',t:'Energy Limit Lv 3',r:4000,target:3,diff:'OSON',val:()=>S.enLevel},
+  {id:'bn_en6',cat:'Bonus',ico:'🔌',t:'Energy Limit Lv 6',r:25000,target:6,diff:'QIYIN',val:()=>S.enLevel},
+  {id:'bn_bot1',cat:'Bonus',ico:'🤖',t:'Auto-Tap Bot Lv 1',r:5000,target:1,diff:'O‘RTA',val:()=>S.botLevel},
+  {id:'bn_bot5',cat:'Bonus',ico:'🦾',t:'Auto-Tap Bot Lv 5',r:45000,target:5,diff:'EPIK',val:()=>S.botLevel},
+  {id:'bn_str3',cat:'Bonus',ico:'📅',t:'Kunlik Streak 3 kun',r:10000,target:3,diff:'O‘RTA',val:()=>S.streak},
+  {id:'bn_str7',cat:'Bonus',ico:'🎄',t:'Kunlik Streak 7 kun',r:50000,target:7,diff:'QIYIN',val:()=>S.streak},
+  {id:'bn_share',cat:'Bonus',ico:'📤',t:'O‘yinni do‘stga ulashing',r:5000,url:'https://t.me/share/url?url='+encodeURIComponent('https://t.me/arco_muzzz')+'&text='+encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsum! 🎄'),diff:'OSON'},
+];
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('en-US'),fmtS=n=>{n=Math.floor(n);if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return String(n);},fmtTime=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}s ${m}d ${sc}s`:m>0?`${m}d ${sc}s`:`${sc}s`;},save=()=>{try{S.lastTick=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}},esc=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 let toastT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200);}
 function openModal(h){$('modalBox').innerHTML=h;$('modalBg').classList.add('open');}function closeModal(){$('modalBg').classList.remove('open');}
@@ -337,7 +491,7 @@ const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapL
 function applyLang(){const d=I18N[S.lang]||I18N.UZ;$('langBtn').textContent=S.lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k];});}
 function cycleLang(){S.lang=S.lang==='UZ'?'RU':S.lang==='RU'?'EN':'UZ';applyLang();save();toast('Til: '+S.lang);}
 function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],img=$('coinImg');if(img)img.style.filter=sk.id==='skin_0'?'drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px rgba(54,227,157,.28))':`hue-rotate(${sk.hue}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;$('activeSkinLbl').textContent=`❄️ ARCO • ${sk.name} ❄️`;}
-function renderTop(){const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);$('userName').textContent=myName;$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent='1000% BOOST';}if(S.subDone){$('verifyBtn').textContent='✓ Tasdiqlandi';$('verifyBtn').className='pill-btn done';$('tChan').textContent='DONE';$('tChan').className='btn done';$('tChan').disabled=true;}$('boostLeft').textContent=`Turbo: ${S.turboCharges}/3`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'CLAIM':'WAIT';$('dailyBtn').className=cd?'btn':'btn done';if(S.tasks.sup){$('tSup').textContent='DONE';$('tSup').className='btn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;}
+function renderTop(){const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);$('userName').textContent=myName;$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent='1000% BOOST';}if(S.subDone){$('verifyBtn').textContent='✓ Tasdiqlandi';$('verifyBtn').className='pill-btn done';$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}$('boostLeft').textContent=`Turbo: ${S.turboCharges}/3`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;}
 (()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0){const g=pph*(dt/3600);S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!`),500);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));})();
 $('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
 function verifySub(){if(S.subDone)return toast('Allaqachon tasdiqlangan!');S.subDone=true;S.balance+=100000;S.totalEarned+=100000;toast('✅ @arco_muzzz obunasi tasdiqlandi! +100K $ARCO');renderTop();save();}
@@ -350,7 +504,43 @@ function claimTier(req,lbl){const k='t_'+req;if(S.claimedTiers.includes(k))retur
 function openContest(){openModal(`<h3>🏆 10-Kunlik Konkurs</h3><p>Eng ko'p $ARCO yig'gan g'oliblar Winner Coin va mukofotlarni oladi. Hozirgi balansingiz: <b>${fmt(S.balance)} $ARCO</b>.</p><button class="btn" onclick="closeModal()">Yopish</button>`);}
 function copyRef(){navigator.clipboard&&navigator.clipboard.writeText($('refUrl').textContent).catch(()=>{});toast('Havola nusxalandi!');}
 function shareRef(){const u=`https://t.me/share/url?url=${encodeURIComponent($('refUrl').textContent)}&text=${encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsumda 0 dan boshlang! 🎄')}`;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
-function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$('v-'+v).classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='earn'){renderCardChips();renderCards();}if(v==='shop'){renderSkinChips();renderSkins();syncLeaderboard(true);}}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$('v-'+v).classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();}if(v==='shop'){renderSkinChips();renderSkins();syncLeaderboard(true);}}
+function setEarnMode(m){earnMode=m;$('etTasks').classList.toggle('active',m==='tasks');$('etCards').classList.toggle('active',m==='cards');$('earnTasksPane').style.display=m==='tasks'?'flex':'none';$('earnCardsPane').style.display=m==='cards'?'flex':'none';if(m==='tasks'){renderTaskChips();renderTasks();}else{renderCardChips();renderCards();}}
+function renderTaskChips(){const el=$('taskChips');if(el)el.innerHTML=TASK_CATS.map(c=>`<button class="chip ${taskFilter===c?'active':''}" onclick="setTaskFilter('${c}')">${c==='ALL'?'Hammasi':c}</button>`).join('');}
+function setTaskFilter(c){taskFilter=c;renderTaskChips();renderTasks();}
+function diffCls(d){return d==='AFSONA'?'leg':d==='EPIK'?'epic':d==='QIYIN'?'hard':'';}
+const FRAME_MAP={Tap:{f:'ice',p:'TANGA TAPLASH',bc:'orange'},Balans:{f:'royal',p:'MAXSUS BALANS',bc:'gold'},Karta:{f:'crimson',p:'KARTA REKORD',bc:'blue'},Skin:{f:'emerald',p:'SKIN BONUSI',bc:'red'},Vaqt:{f:'forest',p:"O'YIN VAQTI",bc:'red'},Bonus:{f:'canal',p:'MAXSUS BONUS',bc:'blue'}};
+function pickFrame(q,i){
+  if(q.cat==='Karta')return{f:'crimson',p:'KARTA VAZIFA',bc:'blue'};
+  if(q.cat==='Bonus'){const cycle=[{f:'emerald',p:'MAXSUS BONUS',bc:'red'},{f:'royal',p:'VIP BONUS',bc:'gold'},{f:'canal',p:'KUNLIK BONUS',bc:'blue'},{f:'forest',p:'BAYRAM BONUS',bc:'red'}];return cycle[i%cycle.length];}
+  return FRAME_MAP[q.cat]||{f:'emerald',p:'VAZIFA',bc:'gold'};
+}
+function renderTasks(){
+  const doneCnt=TASKS.filter(q=>S.tasks[q.id]).length;
+  if($('taskDoneTxt'))$('taskDoneTxt').textContent=`${doneCnt} / ${TASKS.length}`;
+  if($('etTasks'))$('etTasks').textContent=`📋 Vazifalar (${TASKS.length})`;
+  const list=TASKS.filter(q=>taskFilter==='ALL'||q.cat===taskFilter);
+  const el=$('taskList');if(!el)return;
+  el.innerHTML=list.map((q,i)=>{
+    const claimed=!!S.tasks[q.id];
+    const isLink=!!q.url;
+    const cur=isLink?(claimed?1:0):Math.min(q.target,Math.floor(q.val()));
+    const pct=isLink?(claimed?100:0):Math.min(100,Math.round((cur/q.target)*100));
+    const ready=!claimed&&(isLink||cur>=q.target);
+    const progTxt=isLink?(claimed?'Bajarildi':'Ulashish'):(q.isTime?`${fmtTime(cur)} / ${fmtTime(q.target)}`:`${fmtS(cur)} / ${fmtS(q.target)}`);
+    const fm=pickFrame(q,i);
+    const btn=claimed?`<button class="fbtn done" disabled>✓ BAJARILDI</button>`:ready?`<button class="fbtn ${isLink?'red':'gold'}" onclick="claimQuest('${q.id}')">${isLink?'ULASHISH':'OLISH'}</button>`:`<button class="fbtn ${fm.bc==='orange'?'orange':'lock'}" onclick="toast('Hali bajarilmadi: ${progTxt}')">${progTxt} 🔒</button>`;
+    return `<div class="tcard ${fm.f} ${claimed?'done':ready?'ready':''}"><img class="tcard-bg" src="./assets/frame_${fm.f}.webp" alt="" loading="lazy"><div class="tcard-pill">${fm.p}</div><div class="tcard-in"><div class="tcard-t">${esc(q.t)}</div><div class="tcard-ico">${q.ico}</div><div class="tcard-rew">+${fmtS(q.r)} $ARCO</div><span class="task-diff ${diffCls(q.diff)}">${q.diff}</span>${isLink?`<div class="tcard-sub">${progTxt}</div>`:`<div class="tcard-prog"><div class="tcard-pfill" style="width:${pct}%"></div></div><div class="tcard-sub">${progTxt}</div>`}</div>${btn}</div>`;
+  }).join('');
+}
+function claimQuest(id){
+  const q=TASKS.find(x=>x.id===id);if(!q||S.tasks[id])return;
+  if(q.url){if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(q.url);}catch(x){}}else{try{location.href=q.url;}catch(x){}}}
+  else if(Math.floor(q.val())<q.target){return toast('Vazifa hali bajarilmadi!');}
+  S.tasks[id]=true;S.balance+=q.r;S.totalEarned+=q.r;
+  toast(`🎉 ${q.t}: +${fmt(q.r)} $ARCO!`);
+  renderTop();renderTasks();save();
+}
 function renderCardChips(){$('cardChips').innerHTML=CARD_CATS.map(c=>`<button class="chip ${cardFilter===c?'active':''}" onclick="setCardFilter('${c}')">${c}</button>`).join('');}
 function setCardFilter(c){cardFilter=c;cardPgNum=1;renderCardChips();renderCards();}function onCardSearch(v){cardQ=v.trim().toLowerCase();cardPgNum=1;renderCards();}function cardPage(d){const t=Math.max(1,Math.ceil(fCards().length/PAGE_SIZE));cardPgNum=Math.min(t,Math.max(1,cardPgNum+d));renderCards();}
 const fCards=()=>CARDS.filter(c=>(cardFilter==='ALL'||c.cat===cardFilter)&&(!cardQ||c.name.toLowerCase().includes(cardQ)));
@@ -362,8 +552,9 @@ function setSkinFilter(t){skinFilter=t;skinPgNum=1;renderSkinChips();renderSkins
 const fSkins=()=>SKINS.filter(s=>(skinFilter==='ALL'||s.tier===skinFilter)&&(!skinQ||s.name.toLowerCase().includes(skinQ)));
 function renderSkins(){const l=fSkins(),t=Math.max(1,Math.ceil(l.length/PAGE_SIZE));if(skinPgNum>t)skinPgNum=t;$('skinPg').textContent=`${skinPgNum} / ${t}`;const sl=l.slice((skinPgNum-1)*PAGE_SIZE,skinPgNum*PAGE_SIZE);$('skinList').innerHTML=sl.length?sl.map(s=>{const own=S.ownedSkins.includes(s.id),act=S.activeSkin===s.id;return `<div class="gcard cat-card"><div class="cat-top"><div class="skin-orb" style="border-color:${s.c1};color:${s.c1};box-shadow:0 0 10px ${s.c1}66">A</div><div style="min-width:0"><div class="tier-tag">${s.tier}</div><div class="cat-name">${s.name}</div></div></div><div class="cat-meta">+${s.tapBonus} tap · +${fmtS(s.hourBonus)}/hr</div><button class="btn ${act?'done':own?'em':''}" onclick="useSkin('${s.id}')">${act?'ACTIVE':own?'EQUIP':fmtS(s.price)+' $ARCO'}</button></div>`;}).join(''):`<div class="empty" style="grid-column:span 2">Topilmadi</div>`;}
 function useSkin(id){const s=SKINS.find(x=>x.id===id);if(!s)return;if(!S.ownedSkins.includes(id)){if(S.balance<s.price)return toast('Mablag‘ yetarli emas!');S.balance-=s.price;S.ownedSkins.push(id);toast(`${s.name} olindi!`);}S.activeSkin=id;applyCoinSkin();renderTop();renderSkins();save();}
-async function syncLeaderboard(silent){const hint=$('lbHint');if(!S.fbUrl){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),photo:myPhoto}];hint.textContent=isOwner?"Hozircha faqat sizning natijangiz. Admin Panel (👑) da Firebase RTDB URL kiriting.":"Hozircha faqat sizning real natijangiz.";renderLB();return;}const base=S.fbUrl.replace(/\/+$/,'');try{await fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:Math.floor(S.balance),photo:myPhoto,t:Date.now()})});const obj=await(await fetch(`${base}/players.json`)).json();lbData=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0,photo:(v.photo&&/^https?:\/\//i.test(v.photo))?v.photo:''})).sort((a,b)=>b.bal-a.bal).slice(0,50):[];hint.textContent=`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`;if(!silent)toast('Reyting yangilandi!');}catch(e){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),photo:myPhoto}];hint.textContent="Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";}renderLB();}
-function renderLB(){$('lbList').innerHTML=lbData.map((u,i)=>{const av=u.photo?`<img src="${esc(u.photo)}" alt="" onerror="this.remove()">`:esc((u.name||'P').replace(/^@/,'').slice(0,1).toUpperCase());return `<div class="gcard row lb-row ${u.id===myId?'me':''}"><div class="row-l"><div style="width:20px;font-size:12px;font-weight:900;text-align:center">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div class="row-ico" style="width:32px;height:32px;border-radius:50%;font-size:12px">${av}</div><div class="row-t">${esc(u.name)}</div></div><div class="sec-t" style="font-size:12px;color:var(--gold)">${fmt(u.bal)}</div></div>`;}).join('');}
+async function pushScore(){const url=(S.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');if(!url||!tgUser.id)return;try{await fetch(`${url}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),pt:Math.floor(S.playTime||0),photo:myPhoto,t:Date.now()})});}catch(e){}}
+async function syncLeaderboard(silent){const hint=$('lbHint'),base=(S.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');if(!base){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];hint.textContent="Hozircha faqat sizning real natijangiz.";renderLB();return;}try{if(tgUser.id){const pr=await fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),pt:Math.floor(S.playTime||0),photo:myPhoto,t:Date.now()})});if(!pr.ok)throw new Error('HTTP '+pr.status);}const gr=await fetch(`${base}/players.json`);if(!gr.ok)throw new Error('HTTP '+gr.status);const obj=await gr.json();lbData=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0,taps:Number(v.taps)||0,photo:(v.photo&&/^https?:\/\//i.test(v.photo))?v.photo:''})).sort((a,b)=>b.bal-a.bal).slice(0,100):[];hint.textContent=lbData.length?`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`:`Jonli baza ulangan — birinchi o'yinchi bo'ling!`;if(!silent)toast('Reyting yangilandi!');}catch(e){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];const isDenied=String(e&&e.message).includes('401')||String(e&&e.message).includes('403');hint.textContent=isDenied?"Firebase Rules ruxsati yopiq — Rules da .read/.write: true qiling.":"Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";}renderLB();}
+function renderLB(){$('lbList').innerHTML=lbData.map((u,i)=>{const av=u.photo?`<img src="${esc(u.photo)}" alt="" onerror="this.remove()">`:esc((u.name||'P').replace(/^@/,'').slice(0,1).toUpperCase());return `<div class="gcard row lb-row ${u.id===myId?'me':''}"><div class="row-l"><div style="width:20px;font-size:12px;font-weight:900;text-align:center">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div class="row-ico" style="width:32px;height:32px;border-radius:50%;font-size:12px">${av}</div><div style="min-width:0"><div class="row-t">${esc(u.name)}</div><div class="row-s">${fmt(u.taps||0)} tap</div></div></div><div class="sec-t" style="font-size:12px;color:var(--gold)">${fmt(u.bal)}</div></div>`;}).join('');}
 function openOwner(){if(!isOwner)return;openModal(`<h3>👑 Owner Panel</h3><p>PIN kod:</p><input class="search" id="pinInp" type="password" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button><button class="btn red" onclick="closeModal()">Yopish</button></div>`);}
 function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Admin Sozlamalar</h3><p>Real reyting uchun Firebase RTDB URL:</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="resetZero()">Hammasini 0 ga</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
 function saveFbUrl(){if(!isOwner)return;S.fbUrl=($('fbInp').value||'').trim();save();closeModal();toast('Firebase URL saqlandi!');syncLeaderboard();}
@@ -377,6 +568,7 @@ document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:85},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:.9+Math.random()*2.2,vy:.35+Math.random()*.8,vx:-.25+Math.random()*.5,a:.26+Math.random()*.56,s:i%9===0,rt:Math.random()*6.28}));const draw=()=>{ctx.clearRect(0,0,W,H);for(const f of fl){f.y+=f.vy;f.x+=f.vx+Math.sin(f.y*.015)*.18;f.rt+=.008;if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);if(f.s){ctx.rotate(f.rt);ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0){const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
 setInterval(save,5000);
+if(tgUser.id){setTimeout(pushScore,2500);setInterval(pushScore,30000);}
 if(isOwner&&$('ownerBtn'))$('ownerBtn').style.display='flex';
 $('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyLang();applyCoinSkin();renderTop();
 </script>
