@@ -1,2 +1,1 @@
-# bot.py faqat Python standart kutubxonasidan foydalanadi.
-# Tashqi paket kerak emas.
+ aiogram>=3.4.0
