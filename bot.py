@@ -59,7 +59,7 @@ def premium(text):
 
 
 CHANNEL = "arco_muzzz"
-REQUIRED = ["arco_muzzz", "arccoin_news"]     # majburiy obuna kanallari (bot ikkalasida ADMIN bo'lishi shart)
+REQUIRED = ["arco_muzzz", "arcocoin_news"]     # majburiy obuna kanallari (bot ikkalasida ADMIN bo'lishi shart)
 MENU = {"👥 Do'stlarim": "ref", "📢 Kanal": "channel", "🆘 Yordam": "help"}
 
 
@@ -201,7 +201,7 @@ def handle(update):
             if row and row[0]:
                 send(row[0], f"👥 Yangi do'stingiz qo'shildi: <b>{html.escape(user.get('first_name') or '')}</b> 🎉")
     elif cmd == "channel":
-        send(chat, f"📢 Rasmiy kanal: https://t.me/{CHANNEL}")
+        send(chat, "📢 Rasmiy kanallar:\n" + "\n".join(f"https://t.me/{c}" for c in REQUIRED))
     elif cmd == "help":
         send(chat, f"🆘 Savol yoki muammo bo'lsa, egasiga yozing: @{OWNER_USERNAME}\n🎮 O'ynash: pastdagi «ARCO Coin o'ynash» tugmasi.")
     elif cmd == "ref":
