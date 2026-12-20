@@ -6,1082 +6,940 @@
 <title>ARCO Coin — Qishki Mavsum</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{
-  --bg0:#04060b;
-  --bg1:#090e18;
-  --accent:#ff4155;
-  --accent2:#ff8a4c;
-  --gold:#f5c563;
-  --gold2:#d99a32;
-  --bronze:#e09a68;
-  --ice:#dceeff;
-  --glass:linear-gradient(165deg,rgba(26,34,48,.78),rgba(9,13,21,.88));
-  --glass-border:rgba(255,255,255,.15);
-  --shadow:0 12px 30px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16);
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{min-height:100%;background:radial-gradient(circle at 50% 44%,#171d2c 0%,#090e18 52%,#03050a 100%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-input{user-select:text;-webkit-user-select:text;font:inherit;color:#fff}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-button:active{transform:scale(.96)}
-
-/* Background layers */
-.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:radial-gradient(ellipse 68% 44% at 50% 46%,rgba(235,58,76,.13) 0%,rgba(235,110,60,.05) 38%,transparent 72%),
-             radial-gradient(ellipse 90% 50% at 50% 0%,rgba(34,86,70,.16) 0%,transparent 65%),
-             linear-gradient(180deg,#060b14 0%,#09101b 45%,#03050a 100%)}
-.bokeh{position:absolute;border-radius:50%;filter:blur(10px);opacity:.4;animation:twinkle 4.5s ease-in-out infinite alternate}
-@keyframes twinkle{0%{opacity:.18;transform:scale(.92)}100%{opacity:.58;transform:scale(1.12)}}
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-
-/* Top pine garlands & lights */
-.garland-top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:142px;z-index:2;pointer-events:none}
-.bulb{animation:bulbPulse 2.4s ease-in-out infinite alternate}
-.bulb:nth-child(2n){animation-delay:.6s}
-.bulb:nth-child(3n){animation-delay:1.2s}
-@keyframes bulbPulse{0%{opacity:.55}100%{opacity:1}}
-
-/* App shell */
-#app{position:relative;z-index:3;max-width:460px;margin:0 auto;padding:8px 11px 112px}
-
-/* Top bar */
-.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px 10px}
-.bot-title{text-align:center;flex:1}
-.bot-title b{display:block;font-size:15px;font-weight:700;letter-spacing:.2px}
-.bot-title small{display:block;font-size:10px;color:rgba(255,255,255,.52);margin-top:1px}
-.icon-pill{min-width:34px;height:34px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,21,34,.72);backdrop-filter:blur(16px);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;gap:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.icon-pill.on{border-color:rgba(245,197,99,.65);color:var(--gold);box-shadow:0 0 14px rgba(245,197,99,.25)}
-
-/* Profile strip */
-.profile-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;margin-bottom:14px;border-radius:16px;background:rgba(10,15,26,.68);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(18px)}
-.prof-left{display:flex;align-items:center;gap:9px;min-width:0}
-.avatar{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4c6b8e,#182436);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:17px;flex-shrink:0}
-.prof-left b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rank-right{text-align:right;min-width:128px}
-.rank-right b{display:block;font-size:10px;letter-spacing:.7px;font-weight:800;color:var(--bronze);margin-bottom:4px;text-transform:uppercase}
-.rank-track{height:6px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(224,154,104,.35);overflow:hidden}
-.rank-fill{height:100%;background:linear-gradient(90deg,#8b4d2e,#e09a68,#f8d6a8);border-radius:99px;transition:width .35s}
-
-/* Snow cap utility */
-.snow-card{position:relative;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-radius:16px;overflow:visible}
-.snow-cap{position:absolute;top:-5px;left:-1px;right:-1px;height:18px;pointer-events:none;z-index:4}
-.mini-hat{position:absolute;top:-14px;left:-10px;width:30px;height:26px;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 5px rgba(0,0,0,.65))}
-.mini-hat.right{left:auto;right:-10px;transform:scaleX(-1) rotate(-8deg)}
-
-/* 3 Top stats */
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.stat-box{padding:11px 7px 9px;display:flex;align-items:center;gap:6px;min-width:0}
-.stat-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex-shrink:0;background:radial-gradient(circle at 35% 30%,rgba(255,214,90,.28),rgba(0,0,0,.4));border:1px solid rgba(245,197,99,.38)}
-.stat-ic.red{background:radial-gradient(circle at 35% 30%,#ff4d5f,#6b0f1b);border-color:rgba(255,190,120,.55);font-weight:900;font-size:13px;color:#fff}
-.stat-txt{min-width:0}
-.stat-txt small{display:block;font-size:9px;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-txt b{display:block;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* Balance hero */
-.bal-hero{text-align:center;margin:8px 0 10px}
-.bal-line{display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.bal-coin-ic{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff5868,#a81326 65%,#4a0912);border:2.5px solid #f5c563;box-shadow:0 0 18px rgba(255,65,85,.55),inset 0 2px 6px rgba(255,255,255,.4);display:grid;place-items:center;font-weight:900;font-size:21px;color:#ffe6b5;text-shadow:0 2px 4px rgba(0,0,0,.7)}
-.bal-amount{font-size:clamp(34px,9.2vw,46px);font-weight:900;letter-spacing:-.5px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 18px rgba(0,0,0,.75),0 0 1px rgba(255,255,255,.4)}
-.bal-ticker{font-size:15px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:1.2px;margin-top:4px}
-
-.turbo-pill{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:6px 15px;border-radius:999px;background:linear-gradient(180deg,rgba(46,24,28,.82),rgba(18,10,15,.92));border:1px solid rgba(255,150,95,.48);box-shadow:0 0 22px rgba(255,65,85,.22),inset 0 1px 0 rgba(255,255,255,.2);font-size:11px;font-weight:800;letter-spacing:.4px;color:#ffe7cf}
-.turbo-pill.active{border-color:#4ade80;color:#bbf7d0;box-shadow:0 0 26px rgba(74,222,128,.48);animation:pulseBtn .9s infinite alternate}
-@keyframes pulseBtn{from{transform:scale(1)}to{transform:scale(1.03)}}
-
-/* Centerpiece 3D ARCO Coin */
-.coin-stage{position:relative;display:flex;align-items:center;justify-content:center;height:282px;margin:2px 0 8px}
-.coin-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,var(--c-aura,rgba(255,58,76,.32)) 0%,transparent 68%);filter:blur(10px);pointer-events:none;transition:background .3s}
-.coin-btn{position:relative;width:236px;height:236px;border-radius:50%;padding:0;transition:transform .09s cubic-bezier(.22,.8,.36,1);filter:drop-shadow(0 20px 30px rgba(0,0,0,.85))}
-.coin-btn:active{transform:scale(.93)}
-.coin-btn svg{width:100%;height:100%;display:block;overflow:visible}
-
-.floater{position:fixed;font-size:24px;font-weight:900;color:var(--c-tap,#ff6b7c);pointer-events:none;z-index:55;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 16px rgba(255,65,85,.7);animation:floatUp .78s cubic-bezier(.16,.84,.44,1) forwards}
-@keyframes floatUp{0%{opacity:1;transform:translate(-50%,0) scale(.85)}100%{opacity:0;transform:translate(-30%,-78px) scale(1.22)}}
-
-/* 5 Tier cards */
-.tiers-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 12px}
-.tier-card{padding:11px 3px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:84px;border-radius:14px}
-.tier-card.contest{border-color:rgba(245,197,99,.62);background:linear-gradient(165deg,rgba(46,34,14,.85),rgba(18,13,8,.92))}
-.tier-card.claimed{border-color:rgba(74,222,128,.65)}
-.tier-lbl{font-size:8.5px;font-weight:800;letter-spacing:.2px;color:#fff;line-height:1.15}
-.tier-ic{font-size:24px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
-.tier-sub{font-size:7.6px;color:rgba(255,255,255,.72);font-weight:600;line-height:1.15}
-
-/* Energy + Turbo bottom row */
-.action-row{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;margin-bottom:6px;align-items:stretch}
-.energy-card{padding:11px 11px 10px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.energy-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
-.energy-track{height:9px;border-radius:99px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);overflow:hidden}
-.energy-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#ff4155);box-shadow:0 0 12px rgba(255,65,85,.6);border-radius:99px;transition:width .2s}
-
-.turbo-cta{padding:11px 10px;background:linear-gradient(180deg,#d93544 0%,#9b1424 100%) !important;border:1.5px solid #f5c563 !important;box-shadow:0 0 24px rgba(235,52,70,.42),inset 0 2px 0 rgba(255,220,160,.45),inset 0 -3px 8px rgba(0,0,0,.45) !important;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.3px;color:#fff4dc;text-shadow:0 2px 4px rgba(0,0,0,.6)}
-.turbo-cta.active{background:linear-gradient(180deg,#16a34a 0%,#0f6f35 100%) !important;border-color:#bbf7d0 !important}
-
-/* Subpages / Catalogs */
-.sec-card{padding:13px;margin-bottom:10px}
-.sec-card h2{font-size:15px;font-weight:800;margin-bottom:3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sec-card p{font-size:11.5px;color:rgba(255,255,255,.68)}
-.search-in{width:100%;margin-top:9px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.42);outline:none;font-size:13px}
-.search-in:focus{border-color:var(--gold)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:11px;font-weight:700}
-.chip.active{background:linear-gradient(180deg,rgba(245,197,99,.25),rgba(245,197,99,.08));border-color:var(--gold);color:var(--gold)}
-
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.cat-card{padding:10px;border-radius:16px;background:var(--glass);border:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.42)}
-.cat-head{display:flex;align-items:center;gap:8px}
-.cat-badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;border:2px solid var(--gold);flex-shrink:0}
-.cat-name{font-size:11.5px;font-weight:800;line-height:1.2}
-.cat-tier{font-size:9.5px;font-weight:700;margin-top:2px}
-.cat-meta{display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,.78)}
-.buy-btn{width:100%;padding:7px 8px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);font-size:11px;font-weight:800}
-.buy-btn.afford{border-color:var(--gold);color:#ffe9a8;background:rgba(245,197,99,.14)}
-.buy-btn.equipped{border-color:#4ade80;color:#86efac;background:rgba(74,222,128,.12)}
-
-.pager{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;margin-bottom:12px}
-.pager span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.82)}
-.btn-sm{padding:6px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-size:11px;font-weight:800}
-.btn-sm.gold{border-color:var(--gold);color:var(--gold);background:rgba(245,197,99,.14)}
-.btn-sm.green{border-color:#4ade80;color:#86efac;background:rgba(74,222,128,.12)}
-.btn-sm.red{border-color:#ff4155;color:#ff9ba6;background:rgba(255,65,85,.12)}
-
-.task-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin-bottom:8px}
-.task-item b{display:block;font-size:13px}
-.task-item small{font-size:11px;color:var(--gold);font-weight:700}
-
-/* Leaderboard rows */
-.lb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:7px;border-radius:14px;background:rgba(15,21,34,.75);border:1px solid rgba(255,255,255,.12)}
-.lb-row.me{border-color:var(--gold);background:linear-gradient(90deg,rgba(245,197,99,.16),rgba(15,21,34,.82))}
-.lb-rank{width:28px;font-weight:900;font-size:13px;color:var(--gold);text-align:center}
-.lb-name{flex:1;min-width:0}
-.lb-name b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-name small{font-size:10px;color:rgba(255,255,255,.55)}
-
+:root{--txt:#fff;--sub:rgba(255,255,255,.78);--mut:rgba(255,255,255,.58);--gold:#ffd76a;--ruby:#ff3b5c;--cyan:#5ce1ff;--line:rgba(255,255,255,.22);--glow:0 1px 6px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.65);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#020306;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+input,button,select{font-family:inherit}
+input{user-select:text;-webkit-user-select:text}
+/* Pure Obsidian + Christmas Bokeh */
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 14% 48%,rgba(195,38,52,.28) 0%,transparent 22%),radial-gradient(circle at 86% 52%,rgba(220,158,34,.28) 0%,transparent 24%),radial-gradient(circle at 50% 10%,rgba(22,88,68,.24) 0%,transparent 32%),radial-gradient(circle at 22% 82%,rgba(34,110,165,.18) 0%,transparent 26%),#020306;overflow:hidden;pointer-events:none}
+.bokeh{position:absolute;border-radius:50%;filter:blur(26px);opacity:.48;animation:drift 16s ease-in-out infinite alternate}
+.b1{width:190px;height:190px;left:-40px;top:38%;background:#b82535}
+.b2{width:210px;height:210px;right:-45px;top:40%;background:#d4971a;animation-delay:-5s}
+.b3{width:150px;height:150px;left:22%;top:12%;background:#1e6e50;animation-delay:-9s}
+.b4{width:140px;height:140px;right:18%;bottom:18%;background:#1c7ca8;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(16px,-18px) scale(1.12)}}
+/* Top Pine Garlands & Twinkling Fairy Lights */
+.garland{position:fixed;top:-6px;left:0;right:0;height:66px;z-index:1;pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* App Shell */
+.app{position:relative;z-index:3;width:100%;max-width:460px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 6px) 10px calc(var(--safe-b) + 6px)}
+/* 1000% CRYSTAL TRANSPARENT SURFACES */
+.glass,.card,.stat,.tier,.pill,.btn,.dock,.tab,.row,.userbar,.eb-box,.cat-card,.skin-card,.lb-row,.search,.chip,.hdr-ico,.sup-pill,.lang-btn{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:var(--glow)}
+/* Header */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 2px 6px;flex-shrink:0}
+.hdr-l,.hdr-r{display:flex;align-items:center;gap:6px}
+.hdr-ico{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,215,106,.55);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 12px rgba(255,215,106,.28),inset 0 1px 0 rgba(255,255,255,.35);padding:0}
+.hdr-ico.bell{border-color:rgba(255,215,106,.65)}
+.hdr-ico.muted{border-color:rgba(255,255,255,.25);box-shadow:none;opacity:.72}
+.hdr-c{text-align:center;flex:1;min-width:0}
+.brand{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:800;letter-spacing:.2px;text-shadow:0 0 12px rgba(92,225,255,.45),var(--glow)}
+.brand-sub{font-size:10px;color:var(--sub);margin-top:1px;letter-spacing:.2px}
+.sup-pill{height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(92,225,255,.65);display:inline-flex;align-items:center;gap:4px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 0 14px rgba(92,225,255,.3),inset 0 1px 0 rgba(255,255,255,.4);text-decoration:none;white-space:nowrap}
+.lang-btn{height:30px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.34);color:#fff;font-size:11px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+/* Premium Animated SVG Icon Glows */
+.prem-crown{animation:premPulse 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,215,106,.9))}
+.prem-ver{animation:verGlow 2.8s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(42,171,238,.95))}
+.prem-sup{animation:supFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(92,225,255,.9))}
+.prem-bell{transform-origin:12px 4px;animation:bellSwing 3.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,215,106,.9))}
+.muted .prem-bell{animation:none;filter:none}
+@keyframes premPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1) rotate(-3deg)}}
+@keyframes verGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes supFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes bellSwing{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(12deg)}90%{transform:rotate(-10deg)}95%{transform:rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+/* Main Scrollable Body */
+.views{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 0 8px;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.view{display:none;flex-direction:column;gap:8px;min-height:100%}
+.view.active{display:flex}
+/* User Bar */
+.userbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.ub-l{display:flex;align-items:center;gap:8px;min-width:0}
+.ava{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,215,106,.65);display:grid;place-items:center;font-size:15px;flex-shrink:0;box-shadow:0 0 10px rgba(255,215,106,.25)}
+.uname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:110px}
+.rank{font-size:10px;font-weight:800;color:#ffd29d;letter-spacing:.6px;display:flex;align-items:center;gap:3px}
+.rbar{width:108px;height:5px;border-radius:999px;border:1px solid rgba(255,255,255,.26);overflow:hidden}
+.rfill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#d97b38,#ffd76a,#ff5e7e);transition:width .25s}
+/* Snow Cap helper */
+.snowcap{position:relative}
+.snowcap::before{content:"";position:absolute;top:-5px;left:4px;right:4px;height:9px;background:radial-gradient(ellipse at 12% 75%,#fff 55%,transparent 62%),radial-gradient(ellipse at 34% 62%,#eef7ff 58%,transparent 65%),radial-gradient(ellipse at 60% 72%,#fff 58%,transparent 64%),radial-gradient(ellipse at 86% 65%,#eef7ff 56%,transparent 63%);filter:drop-shadow(0 2px 3px rgba(130,205,255,.35));pointer-events:none;z-index:2}
+.santa-hat{position:absolute;top:-15px;left:-7px;width:28px;height:22px;pointer-events:none;z-index:4;transform:rotate(-18deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.santa-hat.r{left:auto;right:-7px;transform:rotate(20deg) scaleX(-1)}
+/* 3 Stat Cards */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}
+.stat{border-radius:14px;border:1px solid rgba(255,255,255,.24);padding:9px 7px 7px;display:flex;align-items:center;gap:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.st-ico{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,215,106,.55);display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0;box-shadow:0 0 10px rgba(255,215,106,.2)}
+.st-ico.a{border-color:rgba(255,75,110,.7);color:#ff5e7a;box-shadow:0 0 10px rgba(255,59,92,.28)}
+.st-ico.g{border-color:rgba(255,155,75,.65);box-shadow:0 0 10px rgba(255,130,50,.22)}
+.st-l{font-size:9px;color:var(--sub);line-height:1.15;white-space:nowrap}
+.st-v{font-size:11px;font-weight:800;line-height:1.25;white-space:nowrap}
+/* Hero Balance */
+.hero{text-align:center;padding:6px 0 2px}
+.bal-row{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.bal-badge{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,215,106,.82);display:grid;place-items:center;font-size:21px;font-weight:900;color:#ff4c6b;box-shadow:0 0 16px rgba(255,70,100,.42),inset 0 0 10px rgba(255,215,106,.2)}
+.bal{font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.02;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 22px rgba(255,255,255,.22)}
+.bal-sub{font-size:13px;font-weight:800;letter-spacing:1.4px;color:var(--sub);margin-top:2px}
+.turbo-pill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,120,120,.58);font-size:11px;font-weight:800;letter-spacing:.35px;cursor:pointer;box-shadow:0 0 16px rgba(255,60,90,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.turbo-pill.on{border-color:#ffd76a;box-shadow:0 0 22px rgba(255,190,40,.65);animation:pulseBtn 1s infinite}
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+/* Center 3D Coin Stage */
+.stage{flex:1;min-height:218px;display:flex;align-items:center;justify-content:center;position:relative;margin:2px 0}
+.coin-wrap{position:relative;width:236px;height:236px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .09s cubic-bezier(.2,.8,.3,1)}
+.coin-wrap:active{transform:scale(.94)}
+.coin-ring{position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,106,.18) 0%,rgba(255,59,92,.14) 48%,transparent 72%);pointer-events:none}
+.coin-svg{width:236px;height:236px;overflow:visible;filter:drop-shadow(0 16px 26px rgba(0,0,0,.85)) drop-shadow(0 0 20px rgba(255,215,106,.24))}
+.float-num{position:absolute;font-size:22px;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(255,215,106,.95),0 2px 6px #000;pointer-events:none;z-index:20;animation:floatUp .85s ease-out forwards}
+@keyframes floatUp{0%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-78px) scale(1.22)}}
+/* 5 Tier Cards */
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:4px}
+.tier{border-radius:12px;border:1px solid rgba(255,255,255,.24);padding:9px 2px 6px;text-align:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.tier.contest{border-color:rgba(255,215,106,.65);box-shadow:0 0 12px rgba(255,215,106,.22),inset 0 1px 0 rgba(255,255,255,.28)}
+.t-top{font-size:8px;font-weight:800;letter-spacing:.2px;line-height:1.1;color:#fff}
+.t-ico{font-size:20px;line-height:1.35;margin:2px 0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.8))}
+.t-bot{font-size:8px;color:var(--sub);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Side-by-side Energy & Turbo Row */
+.action-row{display:grid;grid-template-columns:1.05fr 1fr;gap:8px;align-items:stretch;margin-top:4px}
+.eb-box{border-radius:14px;border:1px solid rgba(255,255,255,.25);padding:9px 10px 8px;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.eb-top{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.eb-track{width:100%;height:7px;border-radius:999px;border:1px solid rgba(255,255,255,.24);overflow:hidden}
+.eb-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ffd76a,#ff8e3c,#ff3b5c);transition:width .18s}
+.turbo-btn{border-radius:14px;border:1.5px solid rgba(255,195,95,.82);color:#fff;font-size:13px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 0 20px rgba(255,60,90,.42),inset 0 1px 0 rgba(255,255,255,.45);padding:0 8px}
+.turbo-btn.on{border-color:#fff;box-shadow:0 0 28px rgba(255,215,106,.85);animation:pulseBtn .9s infinite}
 /* Bottom Dock */
-.dock-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:460px;z-index:20;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(6,9,15,.88),rgba(3,5,9,.98));border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.dock-holly{position:absolute;top:-14px;font-size:24px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))}
-.dock-holly.l{left:4px}.dock-holly.r{right:4px;transform:scaleX(-1)}
-.dock{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.dock button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;border-radius:14px;color:rgba(255,255,255,.58);font-size:10.5px;font-weight:700;transition:.16s}
-.dock button .d-ic{font-size:21px;line-height:1}
-.dock button.active{color:#ff5b6c;background:radial-gradient(ellipse at 50% 0%,rgba(255,65,85,.28),transparent 72%);box-shadow:inset 0 1px 0 rgba(255,95,115,.55)}
-.dock .badge{position:absolute;top:2px;right:8px;padding:1px 5px;border-radius:999px;background:#e11d48;color:#fff;font-size:8.5px;font-weight:900;box-shadow:0 2px 6px rgba(225,29,72,.6)}
-
+.dock{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-radius:18px;border:1px solid rgba(255,255,255,.24);padding:5px 4px;margin-top:6px;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.tab{border:1px solid transparent;border-radius:13px;color:var(--sub);padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;cursor:pointer;position:relative}
+.tab .ti{font-size:17px;line-height:1.1}
+.tab.active{color:#fff;border-color:rgba(255,95,120,.65);box-shadow:0 0 14px rgba(255,60,90,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.badge{position:absolute;top:1px;right:4px;font-size:8px;font-weight:900;color:#fff;padding:1px 4px;border-radius:999px;background:#e11d48;box-shadow:0 0 8px rgba(225,29,72,.8)}
+.holly{position:absolute;top:-11px;font-size:15px;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
+.holly.l{left:12px}.holly.r{right:12px}
+/* Cards, Lists, Catalogs */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.sec-t{font-size:14px;font-weight:900;letter-spacing:.2px}
+.sec-s{font-size:11px;color:var(--sub)}
+.card{border-radius:15px;border:1px solid rgba(255,255,255,.24);padding:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:13px;border:1px solid rgba(255,255,255,.2);padding:9px 10px}
+.row-l{display:flex;align-items:center;gap:9px;min-width:0}
+.row-ico{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.row-t{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-s{font-size:10.5px;color:var(--sub);margin-top:1px}
+.btn{border:1px solid rgba(255,215,106,.72);color:#fff;border-radius:11px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(255,215,106,.18)}
+.btn.red{border-color:rgba(255,75,110,.82);box-shadow:0 0 12px rgba(255,59,92,.25)}
+.btn.cy{border-color:rgba(92,225,255,.78);box-shadow:0 0 12px rgba(92,225,255,.22)}
+.btn.done{border-color:rgba(120,255,170,.65);color:#b7ffd0;opacity:.88}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+/* Search & Pagination */
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:140px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.28);color:#fff;padding:0 10px;font-size:12px;outline:none}
+.search::placeholder{color:rgba(255,255,255,.52)}
+.chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid rgba(255,255,255,.26);color:var(--sub);border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.active{color:#fff;border-color:rgba(255,215,106,.8);box-shadow:0 0 10px rgba(255,215,106,.24)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.cat-card,.skin-card{border-radius:13px;border:1px solid rgba(255,255,255,.22);padding:9px;display:flex;flex-direction:column;gap:6px}
+.cat-top,.skin-top{display:flex;align-items:center;gap:7px}
+.skin-orb{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.65);display:grid;place-items:center;font-weight:900;font-size:14px;flex-shrink:0}
+.cat-name{font-size:11.5px;font-weight:800;line-height:1.2}
+.cat-meta{font-size:10px;color:var(--sub)}
+.tier-tag{font-size:9px;font-weight:800;letter-spacing:.3px;color:var(--gold)}
+.pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0}
+.lb-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.2)}
+.lb-row.me{border-color:rgba(255,215,106,.75);box-shadow:0 0 14px rgba(255,215,106,.2)}
 /* Modal & Toast */
-.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
-.modal-box{width:100%;max-width:400px;max-height:84vh;overflow-y:auto;padding:16px;border-radius:22px;background:linear-gradient(165deg,#121926,#080b12);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.85)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.owner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;padding:9px 16px;border-radius:999px;background:rgba(14,20,32,.95);border:1px solid rgba(245,197,99,.55);color:#fff;font-size:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.75);display:none;max-width:90%;text-align:center}
-.toast.show{display:block}
-.hidden{display:none !important}
-</style></head>
+.modal{width:100%;max-width:360px;background:rgba(8,10,16,.92);border:1px solid rgba(255,215,106,.45);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 40px rgba(0,0,0,.85)}
+.modal h3{margin:0;font-size:16px}
+.modal p{margin:0;font-size:12px;color:var(--sub);line-height:1.45}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(14px);z-index:80;background:rgba(10,12,20,.92);border:1px solid rgba(255,215,106,.55);color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:all .22s;max-width:92%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{font-size:12px;color:var(--sub);text-align:center;padding:14px 8px}
+  </style></head>
 <body>
-
-<!-- Obsidian Christmas Bokeh Background -->
-<div class="bg-layer">
-  <div class="bokeh" style="width:90px;height:90px;left:6%;top:32%;background:#ef4444"></div>
-  <div class="bokeh" style="width:120px;height:120px;right:2%;top:42%;background:#f59e0b;animation-delay:1.2s"></div>
-  <div class="bokeh" style="width:70px;height:70px;left:12%;top:58%;background:#38bdf8;animation-delay:2s"></div>
-  <div class="bokeh" style="width:95px;height:95px;right:12%;top:62%;background:#ef4444;animation-delay:.7s"></div>
+<div class="bg">
+  <div class="bokeh b1"></div><div class="bokeh b2"></div><div class="bokeh b3"></div><div class="bokeh b4"></div>
 </div>
-
-<!-- Top pine garlands & warm fairy lights -->
-<svg class="garland-top" viewBox="0 0 460 142" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
-  <path d="M-10,18 Q95,78 190,10" fill="none" stroke="#1b2a26" stroke-width="2.5" opacity=".7"/>
-  <path d="M270,10 Q365,78 470,18" fill="none" stroke="#1b2a26" stroke-width="2.5" opacity=".7"/>
-  <g fill="#0c261f" opacity=".88">
-    <path d="M-10,0 L125,0 L70,58 L42,46 L18,92 L-10,80 Z"/>
-    <path d="M0,12 L92,38 L38,76 L-10,64 Z" fill="#12382c" opacity=".8"/>
+<!-- Top Pine Garlands & Twinkling Fairy Lights -->
+<svg class="garland" viewBox="0 0 460 66" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="pineL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b3a29"/><stop offset="100%" stop-color="#041911"/></linearGradient>
+    <linearGradient id="pineR" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b3a29"/><stop offset="100%" stop-color="#041911"/></linearGradient>
+  </defs>
+  <path d="M-10,0 Q70,48 165,12 L165,0 Z" fill="url(#pineL)" opacity=".92"/>
+  <path d="M-6,12 Q58,58 145,22" stroke="#165a40" stroke-width="6" fill="none" stroke-linecap="round" opacity=".65"/>
+  <path d="M470,0 Q390,48 295,12 L295,0 Z" fill="url(#pineR)" opacity=".92"/>
+  <path d="M466,12 Q402,58 315,22" stroke="#165a40" stroke-width="6" fill="none" stroke-linecap="round" opacity=".65"/>
+  <g style="animation:twinkle 2.1s infinite">
+    <circle cx="28" cy="24" r="3.4" fill="#ff556e"/><circle cx="76" cy="36" r="3.4" fill="#ffd76a"/><circle cx="122" cy="24" r="3.2" fill="#5ce1ff"/>
   </g>
-  <g fill="#0c261f" opacity=".88">
-    <path d="M470,0 L335,0 L390,58 L418,46 L442,92 L470,80 Z"/>
-    <path d="M460,12 L368,38 L422,76 L470,64 Z" fill="#12382c" opacity=".8"/>
+  <g style="animation:twinkle 2.6s infinite .8s">
+    <circle cx="338" cy="24" r="3.2" fill="#5ce1ff"/><circle cx="386" cy="36" r="3.4" fill="#ffd76a"/><circle cx="432" cy="24" r="3.4" fill="#ff556e"/>
   </g>
-  <g>
-    <circle class="bulb" cx="28" cy="36" r="4.5" fill="#fbbf24"/>
-    <circle class="bulb" cx="62" cy="48" r="4" fill="#fb7185"/>
-    <circle class="bulb" cx="98" cy="32" r="4" fill="#38bdf8"/>
-    <circle class="bulb" cx="142" cy="24" r="3.5" fill="#4ade80"/>
-    <circle class="bulb" cx="318" cy="24" r="3.5" fill="#4ade80"/>
-    <circle class="bulb" cx="362" cy="32" r="4" fill="#38bdf8"/>
-    <circle class="bulb" cx="398" cy="48" r="4" fill="#fb7185"/>
-    <circle class="bulb" cx="432" cy="36" r="4.5" fill="#fbbf24"/>
-    <circle class="bulb" cx="18" cy="72" r="3.8" fill="#fb7185"/>
-    <circle class="bulb" cx="442" cy="72" r="3.8" fill="#38bdf8"/>
-  </g>
+  <circle cx="52" cy="14" r="2.6" fill="#6cff9b" style="animation:twinkle 1.9s infinite .3s"/>
+  <circle cx="408" cy="14" r="2.6" fill="#6cff9b" style="animation:twinkle 2.2s infinite 1.1s"/>
 </svg>
+<canvas id="snow"></canvas>
 
-<canvas id="snowCanvas"></canvas>
-<div id="toast" class="toast"></div>
-
-<div id="app">
-  <!-- Header -->
-  <header class="top-bar">
-    <button class="icon-pill" onclick="openOwner()" title="Owner Panel">👑</button>
-    <div class="bot-title">
-      <b>ARCO Coin</b>
-      <small id="t-sub">Qishki Mavsum · bot</small>
+<div class="app">
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-l">
+      <button class="hdr-ico" onclick="openOwner()" title="Owner">
+        <svg class="prem-crown" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#ffd76a"/><stop offset="100%" stop-color="#d98a1c"/></linearGradient></defs>
+          <path d="M3 18L4.8 7.5L9.5 12L12 5L14.5 12L19.2 7.5L21 18H3Z" fill="url(#cg)" stroke="#fff3c4" stroke-width=".9" stroke-linejoin="round"/>
+          <rect x="4" y="18.2" width="16" height="2.4" rx="1.2" fill="url(#cg)"/>
+        </svg>
+      </button>
+      <a class="sup-pill" href="https://t.me/arcoxan" onclick="return openSupport(event)">
+        <svg class="prem-sup" width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a8f5ff"/><stop offset="100%" stop-color="#2aabee"/></linearGradient></defs>
+          <path d="M12 2L14.9 8.2L21.6 9L16.7 13.7L18 20.4L12 17.1L6 20.4L7.3 13.7L2.4 9L9.1 8.2L12 2Z" fill="url(#sg)" stroke="#e6fbff" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+        <span data-i="support">Support</span>
+      </a>
     </div>
-    <div style="display:flex;gap:5px">
-      <button class="icon-pill" id="langBtn" onclick="cycleLang()">UZ</button>
-      <button class="icon-pill on" id="musicBtn" onclick="toggleMusic()">🔔</button>
+    <div class="hdr-c">
+      <div class="brand">
+        <span>ARCO Coin</span>
+        <svg class="prem-ver" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-label="Verified">
+          <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7ce8ff"/><stop offset="100%" stop-color="#1d9bf0"/></linearGradient></defs>
+          <path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.4 13l-2.1 2.4.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 24l-2.4-2.1-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.6 13l2.1-2.4-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2z" transform="scale(.9) translate(1.3,-1)" fill="url(#vg)"/>
+          <path d="M8 12.4l2.7 2.7 5.5-5.8" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-sub" data-i="season">Qishki Mavsum · bot</div>
+    </div>
+    <div class="hdr-r">
+      <button class="lang-btn" id="langBtn" onclick="cycleLang()">UZ</button>
+      <button class="hdr-ico bell" id="bellBtn" onclick="toggleMusic()" title="Music">
+        <svg class="prem-bell" width="17" height="17" viewBox="0 0 24 24" fill="none">
+          <defs><linearGradient id="bgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="100%" stop-color="#e59a1a"/></linearGradient></defs>
+          <path d="M12 3a6 6 0 00-6 6v4l-2 3h16l-2-3V9a6 6 0 00-6-6z" fill="url(#bgold)" stroke="#fff4cc" stroke-width=".9"/>
+          <circle cx="12" cy="18.5" r="2.2" fill="#ffe184"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <!-- Profile Bar -->
-  <section class="profile-row">
-    <div class="prof-left">
-      <div class="avatar" id="profAvatar">🧔</div>
-      <b id="userHandle">@abdurahim</b>
-    </div>
-    <div class="rank-right">
-      <b id="rankTitle">SNOW BRONZE ❄️</b>
-      <div class="rank-track"><div class="rank-fill" id="rankFill" style="width:48%"></div></div>
-    </div>
-  </section>
-
-  <!-- TAB: MINE -->
-  <div id="tab-mine">
-    <!-- 3 Snow-Capped Stat Cards -->
-    <section class="stats-grid">
-      <div class="snow-card stat-box">
-        <svg class="mini-hat" viewBox="0 0 36 30"><path d="M5,23 Q15,2 28,15 Q32,19 30,22 Q18,16 5,23 Z" fill="#dc2626"/><circle cx="30" cy="20" r="4" fill="#f8fafc"/><rect x="3" y="21" width="23" height="6" rx="3" fill="#f8fafc"/></svg>
-        <svg class="snow-cap" viewBox="0 0 120 18" preserveAspectRatio="none"><path d="M0,7 Q12,0 26,5 T58,6 T92,4 T120,7 L120,10 Q112,17 104,10 Q94,14 82,9 Q66,18 52,10 Q38,14 26,9 Q14,16 0,10 Z" fill="#eef6ff" opacity=".95"/></svg>
-        <div class="stat-ic">🪙</div>
-        <div class="stat-txt"><small id="t-tapLbl">Tap to Earn</small><b id="statTap">+5 / tap</b></div>
-      </div>
-
-      <div class="snow-card stat-box">
-        <svg class="snow-cap" viewBox="0 0 120 18" preserveAspectRatio="none"><path d="M0,7 Q16,0 32,6 T70,5 T104,4 T120,7 L120,10 Q108,16 96,9 Q82,15 68,10 Q52,16 36,9 Q18,15 0,10 Z" fill="#eef6ff" opacity=".95"/></svg>
-        <div class="stat-ic red">A</div>
-        <div class="stat-txt"><small id="t-hrLbl">Profit / hour</small><b id="statHour">+24.5K / hr</b></div>
-      </div>
-
-      <div class="snow-card stat-box">
-        <svg class="snow-cap" viewBox="0 0 120 18" preserveAspectRatio="none"><path d="M0,7 Q18,0 38,5 T80,6 T120,7 L120,10 Q110,17 98,10 Q78,15 60,10 Q42,16 24,9 Q10,14 0,10 Z" fill="#eef6ff" opacity=".95"/></svg>
-        <div class="stat-ic">🎁</div>
-        <div class="stat-txt"><small>2-Lv Referal</small><b>10% / 5%</b></div>
-      </div>
-    </section>
-
-    <!-- Hero Balance -->
-    <section class="bal-hero">
-      <div class="bal-line">
-        <div class="bal-coin-ic" id="balMiniCoin">A</div>
-        <div class="bal-amount" id="balanceLbl">1,245,850</div>
-      </div>
-      <div class="bal-ticker">$ARCO</div>
-      <button class="turbo-pill" id="turboTopBtn" onclick="activateTurbo()">
-        <span style="display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#dc2626;font-size:10px;font-weight:900">A</span>
-        <span id="turboTopTxt">HOLIDAY TURBO x5 READY! 🎄🔥</span>
-      </button>
-    </section>
-
-    <!-- Centerpiece 3D Metallic Christmas ARCO Coin -->
-    <section class="coin-stage">
-      <div class="coin-glow" id="coinGlow"></div>
-      <button class="coin-btn" id="mainCoinBtn" onclick="tapCoin(event)" aria-label="ARCO Coin">
-        <svg id="coinSvg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f7dfb8" id="gRim0"/>
-              <stop offset="35%" stop-color="#9e7450" id="gRim1"/>
-              <stop offset="68%" stop-color="#2c2426" id="gRim2"/>
-              <stop offset="100%" stop-color="#e3b684" id="gRim3"/>
-            </linearGradient>
-            <radialGradient id="faceGrad" cx="42%" cy="34%" r="65%">
-              <stop offset="0%" stop-color="#2f3344" id="gFace0"/>
-              <stop offset="55%" stop-color="#141824" id="gFace1"/>
-              <stop offset="100%" stop-color="#070a10" id="gFace2"/>
-            </radialGradient>
-            <linearGradient id="embLeft" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ff8a96" id="gEmb0"/>
-              <stop offset="45%" stop-color="#e11d36" id="gEmb1"/>
-              <stop offset="100%" stop-color="#7f0d1c" id="gEmb2"/>
-            </linearGradient>
-            <linearGradient id="embChrome" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#e2e8f0"/>
-              <stop offset="50%" stop-color="#475569"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-            <linearGradient id="icicleG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
-              <stop offset="100%" stop-color="#bae6fd" stop-opacity=".55"/>
-            </linearGradient>
-            <path id="arcTop" d="M 50 130 A 80 80 0 1 1 210 130"/>
-            <path id="arcBot" d="M 218 130 A 88 88 0 0 1 42 130"/>
-          </defs>
-
-          <circle cx="130" cy="130" r="118" fill="url(#rimGold)" stroke="#f8e1bc" stroke-width="2" opacity=".95"/>
-          <circle cx="130" cy="130" r="108" fill="#171820" stroke="#5b4332" stroke-width="3"/>
-          <circle id="neonRing" cx="130" cy="130" r="102" fill="none" stroke="#ff5348" stroke-width="3.5" opacity=".95"/>
-          <circle cx="130" cy="130" r="97" fill="none" stroke="#f5c563" stroke-width="1" opacity=".7"/>
-          <circle cx="130" cy="130" r="76" fill="url(#faceGrad)" stroke="#d9d1cb" stroke-width="3.2"/>
-
-          <g stroke="#e0f2fe" stroke-width="1.3" opacity=".62" stroke-linecap="round">
-            <g transform="translate(88,108) scale(.58)"><path d="M0-16V16M-14-8L14,8M14-8L-14,8M0-16L-4-12M0-16L4-12M0,16L-4,12M0,16L4,12"/></g>
-            <g transform="translate(172,108) scale(.55)"><path d="M0-16V16M-14-8L14,8M14-8L-14,8"/></g>
-            <g transform="translate(130,180) scale(.62)"><path d="M0-16V16M-14-8L14,8M14-8L-14,8M0-16L-4-12M0-16L4-12"/></g>
-            <g transform="translate(100,158) scale(.42)"><path d="M0-16V16M-14-8L14,8M14-8L-14,8"/></g>
-            <g transform="translate(162,160) scale(.42)"><path d="M0-16V16M-14-8L14,8M14-8L-14,8"/></g>
-          </g>
-
-          <g transform="translate(72,130)">
-            <path d="M0,0 Q-12,-14 -20,-4 Q-10,2 0,0 Z" fill="#15803d"/>
-            <path d="M0,0 Q-14,10 -18,22 Q-6,12 0,0 Z" fill="#166534"/>
-            <circle cx="-3" cy="2" r="4" fill="#e11d48"/><circle cx="3" cy="-3" r="3.4" fill="#f43f5e"/><circle cx="3" cy="5" r="3.2" fill="#be123c"/>
-          </g>
-          <g transform="translate(188,130) scale(-1,1)">
-            <path d="M0,0 Q-12,-14 -20,-4 Q-10,2 0,0 Z" fill="#15803d"/>
-            <path d="M0,0 Q-14,10 -18,22 Q-6,12 0,0 Z" fill="#166534"/>
-            <circle cx="-3" cy="2" r="4" fill="#e11d48"/><circle cx="3" cy="-3" r="3.4" fill="#f43f5e"/><circle cx="3" cy="5" r="3.2" fill="#be123c"/>
-          </g>
-
-          <circle cx="42" cy="130" r="6" fill="#f5c563" stroke="#6d4714" stroke-width="1"/>
-          <circle cx="218" cy="130" r="6" fill="#f5c563" stroke="#6d4714" stroke-width="1"/>
-
-          <text fill="#f5dfb2" font-size="22" font-weight="900" letter-spacing="6" text-anchor="middle">
-            <textPath href="#arcTop" startOffset="50%">✦ ARCO ✦</textPath>
-          </text>
-          <text fill="#f5dfb2" font-size="18" font-weight="900" letter-spacing="7" text-anchor="middle">
-            <textPath href="#arcBot" startOffset="50%">COIN</textPath>
-          </text>
-
-          <g transform="translate(0,-2)">
-            <polygon points="130,68 92,164 114,164 130,118 144,148 168,148" fill="url(#embLeft)" stroke="#ffd6dc" stroke-width="1.2"/>
-            <polygon points="130,68 130,118 152,164 170,164" fill="url(#embChrome)" stroke="#cbd5e1" stroke-width="1"/>
-            <polygon points="116,138 148,138 154,150 110,150" fill="#ff3b52" stroke="#ffe4e6" stroke-width=".8"/>
-            <path d="M130,74 L102,158" stroke="#fff" stroke-width="1.8" opacity=".45"/>
-          </g>
-
-          <path d="M68,94 A74,74 0 0 1 182,78" fill="none" stroke="#fff" stroke-width="2.5" opacity=".28" stroke-linecap="round"/>
-
-          <path d="M40,66 Q68,12 130,10 Q192,12 220,66 Q208,52 190,46 Q180,68 171,44 Q154,32 132,30 Q112,32 96,44 Q86,62 78,44 Q58,50 40,66 Z" fill="url(#icicleG)"/>
-          <path d="M64,220 L70,256 L77,224 Z" fill="url(#icicleG)"/>
-          <path d="M106,238 L111,260 L116,240 Z" fill="url(#icicleG)"/>
-          <path d="M148,238 L153,258 L158,236 Z" fill="url(#icicleG)"/>
-          <path d="M192,220 L199,254 L205,216 Z" fill="url(#icicleG)"/>
-        </svg>
-      </button>
-    </section>
-
-    <!-- 5 Snow-Capped Tier Cards -->
-    <section class="tiers-row" id="tierStrip"></section>
-
-    <!-- Energy Bar + Turbo x5 Button -->
-    <section class="action-row">
-      <div class="snow-card energy-card">
-        <svg class="snow-cap" viewBox="0 0 160 18" preserveAspectRatio="none"><path d="M0,7 Q20,0 44,5 T92,6 T136,4 T160,7 L160,10 Q144,18 134,10 Q112,15 92,10 Q66,18 52,10 Q28,15 0,10 Z" fill="#eef6ff" opacity=".95"/></svg>
-        <div class="energy-top">
-          <span>⚡ <span id="energyLbl">1,240 / 1,500</span></span>
+  <!-- VIEWS -->
+  <main class="views">
+    <!-- MINE -->
+    <section class="view active" id="v-mine">
+      <div class="userbar">
+        <div class="ub-l">
+          <div class="ava">🎅</div>
+          <div class="uname" id="userName">@player</div>
         </div>
-        <div class="energy-track"><div class="energy-fill" id="energyFill" style="width:82%"></div></div>
+        <div class="ub-r">
+          <div class="rank"><span id="rankName">SNOW BRONZE</span> <span>❄️</span></div>
+          <div class="rbar"><div class="rfill" id="rankFill"></div></div>
+        </div>
       </div>
 
-      <button class="snow-card turbo-cta" id="turboCtaBtn" onclick="activateTurbo()">
-        <svg class="snow-cap" viewBox="0 0 140 18" preserveAspectRatio="none"><path d="M0,7 Q18,0 38,5 T84,6 T122,4 T140,7 L140,10 Q124,18 112,10 Q90,15 70,10 Q48,17 30,9 Q12,15 0,10 Z" fill="#eef6ff" opacity=".95"/></svg>
-        <span id="turboCtaTxt">🔥 TURBO x5 READY!</span>
-      </button>
+      <div class="stats">
+        <div class="stat snowcap">
+          <svg class="santa-hat" viewBox="0 0 40 30"><path d="M4 24 C8 6, 26 2, 36 16 L24 22 Z" fill="#dc2626"/><rect x="2" y="21" width="24" height="6" rx="3" fill="#fff"/><circle cx="36" cy="17" r="4" fill="#fff"/></svg>
+          <div class="st-ico">₮</div>
+          <div><div class="st-l" data-i="tapEarn">Tap to Earn</div><div class="st-v" id="statTap">+1 / tap</div></div>
+        </div>
+        <div class="stat snowcap">
+          <div class="st-ico a">A</div>
+          <div><div class="st-l" data-i="profitHr">Profit / hour</div><div class="st-v" id="statHour">+0 / hr</div></div>
+        </div>
+        <div class="stat snowcap">
+          <div class="st-ico g">🎁</div>
+          <div><div class="st-l" data-i="ref2">2-Lv Referal</div><div class="st-v">10% / 5%</div></div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="bal-row">
+          <div class="bal-badge">A</div>
+          <div class="bal" id="balEl">0</div>
+        </div>
+        <div class="bal-sub">$ARCO</div>
+        <button class="turbo-pill" id="turboPill" onclick="activateTurbo()">
+          <span style="color:#ff5e7a;font-weight:900">A</span>
+          <span id="turboPillTxt">HOLIDAY TURBO x5 READY! (3) 🎄🔥</span>
+        </button>
+      </div>
+
+      <div class="stage">
+        <div class="coin-wrap" id="coinBtn">
+          <div class="coin-ring"></div>
+          <svg class="coin-svg" id="coinSvg" viewBox="0 0 260 260">
+            <defs>
+              <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="30%" stop-color="#c9a578"/><stop offset="65%" stop-color="#5a3b2a"/><stop offset="100%" stop-color="#f0c888"/></linearGradient>
+              <linearGradient id="rubyRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff5e78"/><stop offset="50%" stop-color="#7c1222"/><stop offset="100%" stop-color="#ffb15e"/></linearGradient>
+              <radialGradient id="coinFace" cx="50%" cy="38%" r="62%"><stop offset="0%" stop-color="#1f2937"/><stop offset="55%" stop-color="#0b0f17"/><stop offset="100%" stop-color="#020306"/></radialGradient>
+              <linearGradient id="logoA" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#ff4b68"/><stop offset="48%" stop-color="#d61f3c"/><stop offset="100%" stop-color="#1b263b"/></linearGradient>
+              <linearGradient id="logoHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe1e6"/><stop offset="100%" stop-color="#ff3b5c"/></linearGradient>
+              <!-- TO'G'RILANGAN ARKALAR: ARCO tepada, COIN pastda o'ng tomonlama -->
+              <path id="arcTop" d="M 44 130 A 86 86 0 1 1 216 130"/>
+              <path id="arcBot" d="M 38 130 A 92 92 0 0 0 222 130"/>
+            </defs>
+            <circle cx="130" cy="130" r="118" fill="none" stroke="url(#rimGold)" stroke-width="10"/>
+            <circle cx="130" cy="130" r="109" fill="none" stroke="url(#rubyRim)" stroke-width="5"/>
+            <circle cx="130" cy="130" r="103" fill="url(#coinFace)" stroke="rgba(255,215,106,.5)" stroke-width="2"/>
+            <circle cx="130" cy="130" r="76" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.6"/>
+            <g stroke="rgba(220,242,255,.45)" stroke-width="1.3" stroke-linecap="round">
+              <path d="M96 96v14M89 103h14M91 98l10 10M101 98l-10 10"/>
+              <path d="M164 96v14M157 103h14M159 98l10 10M169 98l-10 10"/>
+              <path d="M130 176v14M123 183h14M125 178l10 10M135 178l-10 10"/>
+            </g>
+            <g opacity=".9">
+              <ellipse cx="68" cy="136" rx="9" ry="4" transform="rotate(-25 68 136)" fill="#15803d"/>
+              <ellipse cx="75" cy="146" rx="9" ry="4" transform="rotate(35 75 146)" fill="#166534"/>
+              <circle cx="71" cy="140" r="3.4" fill="#ef4444"/><circle cx="77" cy="137" r="3" fill="#dc2626"/>
+              <ellipse cx="192" cy="136" rx="9" ry="4" transform="rotate(25 192 136)" fill="#15803d"/>
+              <ellipse cx="185" cy="146" rx="9" ry="4" transform="rotate(-35 185 146)" fill="#166534"/>
+              <circle cx="189" cy="140" r="3.4" fill="#ef4444"/><circle cx="183" cy="137" r="3" fill="#dc2626"/>
+            </g>
+            <circle cx="52" cy="130" r="4" fill="#ffd76a"/>
+            <circle cx="208" cy="130" r="4" fill="#ffd76a"/>
+            <g id="coinEmblem">
+              <path d="M130 74 L168 168 L148 168 L130 120 L112 168 L92 168 Z" fill="url(#logoA)" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M130 74 L148 122 L130 102 L112 122 Z" fill="url(#logoHi)" opacity=".6"/>
+              <path d="M108 144 L152 144 L147 156 L113 156 Z" fill="#ff3b5c" stroke="#fff" stroke-width="1.2"/>
+            </g>
+            <text fill="#fff" font-size="22" font-weight="900" letter-spacing="8">
+              <textPath href="#arcTop" startOffset="50%" text-anchor="middle">ARCO</textPath>
+            </text>
+            <text fill="#ffe6a8" font-size="20" font-weight="900" letter-spacing="8">
+              <textPath href="#arcBot" startOffset="50%" text-anchor="middle">COIN</textPath>
+            </text>
+            <path d="M62 56 C78 24, 182 24, 198 56 C188 52, 174 62, 160 52 C146 64, 114 64, 100 52 C86 62, 72 52, 62 56 Z" fill="#eef8ff" opacity=".95"/>
+            <path d="M84 226 L90 250 L96 226 Z M116 232 L121 256 L126 232 Z M156 230 L162 252 L168 230 Z M184 220 L189 242 L194 220 Z" fill="rgba(220,244,255,.88)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <div class="tier snowcap" onclick="claimTier(10000,'Basic Pack')"><div class="t-top">10K TIER</div><div class="t-ico">🎁</div><div class="t-bot">Basic Pack</div></div>
+        <div class="tier snowcap" onclick="claimTier(100000,'Active Pack')"><div class="t-top">100K TIER</div><div class="t-ico">🎀</div><div class="t-bot">Active Pack</div></div>
+        <div class="tier snowcap" onclick="claimTier(200000,'Advanced')"><div class="t-top">200K TIER</div><div class="t-ico">🎗️</div><div class="t-bot">Advanced</div></div>
+        <div class="tier snowcap" onclick="claimTier(1000000,'Champion')"><div class="t-top">1M TIER</div><div class="t-ico">👑</div><div class="t-bot">Champion</div></div>
+        <div class="tier snowcap contest" onclick="openContest()">
+          <svg class="santa-hat r" viewBox="0 0 40 30"><path d="M4 24 C8 6, 26 2, 36 16 L24 22 Z" fill="#dc2626"/><rect x="2" y="21" width="24" height="6" rx="3" fill="#fff"/><circle cx="36" cy="17" r="4" fill="#fff"/></svg>
+          <div class="t-top">10-DAY CONTEST</div><div class="t-ico">🏆</div><div class="t-bot">Winner Coin</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <div class="eb-box snowcap">
+          <div class="eb-top"><span>⚡</span><span id="enTxt">1,500 / 1,500</span></div>
+          <div class="eb-track"><div class="eb-fill" id="enFill"></div></div>
+        </div>
+        <button class="turbo-btn" id="turboBtn" onclick="activateTurbo()">🔥 <span id="turboBtnTxt">TURBO x5 READY!</span></button>
+      </div>
+    </section><!-- BOOST -->
+    <section class="view" id="v-boost">
+      <div class="sec-h"><div class="sec-t" data-i="boostTitle">⚡ Kuchaytirgichlar</div><div class="sec-s" id="boostLeft">Turbo: 3/3</div></div>
+      <div class="row"><div class="row-l"><div class="row-ico">🔥</div><div><div class="row-t">Holiday Turbo x5</div><div class="row-s" data-i="turboDesc">20 soniya davomida 5x coin</div></div></div><button class="btn red" onclick="activateTurbo()" id="bTurboBtn">USE</button></div>
+      <div class="row"><div class="row-l"><div class="row-ico">🔋</div><div><div class="row-t">Full Energy</div><div class="row-s" id="bFullSub">Kunlik tiklash: 3/3</div></div></div><button class="btn cy" onclick="useFullEnergy()">FILL</button></div>
+      <div class="row"><div class="row-l"><div class="row-ico">👆</div><div><div class="row-t">Multitap</div><div class="row-s" id="bTapSub">Lv 1 · +1 har bosishda</div></div></div><button class="btn" id="bTapBtn" onclick="buyBoost('tap')">100</button></div>
+      <div class="row"><div class="row-l"><div class="row-ico">⚡</div><div><div class="row-t">Energy Limit</div><div class="row-s" id="bEnSub">Lv 1 · +500 sig'im</div></div></div><button class="btn" id="bEnBtn" onclick="buyBoost('en')">150</button></div>
+      <div class="row"><div class="row-l"><div class="row-ico">🤖</div><div><div class="row-t">Auto-Tap Bot</div><div class="row-s" id="bBotSub">Lv 0 · Avtomatik yig'adi</div></div></div><button class="btn" id="bBotBtn" onclick="buyBoost('bot')">2,500</button></div>
     </section>
-  </div>
 
-  <!-- TAB: BOOST (1000 Cards) -->
-  <div id="tab-boost" class="hidden">
-    <div class="snow-card sec-card">
-      <svg class="snow-cap" viewBox="0 0 320 18" preserveAspectRatio="none"><path d="M0,7 Q40,0 85,5 T180,6 T275,4 T320,7 L320,10 Q290,17 265,10 Q220,15 170,10 Q120,17 75,9 Q30,16 0,10 Z" fill="#eef6ff" opacity=".92"/></svg>
-      <h2><span>🃏 1,000 ta Karta</span><small style="color:var(--gold);font-size:11px">Ko‘rinishiga qarab</small></h2>
-      <p>Tap, Energiya, Konchilik, Moliya va Bayram kartalari</p>
-      <input class="search-in" id="cardSearch" placeholder="Karta nomi yoki darajasini qidiring..." oninput="onCardSearch(this.value)">
-      <div class="chips" id="cardCats"></div>
-    </div>
-    <div class="grid-2" id="cardList"></div>
-    <div class="snow-card pager">
-      <button class="btn-sm" onclick="cardPageStep(-1)">⬅ Oldingi</button>
-      <span id="cardPageLbl">1 / 1</span>
-      <button class="btn-sm" onclick="cardPageStep(1)">Keyingi ➡</button>
-    </div>
-  </div>
+    <!-- EARN (Tasks + 1,000 Upgrade Cards) -->
+    <section class="view" id="v-earn">
+      <div class="sec-h"><div class="sec-t" data-i="dailyTitle">🎁 Kunlik bonus & Vazifalar</div><div class="sec-s" id="streakTxt">Streak: 0</div></div>
+      <div class="row"><div class="row-l"><div class="row-ico">📅</div><div><div class="row-t" data-i="dailyRew">Kunlik sovg'a</div><div class="row-s">+250 ~ +2,500 $ARCO</div></div></div><button class="btn" id="dailyBtn" onclick="claimDaily()">CLAIM</button></div>
+      <div class="row"><div class="row-l"><div class="row-ico">📢</div><div><div class="row-t">@arco_muzzz kanali</div><div class="row-s">+1,000 $ARCO</div></div></div><button class="btn cy" id="tChan" onclick="doTask('chan','https://t.me/arco_muzzz',1000)">+1K</button></div>
+      <div class="row"><div class="row-l"><div class="row-ico">⭐</div><div><div class="row-t">Support (@arcoxan)</div><div class="row-s">+500 $ARCO</div></div></div><button class="btn cy" id="tSup" onclick="doTask('sup','https://t.me/arcoxan',500)">+500</button></div>
+      <div class="sec-h" style="margin-top:6px"><div class="sec-t" data-i="cardsTitle">🃏 1,000 ta Karta</div><div class="sec-s" id="cardCount">1,000</div></div>
+      <div class="tools"><input class="search" id="cardSearch" placeholder="Karta qidirish..." oninput="onCardSearch(this.value)"></div>
+      <div class="chips" id="cardChips"></div>
+      <div class="grid2" id="cardList"></div>
+      <div class="pager"><button class="btn" onclick="cardPage(-1)">◀</button><span class="sec-s" id="cardPg">1 / 1</span><button class="btn" onclick="cardPage(1)">▶</button></div>
+    </section>
 
-  <!-- TAB: EARN -->
-  <div id="tab-earn" class="hidden">
-    <div class="snow-card sec-card">
-      <h2>🎁 Vazifalar &amp; Promokodlar</h2>
-      <p>Bonuslarni yig‘ing va qishki sovrinlarni tezroq oching</p>
-    </div>
-    <div class="snow-card task-item">
-      <div><b>📅 Kunlik Bayram Bonusi</b><small>+50,000 $ARCO</small></div>
-      <button class="btn-sm green" onclick="claimDaily()">Olish</button>
-    </div>
-    <div class="snow-card task-item">
-      <div><b>✈️ @arco_muzzz kanaliga obuna</b><small>+100,000 $ARCO</small></div>
-      <div style="display:flex;gap:5px">
-        <button class="btn-sm" onclick="openChannel()">↗</button>
-        <button class="btn-sm green" id="subTaskBtn" onclick="verifyChannel()">Tekshirish</button>
+    <!-- FRIENDS -->
+    <section class="view" id="v-friends">
+      <div class="card snowcap">
+        <div class="sec-t" data-i="refTitle">👥 2-Darajali Referal</div>
+        <div class="sec-s" style="margin-top:4px" data-i="refDesc">1-daraja: 10% do'stingiz daromadidan · 2-daraja: 5% do'stingiz taklif qilganlardan.</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn cy" style="flex:1" onclick="copyRef()" data-i="copyLink">Havolani nusxalash</button>
+          <button class="btn red" style="flex:1" onclick="shareRef()" data-i="shareTg">Telegramda ulashish</button>
+        </div>
       </div>
-    </div>
-    <div class="snow-card task-item">
-      <div><b>🔥 100 marta tanga bosish</b><small>+25,000 $ARCO</small></div>
-      <button class="btn-sm green" onclick="claimTapQuest()">Olish</button>
-    </div>
-    <div class="snow-card sec-card">
-      <h2>🎟️ Promokod</h2>
-      <p>Mavjud kodlar: ARCO2026, QISH100K, SANTA500K</p>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <input class="search-in" id="promoIn" style="margin-top:0" placeholder="Promokod kiriting...">
-        <button class="btn-sm gold" onclick="redeemPromo()">OK</button>
-      </div>
-    </div>
-  </div>
+      <div class="row"><div class="row-l"><div class="row-ico">🥇</div><div><div class="row-t">1-Lv Referal (10%)</div><div class="row-s" id="ref1Stat">0 ta do'st · 0 $ARCO</div></div></div><div class="sec-t">10%</div></div>
+      <div class="row"><div class="row-l"><div class="row-ico">🥈</div><div><div class="row-t">2-Lv Referal (5%)</div><div class="row-s" id="ref2Stat">0 ta do'st · 0 $ARCO</div></div></div><div class="sec-t">5%</div></div>
+      <div class="card"><div class="sec-t" style="font-size:12px">Sizning havolangiz</div><div class="sec-s" id="refUrl" style="word-break:break-all;margin-top:4px"></div></div>
+    </section>
 
-  <!-- TAB: FRIENDS (2-Lv Referral) -->
-  <div id="tab-friends" class="hidden">
-    <div class="snow-card sec-card">
-      <h2>👥 2-Darajali Referal (10% / 5%)</h2>
-      <p>1-darajali do‘stdan 10%, uning do‘stidan 5% bonus oling</p>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn-sm green" style="flex:1;padding:10px" onclick="copyInvite()">📋 Nusxalash (+50K)</button>
-        <button class="btn-sm gold" style="flex:1;padding:10px" onclick="shareInvite()">✈️ Ulashish</button>
+    <!-- SHOP (1,000 Skins) / TOP (Real Leaderboard) -->
+    <section class="view" id="v-shop">
+      <div class="tools">
+        <button class="chip active" id="stSkins" onclick="setShopMode('skins')">🎨 1,000 Coin Skin</button>
+        <button class="chip" id="stTop" onclick="setShopMode('top')">🏆 Real Top Reyting</button>
       </div>
-    </div>
-    <div class="snow-card task-item">
-      <div><b>Taklif qilingan do‘stlar</b><small id="refCountLbl">0 ta do‘st</small></div>
-      <b id="refBonusLbl" style="color:var(--gold)">+0 $ARCO</b>
-    </div>
-  </div>
+      <div id="shopSkinsPane" style="display:flex;flex-direction:column;gap:8px">
+        <div class="tools"><input class="search" id="skinSearch" placeholder="Skin qidirish..." oninput="onSkinSearch(this.value)"></div>
+        <div class="chips" id="skinChips"></div>
+        <div class="grid2" id="skinList"></div>
+        <div class="pager"><button class="btn" onclick="skinPage(-1)">◀</button><span class="sec-s" id="skinPg">1 / 1</span><button class="btn" onclick="skinPage(1)">▶</button></div>
+      </div>
+      <div id="shopTopPane" style="display:none;flex-direction:column;gap:8px">
+        <div class="card">
+          <div class="sec-h"><div class="sec-t">🏆 Jonli Reyting</div><button class="btn cy" onclick="syncLeaderboard()">Yangilash</button></div>
+          <div class="sec-s" id="lbHint" style="margin-top:4px"></div>
+        </div>
+        <div id="lbList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </section>
+  </main>
 
-  <!-- TAB: SHOP / TOP (1000 Skins + Real Ranking) -->
-  <div id="tab-skins" class="hidden">
-    <div class="snow-card sec-card">
-      <div style="display:flex;gap:6px;margin-bottom:8px">
-        <button class="chip active" id="subShopBtn" style="flex:1;text-align:center" onclick="setShopMode('skins')">🪙 1,000 Tanga</button>
-        <button class="chip" id="subTopBtn" style="flex:1;text-align:center" onclick="setShopMode('top')">🏆 Reyting</button>
-      </div>
-      <div id="shopFilterWrap">
-        <input class="search-in" id="skinSearch" style="margin-top:2px" placeholder="Tanga nomi yoki darajasini qidiring..." oninput="onSkinSearch(this.value)">
-        <div class="chips" id="skinFilters"></div>
-      </div>
-      <div id="topHeaderWrap" class="hidden">
-        <p id="lbStatusTxt">Haqiqiy umumiy reyting uchun Owner paneldan Firebase RTDB manzilini kiriting.</p>
-      </div>
-    </div>
-    <div id="skinPane">
-      <div class="grid-2" id="skinList"></div>
-      <div class="snow-card pager">
-        <button class="btn-sm" onclick="skinPageStep(-1)">⬅ Oldingi</button>
-        <span id="skinPageLbl">1 / 1</span>
-        <button class="btn-sm" onclick="skinPageStep(1)">Keyingi ➡</button>
-      </div>
-    </div>
-    <div id="topPane" class="hidden"></div>
-  </div>
-</div>
-
-<!-- Bottom Navigation Dock -->
-<div class="dock-wrap">
-  <div class="dock-holly l">🌿🍒</div>
-  <div class="dock-holly r">🌿🍒</div>
+  <!-- BOTTOM DOCK -->
   <nav class="dock">
-    <button class="active" onclick="switchTab('mine',this)"><span class="d-ic">⛏️</span>Mine</button>
-    <button onclick="switchTab('boost',this)"><span class="d-ic">🚀</span>Boost</button>
-    <button onclick="switchTab('earn',this)"><span class="d-ic">🎁</span>Earn</button>
-    <button onclick="switchTab('friends',this)"><span class="badge">2-Lv</span><span class="d-ic">👥</span>Friends</button>
-    <button onclick="switchTab('skins',this)"><span class="d-ic">🛍️</span>Shop / Top</button>
+    <span class="holly l">🍒</span><span class="holly r">🍒</span>
+    <button class="tab active" data-v="mine" onclick="go('mine')"><span class="ti">⛏️</span><span data-i="tMine">Mine</span></button>
+    <button class="tab" data-v="boost" onclick="go('boost')"><span class="ti">🚀</span><span data-i="tBoost">Boost</span></button>
+    <button class="tab" data-v="earn" onclick="go('earn')"><span class="ti">🎁</span><span data-i="tEarn">Earn</span></button>
+    <button class="tab" data-v="friends" onclick="go('friends')"><span class="badge">2-Lv</span><span class="ti">👥</span><span data-i="tFriends">Friends</span></button>
+    <button class="tab" data-v="shop" onclick="go('shop')"><span class="ti">🛍️</span><span data-i="tShop">Shop / Top</span></button>
   </nav>
 </div>
 
-<!-- Owner Modal -->
-<div class="modal-bg" id="ownerModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <b>👑 Owner Panel</b>
-      <button class="btn-sm" onclick="closeOwner()">✕</button>
-    </div>
-    <div id="ownerLockBox">
-      <p style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:8px">PIN kodni kiriting (boshlang‘ich: 2026):</p>
-      <div style="display:flex;gap:8px">
-        <input class="search-in" id="pinInput" type="password" style="margin-top:0" placeholder="PIN...">
-        <button class="btn-sm gold" onclick="unlockOwner()">Kirish</button>
-      </div>
-    </div>
-    <div id="ownerCtrlBox" class="hidden">
-      <div class="owner-grid">
-        <button class="btn-sm green" style="padding:10px" onclick="ownerAdd(1000000)">+1M Balans</button>
-        <button class="btn-sm green" style="padding:10px" onclick="ownerAdd(100000000)">+100M Balans</button>
-        <button class="btn-sm gold" style="padding:10px" onclick="ownerUnlockAll()">1000 Skin Ochish</button>
-        <button class="btn-sm" style="padding:10px" onclick="ownerRefill()">⚡ Full Energiya</button>
-        <button class="btn-sm red" style="padding:10px;grid-column:1/-1" onclick="ownerReset()">🗑 Nolga tushirish</button>
-      </div>
-      <div style="margin-top:12px">
-        <p style="font-size:11px;color:rgba(255,255,255,.65);margin-bottom:5px">Haqiqiy reyting (ixtiyoriy Firebase RTDB URL):</p>
-        <div style="display:flex;gap:6px">
-          <input class="search-in" id="fbUrlIn" style="margin-top:0" placeholder="https://xxx-default-rtdb.firebaseio.com">
-          <button class="btn-sm gold" onclick="saveFbUrl()">Saqlash</button>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;margin-top:10px">
-        <input class="search-in" id="newPinIn" style="margin-top:0" placeholder="Yangi PIN (min 4)">
-        <button class="btn-sm" onclick="changePin()">PIN</button>
-      </div>
-    </div>
-  </div>
-</div><script>
-const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div><script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#020306'); tg.setBackgroundColor && tg.setBackgroundColor('#020306'); } catch(e){} }
 
-const SKIN_TIERS = [
-  { key:'Rare',      label:'Rare · Qorli',      min:12000,     max:95000,     tap:[4,18],     hr:[120,900],       rim:'#9ec6e8', glow:'#38bdf8', emb:'#38bdf8', aura:'rgba(56,189,248,.34)',  icons:['❄️','🧊','⛄','💠'] },
-  { key:'Crystal',   label:'Kristall · Muz',    min:110000,    max:490000,    tap:[20,65],    hr:[1000,4800],     rim:'#a5f3fc', glow:'#22d3ee', emb:'#06b6d4', aura:'rgba(34,211,238,.36)',  icons:['💎','🔮','✨','🌟'] },
-  { key:'Epic',      label:'Epik · Zumrad',     min:520000,    max:2600000,   tap:[70,220],   hr:[5200,26000],    rim:'#86efac', glow:'#22c55e', emb:'#16a34a', aura:'rgba(34,197,94,.36)',   icons:['🎄','🦌','🔔','🍀'] },
-  { key:'Legendary', label:'Afsonaviy · Oltin', min:2800000,   max:16000000,  tap:[240,780],  hr:[28000,150000],  rim:'#fde68a', glow:'#f59e0b', emb:'#f59e0b', aura:'rgba(245,158,11,.38)',  icons:['👑','🏆','🔥','⚡'] },
-  { key:'Exclusive', label:'Qirollik · Yoqut',  min:18000000,  max:90000000,  tap:[850,2400], hr:[180000,850000], rim:'#fda4af', glow:'#ff4155', emb:'#e11d48', aura:'rgba(255,65,85,.42)',   icons:['💍','🐉','🌹','⚔️'] },
-  { key:'Mythic',    label:'Mif · Kosmik',      min:100000000, max:500000000, tap:[2600,8500],hr:[950000,4500000],rim:'#f0abfc', glow:'#d946ef', emb:'#c026d3', aura:'rgba(217,70,239,.44)',  icons:['🌌','🛸','🌠','🔱'] }
-];
-
-const NA = ['Qishki','Muz','Yulduzli','Qirollik','Arktik','Oltin','Kumush','Zumrad','Almaz','Shimol','Bayram','Samoviy','Nurli','Kristall','Qorli','Mistik','Ajdaho','Quyosh','Bo‘ron','Sehirli'];
-const NB = ['ARCO','Tanga','Talisman','Toj','Medal','Sfera','Aura','Mühr','Yurak','Qalqon','Feniks','Alanga','Chaqmoq','Baxt','Imperiya','Xazina','Titan'];
-
-const SKINS = (() => {
-  const arr = [{
-    id:'skin_0', idx:0, name:'ARCO Yoqut Qishki', tier:'Exclusive', tierLabel:'Signature',
-    price:0, tapBonus:5, hourBonus:24500, rim:'#f7dfb8', glow:'#ff5348', emb:'#e11d36', aura:'rgba(255,58,76,.36)', icon:'❄️'
-  }];
-  for (let i = 1; i < 1000; i++) {
-    const tIdx = i < 200 ? 0 : i < 400 ? 1 : i < 600 ? 2 : i < 780 ? 3 : i < 920 ? 4 : 5;
-    const t = SKIN_TIERS[tIdx];
-    const s0 = [1,200,400,600,780,920][tIdx], s1 = [200,400,600,780,920,1000][tIdx];
-    const r = (i - s0) / Math.max(1, s1 - s0 - 1);
-    arr.push({
-      id:'skin_'+i, idx:i,
-      name:`${NA[i % NA.length]} ${NB[Math.floor(i/7) % NB.length]} #${i+1}`,
-      tier:t.key, tierLabel:t.label,
-      price:Math.round((t.min + (t.max - t.min) * Math.pow(r, 1.35)) / 500) * 500,
-      tapBonus:Math.round(t.tap[0] + (t.tap[1] - t.tap[0]) * r),
-      hourBonus:Math.round(t.hr[0] + (t.hr[1] - t.hr[0]) * r),
-      rim:t.rim, glow:t.glow, emb:t.emb, aura:t.aura, icon:t.icons[i % t.icons.length]
-    });
-  }
-  return arr;
-})();
-
-const CARD_CATS = [
-  { key:'tap',     label:'Tap (200)',       emoji:'👆' },
-  { key:'energy',  label:'Energiya (200)',  emoji:'⚡' },
-  { key:'mining',  label:'Konchilik (200)', emoji:'⛏️' },
-  { key:'finance', label:'Moliya (200)',    emoji:'💎' },
-  { key:'holiday', label:'Bayram (200)',    emoji:'🎄' }
-];
-const CARD_RANKS = [
-  { name:'Oddiy',     color:'#bae6fd', min:2000,     max:60000,     pBase:60 },
-  { name:'Kristall',  color:'#67e8f9', min:75000,    max:450000,    pBase:420 },
-  { name:'Epik',      color:'#4ade80', min:500000,   max:3500000,   pBase:2800 },
-  { name:'Afsonaviy', color:'#f5c563', min:4000000,  max:28000000,  pBase:18000 },
-  { name:'Qirollik',  color:'#fb7185', min:32000000, max:220000000, pBase:120000 }
-];
-const NOUNS = {
-  tap:['Barmoq','Lazer','Kristall','Turbo','Muz','Zarb'],
-  energy:['Batareya','Generator','Reaktor','Qutb','Yadro','Tarmoq'],
-  mining:['Shaxta','Burg‘u','Ferma','Rig','Kon','Stansiya'],
-  finance:['Bank','Fond','Birja','G‘azna','Kapital','Invest'],
-  holiday:['Archa','Chana','Qorbobo','Sovg‘a','Qo‘ng‘iroq','Yulduz']
-};
-
-const CARDS = (() => {
-  const list = [];
-  for (let i = 0; i < 1000; i++) {
-    const cIdx = Math.floor(i / 200), pos = i % 200, cat = CARD_CATS[cIdx];
-    const rIdx = Math.min(4, Math.floor(pos / 40)), rank = CARD_RANKS[rIdx];
-    const lr = (pos % 40) / 39;
-    list.push({
-      id:'card_'+i, idx:i, cat:cat.key, emoji:cat.emoji,
-      name:`${rank.name} ${NOUNS[cat.key][pos % 6]} #${pos+1}`,
-      rankName:rank.name, rankColor:rank.color,
-      baseCost:Math.round((rank.min + (rank.max - rank.min) * Math.pow(lr, 1.3)) / 100) * 100,
-      tapGain: cat.key === 'tap' ? Math.max(2, Math.round((rIdx+1) * (3 + lr * 22))) : 0,
-      energyGain: cat.key === 'energy' ? Math.round((rIdx+1) * (150 + lr * 900)) : 0,
-      hourGain: (cat.key === 'mining' || cat.key === 'finance' || cat.key === 'holiday')
-        ? Math.round(rank.pBase * (1 + lr * 4.5)) : Math.round(rank.pBase * 0.35 * (1 + lr * 2))
-    });
-  }
-  return list;
-})();
-
-const SAVE_KEY = 'arco_obsidian_v1';
-const DEFAULT_STATE = {
-  balance:1245850, energy:1240, taps:0, playSec:0,
-  unlocked:['skin_0'], equipped:'skin_0', cards:{},
-  turboLeft:3, subClaimed:false, dailyDate:'', tapQuestDone:false,
-  promos:[], refs:0, claimedTiers:[], lang:'UZ', music:true, pin:'2026', fbUrl:''
-};
-
-let state = (() => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if (!raw || typeof raw !== 'object') return structuredClone(DEFAULT_STATE);
-    return {
-      ...DEFAULT_STATE, ...raw,
-      unlocked: Array.isArray(raw.unlocked) && raw.unlocked.length ? raw.unlocked : ['skin_0'],
-      cards: raw.cards && typeof raw.cards === 'object' ? raw.cards : {},
-      promos: Array.isArray(raw.promos) ? raw.promos : [],
-      claimedTiers: Array.isArray(raw.claimedTiers) ? raw.claimedTiers : []
-    };
-  } catch(e) { return structuredClone(DEFAULT_STATE); }
-})();
-
-let turboUntil = 0;
-let cardCat = 'all', cardQuery = '', cardPage = 0;
-let skinFilter = 'all', skinQuery = '', skinPage = 0;
-let shopMode = 'skins';
-let remoteBoard = [];
+const SAVE_KEY = 'arco_obsidian_v2';
+const OWNER_PIN = '2026';
+const SUPPORT_URL = 'https://t.me/arcoxan';
+const BOT_USER = 'arco_muzzz';
 const PAGE_SIZE = 12;
 
-function saveState() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e) {}
+const I18N = {
+  UZ: {support:'Support',season:'Qishki Mavsum · bot',tapEarn:'Tap to Earn',profitHr:'Profit / hour',ref2:'2-Lv Referal',boostTitle:'⚡ Kuchaytirgichlar',turboDesc:'20 soniya davomida 5x coin',dailyTitle:'🎁 Kunlik bonus & Vazifalar',dailyRew:"Kunlik sovg'a",cardsTitle:'🃏 1,000 ta Karta',refTitle:'👥 2-Darajali Referal',refDesc:"1-daraja: 10% do'stingiz daromadidan · 2-daraja: 5% do'stingiz taklif qilganlardan.",copyLink:'Havolani nusxalash',shareTg:'Telegramda ulashish',tMine:'Mine',tBoost:'Boost',tEarn:'Earn',tFriends:'Friends',tShop:'Shop / Top'},
+  RU: {support:'Support',season:'Зимний сезон · bot',tapEarn:'За тап',profitHr:'Прибыль / час',ref2:'2-Ур Реферал',boostTitle:'⚡ Усилители',turboDesc:'5x монет на 20 секунд',dailyTitle:'🎁 Бонус и Задания',dailyRew:'Ежедневный бонус',cardsTitle:'🃏 1 000 Карт',refTitle:'👥 2-Уровневые Рефералы',refDesc:'1-й ур: 10% от дохода друзей · 2-й ур: 5% от приглашённых ими.',copyLink:'Копировать ссылку',shareTg:'Поделиться в Telegram',tMine:'Mine',tBoost:'Boost',tEarn:'Earn',tFriends:'Friends',tShop:'Shop / Top'},
+  EN: {support:'Support',season:'Winter Season · bot',tapEarn:'Tap to Earn',profitHr:'Profit / hour',ref2:'2-Lv Referral',boostTitle:'⚡ Boosters',turboDesc:'5x coins for 20 seconds',dailyTitle:'🎁 Daily Bonus & Tasks',dailyRew:'Daily Reward',cardsTitle:'🃏 1,000 Cards',refTitle:'👥 2-Level Referral',refDesc:'Lv 1: 10% from friends · Lv 2: 5% from their invites.',copyLink:'Copy Link',shareTg:'Share on Telegram',tMine:'Mine',tBoost:'Boost',tEarn:'Earn',tFriends:'Friends',tShop:'Shop / Top'}
+};
+
+const TIERS = ['ALL','COMMON','RARE','EPIC','LEGEND','MYTHIC'];
+const CARD_CATS = ['ALL','Winter','Crypto','Mining','Festival','VIP'];
+const ADJ = ['Frost','Ruby','Obsidian','Aurora','Glacier','Velvet','Crystal','Crimson','Arctic','Solar','Emerald','Lunar','Titan','Royal','Nebula','Sapphire','Garnet','Polar','Apex','Winter'];
+const NOUN = ['Star','Core','Crown','Pulse','Vault','Edge','Crest','Shard','Flame','Comet','Node','Gem','Blade','Shield','Aegis','Orbit','Halo','Peak','Ring','Mint'];
+
+function huePair(i){
+  const h = (i * 37) % 360;
+  return [`hsl(${h},82%,58%)`,`hsl(${(h+46)%360},76%,26%)`];
 }
 
-function fmt(n) {
-  n = Math.floor(Number(n) || 0);
-  if (n >= 1e9) return (n/1e9).toFixed(2).replace(/\.00$/,'') + 'B';
-  if (n >= 1e6) return (n/1e6).toFixed(2).replace(/\.00$/,'') + 'M';
-  if (n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'') + 'K';
-  return String(n);
+// 1,000 Coin Skins (skin_0 starts FREE with 0 bonus!)
+const SKINS = Array.from({length:1000},(_,i)=>{
+  if(i===0) return {id:'skin_0',name:'Ruby Obsidian Classic',tier:'COMMON',price:0,tapBonus:0,hourBonus:0,c1:'#ff4b68',c2:'#1b263b'};
+  const tier = i<250?'COMMON':i<550?'RARE':i<800?'EPIC':i<950?'LEGEND':'MYTHIC';
+  const base = tier==='COMMON'?500:tier==='RARE'?5000:tier==='EPIC'?45000:tier==='LEGEND'?280000:1500000;
+  const price = Math.round(base * (1 + (i%50)*0.08));
+  const [c1,c2] = huePair(i);
+  const name = `${ADJ[i%ADJ.length]} ${NOUN[(i*7)%NOUN.length]} #${i+1}`;
+  const tapBonus = Math.max(1, Math.round(Math.pow(i,0.85)/6));
+  const hourBonus = Math.round(price * 0.06);
+  return {id:'skin_'+i,name,tier,price,tapBonus,hourBonus,c1,c2};
+});
+
+// 1,000 Upgrade Cards
+const CARDS = Array.from({length:1000},(_,i)=>{
+  const cat = CARD_CATS[1 + (i%5)];
+  const tier = i<250?'COMMON':i<550?'RARE':i<800?'EPIC':i<950?'LEGEND':'MYTHIC';
+  const baseCost = tier==='COMMON'?250:tier==='RARE'?2500:tier==='EPIC'?22000:tier==='LEGEND'?140000:850000;
+  const cost = Math.round(baseCost * (1 + (i%40)*0.11));
+  const pph = Math.max(15, Math.round(cost * 0.09));
+  const icon = ['❄️','🎄','💎','🔥','👑','🚀','⚡','🎁','🌟','🪙'][i%10];
+  const name = `${cat} ${ADJ[(i*3)%ADJ.length]} ${NOUN[(i*5)%NOUN.length]} #${i+1}`;
+  return {id:'c_'+i,name,cat,tier,cost,pph,icon};
+});
+
+const defaultState = ()=>({
+  balance:0, totalEarned:0, energy:1500, maxEnergy:1500, tapLevel:1, enLevel:1, botLevel:0,
+  tapBonus:1, hourBonus:0, turboCharges:3, fullCharges:3, turboUntil:0,
+  activeSkin:'skin_0', ownedSkins:['skin_0'], cards:{}, tasks:{},
+  claimedTiers:[], streak:0, lastDaily:0, lang:'UZ', musicOn:true,
+  fbUrl:'', ref1Count:0, ref2Count:0, ref1Earned:0, ref2Earned:0,
+  lastTick:Date.now()
+});
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  } catch(e){ return defaultState(); }
 }
 
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+let S = loadState();
+let skinFilter='ALL', skinQ='', skinPgNum=1;
+let cardFilter='ALL', cardQ='', cardPgNum=1;
+let lbData = [];
+
+const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+const myId = tgUser.id ? String(tgUser.id) : 'local_' + (localStorage.getItem('arco_uid') || (()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})());
+const myName = tgUser.username ? '@' + tgUser.username : (tgUser.first_name || '@player');
+
+function save(){ try { S.lastTick = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e){} }
+function fmt(n){ return Math.floor(n).toLocaleString('en-US'); }
+function fmtShort(n){ n=Math.floor(n); if(n>=1e9)return (n/1e9).toFixed(1)+'B'; if(n>=1e6)return (n/1e6).toFixed(1)+'M'; if(n>=1e3)return (n/1e3).toFixed(1)+'K'; return String(n); }
+function $(id){ return document.getElementById(id); }
+
+let toastTimer;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+function openModal(html){ $('modalBox').innerHTML = html; $('modalBg').classList.add('open'); }
+function closeModal(){ $('modalBg').classList.remove('open'); }
+function openSupport(e){
+  if(e) e.preventDefault();
+  if(tg && tg.openTelegramLink){ try{tg.openTelegramLink(SUPPORT_URL); return false;}catch(err){} }
+  location.href = SUPPORT_URL;
+  return false;
 }
 
-function getPlayerId() {
-  const u = tg?.initDataUnsafe?.user;
-  if (u?.id) return 'tg_' + u.id;
-  let id = localStorage.getItem('arco_pid');
-  if (!id) { id = 'web_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('arco_pid', id); }
-  return id;
+function getTapPower(){
+  const sk = SKINS.find(x=>x.id===S.activeSkin) || SKINS[0];
+  const base = S.tapLevel + sk.tapBonus;
+  return Date.now() < S.turboUntil ? base * 5 : base;
 }
-
-function getPlayerName() {
-  const u = tg?.initDataUnsafe?.user;
-  if (u?.username) return '@' + u.username;
-  if (u?.first_name) return u.first_name;
-  return '@abdurahim';
-}
-
-function getSkin() { return SKINS.find(s => s.id === state.equipped) || SKINS[0]; }
-
-function getStats() {
-  const sk = getSkin();
-  let tap = sk.tapBonus, hour = sk.hourBonus, maxEnergy = 1500;
-  for (const id in state.cards) {
-    const lvl = state.cards[id] || 0;
-    const c = CARDS[Number(id.replace('card_',''))];
-    if (!c || !lvl) continue;
-    tap += c.tapGain * lvl;
-    hour += c.hourGain * lvl;
-    maxEnergy += c.energyGain * lvl;
+function getPPH(){
+  let h = S.hourBonus || 0;
+  for(const k in S.cards){
+    const c = CARDS[parseInt(k.slice(2),10)];
+    if(c) h += c.pph * S.cards[k];
   }
-  return { tap: Math.max(1, tap), hour, maxEnergy };
+  const sk = SKINS.find(x=>x.id===S.activeSkin);
+  if(sk) h += sk.hourBonus;
+  if(S.botLevel>0) h += S.botLevel * 450;
+  return h;
+}
+function getRank(b){
+  if(b>=1e7) return {n:'ARCO EMPEROR',p:100};
+  if(b>=1e6) return {n:'SNOW CHAMPION',p:Math.min(100,b/1e7*100)};
+  if(b>=2e5) return {n:'ICE DIAMOND',p:Math.min(100,b/1e6*100)};
+  if(b>=1e5) return {n:'FROST GOLD',p:Math.min(100,b/2e5*100)};
+  if(b>=1e4) return {n:'CRYSTAL SILVER',p:Math.min(100,b/1e5*100)};
+  return {n:'SNOW BRONZE',p:Math.min(100,b/1e4*100)};
 }
 
-function cardCost(c, lvl) { return Math.round(c.baseCost * Math.pow(1.42, lvl)); }
-
-function getRank(b) {
-  if (b >= 5e8) return { title:'ARCO ROYAL 👑', pct:100 };
-  if (b >= 1e8) return { title:'MYTHIC STAR 🌌', pct:88 };
-  if (b >= 2e7) return { title:'DIAMOND FROST 💎', pct:74 };
-  if (b >= 5e6) return { title:'GOLD WINTER 🏆', pct:62 };
-  if (b >= 5e5) return { title:'SNOW BRONZE ❄️', pct:50 };
-  return { title:'NEW HUNTER 🎄', pct:20 };
+function applyLang(){
+  const dict = I18N[S.lang] || I18N.UZ;
+  $('langBtn').textContent = S.lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{ const k=el.dataset.i; if(dict[k]) el.textContent = dict[k]; });
+}
+function cycleLang(){
+  S.lang = S.lang==='UZ'?'RU':S.lang==='RU'?'EN':'UZ';
+  applyLang(); save(); toast('Til: ' + S.lang);
 }
 
-// === Christmas Web Audio Music ===
-const XmasAudio = (() => {
-  let ctx = null, timer = null, step = 0;
-  const N = { C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00, B4:493.88 };
-  const MEL = [
-    ['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],
-    ['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
-    ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],
-    ['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
-    ['D5',1],['G5',1],['G5',.5],['A5',.5],['G5',.5],['F5',.5],
-    ['E5',1],['E5',1],['E5',1],['E5',1],['A5',1],['A5',.5],['B4',.5],['A5',.5],['G5',.5],
-    ['F5',1],['D5',1],['D5',1],['G5',1],['E5',1],['F5',1],['D5',2],['C5',2]
-  ];
-  function ensure() {
-    if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
+function applyCoinSkin(){
+  const sk = SKINS.find(x=>x.id===S.activeSkin) || SKINS[0];
+  const grad = $('logoA');
+  if(grad){ grad.children[0].setAttribute('stop-color', sk.c1); grad.children[2].setAttribute('stop-color', sk.c2); }
+}
+
+function renderTop(){
+  const pph = getPPH();
+  const tap = getTapPower();
+  const isTurbo = Date.now() < S.turboUntil;
+  const secLeft = isTurbo ? Math.ceil((S.turboUntil - Date.now())/1000) : 0;
+  const rk = getRank(S.balance);
+
+  $('userName').textContent = myName;
+  $('rankName').textContent = rk.n;
+  $('rankFill').style.width = rk.p.toFixed(1) + '%';
+  $('statTap').textContent = `+${fmt(tap)} / tap`;
+  $('statHour').textContent = `+${fmtShort(pph)} / hr`;
+  $('balEl').textContent = fmt(S.balance);
+  $('enTxt').textContent = `${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;
+  $('enFill').style.width = Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100)) + '%';
+
+  const tp = $('turboPill'), tb = $('turboBtn');
+  if(isTurbo){
+    tp.classList.add('on'); tb.classList.add('on');
+    $('turboPillTxt').textContent = `TURBO x5 ACTIVE! ${secLeft}s 🔥`;
+    $('turboBtnTxt').textContent = `x5 · ${secLeft}s`;
+  } else {
+    tp.classList.remove('on'); tb.classList.remove('on');
+    $('turboPillTxt').textContent = `HOLIDAY TURBO x5 READY! (${S.turboCharges}) 🎄🔥`;
+    $('turboBtnTxt').textContent = S.turboCharges>0 ? 'TURBO x5 READY!' : 'NO CHARGES';
   }
-  function bell(f, d, v) {
-    if (!ctx) return;
-    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(v, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(t); o.stop(t + d + 0.02);
+  $('boostLeft').textContent = `Turbo: ${S.turboCharges}/3`;
+  $('bFullSub').textContent = `Kunlik tiklash: ${S.fullCharges}/3`;
+  $('bTapSub').textContent = `Lv ${S.tapLevel} · +${S.tapLevel} har bosishda`;
+  $('bTapBtn').textContent = fmt(100 * Math.pow(2, S.tapLevel-1));
+  $('bEnSub').textContent = `Lv ${S.enLevel} · +500 sig'im`;
+  $('bEnBtn').textContent = fmt(150 * Math.pow(2, S.enLevel-1));
+  $('bBotSub').textContent = `Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;
+  $('bBotBtn').textContent = fmt(2500 * Math.pow(2.2, S.botLevel));
+  $('streakTxt').textContent = `Streak: ${S.streak}`;
+  const canDaily = Date.now() - S.lastDaily > 86400000;
+  $('dailyBtn').textContent = canDaily ? 'CLAIM' : 'WAIT';
+  $('dailyBtn').className = canDaily ? 'btn' : 'btn done';
+  ['chan','sup'].forEach(k=>{
+    const el = $('t'+(k==='chan'?'Chan':'Sup'));
+    if(S.tasks[k]){ el.textContent='DONE'; el.className='btn done'; el.disabled=true; }
+  });
+  $('refUrl').textContent = `https://t.me/${BOT_USER}?start=ref_${myId}`;
+  $('ref1Stat').textContent = `${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;
+  $('ref2Stat').textContent = `${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;
+}
+
+// Offline passive income on resume
+(function applyOffline(){
+  const dt = Math.min(3*3600, Math.max(0,(Date.now()-S.lastTick)/1000));
+  const pph = getPPH();
+  if(dt>10 && pph>0){
+    const gain = pph * (dt/3600);
+    S.balance += gain; S.totalEarned += gain;
+    setTimeout(()=>toast(`+${fmt(gain)} $ARCO oflayn yig'ildi!`),500);
   }
-  function loop() {
-    if (!state.music) return;
-    ensure();
-    const it = MEL[step++ % MEL.length];
-    const f = N[it[0]] || 523.25;
-    bell(f, Math.max(0.22, it[1]*0.25), 0.05);
-    if (step % 4 === 1) bell(f/2, 0.42, 0.024);
-    timer = setTimeout(loop, it[1] * 280);
-  }
-  return {
-    start() { if (!timer) { ensure(); loop(); } },
-    stop() { clearTimeout(timer); timer = null; },
-    tap(turbo) { if (state.music) { ensure(); bell(turbo ? 1046.5 : 880, 0.08, 0.028); } }
-  };
+  S.energy = Math.min(S.maxEnergy, S.energy + Math.floor(dt * 3));
 })();
 
-window.addEventListener('pointerdown', () => { if (state.music) XmasAudio.start(); }, { once:true });
+// Coin Tap (Multi-touch safe)
+$('coinBtn').addEventListener('pointerdown', (e)=>{
+  e.preventDefault();
+  ensureMusicAuto();
+  const isTurbo = Date.now() < S.turboUntil;
+  const cost = isTurbo ? 0 : 1;
+  if(S.energy < cost){ toast('Energiya tugadi! Full Energy ishlating.'); return; }
+  const gain = getTapPower();
+  S.energy = Math.max(0, S.energy - cost);
+  S.balance += gain; S.totalEarned += gain;
+  if(tg && tg.HapticFeedback){ try{tg.HapticFeedback.impactOccurred('light');}catch(err){} }
 
-function toggleMusic() {
-  state.music = !state.music;
-  if (state.music) XmasAudio.start(); else XmasAudio.stop();
-  saveState(); renderHeader();
-  toast(state.music ? '🔔 Rojdestvo muzikasi yoqildi' : '🔇 Muzika o‘chirildi');
+  const wrap = $('coinBtn');
+  const rect = wrap.getBoundingClientRect();
+  const fn = document.createElement('div');
+  fn.className = 'float-num';
+  fn.textContent = '+' + fmt(gain);
+  fn.style.left = (e.clientX - rect.left) + 'px';
+  fn.style.top = (e.clientY - rect.top - 10) + 'px';
+  wrap.appendChild(fn);
+  setTimeout(()=>fn.remove(), 860);
+  renderTop(); save();
+});
+
+function activateTurbo(){
+  if(Date.now() < S.turboUntil){ toast('Turbo allaqachon ishlayapti! 🔥'); return; }
+  if(S.turboCharges <= 0){ toast('Turbo tugagan (0/3)'); return; }
+  S.turboCharges--; S.turboUntil = Date.now() + 20000;
+  toast('HOLIDAY TURBO x5 YOQILDI! (20s) 🔥'); renderTop(); save();
 }
-
-// === Delicate Snowfall + Crystal Flakes ===
-(() => {
-  const cv = document.getElementById('snowCanvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0;
-  function rs() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
-  rs(); window.addEventListener('resize', rs);
-  const flakes = Array.from({ length: 90 }, (_, i) => ({
-    x: Math.random() * (window.innerWidth || 400),
-    y: Math.random() * (window.innerHeight || 800),
-    r: 0.9 + Math.random() * 2.1,
-    vy: 0.45 + Math.random() * 1.05,
-    vx: (Math.random() - 0.5) * 0.35,
-    star: i % 9 === 0,
-    a: 0.3 + Math.random() * 0.55
-  }));
-  function frame() {
-    ctx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
-      if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
-      if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
-      ctx.fillStyle = `rgba(235,245,255,${f.a})`;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-      if (f.star) {
-        ctx.strokeStyle = `rgba(220,240,255,${f.a * 0.7})`; ctx.lineWidth = 0.9;
-        const s = f.r * 3;
-        ctx.beginPath();
-        ctx.moveTo(f.x - s, f.y); ctx.lineTo(f.x + s, f.y);
-        ctx.moveTo(f.x, f.y - s); ctx.lineTo(f.x, f.y + s);
-        ctx.moveTo(f.x - s*.7, f.y - s*.7); ctx.lineTo(f.x + s*.7, f.y + s*.7);
-        ctx.moveTo(f.x + s*.7, f.y - s*.7); ctx.lineTo(f.x - s*.7, f.y + s*.7);
-        ctx.stroke();
-      }
-    }
-    requestAnimationFrame(frame);
+function useFullEnergy(){
+  if(S.fullCharges<=0){ toast('Kunlik tiklash tugagan!'); return; }
+  S.fullCharges--; S.energy = S.maxEnergy;
+  toast('Energiya 100% tiklandi! ⚡'); renderTop(); save();
+}
+function buyBoost(kind){
+  if(kind==='tap'){
+    const cost = Math.round(100 * Math.pow(2, S.tapLevel-1));
+    if(S.balance < cost) return toast('Mablag‘ yetarli emas!');
+    S.balance -= cost; S.tapLevel++; toast(`Multitap Lv ${S.tapLevel}!`);
+  } else if(kind==='en'){
+    const cost = Math.round(150 * Math.pow(2, S.enLevel-1));
+    if(S.balance < cost) return toast('Mablag‘ yetarli emas!');
+    S.balance -= cost; S.enLevel++; S.maxEnergy += 500; S.energy = S.maxEnergy; toast(`Energy Limit +500!`);
+  } else if(kind==='bot'){
+    const cost = Math.round(2500 * Math.pow(2.2, S.botLevel));
+    if(S.balance < cost) return toast('Mablag‘ yetarli emas!');
+    S.balance -= cost; S.botLevel++; toast(`Auto-Tap Bot Lv ${S.botLevel}!`);
   }
-  frame();
-})();// === Core Gameplay ===
-function tapCoin(ev) {
-  const st = getStats();
-  if (state.energy < 1) { toast('⚡ Energiya tugadi! Biroz kuting'); return; }
-  const isT = Date.now() < turboUntil;
-  const gain = st.tap * (isT ? 5 : 1);
-  state.balance += gain;
-  state.taps += 1;
-  state.energy = Math.max(0, state.energy - (isT ? 0 : 1));
-  XmasAudio.tap(isT);
-  if (navigator.vibrate) { try { navigator.vibrate(14); } catch(e){} }
-
-  const fl = document.createElement('div');
-  fl.className = 'floater';
-  fl.textContent = '+' + fmt(gain);
-  const rc = document.getElementById('mainCoinBtn').getBoundingClientRect();
-  fl.style.left = ((ev && ev.clientX) ? ev.clientX : rc.left + rc.width * 0.7) + 'px';
-  fl.style.top = ((ev && ev.clientY) ? ev.clientY - 12 : rc.top + rc.height * 0.25) + 'px';
-  document.body.appendChild(fl);
-  setTimeout(() => fl.remove(), 780);
-
-  saveState(); renderMain();
+  renderTop(); save();
+}
+function claimDaily(){
+  if(Date.now()-S.lastDaily < 86400000) return toast('Ertaga qayta keling!');
+  S.streak = (Date.now()-S.lastDaily < 172800000) ? Math.min(10, S.streak+1) : 1;
+  S.lastDaily = Date.now();
+  const rw = 250 * S.streak; S.balance += rw; S.totalEarned += rw;
+  toast(`Kunlik sovg'a: +${fmt(rw)} $ARCO! 🎁`); renderTop(); save();
+}
+function doTask(key,url,reward){
+  if(S.tasks[key]) return;
+  if(tg && tg.openTelegramLink){ try{tg.openTelegramLink(url);}catch(e){} }
+  S.tasks[key] = true; S.balance += reward; S.totalEarned += reward;
+  toast(`+${fmt(reward)} $ARCO olindi!`); renderTop(); save();
+}
+function claimTier(req,label){
+  const k = 't_'+req;
+  if(S.claimedTiers.includes(k)) return toast(`${label} allaqachon olingan!`);
+  if(S.balance < req) return toast(`${label} uchun ${fmt(req)} $ARCO kerak`);
+  const rw = Math.round(req * 0.1);
+  S.claimedTiers.push(k); S.balance += rw; S.totalEarned += rw;
+  toast(`🎉 ${label} bonusi: +${fmt(rw)} $ARCO!`); renderTop(); save();
+}
+function openContest(){
+  openModal(`<h3>🏆 10-Day Contest</h3><p>Eng ko'p $ARCO yig'gan top g'oliblar Winner Coin oladi. Hozirgi balansingiz: <b>${fmt(S.balance)} $ARCO</b>.</p><button class="btn" onclick="closeModal()">Yopish</button>`);
+}
+function copyRef(){
+  const txt = $('refUrl').textContent;
+  navigator.clipboard && navigator.clipboard.writeText(txt).catch(()=>{});
+  toast('Havola nusxalandi!');
+}
+function shareRef(){
+  const url = `https://t.me/share/url?url=${encodeURIComponent($('refUrl').textContent)}&text=${encodeURIComponent("ARCO Coin — Qishki Mavsumda 0 dan boshlang va sovg'a yuting! 🎄")}`;
+  if(tg && tg.openTelegramLink){ try{tg.openTelegramLink(url);return;}catch(e){} }
+  location.href = url;
 }
 
-function activateTurbo() {
-  if (Date.now() < turboUntil) { toast('🔥 Turbo faol!'); return; }
-  if (state.turboLeft <= 0) { toast('Turbo tugadi! Owner paneldan to‘ldiring'); return; }
-  state.turboLeft -= 1;
-  turboUntil = Date.now() + 10000;
-  saveState(); renderMain();
-  toast('🔥 HOLIDAY TURBO x5 YOQILDI (10s)!');
+// Navigation
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  $('v-'+v).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  if(v==='earn'){ renderCardChips(); renderCards(); }
+  if(v==='shop'){ renderSkinChips(); renderSkins(); syncLeaderboard(true); }
 }
 
-function claimTier(idx, req, rew) {
-  if (state.claimedTiers.includes(idx)) { toast('Bu mukofot olingan'); return; }
-  if (state.balance < req) { toast(`Kamida ${fmt(req)} $ARCO yig‘ing!`); return; }
-  state.claimedTiers.push(idx);
-  state.balance += rew;
-  saveState(); renderMain();
-  toast(`🎁 +${fmt(rew)} $ARCO olindi!`);
+// CARDS (Android Chrome focus-preserving search)
+function renderCardChips(){
+  $('cardChips').innerHTML = CARD_CATS.map(c=>`<button class="chip ${cardFilter===c?'active':''}" onclick="setCardFilter('${c}')">${c}</button>`).join('');
+}
+function setCardFilter(c){ cardFilter=c; cardPgNum=1; renderCardChips(); renderCards(); }
+function onCardSearch(val){ cardQ=val.trim().toLowerCase(); cardPgNum=1; renderCards(); }
+function cardPage(d){
+  const tot = Math.max(1, Math.ceil(filteredCards().length / PAGE_SIZE));
+  cardPgNum = Math.min(tot, Math.max(1, cardPgNum + d));
+  renderCards();
+}
+function filteredCards(){
+  return CARDS.filter(c=>(cardFilter==='ALL'||c.cat===cardFilter) && (!cardQ||c.name.toLowerCase().includes(cardQ)));
+}
+function renderCards(){
+  const list = filteredCards();
+  const tot = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if(cardPgNum>tot) cardPgNum=tot;
+  const slice = list.slice((cardPgNum-1)*PAGE_SIZE, cardPgNum*PAGE_SIZE);
+  $('cardCount').textContent = fmt(list.length);
+  $('cardPg').textContent = `${cardPgNum} / ${tot}`;
+  $('cardList').innerHTML = slice.length ? slice.map(c=>{
+    const lv = S.cards[c.id] || 0;
+    const cost = Math.round(c.cost * Math.pow(1.45, lv));
+    return `<div class="cat-card">
+      <div class="cat-top"><div class="row-ico" style="width:30px;height:30px;font-size:15px">${c.icon}</div><div style="min-width:0"><div class="tier-tag">${c.tier} · Lv ${lv}</div><div class="cat-name">${c.name}</div></div></div>
+      <div class="cat-meta">+${fmtShort(c.pph)} / hr</div>
+      <button class="btn" onclick="buyCard('${c.id}')">${fmtShort(cost)} $ARCO</button>
+    </div>`;
+  }).join('') : `<div class="empty" style="grid-column:span 2">Hech narsa topilmadi</div>`;
+}
+function buyCard(id){
+  const c = CARDS[parseInt(id.slice(2),10)]; if(!c) return;
+  const lv = S.cards[id] || 0;
+  const cost = Math.round(c.cost * Math.pow(1.45, lv));
+  if(S.balance < cost) return toast('Mablag‘ yetarli emas!');
+  S.balance -= cost; S.cards[id] = lv + 1;
+  toast(`${c.name} Lv ${lv+1} olindi! (+${fmtShort(c.pph)}/hr)`);
+  renderTop(); renderCards(); save();
 }
 
-function openChannel() {
-  if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me/arco_muzzz');
-  else window.open('https://t.me/arco_muzzz', '_blank');
+// SKINS (1,000 Coin Skins + Focus-preserving search)
+function setShopMode(m){
+  $('stSkins').classList.toggle('active', m==='skins');
+  $('stTop').classList.toggle('active', m==='top');
+  $('shopSkinsPane').style.display = m==='skins'?'flex':'none';
+  $('shopTopPane').style.display = m==='top'?'flex':'none';
+  if(m==='top') syncLeaderboard();
 }
-function verifyChannel() {
-  if (state.subClaimed) { toast('✓ Obuna bonusi olingan'); return; }
-  state.subClaimed = true; state.balance += 100000;
-  saveState(); renderMain(); toast('🎉 +100,000 $ARCO qo‘shildi!');
+function renderSkinChips(){
+  $('skinChips').innerHTML = TIERS.map(t=>`<button class="chip ${skinFilter===t?'active':''}" onclick="setSkinFilter('${t}')">${t}</button>`).join('');
 }
-function claimDaily() {
-  const d = new Date().toISOString().slice(0,10);
-  if (state.dailyDate === d) { toast('Bugungi bonus olingan'); return; }
-  state.dailyDate = d; state.balance += 50000;
-  saveState(); renderMain(); toast('📅 +50,000 $ARCO!');
+function setSkinFilter(t){ skinFilter=t; skinPgNum=1; renderSkinChips(); renderSkins(); }
+function onSkinSearch(val){ skinQ=val.trim().toLowerCase(); skinPgNum=1; renderSkins(); }
+function skinPage(d){
+  const tot = Math.max(1, Math.ceil(filteredSkins().length / PAGE_SIZE));
+  skinPgNum = Math.min(tot, Math.max(1, skinPgNum + d));
+  renderSkins();
 }
-function claimTapQuest() {
-  if (state.tapQuestDone) { toast('Bajarilgan'); return; }
-  if (state.taps < 100) { toast(`Yana ${100 - state.taps} tap qoldi`); return; }
-  state.tapQuestDone = true; state.balance += 25000;
-  saveState(); renderMain(); toast('🔥 +25,000 $ARCO!');
+function filteredSkins(){
+  return SKINS.filter(s=>(skinFilter==='ALL'||s.tier===skinFilter) && (!skinQ||s.name.toLowerCase().includes(skinQ)));
 }
-function redeemPromo() {
-  const c = (document.getElementById('promoIn').value || '').trim().toUpperCase();
-  const M = { ARCO2026:150000, QISH100K:100000, SANTA500K:500000 };
-  if (!M[c]) { toast('❌ Noto‘g‘ri promokod'); return; }
-  if (state.promos.includes(c)) { toast('Avval ishlatilgan'); return; }
-  state.promos.push(c); state.balance += M[c];
-  document.getElementById('promoIn').value = '';
-  saveState(); renderMain(); toast(`🎟️ ${c}: +${fmt(M[c])}!`);
+function renderSkins(){
+  const list = filteredSkins();
+  const tot = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if(skinPgNum>tot) skinPgNum=tot;
+  const slice = list.slice((skinPgNum-1)*PAGE_SIZE, skinPgNum*PAGE_SIZE);
+  $('skinPg').textContent = `${skinPgNum} / ${tot}`;
+  $('skinList').innerHTML = slice.length ? slice.map(s=>{
+    const own = S.ownedSkins.includes(s.id);
+    const act = S.activeSkin===s.id;
+    return `<div class="skin-card">
+      <div class="skin-top"><div class="skin-orb" style="border-color:${s.c1};color:${s.c1};box-shadow:0 0 10px ${s.c1}55">A</div><div style="min-width:0"><div class="tier-tag">${s.tier}</div><div class="cat-name">${s.name}</div></div></div>
+      <div class="cat-meta">+${s.tapBonus} tap · +${fmtShort(s.hourBonus)}/hr</div>
+      <button class="btn ${act?'done':own?'cy':''}" onclick="useSkin('${s.id}')">${act?'ACTIVE':own?'EQUIP':fmtShort(s.price)+' $ARCO'}</button>
+    </div>`;
+  }).join('') : `<div class="empty" style="grid-column:span 2">Skin topilmadi</div>`;
 }
-function copyInvite() {
-  const url = 'https://t.me/arco_muzzz?start=ref_' + getPlayerId();
-  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{});
-  state.refs += 1; state.balance += 50000;
-  saveState(); renderMain(); toast('📋 Havola nusxalandi (+50K bonus)');
-}
-function shareInvite() {
-  window.open('https://t.me/share/url?url=' + encodeURIComponent('https://t.me/arco_muzzz') + '&text=' + encodeURIComponent('❄️ ARCO Coin — 1000 ta tanga va karta!'), '_blank');
-}
-
-// === Real Leaderboard via Firebase RTDB REST (no fake demo players) ===
-async function syncAndLoadLeaderboard() {
-  const box = document.getElementById('topPane');
-  const base = (state.fbUrl || '').trim().replace(/\/+$/,'');
-  if (!base) {
-    document.getElementById('lbStatusTxt').textContent = 'Umumiy reyting uchun Owner panelda Firebase RTDB URL kiriting (demo odamlar o‘chirilgan).';
-    box.innerHTML = `<div class="lb-row me"><div class="lb-rank">#1</div><div class="lb-name"><b>${getPlayerName()} (Siz)</b><small>Faqat lokal saqlangan</small></div><b>${fmt(state.balance)}</b></div>`;
-    return;
+function useSkin(id){
+  const s = SKINS.find(x=>x.id===id); if(!s) return;
+  if(!S.ownedSkins.includes(id)){
+    if(S.balance < s.price) return toast('Mablag‘ yetarli emas!');
+    S.balance -= s.price; S.ownedSkins.push(id);
+    toast(`${s.name} sotib olindi!`);
   }
-  try {
-    const pid = getPlayerId();
-    await fetch(`${base}/players/${pid}.json`, {
-      method:'PUT',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ name:getPlayerName(), balance:Math.floor(state.balance), hour:getStats().hour, ts:Date.now() })
+  S.activeSkin = id; applyCoinSkin(); renderTop(); renderSkins(); save();
+}
+
+// REAL LEADERBOARD (Demo o'yinchilarsiz! Owner Panelda Firebase RTDB URL ulash mumkin)
+async function syncLeaderboard(silent){
+  const hint = $('lbHint');
+  if(!S.fbUrl){
+    lbData = [{id:myId, name:myName, bal:Math.floor(S.balance)}];
+    hint.textContent = "Hozircha faqat sizning real natijangiz. Barcha do'stlar bitta reytingda ko'rinishi uchun Owner Panel (👑) da Firebase RTDB URL kiriting.";
+    renderLB(); return;
+  }
+  const base = S.fbUrl.replace(/\/+$/,'');
+  try{
+    await fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{
+      method:'PUT', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:myName, bal:Math.floor(S.balance), t:Date.now()})
     });
     const res = await fetch(`${base}/players.json`);
-    const data = (await res.json()) || {};
-    remoteBoard = Object.entries(data).map(([id, v]) => ({ id, ...v })).sort((a,b) => (b.balance||0) - (a.balance||0)).slice(0, 50);
-    document.getElementById('lbStatusTxt').textContent = `Jonli reyting · ${remoteBoard.length} ta haqiqiy o‘yinchi`;
-    box.innerHTML = remoteBoard.map((p, i) => `
-      <div class="lb-row ${p.id === pid ? 'me' : ''}">
-        <div class="lb-rank">${i < 3 ? ['🥇','🥈','🥉'][i] : '#'+(i+1)}</div>
-        <div class="lb-name"><b>${String(p.name||'Player').replace(/</g,'&lt;')}${p.id === pid ? ' (Siz)' : ''}</b><small>+${fmt(p.hour||0)}/s</small></div>
-        <b>${fmt(p.balance||0)}</b>
-      </div>`).join('');
-  } catch(e) {
-    document.getElementById('lbStatusTxt').textContent = 'Reyting yuklanmadi — Firebase URL ni tekshiring.';
+    const obj = await res.json();
+    lbData = obj ? Object.entries(obj).map(([id,v])=>({id, name:v.name||'Player', bal:Number(v.bal)||0})).sort((a,b)=>b.bal-a.bal).slice(0,50) : 
+      hint.textContent = `Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`;
+    if(!silent) toast('Reyting yangilandi!');
+  }catch(e){
+    lbData = [{id:myId, name:myName, bal:Math.floor(S.balance)}];
+    hint.textContent = "Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";
   }
+  renderLB();
+}
+function renderLB(){
+  $('lbList').innerHTML = lbData.map((u,idx)=>`<div class="lb-row ${u.id===myId?'me':''}">
+    <div class="row-l"><div class="row-ico" style="width:28px;height:28px;font-size:12px">${idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':idx+1}</div><div class="row-t">${u.name.replace(/</g,'&lt;')}</div></div>
+    <div class="sec-t" style="font-size:12px">${fmt(u.bal)}</div>
+  </div>`).join('');
 }
 
-// === 1000 Cards & 1000 Skins ===
-function renderCardCats() {
-  document.getElementById('cardCats').innerHTML = [{ key:'all', label:'Barchasi (1000)' }, ...CARD_CATS]
-    .map(c => `<button class="chip ${cardCat===c.key?'active':''}" onclick="setCardCat('${c.key}')">${c.label}</button>`).join('');
+// OWNER PANEL (PIN: 2026)
+function openOwner(){
+  openModal(`<h3>👑 Owner Panel</h3>
+    <p>PIN kodni kiriting (standart: <b>2026</b>):</p>
+    <input class="search" id="pinInp" type="password" placeholder="PIN">
+    <div style="display:flex;gap:8px">
+      <button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button>
+      <button class="btn red" onclick="closeModal()">Yopish</button>
+    </div>`);
 }
-function setCardCat(k) { cardCat = k; cardPage = 0; renderCardCats(); renderCardList(); }
-function onCardSearch(v) { cardQuery = v.trim().toLowerCase(); cardPage = 0; renderCardList(); }
-function cardPageStep(d) { cardPage = Math.max(0, cardPage + d); renderCardList(); }
-function buyCard(i) {
-  const c = CARDS[i], lvl = state.cards[c.id] || 0, cost = cardCost(c, lvl);
-  if (state.balance < cost) { toast(`Kerak: ${fmt(cost)}`); return; }
-  state.balance -= cost; state.cards[c.id] = lvl + 1;
-  saveState(); renderMain(); renderCardList();
-  toast(`✅ ${c.name} Lvl ${lvl+1}`);
+function verifyOwner(){
+  if(($('pinInp').value||'') !== OWNER_PIN) return toast('PIN noto‘g‘ri!');
+  openModal(`<h3>👑 Admin Sozlamalar</h3>
+    <p>Real umumiy reyting uchun Firebase Realtime Database URL (masalan: https://xxx-default-rtdb.firebaseio.com):</p>
+    <input class="search" id="fbInp" value="${(S.fbUrl||'').replace(/"/g,'&quot;')}" placeholder="https://...firebaseio.com">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn cy" style="flex:1" onclick="saveFbUrl()">Saqlash</button>
+      <button class="btn red" onclick="resetZero()">Hammasini 0 ga</button>
+      <button class="btn" onclick="closeModal()">Yopish</button>
+    </div>`);
 }
-function renderCardList() {
-  const list = CARDS.filter(c => (cardCat==='all' || c.cat===cardCat) && (!cardQuery || c.name.toLowerCase().includes(cardQuery) || c.rankName.toLowerCase().includes(cardQuery)));
-  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  if (cardPage >= pages) cardPage = pages - 1;
-  document.getElementById('cardList').innerHTML = list.slice(cardPage*PAGE_SIZE, (cardPage+1)*PAGE_SIZE).map(c => {
-    const lvl = state.cards[c.id] || 0, cost = cardCost(c, lvl), can = state.balance >= cost;
-    const bonus = c.cat==='tap' ? `+${c.tapGain} tap` : c.cat==='energy' ? `+${fmt(c.energyGain)}⚡` : `+${fmt(c.hourGain)}/s`;
-    return `<div class="cat-card" style="border-color:${c.rankColor}55">
-      <div class="cat-head"><div class="cat-badge" style="border-color:${c.rankColor}">${c.emoji}</div><div><div class="cat-name">${c.name}</div><div class="cat-tier" style="color:${c.rankColor}">${c.rankName} · Lvl ${lvl}</div></div></div>
-      <div class="cat-meta"><span>Bonus</span><b>${bonus}</b></div>
-      <button class="buy-btn ${can?'afford':''}" onclick="buyCard(${c.idx})">🪙 ${fmt(cost)}</button>
-    </div>`;
-  }).join('') || '<div class="snow-card sec-card" style="grid-column:1/-1;text-align:center">Topilmadi</div>';
-  document.getElementById('cardPageLbl').textContent = `${cardPage+1} / ${pages} (${list.length})`;
+function saveFbUrl(){
+  S.fbUrl = ($('fbInp').value||'').trim(); save(); closeModal(); toast('Firebase URL saqlandi!'); syncLeaderboard();
+}
+function resetZero(){
+  localStorage.removeItem(SAVE_KEY); S = defaultState(); save(); applyCoinSkin(); renderTop(); closeModal(); toast("Barcha natija 0 ga tushirildi!");
 }
 
-function renderSkinFilters() {
-  document.getElementById('skinFilters').innerHTML = [
-    { key:'all', label:'Barchasi (1000)' },
-    { key:'unlocked', label:`Ochilgan (${state.unlocked.length})` },
-    ...SKIN_TIERS.map(t => ({ key:t.key, label:t.key }))
-  ].map(f => `<button class="chip ${skinFilter===f.key?'active':''}" onclick="setSkinFilter('${f.key}')">${f.label}</button>`).join('');
+// WEB AUDIO CHRISTMAS MUSIC (Jingle Bells + We Wish You a Merry Christmas)
+let audioCtx=null, musicTimer=null, musicStarted=false, noteIdx=0;
+const MELODY = [
+  [659,.24],[659,.24],[659,.48],[659,.24],[659,.24],[659,.48],[659,.24],[784,.24],[523,.32],[587,.16],[659,.72],
+  [698,.24],[698,.24],[698,.32],[698,.16],[698,.24],[659,.24],[659,.24],[659,.24],[659,.24],[587,.24],[587,.24],[659,.24],[587,.44],[784,.48],
+  [392,.24],[523,.24],[523,.14],[587,.14],[523,.14],[494,.14],[440,.24],[440,.24],[440,.24],[587,.24],[587,.14],[659,.14],[587,.14],[523,.14],[494,.24],[392,.24]
+];
+function playNextNote(){
+  if(!S.musicOn || !audioCtx) return;
+  const [freq,dur] = MELODY[noteIdx % MELODY.length]; noteIdx++;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = 'triangle'; osc.frequency.value = freq;
+  const t = audioCtx.currentTime;
+  gain.gain.setValueAtTime(0.001, t);
+  gain.gain.exponentialRampToValueAtTime(0.032, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(t); osc.stop(t + dur + 0.02);
+  musicTimer = setTimeout(playNextNote, dur * 1000 + 25);
 }
-function setSkinFilter(k) { skinFilter = k; skinPage = 0; renderSkinFilters(); renderSkinList(); }
-function onSkinSearch(v) { skinQuery = v.trim().toLowerCase(); skinPage = 0; renderSkinList(); }
-function skinPageStep(d) { skinPage = Math.max(0, skinPage + d); renderSkinList(); }
-function pickSkin(i) {
-  const s = SKINS[i];
-  if (state.unlocked.includes(s.id)) {
-    state.equipped = s.id; saveState(); renderMain(); renderSkinList();
-    toast(`🪙 ${s.name} taqildi`); return;
+function ensureMusicAuto(){
+  if(musicStarted || !S.musicOn) return;
+  musicStarted = true;
+  try{
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    playNextNote();
+  }catch(e){}
+}
+function toggleMusic(){
+  S.musicOn = !S.musicOn;
+  $('bellBtn').classList.toggle('muted', !S.musicOn);
+  if(S.musicOn){
+    if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+    musicStarted = true;
+    clearTimeout(musicTimer);
+    if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+    playNextNote();
+    toast('Qishki musiqa yoqildi 🔔');
+  } else {
+    clearTimeout(musicTimer);
+    toast('Musiqa o‘chirildi 🔇');
   }
-  if (state.balance < s.price) { toast(`Narxi: ${fmt(s.price)}`); return; }
-  state.balance -= s.price; state.unlocked.push(s.id); state.equipped = s.id;
-  saveState(); renderMain(); renderSkinFilters(); renderSkinList();
-  toast(`🎉 ${s.name} olindi!`);
+  save();
 }
-function renderSkinList() {
-  const list = SKINS.filter(s => (skinFilter==='all' || (skinFilter==='unlocked' ? state.unlocked.includes(s.id) : s.tier===skinFilter)) && (!skinQuery || s.name.toLowerCase().includes(skinQuery) || s.tier.toLowerCase().includes(skinQuery)));
-  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  if (skinPage >= pages) skinPage = pages - 1;
-  document.getElementById('skinList').innerHTML = list.slice(skinPage*PAGE_SIZE, (skinPage+1)*PAGE_SIZE).map(s => {
-    const own = state.unlocked.includes(s.id), eq = state.equipped===s.id, can = state.balance >= s.price;
-    return `<div class="cat-card" style="border-color:${s.glow}66">
-      <div class="cat-head"><div class="cat-badge" style="border-color:${s.rim};box-shadow:0 0 12px ${s.aura}">${s.icon}</div><div><div class="cat-name">${s.name}</div><div class="cat-tier" style="color:${s.rim}">${s.tierLabel}</div></div></div>
-      <div class="cat-meta"><span>+${s.tapBonus} tap</span><b>+${fmt(s.hourBonus)}/s</b></div>
-      <button class="buy-btn ${eq?'equipped':(!own&&can?'afford':'')}" onclick="pickSkin(${s.idx})">${eq?'✓ Taqilgan':own?'Taqish':'🪙 '+fmt(s.price)}</button>
-    </div>`;
-  }).join('') || '<div class="snow-card sec-card" style="grid-column:1/-1;text-align:center">Topilmadi</div>';
-  document.getElementById('skinPageLbl').textContent = `${skinPage+1} / ${pages} (${list.length})`;
-}
+document.addEventListener('pointerdown', ensureMusicAuto, {once:true});
 
-function setShopMode(m) {
-  shopMode = m;
-  document.getElementById('subShopBtn').classList.toggle('active', m==='skins');
-  document.getElementById('subTopBtn').classList.toggle('active', m==='top');
-  document.getElementById('shopFilterWrap').classList.toggle('hidden', m!=='skins');
-  document.getElementById('skinPane').classList.toggle('hidden', m!=='skins');
-  document.getElementById('topHeaderWrap').classList.toggle('hidden', m!=='top');
-  document.getElementById('topPane').classList.toggle('hidden', m!=='top');
-  if (m === 'skins') { renderSkinFilters(); renderSkinList(); } else { syncAndLoadLeaderboard(); }
-}
+// Delicate Snowfall Canvas (90 flakes, 1-in-9 crystal star)
+(function snowFX(){
+  const cv = $('snow'), ctx = cv.getContext('2d');
+  let W=0, H=0;
+  function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  const flakes = Array.from({length:90},(_,i)=>({
+    x:Math.random()*W, y:Math.random()*H, r:0.9+Math.random()*2.3,
+    vy:0.35+Math.random()*0.9, vx:-0.25+Math.random()*0.5, a:0.28+Math.random()*0.62,
+    star:(i%9===0), rot:Math.random()*6.28
+  }));
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y += f.vy; f.x += f.vx + Math.sin(f.y*0.015)*0.18; f.rot += 0.008;
+      if(f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
+      if(f.x < -6) f.x = W+6; if(f.x > W+6) f.x = -6;
+      ctx.save(); ctx.globalAlpha = f.a; ctx.translate(f.x, f.y);
+      if(f.star){
+        ctx.rotate(f.rot); ctx.strokeStyle = '#dff3ff'; ctx.lineWidth = 0.9;
+        for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(-f.r*2,0); ctx.lineTo(f.r*2,0); ctx.stroke(); ctx.rotate(Math.PI/3); }
+      } else {
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0,0,f.r,0,6.283); ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
-// === Navigation, Lang, Owner ===
-function switchTab(name, btn) {
-  ['mine','boost','earn','friends','skins'].forEach(t => document.getElementById('tab-'+t).classList.toggle('hidden', t!==name));
-  document.querySelectorAll('.dock button').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  if (name === 'boost') { renderCardCats(); renderCardList(); }
-  if (name === 'skins') setShopMode(shopMode);
-}
-function cycleLang() {
-  const L = ['UZ','RU','EN'];
-  state.lang = L[(L.indexOf(state.lang)+1)%3];
-  saveState(); renderHeader();
-}
-function openOwner() {
-  document.getElementById('fbUrlIn').value = state.fbUrl || '';
-  document.getElementById('ownerModal').classList.add('open');
-}
-function closeOwner() { document.getElementById('ownerModal').classList.remove('open'); }
-function unlockOwner() {
-  if (document.getElementById('pinInput').value.trim() !== state.pin) { toast('❌ Noto‘g‘ri PIN'); return; }
-  document.getElementById('ownerLockBox').classList.add('hidden');
-  document.getElementById('ownerCtrlBox').classList.remove('hidden');
-}
-function ownerAdd(n) { state.balance += n; saveState(); renderMain(); toast(`+${fmt(n)} $ARCO`); }
-function ownerUnlockAll() { state.unlocked = SKINS.map(s => s.id); saveState(); renderMain(); renderSkinFilters(); renderSkinList(); toast('1000 ta skin ochildi!'); }
-function ownerRefill() { state.energy = getStats().maxEnergy; state.turboLeft += 5; saveState(); renderMain(); toast('⚡ To‘ldirildi!'); }
-function ownerReset() { localStorage.removeItem(SAVE_KEY); state = structuredClone(DEFAULT_STATE); saveState(); renderMain(); toast('🗑 Reset qilindi'); }
-function saveFbUrl() { state.fbUrl = document.getElementById('fbUrlIn').value.trim(); saveState(); toast('✅ Firebase URL saqlandi'); }
-function changePin() {
-  const np = document.getElementById('newPinIn').value.trim();
-  if (np.length < 4) { toast('Kamida 4 belgi'); return; }
-  state.pin = np; document.getElementById('newPinIn').value = ''; saveState(); toast('✅ PIN saqlandi');
-}
-
-// === Render ===
-function renderHeader() {
-  document.getElementById('langBtn').textContent = state.lang;
-  const mb = document.getElementById('musicBtn');
-  mb.textContent = state.music ? '🔔' : '🔇';
-  mb.classList.toggle('on', state.music);
-}
-
-function renderMain() {
-  const st = getStats(), sk = getSkin(), rk = getRank(state.balance);
-  document.getElementById('userHandle').textContent = getPlayerName();
-  document.getElementById('rankTitle').textContent = rk.title;
-  document.getElementById('rankFill').style.width = rk.pct + '%';
-  document.getElementById('statTap').textContent = `+${fmt(st.tap)} / tap`;
-  document.getElementById('statHour').textContent = `+${fmt(st.hour)} / hr`;
-  document.getElementById('balanceLbl').textContent = Math.floor(state.balance).toLocaleString('en-US');
-
-  document.getElementById('gRim0').setAttribute('stop-color', sk.rim);
-  document.getElementById('gEmb1').setAttribute('stop-color', sk.emb);
-  document.getElementById('neonRing').setAttribute('stroke', sk.glow);
-  document.getElementById('coinGlow').style.setProperty('--c-aura', sk.aura);
-  document.getElementById('mainCoinBtn').style.setProperty('--c-tap', sk.glow);
-
-  const isT = Date.now() < turboUntil;
-  const secL = isT ? Math.ceil((turboUntil - Date.now()) / 1000) : 0;
-  document.getElementById('turboTopBtn').classList.toggle('active', isT);
-  document.getElementById('turboTopTxt').textContent = isT ? `TURBO x5 ACTIVE (${secL}s)! 🔥` : `HOLIDAY TURBO x5 READY! (${state.turboLeft}) 🎄🔥`;
-  document.getElementById('turboCtaBtn').classList.toggle('active', isT);
-  document.getElementById('turboCtaTxt').textContent = isT ? `🔥 x5 ACTIVE (${secL}s)` : `🔥 TURBO x5 READY!`;
-
-  const ep = Math.min(100, Math.round((state.energy / st.maxEnergy) * 100));
-  document.getElementById('energyLbl').textContent = `${Math.floor(state.energy).toLocaleString('en-US')} / ${st.maxEnergy.toLocaleString('en-US')}`;
-  document.getElementById('energyFill').style.width = ep + '%';
-
-  const TIERS = [
-    { req:10000,   rew:5000,   lbl:'10K TIER',  ic:'🎁', sub:'Basic Pack', contest:false },
-    { req:100000,  rew:25000,  lbl:'100K TIER', ic:'🎀', sub:'Active Pack', contest:false },
-    { req:200000,  rew:60000,  lbl:'200K TIER', ic:'🎗️', sub:'Advanced', contest:false },
-    { req:1000000, rew:250000, lbl:'1M TIER',   ic:'👑', sub:'Champion', contest:false },
-    { req:5000000, rew:500000, lbl:'10-DAY\nCONTEST', ic:'🏆', sub:'Winner Coin', contest:true }
-  ];
-  document.getElementById('tierStrip').innerHTML = TIERS.map((t, i) => {
-    const done = state.claimedTiers.includes(i);
-    return `<button class="snow-card tier-card ${t.contest?'contest':''} ${done?'claimed':''}" onclick="claimTier(${i},${t.req},${t.rew})">
-      <svg class="snow-cap" viewBox="0 0 80 14" preserveAspectRatio="none"><path d="M0,6 Q14,0 28,5 T60,4 T80,6 L80,8 Q66,14 54,8 Q36,13 20,8 Q8,13 0,8 Z" fill="#eef6ff" opacity=".95"/></svg>
-      ${t.contest ? '<svg class="mini-hat right" viewBox="0 0 36 30"><path d="M5,23 Q15,2 28,15 Q32,19 30,22 Q18,16 5,23 Z" fill="#dc2626"/><circle cx="30" cy="20" r="4" fill="#f8fafc"/><rect x="3" y="21" width="23" height="6" rx="3" fill="#f8fafc"/></svg>' : ''}
-      <div class="tier-lbl">${t.lbl.replace('\n','<br>')}</div>
-      <div class="tier-ic">${t.ic}</div>
-      <div class="tier-sub">${done ? '✓ Olingan' : t.sub}</div>
-    </button>`;
-  }).join('');
-
-  document.getElementById('subTaskBtn').textContent = state.subClaimed ? '✓' : 'Tekshirish';
-  document.getElementById('refCountLbl').textContent = `${state.refs} ta do‘st`;
-  document.getElementById('refBonusLbl').textContent = `+${fmt(state.refs * 50000)} $ARCO`;
-}
-
-setInterval(() => {
-  const st = getStats();
-  state.playSec += 1;
-  state.balance += st.hour / 3600;
-  state.energy = Math.min(st.maxEnergy, state.energy + Math.max(2, Math.round(st.maxEnergy / 420)));
-  if (state.playSec % 5 === 0) saveState();
-  renderMain();
+// Game Tick
+setInterval(()=>{
+  const pph = getPPH();
+  if(pph>0){ const g = pph/3600; S.balance += g; S.totalEarned += g; }
+  if(S.energy < S.maxEnergy) S.energy = Math.min(S.maxEnergy, S.energy + 3);
+  renderTop();
 }, 1000);
+setInterval(save, 5000);
 
-renderHeader();
-renderMain();
+// Init
+$('bellBtn').classList.toggle('muted', !S.musicOn);
+applyLang(); applyCoinSkin(); renderTop();
 </script>
 </body>
 </html>
