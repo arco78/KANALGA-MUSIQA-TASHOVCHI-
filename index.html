@@ -38,10 +38,10 @@ input{user-select:text;-webkit-user-select:text}
 /* Views */
 .views{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:6px;display:flex;flex-direction:column}
 .views::-webkit-scrollbar{display:none}
-.view{display:none;flex-direction:column;gap:8px;flex:1;min-height:0}
+.view{display:none;flex-direction:column;gap:8px;flex:1 0 auto;min-height:100%}
 .view.active{display:flex}
 /* Mandatory Sub Banner w/ Photorealistic Emerald Santa (#5) */
-.sub-card{position:relative;padding:11px 12px;min-height:94px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,rgba(12,50,38,.76) 0%,rgba(12,50,38,.52) 55%,rgba(12,50,38,.12) 100%)}
+.sub-card{position:relative;padding:10px 12px;min-height:88px;overflow:hidden;display:flex;align-items:center;flex-shrink:0;background:linear-gradient(90deg,rgba(12,50,38,.76) 0%,rgba(12,50,38,.52) 55%,rgba(12,50,38,.12) 100%)}
 .santa-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 22%;z-index:0;pointer-events:none}
 .sub-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,22,.82) 0%,rgba(8,36,27,.62) 54%,rgba(8,36,27,0) 78%);z-index:1;pointer-events:none}
 .sub-left{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-width:68%}
@@ -54,7 +54,7 @@ input{user-select:text;-webkit-user-select:text}
 .pill-btn.gold{border-color:rgba(240,204,108,.75);background:linear-gradient(180deg,rgba(132,102,42,.78),rgba(68,50,18,.86));color:var(--gold-lt)}
 .pill-btn.done{border-color:rgba(92,235,172,.78);color:#a7f3d0}
 /* User Bar */
-.userbar{padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.userbar{padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
 .ub-l{display:flex;align-items:center;gap:10px;min-width:0}
 .ava-wrap{position:relative;width:40px;height:40px;flex-shrink:0}
 .ava{width:40px;height:40px;border-radius:50%;border:1.8px solid rgba(240,204,108,.78);background:linear-gradient(145deg,#1d5f47,#09241b);display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--gold-lt);overflow:hidden;box-shadow:0 0 12px rgba(240,204,108,.3)}
@@ -67,13 +67,13 @@ input{user-select:text;-webkit-user-select:text}
 .rbar{width:118px;height:8px;border-radius:999px;background:rgba(4,20,14,.68);border:1px solid rgba(180,235,205,.3);overflow:hidden;padding:1px}
 .rfill{height:100%;width:4%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#6ee7b7,#f0cc6c);transition:width .25s;box-shadow:0 0 8px rgba(240,204,108,.55)}
 /* 3 Stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0}
 .stat{padding:8px 10px;border-radius:14px}
 .st-l{font-size:10.5px;color:var(--sub);margin-bottom:3px}
 .st-v{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mini-coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#d9a441 62%,#805415);color:#422806;font-size:10px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 6px rgba(240,204,108,.45)}
 /* Hero Balance + 1000% BOOST Pill */
-.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 0;flex-shrink:0}
 .hero-l{display:flex;flex-direction:column;gap:2px;min-width:0}
 .bal-row{display:flex;align-items:center;gap:8px}
 .big-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4c2,#e2b14b 58%,#7d5316);color:#442905;font-size:19px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(240,204,108,.5)}
@@ -82,8 +82,8 @@ input{user-select:text;-webkit-user-select:text}
 .boost-pill{padding:7px 13px;border-radius:999px;background:linear-gradient(180deg,#f0cc6c,#b8862b);color:#1f1303;font-size:11.5px;font-weight:900;border:1px solid #fff0b8;cursor:pointer;white-space:nowrap;box-shadow:0 0 18px rgba(240,204,108,.45),inset 0 1px 0 rgba(255,255,255,.6)}
 .boost-pill.on{animation:pulseGold .9s infinite}
 /* CENTER COIN STAGE — sits right on the emerald pedestal with ZERO empty gap! */
-.stage{position:relative;flex:1;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4px}
-.coin-hit{position:relative;width:228px;height:228px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .09s cubic-bezier(.2,.8,.3,1);animation:coinFloat 3.6s ease-in-out infinite}
+.stage{position:relative;flex:1 1 auto;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:2px;flex-shrink:0}
+.coin-hit{position:relative;width:clamp(142px,min(56vw,27vh),228px);height:clamp(142px,min(56vw,27vh),228px);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .09s cubic-bezier(.2,.8,.3,1);animation:coinFloat 3.6s ease-in-out infinite}
 .coin-hit:active{transform:scale(.93)!important;animation:none}
 .coin-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px rgba(54,227,157,.28));pointer-events:none}
 .coin-tint{position:absolute;inset:12% 13% 12% 13%;border-radius:50%;pointer-events:none;mix-blend-mode:hue;opacity:0;transition:opacity .2s}
@@ -91,14 +91,35 @@ input{user-select:text;-webkit-user-select:text}
 .float-num{position:absolute;font-size:24px;font-weight:900;color:#fff6c8;text-shadow:0 0 14px rgba(240,204,108,.98),0 2px 8px #000;pointer-events:none;z-index:20;animation:floatUp .85s ease-out forwards}
 .skin-btn{position:relative;z-index:4;margin-top:-10px;padding:7px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(20,74,54,.84),rgba(8,32,24,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(240,218,150,.48);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)}
 /* Energy Bar (#5 full-width glowing bar) */
-.energy-bar{position:relative;height:30px;border-radius:999px;background:rgba(6,24,18,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.3px solid rgba(235,215,148,.48);overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 18px rgba(54,227,157,.2)}
+.energy-bar{position:relative;height:30px;min-height:30px;flex-shrink:0;border-radius:999px;background:rgba(6,24,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.4px solid rgba(235,215,148,.58);overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.65),0 0 18px rgba(54,227,157,.24)}
 .en-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#1ea870 0%,#52e3a4 48%,#ebd37c 88%,#fff3c2 100%);transition:width .18s;box-shadow:0 0 16px rgba(82,227,164,.55)}
-.en-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.95);font-variant-numeric:tabular-nums}
+.en-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.92);font-variant-numeric:tabular-nums;pointer-events:none}
+.en-txt-pill{display:inline-flex;align-items:center;gap:5px;padding:1px 10px;border-radius:999px;background:rgba(0,0,0,.38);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 /* 5 Tier Cards */
-.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex-shrink:0}
 .tier{padding:8px 2px 7px;border-radius:13px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
 .tier-hex{width:34px;height:34px;display:grid;place-items:center}
 .tier-lbl{font-size:8.5px;font-weight:800;letter-spacing:.15px;color:#fff;white-space:nowrap}
+@media (max-height:740px){
+  .view{gap:5px}
+  .sub-card{min-height:76px;padding:8px 10px}
+  .userbar{padding:6px 9px}
+  .stat{padding:6px 8px}
+  .bal{font-size:32px}
+  .stage{min-height:132px}
+  .skin-btn{padding:5px 14px;font-size:11.5px;margin-top:-8px}
+  .energy-bar{height:27px;min-height:27px}
+  .en-txt{font-size:12px}
+  .tier{padding:6px 2px 5px}
+  .tier-hex{width:28px;height:28px}
+}
+@media (max-height:660px){
+  .hdr{padding-bottom:4px}
+  .sub-card{min-height:68px;padding:6px 9px}
+  .bal{font-size:28px}
+  .stage{min-height:118px}
+  .coin-hit{width:clamp(124px,min(48vw,22vh),156px);height:clamp(124px,min(48vw,22vh),156px)}
+}
 /* Bottom Dock */
 .dock{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;border-radius:20px;padding:5px;margin-top:6px;flex-shrink:0;background:linear-gradient(180deg,rgba(22,68,52,.66),rgba(6,24,18,.82));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(225,214,168,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.55)}
 .tab{background:transparent;border:1px solid transparent;border-radius:15px;color:rgba(228,246,236,.78);padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -188,6 +209,13 @@ input{user-select:text;-webkit-user-select:text}
 .season-auto-btn{border:1px solid rgba(92,235,172,.65);background:rgba(16,86,58,.62);color:#d1fae5;border-radius:999px;padding:4px 10px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .season-auto-btn.off{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--sub)}
 .season-row-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.theme-card.admin-card{border-color:rgba(245,207,107,.78);box-shadow:0 0 24px rgba(245,207,107,.28),0 12px 26px rgba(0,0,0,.6)}
+.theme-card.admin-card.active{border-color:#fff2a8;box-shadow:0 0 28px rgba(245,207,107,.58),0 0 12px rgba(225,29,72,.35)}
+.theme-card.admin-card .theme-prev{height:158px}
+.theme-card.admin-card .theme-pbg{object-position:center 42%}
+.theme-card.admin-card .theme-pcoin{width:88px;height:88px;margin-top:8px}
+.theme-card.admin-card .theme-info{background:linear-gradient(180deg,rgba(24,10,10,.94),rgba(10,6,4,.96));border-top:1px solid rgba(245,207,107,.45)}
+.theme-badge.admin-b{background:linear-gradient(180deg,#f7d774,#9f1239);color:#fff9db;border-color:#ffe89c}
 .lb-row.me{border-color:rgba(240,204,108,.82);box-shadow:0 0 14px rgba(240,204,108,.25)}
 /* Modal & Toast */
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(2,12,8,.78);display:none;align-items:center;justify-content:center;padding:16px}
@@ -289,7 +317,7 @@ input{user-select:text;-webkit-user-select:text}
         <button class="skin-btn" onclick="go('shop');setShopMode('skins')" data-i="changeSkin">Tanga skinni o'zgartirish</button>
       </div>
 
-      <div class="energy-bar"><div class="en-fill" id="enFill"></div><div class="en-txt"><span>⚡</span><span id="enTxt">1500 / 1500</span></div></div>
+      <div class="energy-bar"><div class="en-fill" id="enFill"></div><div class="en-txt"><span class="en-txt-pill"><span>⚡</span><span id="enTxt">1500 / 1500</span></span></div></div>
 
       <div class="tiers">
         <div class="gcard tier" onclick="claimTier(10000,'10K TIER')"><div class="tier-hex"><svg width="32" height="32" viewBox="0 0 36 36"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#175a42" stroke="#d4af55" stroke-width="1.8"/><text x="18" y="23" text-anchor="middle" fill="#fff2bd" font-size="14" font-weight="900">A</text></svg></div><div class="tier-lbl">10K TIER</div></div>
@@ -392,7 +420,7 @@ input{user-select:text;-webkit-user-select:text}
     <section class="view" id="v-shop">
       <div class="tools" style="gap:5px">
         <button class="chip active" id="stSkins" onclick="setShopMode('skins')">🎨 1,000 Skin</button>
-        <button class="chip" id="stThemes" onclick="setShopMode('themes')">🎭 Temalar (176)</button>
+        <button class="chip" id="stThemes" onclick="setShopMode('themes')">🎭 Temalar (14)</button>
         <button class="chip" id="stTop" onclick="setShopMode('top')">🏆 Top</button>
       </div>
       <div id="shopSkinsPane" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
@@ -402,6 +430,7 @@ input{user-select:text;-webkit-user-select:text}
         <div class="pager"><button class="btn" onclick="skinPage(-1)">◀</button><span class="sec-s" id="skinPg">1 / 1</span><button class="btn" onclick="skinPage(1)">▶</button></div>
       </div>
       <div id="shopThemesPane" style="display:none;flex-direction:column;gap:10px;flex-shrink:0">
+        <div id="adminThemeBox" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0"></div>
         <div class="gcard" style="padding:10px">
           <div class="sec-h">
             <div class="sec-t">📦 Fasllar Arxivi (4 mavsum)</div>
@@ -411,12 +440,10 @@ input{user-select:text;-webkit-user-select:text}
         </div>
         <div class="theme-grid" id="seasonList"></div>
         <div class="gcard" style="padding:10px">
-          <div class="sec-h"><div class="sec-t">🎨 Doimiy Temalar (172 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
+          <div class="sec-h"><div class="sec-t">🎨 Doimiy Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
           <div class="sec-s" style="margin-top:4px">Istalgan temani tanlang — fon, qorbobo, tanga va barcha ranglar 1 ga 1 o‘zgaradi!</div>
         </div>
-        <div class="tools"><input class="search" id="themeSearch" placeholder="Tema qidirish..." oninput="onThemeSearch(this.value)"></div>
         <div class="theme-grid" id="themeList"></div>
-        <div class="pager"><button class="btn" onclick="themePageMove(-1)">◀</button><span class="sec-s" id="themePg">1 / 1</span><button class="btn" onclick="themePageMove(1)">▶</button></div>
       </div>
       <div id="shopTopPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
         <div class="gcard" style="padding:10px">
@@ -443,7 +470,7 @@ input{user-select:text;-webkit-user-select:text}
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
-const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arcocoin_app',PAGE_SIZE=12;
+const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arco_muzzz',PAGE_SIZE=12;
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{},myId=tgUser.id?String(tgUser.id):'local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})()),myName=tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player'),myPhoto=(tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:'';
 const isOwner=(tgUser.id&&String(tgUser.id)===OWNER_ID)||(String(tgUser.username||'').toLowerCase()===OWNER_USER);
 const SAVE_KEY='arco_emerald_v7_'+myId;
@@ -477,24 +504,10 @@ const THEMES=[
   {id:'aurora',emoji:'🌌',name:'Shimoliy Yog‘du',sub:'Yashil & binafsha osmon',bg:'./assets/theme_aurora_bg.jpg',santa:'./assets/theme_aurora_santa.jpg',coin:'./assets/theme_aurora_coin.webp',hdr:'#081824',dark:'#05121c',glass:'rgba(16,44,58,.48)',glassHi:'rgba(28,78,88,.4)',line:'rgba(134,239,172,.34)',lineEm:'rgba(94,234,212,.42)',gold:'#7cf5d0',goldLt:'#e6fff7',goldDk:'#0f766e',glow:'#2dd4bf',enGrad:'linear-gradient(90deg,#10b981 0%,#2dd4bf 45%,#a78bfa 100%)',enGlow:'rgba(45,212,191,.58)',fx:'snow'},
   {id:'steampunk',emoji:'⚙️',name:'Bronza Mexanika',sub:'Steampunk shesternya',bg:'./assets/theme_steampunk_bg.jpg',santa:'./assets/theme_steampunk_santa.jpg',coin:'./assets/theme_steampunk_coin.webp',hdr:'#1f140a',dark:'#170f07',glass:'rgba(52,36,20,.56)',glassHi:'rgba(84,58,32,.46)',line:'rgba(217,168,108,.4)',lineEm:'rgba(217,155,78,.36)',gold:'#e5b56d',goldLt:'#ffecc7',goldDk:'#8a5a1e',glow:'#d97706',enGrad:'linear-gradient(90deg,#92400e 0%,#d97706 52%,#fde68a 100%)',enGlow:'rgba(217,119,6,.58)',fx:'sun'},
 ];
-/* ===== 163 ta qo'shimcha tema: mavjud 9 rasmning rangi o'zgartiriladi ===== */
-const THEME_BASE_HUE={emerald:155,gold:43,amethyst:275,cabin:25,hacker:0,frost:200,holiday:215,aurora:170,steampunk:35};
-const HUE_NAMES=[[15,'Qizil'],[40,'To‘q sariq'],[65,'Oltin'],[95,'Limon'],[150,'Yashil'],[185,'Zumrad'],[215,'Moviy'],[250,'Ko‘k'],[290,'Binafsha'],[335,'Pushti'],[361,'Qizil']];
-const hueName=h=>(HUE_NAMES.find(x=>h<x[0])||HUE_NAMES[0])[1];
-function hslHex(h,sa,l){sa/=100;l/=100;const a=sa*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12,c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(255*c).toString(16).padStart(2,'0');};return '#'+f(0)+f(8)+f(4);}
-(function(){
-  const bases=THEMES.slice(),n=163;
-  for(let i=0;i<n;i++){
-    const b=bases[i%9],k=Math.floor(i/9)+1,rot=Math.round(k*360/20)%360||18,h=((THEME_BASE_HUE[b.id]||0)+rot)%360,H=h;
-    THEMES.push({id:'gen_'+(i+1),emoji:b.emoji,name:hueName(H)+' '+b.name+' '+k,sub:'№'+(i+1)+' · '+b.sub,bg:b.bg,santa:b.santa,coin:b.coin,rot:rot,
-      hdr:hslHex(H,60,9),dark:hslHex(H,60,6),glass:`hsla(${H},55%,16%,.5)`,glassHi:`hsla(${H},55%,26%,.42)`,line:`hsla(${H},80%,75%,.4)`,lineEm:`hsla(${H},85%,65%,.42)`,
-      gold:`hsl(${H},85%,68%)`,goldLt:`hsl(${H},90%,92%)`,goldDk:`hsl(${H},70%,34%)`,glow:`hsl(${H},85%,58%)`,
-      enGrad:`linear-gradient(90deg,hsl(${H},75%,36%) 0%,hsl(${H},85%,60%) 55%,hsl(${H},90%,88%) 100%)`,enGlow:`hsla(${H},85%,60%,.6)`,fx:b.fx});
-  }
-})();
-const ALL_THEMES=[...SEASON_THEMES,...THEMES];
+const ADMIN_THEME={id:'admin_royal',adminOnly:true,emoji:'👑',name:'Imperial Admin',sub:'Faqat Owner (@arcoxan) uchun eksklyuziv',bg:'./assets/theme_admin_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_admin_coin.webp',hdr:'#120b05',dark:'#090603',glass:'rgba(28,16,12,.62)',glassHi:'rgba(56,28,20,.5)',line:'rgba(245,208,97,.56)',lineEm:'rgba(225,29,72,.44)',gold:'#f5cf6b',goldLt:'#fff4c4',goldDk:'#9c6f16',glow:'#fbbf24',enGrad:'linear-gradient(90deg,#991b1b 0%,#e11d48 28%,#f5cf6b 68%,#fff6c8 100%)',enGlow:'rgba(245,207,107,.72)',fx:'crown'};
+const ALL_THEMES=[ADMIN_THEME,...SEASON_THEMES,...THEMES];
 const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),cards:{},tasks:{},subDone:false,claimedTiers:[],streak:0,lastDaily:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
-let S=(()=>{try{const r=localStorage.getItem(SAVE_KEY);const s=r?Object.assign(defaultState(),JSON.parse(r)):defaultState();if(!s.fbUrl)s.fbUrl=DEFAULT_FB_URL;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();if(s.autoSeason&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||!ALL_THEMES.some(t=>t.id===s.theme))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
+let S=(()=>{try{const r=localStorage.getItem(SAVE_KEY);const s=r?Object.assign(defaultState(),JSON.parse(r)):defaultState();if(!s.fbUrl)s.fbUrl=DEFAULT_FB_URL;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();if(s.theme==='admin_royal'&&!isOwner)s.theme='season_'+cs;if(s.autoSeason&&s.theme!=='admin_royal'&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||!ALL_THEMES.some(t=>t.id===s.theme))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
 let skinFilter='ALL',skinQ='',skinPgNum=1,cardFilter='ALL',cardQ='',cardPgNum=1,taskFilter='ALL',earnMode='tasks',lbData=[];
 const TASK_CATS=['ALL','Tap','Balans','Karta','Skin','Vaqt','Bonus'];
 const totalCardsLv=()=>Object.values(S.cards||{}).reduce((a,b)=>a+(Number(b)||0),0);
@@ -560,7 +573,7 @@ const TASKS=[
   {id:'bn_bot5',cat:'Bonus',ico:'🦾',t:'Auto-Tap Bot Lv 5',r:45000,target:5,diff:'EPIK',val:()=>S.botLevel},
   {id:'bn_str3',cat:'Bonus',ico:'📅',t:'Kunlik Streak 3 kun',r:10000,target:3,diff:'O‘RTA',val:()=>S.streak},
   {id:'bn_str7',cat:'Bonus',ico:'🎄',t:'Kunlik Streak 7 kun',r:50000,target:7,diff:'QIYIN',val:()=>S.streak},
-  {id:'bn_share',cat:'Bonus',ico:'📤',t:'O‘yinni do‘stga ulashing',r:5000,url:'https://t.me/share/url?url='+encodeURIComponent('https://t.me/arcocoin_app')+'&text='+encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsum! 🎄'),diff:'OSON'},
+  {id:'bn_share',cat:'Bonus',ico:'📤',t:'O‘yinni do‘stga ulashing',r:5000,url:'https://t.me/share/url?url='+encodeURIComponent('https://t.me/arco_muzzz')+'&text='+encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsum! 🎄'),diff:'OSON'},
 ];
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('en-US'),fmtS=n=>{n=Math.floor(n);if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return String(n);},fmtTime=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}s ${m}d ${sc}s`:m>0?`${m}d ${sc}s`:`${sc}s`;},save=()=>{try{S.lastTick=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}},esc=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 let toastT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200);}
@@ -573,15 +586,15 @@ function applyLang(){const d=I18N[S.lang]||I18N.UZ;$('langBtn').textContent=S.la
 function cycleLang(){S.lang=S.lang==='UZ'?'RU':S.lang==='RU'?'EN':'UZ';applyLang();save();toast('Til: '+S.lang);}
 function getTheme(){return ALL_THEMES.find(t=>t.id===S.theme)||SEASON_THEMES.find(t=>t.season===getRealSeason())||THEMES[0];}
 function applyTheme(id){
+  if(id==='admin_royal'&&!isOwner)id='season_'+getRealSeason();
   const t=ALL_THEMES.find(x=>x.id===id)||SEASON_THEMES.find(x=>x.season===getRealSeason())||THEMES[0];
   S.theme=t.id;
   const r=document.documentElement.style;
   r.setProperty('--em-dark',t.dark);r.setProperty('--glass',t.glass);r.setProperty('--glass-hi',t.glassHi);
   r.setProperty('--line',t.line);r.setProperty('--line-em',t.lineEm);
   r.setProperty('--gold',t.gold);r.setProperty('--gold-lt',t.goldLt);r.setProperty('--gold-dk',t.goldDk);r.setProperty('--em-glow',t.glow);
-  const hf=t.rot?`hue-rotate(${t.rot}deg)`:'';
-  const bg=$('bgImg');if(bg){bg.style.display='block';bg.src=t.bg;bg.style.filter=hf;}
-  const sa=$('santaImg');if(sa){sa.style.display='block';sa.src=t.santa;sa.style.filter=hf;}
+  const bg=$('bgImg');if(bg){bg.style.display='block';bg.src=t.bg;}
+  const sa=$('santaImg');if(sa){sa.style.display='block';sa.src=t.santa;}
   const ci=$('coinImg');if(ci){ci.src=t.coin;}
   const ef=$('enFill');if(ef){ef.style.background=t.enGrad;ef.style.boxShadow='0 0 16px '+t.enGlow;}
   const tl=$('themeCurLbl');if(tl)tl.textContent=t.name;
@@ -617,22 +630,30 @@ function toggleAutoSeason(){
   else toast('⏸ Avto-fasl o‘chirildi.');
   renderSeasons();renderThemes();save();
 }
-let themePg=0,themeQ='';
-function onThemeSearch(v){themeQ=(v||'').trim().toLowerCase();themePg=0;renderThemeList();}
-function themePageMove(d){themePg+=d;renderThemeList();}
-function renderThemes(){renderSeasons();renderThemeList();}
-function renderThemeList(){
-  const el=$('themeList');if(!el)return;
-  const list=THEMES.filter(t=>!themeQ||(t.name+' '+t.sub+' '+t.id).toLowerCase().includes(themeQ));
-  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));themePg=Math.max(0,Math.min(themePg,pages-1));
-  el.innerHTML=list.slice(themePg*PAGE_SIZE,themePg*PAGE_SIZE+PAGE_SIZE).map(t=>{
-    const act=S.theme===t.id,hf=t.rot?` style="filter:hue-rotate(${t.rot}deg)"`:'';
-    return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"${hf}><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"${hf}><div class="theme-badge">${act?'✓ FAOL':'BEPUL'}</div></div><div class="theme-info"><div class="theme-name">${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:5px 8px;font-size:10.5px">${act?'FAOL TEMA':"QO'LLASH"}</button></div></div>`;
-  }).join('')||'<div class="sec-s">Tema topilmadi</div>';
-  const pg=$('themePg');if(pg)pg.textContent=(themePg+1)+' / '+pages+' ('+list.length+')';
+function renderAdminTheme(){
+  const el=$('adminThemeBox');if(!el)return;
+  const t=ADMIN_THEME,act=S.theme===t.id,locked=!isOwner;
+  const badge=act?'✓ FAOL ADMIN':isOwner?'👑 EKSKLYUZIV':'🔒 OWNER ONLY';
+  const btnTxt=act?'✓ FAOL ADMIN TEMA':isOwner?'👑 ADMIN TEMANI YOQISH':'FAQAT ADMIN UCHUN';
+  const btnCls=act?'done':isOwner?'':'lock';
+  el.innerHTML=`<div class="theme-card admin-card ${act?'active':''} ${locked?'locked':''}" onclick="selectAdminTheme()"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy">${locked?`<div class="theme-lock"><b>👑🔒</b><span>Faqat Owner uchun</span></div>`:''}<div class="season-tag">👑 ADMIN TEMA</div><div class="theme-badge admin-b">${badge}</div></div><div class="theme-info"><div class="theme-name">${t.emoji} ${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${btnCls}" style="width:100%;padding:6px 10px;font-size:11px">${btnTxt}</button></div></div>`;
 }
-function setTheme(id){applyTheme(id);renderThemes();save();const t=getTheme();toast(`${t.emoji||'🎭'} Tema: ${t.name} yoqildi!`);}
-function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');const tr=t.rot||0;if(img)img.style.filter=sk.id==='skin_0'?`${tr?`hue-rotate(${tr}deg) `:''}drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`:`hue-rotate(${sk.hue+tr}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;$('activeSkinLbl').textContent=`${em} ARCO • ${sk.id==='skin_0'?t.name:sk.name} ${em}`;}
+function selectAdminTheme(){
+  if(!isOwner)return toast('🔒 Bu tema faqat ARCO Coin Admin / Owner (@arcoxan) uchun!');
+  applyTheme('admin_royal');renderThemes();save();
+  toast('👑 Imperial Admin temasi yoqildi!');
+}
+function renderThemes(){
+  renderAdminTheme();
+  renderSeasons();
+  const el=$('themeList');if(!el)return;
+  el.innerHTML=THEMES.map(t=>{
+    const act=S.theme===t.id;
+    return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"><div class="theme-badge">${act?'✓ FAOL':'BEPUL'}</div></div><div class="theme-info"><div class="theme-name">${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:5px 8px;font-size:10.5px">${act?'FAOL TEMA':"QO'LLASH"}</button></div></div>`;
+  }).join('');
+}
+function setTheme(id){if(id==='admin_royal'&&!isOwner)return toast('🔒 Bu tema faqat ARCO Coin Admin / Owner uchun!');applyTheme(id);renderThemes();save();const t=getTheme();toast(`${t.emoji||'🎭'} Tema: ${t.name} yoqildi!`);}
+function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');if(img)img.style.filter=sk.id==='skin_0'?`drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`:`hue-rotate(${sk.hue}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;$('activeSkinLbl').textContent=`${em} ARCO • ${sk.id==='skin_0'?t.name:sk.name} ${em}`;}
 function renderTop(){const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);$('userName').textContent=myName;$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent='1000% BOOST';}if(S.subDone){$('verifyBtn').textContent='✓ Tasdiqlandi';$('verifyBtn').className='pill-btn done';$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}$('boostLeft').textContent=`Turbo: ${S.turboCharges}/3`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;}
 (()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0){const g=pph*(dt/3600);S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!`),500);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));})();
 $('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
@@ -698,7 +719,7 @@ async function pushScore(){const url=(S.fbUrl||DEFAULT_FB_URL).trim().replace(/\
 async function syncLeaderboard(silent){const hint=$('lbHint'),base=(S.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');if(!base){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];hint.textContent="Hozircha faqat sizning real natijangiz.";renderLB();return;}try{if(tgUser.id){const pr=await fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),pt:Math.floor(S.playTime||0),photo:myPhoto,t:Date.now()})});if(!pr.ok)throw new Error('HTTP '+pr.status);}const gr=await fetch(`${base}/players.json`);if(!gr.ok)throw new Error('HTTP '+gr.status);const obj=await gr.json();lbData=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0,taps:Number(v.taps)||0,photo:(v.photo&&/^https?:\/\//i.test(v.photo))?v.photo:''})).sort((a,b)=>b.bal-a.bal).slice(0,100):[];hint.textContent=lbData.length?`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`:`Jonli baza ulangan — birinchi o'yinchi bo'ling!`;if(!silent)toast('Reyting yangilandi!');}catch(e){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];const isDenied=String(e&&e.message).includes('401')||String(e&&e.message).includes('403');hint.textContent=isDenied?"Firebase Rules ruxsati yopiq — Rules da .read/.write: true qiling.":"Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";}renderLB();}
 function renderLB(){$('lbList').innerHTML=lbData.map((u,i)=>{const av=u.photo?`<img src="${esc(u.photo)}" alt="" onerror="this.remove()">`:esc((u.name||'P').replace(/^@/,'').slice(0,1).toUpperCase());return `<div class="gcard row lb-row ${u.id===myId?'me':''}"><div class="row-l"><div style="width:20px;font-size:12px;font-weight:900;text-align:center">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div class="row-ico" style="width:32px;height:32px;border-radius:50%;font-size:12px">${av}</div><div style="min-width:0"><div class="row-t">${esc(u.name)}</div><div class="row-s">${fmt(u.taps||0)} tap</div></div></div><div class="sec-t" style="font-size:12px;color:var(--gold)">${fmt(u.bal)}</div></div>`;}).join('');}
 function openOwner(){if(!isOwner)return;openModal(`<h3>👑 Owner Panel</h3><p>PIN kod:</p><input class="search" id="pinInp" type="password" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button><button class="btn red" onclick="closeModal()">Yopish</button></div>`);}
-function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Admin Sozlamalar</h3><p>Real reyting uchun Firebase RTDB URL:</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p style="margin-top:4px">📦 Fasllar Arxivi (Test rejimi):</p><div class="season-row-btns"><button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button><button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button><button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button><button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="resetZero()">Hammasini 0 ga</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
+function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Admin Sozlamalar</h3><button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.42),rgba(159,18,57,.48));color:#fff7d6" onclick="selectAdminTheme();closeModal()">👑 Imperial Admin Temani Yoqish</button><p>Real reyting uchun Firebase RTDB URL:</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p style="margin-top:4px">📦 Fasllar Arxivi (Test rejimi):</p><div class="season-row-btns"><button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button><button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button><button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button><button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="resetZero()">Hammasini 0 ga</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
 function ownerForceSeason(key){if(!isOwner)return;const s=SEASONS.find(x=>x.key===key);if(!s)return;applyTheme(s.themeId);renderSeasons();renderThemes();save();toast(`👑 Test: ${s.emoji} ${s.name} fasli yoqildi!`);}
 function saveFbUrl(){if(!isOwner)return;S.fbUrl=($('fbInp').value||'').trim();save();closeModal();toast('Firebase URL saqlandi!');syncLeaderboard();}
 function resetZero(){if(!isOwner)return;localStorage.removeItem(SAVE_KEY);S=defaultState();save();applyTheme(S.theme);renderThemes();renderTop();closeModal();toast('Barcha natija 0 ga tushirildi!');}
@@ -708,7 +729,7 @@ function playNext(){if(!S.musicOn||!audioCtx)return;const[f,d]=MELODY[nIdx++%MEL
 function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playNext();}catch(e){}}
 function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
-(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=fx==='sun'?-f.vy*.5:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
+(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=(fx==='sun'||fx==='crown')?-f.vy*.52:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0){const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
 setInterval(save,5000);
 if(tgUser.id){setTimeout(pushScore,2500);setInterval(pushScore,30000);}
