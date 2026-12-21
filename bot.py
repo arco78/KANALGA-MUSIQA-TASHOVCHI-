@@ -8,7 +8,7 @@ TOKEN = os.environ.get("BOT_TOKEN", "")
 BASE_WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/").strip()
 if not BASE_WEBAPP_URL.endswith("/") and "?" not in BASE_WEBAPP_URL:
     BASE_WEBAPP_URL += "/"
-WEBAPP_VER = f"13-{int(time.time())}"
+WEBAPP_VER = f"14-{int(time.time())}"
 WEBAPP_URL = BASE_WEBAPP_URL if "?" in BASE_WEBAPP_URL else f"{BASE_WEBAPP_URL}?v={WEBAPP_VER}"
 
 OWNER_USERNAME = "ra1kxim"
@@ -18,6 +18,21 @@ DB_PATH = os.environ.get("DB_PATH", "arco.db")
 
 VIP_STARS_PRICE = 15
 VIP_PAYLOAD_PREFIX = "arco_vip_admin_royal:"
+VIP_THEME_PREFIX = "arco_vip_theme:"
+VIP_CATALOG = {
+    "admin_royal":   {"name": "Imperial Admin",   "stars": 15,  "coins": 100000000,  "pph": 1000000,  "tap": 10},
+    "vip_emerald":   {"name": "Emerald Monarch",  "stars": 20,  "coins": 150000000,  "pph": 1500000,  "tap": 15},
+    "vip_ruby":      {"name": "Ruby Sovereign",   "stars": 30,  "coins": 250000000,  "pph": 2500000,  "tap": 25},
+    "vip_sapphire":  {"name": "Sapphire Duke",    "stars": 40,  "coins": 350000000,  "pph": 3500000,  "tap": 35},
+    "vip_amethyst":  {"name": "Amethyst Baron",   "stars": 50,  "coins": 500000000,  "pph": 5000000,  "tap": 50},
+    "vip_cyber":     {"name": "Cyber Matrix",     "stars": 65,  "coins": 700000000,  "pph": 7000000,  "tap": 65},
+    "vip_aurora":    {"name": "Aurora Celestial", "stars": 80,  "coins": 900000000,  "pph": 9000000,  "tap": 80},
+    "vip_solar":     {"name": "Solar Titan",      "stars": 100, "coins": 1200000000, "pph": 12000000, "tap": 100},
+    "vip_frost":     {"name": "Diamond Glacier",  "stars": 115, "coins": 1400000000, "pph": 14000000, "tap": 120},
+    "vip_bronze":    {"name": "Imperial Chronos", "stars": 130, "coins": 1600000000, "pph": 16000000, "tap": 140},
+    "vip_obsidian":  {"name": "Obsidian Phantom", "stars": 150, "coins": 2000000000, "pph": 20000000, "tap": 175},
+    "owner_supreme": {"name": "Owner Supreme",    "stars": 220, "coins": 2500000000, "pph": 25000000, "tap": 250},
+}
 
 # Premium emoji to'plamlari (birinchisi ustun)
 EMOJI_SETS = ["Arcoemojis", "giftstgnew", "Hamster_Kombat1",
@@ -266,43 +281,61 @@ def send(chat_id, text, button=False, keyboard=None):
     return res
 
 
-def send_vip_invoice(chat_id, uid):
-    """Hamma (adminlar va egasi ham) uchun 15 ⭐ Stars Imperial Admin invoice yuboradi."""
-    payload = f"{VIP_PAYLOAD_PREFIX}{uid}:{int(time.time())}"
+def send_vip_invoice(chat_id, uid, theme_id="admin_royal"):
+    """Hamma (adminlar va egasi ham) uchun pulli VIP/Owner tema invoice yuboradi."""
+    t = VIP_CATALOG.get(theme_id) or VIP_CATALOG["admin_royal"]
+    tid = theme_id if theme_id in VIP_CATALOG else "admin_royal"
+    payload = (
+        f"{VIP_PAYLOAD_PREFIX}{uid}:{int(time.time())}"
+        if tid == "admin_royal"
+        else f"{VIP_THEME_PREFIX}{tid}:{uid}:{int(time.time())}"
+    )
     res = api("sendInvoice", {
         "chat_id": chat_id,
-        "title": "👑 Imperial Admin Tema (VIP)",
-        "description": "15 Stars paketi: Imperial Admin tema + 100,000,000 $ARCO + 1,000,000 / soat + jonli Top'ga chiqish!",
+        "title": f"👑 {t['name']} ({t['stars']} ⭐)",
+        "description": f"{t['stars']} Stars paketi: {t['name']} + {fmt(t['coins'])} $ARCO + {fmt(t['pph'])}/soat + {t['tap']}/tap!",
         "payload": payload,
         "provider_token": "",
         "currency": "XTR",
-        "prices": [{"label": "Imperial Admin VIP", "amount": VIP_STARS_PRICE}],
+        "prices": [{"label": t["name"], "amount": t["stars"]}],
     })
     if not res.get("ok"):
         print("sendInvoice xato:", res.get("description"))
-        send(chat_id, f"⚠️ Avtomatik invoice ochilmadi. @{OWNER_USERNAME} ga 15 ⭐ yuborib, ID: <code>{uid}</code> ni bildiring.")
+        send(chat_id, f"⚠️ Avtomatik invoice ochilmadi. @{OWNER_USERNAME} ga {t['stars']} ⭐ yuborib, ID: <code>{uid}</code> va tema: <code>{tid}</code> ni bildiring.")
 
 
-def create_vip_invoice_link(uid):
-    payload = f"{VIP_PAYLOAD_PREFIX}{uid}:{int(time.time())}"
+def create_vip_invoice_link(uid, theme_id="admin_royal"):
+    t = VIP_CATALOG.get(theme_id) or VIP_CATALOG["admin_royal"]
+    tid = theme_id if theme_id in VIP_CATALOG else "admin_royal"
+    payload = (
+        f"{VIP_PAYLOAD_PREFIX}{uid}:{int(time.time())}"
+        if tid == "admin_royal"
+        else f"{VIP_THEME_PREFIX}{tid}:{uid}:{int(time.time())}"
+    )
     res = api("createInvoiceLink", {
-        "title": "👑 Imperial Admin Tema (VIP)",
-        "description": "15 Stars paketi: Imperial Admin tema + 100,000,000 $ARCO + 1,000,000 / soat + jonli Top!",
+        "title": f"👑 {t['name']} ({t['stars']} ⭐)",
+        "description": f"{t['stars']} Stars: +{fmt(t['coins'])} $ARCO · +{fmt(t['pph'])}/soat · +{t['tap']}/tap!",
         "payload": payload,
         "provider_token": "",
         "currency": "XTR",
-        "prices": [{"label": "Imperial Admin VIP", "amount": VIP_STARS_PRICE}],
+        "prices": [{"label": t["name"], "amount": t["stars"]}],
     })
     return res.get("result") if res.get("ok") else None
 
 
-def grant_vip_firebase(uid, stars, charge_id=""):
-    return fb_put(f"vip_grants/{uid}", {
+def grant_vip_firebase(uid, stars, charge_id="", theme_id="admin_royal"):
+    tid = theme_id if theme_id in VIP_CATALOG else "admin_royal"
+    meta = {
         "stars": int(stars),
+        "themeId": tid,
         "grantedBy": "telegram_stars_bot",
         "chargeId": str(charge_id)[:80],
         "at": int(time.time() * 1000),
-    })
+    }
+    ok = fb_put(f"vip_themes/{uid}/{tid}", meta)
+    if tid == "admin_royal":
+        ok = fb_put(f"vip_grants/{uid}", meta) and ok
+    return ok
 
 
 # ---------- Baza & Rollar ----------
@@ -440,12 +473,28 @@ def send_owner_stats(chat_id, user):
 
 def send_vip_list(chat_id):
     grants = fb_get("vip_grants") or {}
-    if not isinstance(grants, dict) or not grants:
-        return send(chat_id, "⭐ Hozircha 15 Stars VIP olganlar yo'q.")
-    lines = ["⭐ <b>15 STARS VIP RO'YXATI</b>\n"]
-    for uid, v in list(grants.items())[:30]:
-        if isinstance(v, dict):
-            lines.append(f"• ID: <code>{html.escape(str(uid))}</code> — {int(v.get('stars') or 0)} ⭐ ({html.escape(str(v.get('grantedBy') or ''))})")
+    themes = fb_get("vip_themes") or {}
+    lines = ["⭐ <b>VIP & OWNER TEMALAR RO'YXATI (12 ta)</b>\n"]
+    seen = 0
+    if isinstance(grants, dict):
+        for uid, v in list(grants.items())[:20]:
+            if isinstance(v, dict):
+                seen += 1
+                lines.append(f"• ID <code>{html.escape(str(uid))}</code> — Imperial Admin ({int(v.get('stars') or 15)} ⭐)")
+    if isinstance(themes, dict):
+        for uid, mp in list(themes.items())[:30]:
+            if not isinstance(mp, dict):
+                continue
+            for tid, v in mp.items():
+                if tid == "admin_royal" and isinstance(grants, dict) and str(uid) in grants:
+                    continue
+                if isinstance(v, dict):
+                    seen += 1
+                    t = VIP_CATALOG.get(tid, {"name": tid, "stars": v.get("stars") or 0})
+                    lines.append(f"• ID <code>{html.escape(str(uid))}</code> — {html.escape(str(t['name']))} ({int(v.get('stars') or 0)} ⭐)")
+    if not seen:
+        return send(chat_id, "⭐ Hozircha VIP olganlar yo'q.")
+    lines.append("\n<i>Berish:</i> <code>/givevip ID [tema_id]</code>\n<i>Olish:</i> <code>/delvip ID [tema_id]</code>")
     send(chat_id, "\n".join(lines))
 
 
@@ -487,12 +536,24 @@ def welcome(chat, user=None):
     send(chat, "👇 Pastdagi menyudan foydalaning", keyboard=menu_keyboard(is_staff(user) if user else False))
 
 
+def _parse_vip_payload(payload):
+    if payload.startswith(VIP_PAYLOAD_PREFIX):
+        return "admin_royal", VIP_CATALOG["admin_royal"]["stars"]
+    if payload.startswith(VIP_THEME_PREFIX):
+        rest = payload[len(VIP_THEME_PREFIX):]
+        tid = rest.split(":", 1)[0]
+        if tid in VIP_CATALOG:
+            return tid, VIP_CATALOG[tid]["stars"]
+    return None, 0
+
+
 def handle_pre_checkout(pq):
     payload = pq.get("invoice_payload") or ""
+    tid, req_stars = _parse_vip_payload(payload)
     ok = (
-        payload.startswith(VIP_PAYLOAD_PREFIX)
+        tid is not None
         and pq.get("currency") == "XTR"
-        and int(pq.get("total_amount") or 0) >= VIP_STARS_PRICE
+        and int(pq.get("total_amount") or 0) >= req_stars
     )
     api("answerPreCheckoutQuery", {
         "pre_checkout_query_id": pq["id"],
@@ -505,25 +566,27 @@ def handle_successful_payment(chat_id, user, sp):
     payload = sp.get("invoice_payload") or ""
     charge_id = sp.get("telegram_payment_charge_id") or ""
     stars = int(sp.get("total_amount") or 0)
-    if not payload.startswith(VIP_PAYLOAD_PREFIX) or sp.get("currency") != "XTR" or stars < VIP_STARS_PRICE:
+    tid, req_stars = _parse_vip_payload(payload)
+    if tid is None or sp.get("currency") != "XTR" or stars < req_stars:
         return
+    t = VIP_CATALOG[tid]
     uid = user["id"]
     if db.execute("SELECT 1 FROM vip_orders WHERE charge_id=?", (charge_id,)).fetchone():
         return
     db.execute("INSERT INTO vip_orders VALUES(?,?,?,?)", (charge_id, uid, stars, int(time.time())))
     db.commit()
-    ok = grant_vip_firebase(uid, stars, charge_id)
+    ok = grant_vip_firebase(uid, stars, charge_id, tid)
     if ok:
         send(
             chat_id,
-            "🎉 <b>To'lov tasdiqlandi!</b>\n👑 <b>Imperial Admin Tema + 100,000,000 $ARCO + 1,000,000/soat</b> akkauntingizga qo'shildi!\n\nO'yinni oching — mukofot avtomatik tushadi 👇",
+            f"🎉 <b>To'lov tasdiqlandi!</b>\n👑 <b>{html.escape(t['name'])} + {fmt(t['coins'])} $ARCO + {fmt(t['pph'])}/soat + {t['tap']}/tap</b> akkauntingizga qo'shildi!\n\nO'yinni oching — mukofot avtomatik tushadi 👇",
             button=True,
         )
     else:
-        send(chat_id, f"✅ {stars} ⭐ to'lov olindi! Bazaga yozishda xato bo'ldi, @{OWNER_USERNAME} ga ID <code>{uid}</code> ni yuboring.")
+        send(chat_id, f"✅ {stars} ⭐ to'lov olindi! Bazaga yozishda xato bo'ldi, @{OWNER_USERNAME} ga ID <code>{uid}</code> va tema <code>{tid}</code> ni yuboring.")
     if OWNER_ID:
         nick = "@" + user["username"] if user.get("username") else html.escape(user.get("first_name") or "")
-        send(OWNER_ID, f"⭐ <b>YANGI 15 STARS VIP!</b>\n👤 {nick} (ID: <code>{uid}</code>)\n💰 {stars} XTR · Firebase: {'✅' if ok else '❌'}")
+        send(OWNER_ID, f"⭐ <b>YANGI VIP: {html.escape(t['name'])}!</b>\n👤 {nick} (ID: <code>{uid}</code>)\n💰 {stars} XTR · Firebase: {'✅' if ok else '❌'}")
 
 
 def handle_callback(cb):
@@ -662,30 +725,53 @@ def handle(update):
         send_admin_list(chat)
     elif cmd == "givevip" and is_owner(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
-            return send(chat, "ℹ️ Ishlatish: <code>/givevip 8455798841</code>")
-        tid = int(parts[1])
-        fb_delete(f"revoked_vip/{tid}")
-        ok = grant_vip_firebase(tid, VIP_STARS_PRICE, f"owner_{user['id']}_{int(time.time())}")
-        send(chat, f"{'✅' if ok else '❌'} ID <code>{tid}</code> ga 15⭐ Imperial Admin VIP {'berildi!' if ok else 'yozishda xatolik!'}")
+            return send(chat, "ℹ️ Ishlatish: <code>/givevip ID [tema_id]</code>\nMisol: <code>/givevip 8455798841 owner_supreme</code>")
+        tid_user = int(parts[1])
+        theme_id = parts[2].lower() if len(parts) > 2 else "admin_royal"
+        if theme_id not in VIP_CATALOG:
+            return send(chat, "❌ Tema topilmadi. Mavjud: " + ", ".join(f"<code>{k}</code>" for k in VIP_CATALOG))
+        t = VIP_CATALOG[theme_id]
+        fb_delete(f"revoked_vip_themes/{tid_user}/{theme_id}")
+        if theme_id == "admin_royal":
+            fb_delete(f"revoked_vip/{tid_user}")
+        ok = grant_vip_firebase(tid_user, t["stars"], f"owner_{user['id']}_{int(time.time())}", theme_id)
+        send(chat, f"{'✅' if ok else '❌'} ID <code>{tid_user}</code> ga <b>{t['name']}</b> ({t['stars']}⭐) {'berildi!' if ok else 'yozishda xatolik!'}")
     elif cmd == "delvip" and is_owner(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
-            return send(chat, "ℹ️ Ishlatish: <code>/delvip 8455798841</code>")
-        tid = str(parts[1])
-        fb_delete(f"vip_grants/{tid}")
+            return send(chat, "ℹ️ Ishlatish: <code>/delvip ID [tema_id]</code>")
+        tid_user = str(parts[1])
+        theme_id = parts[2].lower() if len(parts) > 2 else "admin_royal"
+        if theme_id not in VIP_CATALOG:
+            return send(chat, "❌ Tema topilmadi. Mavjud: " + ", ".join(f"<code>{k}</code>" for k in VIP_CATALOG))
+        t = VIP_CATALOG[theme_id]
         now_ms = int(time.time() * 1000)
-        ok = fb_put(f"revoked_vip/{tid}", {"at": now_ms, "by": str(user["id"])})
-        cs = fb_get(f"cloud_saves/{tid}")
-        if isinstance(cs, dict) and (cs.get("adminOwned") or cs.get("adminPackClaimed")):
-            new_bal = max(0, int(cs.get("balance") or 0) - 100000000)
-            new_earn = max(0, int(cs.get("totalEarned") or 0) - 100000000)
-            new_hr = max(0, int(cs.get("hourBonus") or 0) - 1000000)
-            cs.update({"adminOwned": False, "adminPackClaimed": False, "balance": new_bal, "totalEarned": new_earn, "hourBonus": new_hr, "updatedAt": now_ms})
-            fb_put(f"cloud_saves/{tid}", cs)
-            pl = fb_get(f"players/{tid}")
+        fb_delete(f"vip_themes/{tid_user}/{theme_id}")
+        ok = fb_put(f"revoked_vip_themes/{tid_user}/{theme_id}", {"at": now_ms, "by": str(user["id"])})
+        if theme_id == "admin_royal":
+            fb_delete(f"vip_grants/{tid_user}")
+            ok = fb_put(f"revoked_vip/{tid_user}", {"at": now_ms, "by": str(user["id"])}) and ok
+        cs = fb_get(f"cloud_saves/{tid_user}")
+        owned_in_cs = False
+        if isinstance(cs, dict):
+            if theme_id == "admin_royal" and (cs.get("adminOwned") or cs.get("adminPackClaimed")):
+                owned_in_cs = True
+                cs.update({"adminOwned": False, "adminPackClaimed": False})
+            elif theme_id != "admin_royal" and isinstance(cs.get("vipOwned"), dict) and cs["vipOwned"].get(theme_id):
+                owned_in_cs = True
+                cs["vipOwned"].pop(theme_id, None)
+                if isinstance(cs.get("vipClaimed"), dict):
+                    cs["vipClaimed"].pop(theme_id, None)
+        if owned_in_cs:
+            new_bal = max(0, int(cs.get("balance") or 0) - t["coins"])
+            new_earn = max(0, int(cs.get("totalEarned") or 0) - t["coins"])
+            new_hr = max(0, int(cs.get("hourBonus") or 0) - t["pph"])
+            cs.update({"balance": new_bal, "totalEarned": new_earn, "hourBonus": new_hr, "updatedAt": now_ms})
+            fb_put(f"cloud_saves/{tid_user}", cs)
+            pl = fb_get(f"players/{tid_user}")
             if isinstance(pl, dict):
                 pl.update({"bal": new_bal, "t": now_ms})
-                fb_put(f"players/{tid}", pl)
-        send(chat, f"{'✅' if ok else '❌'} ID <code>{tid}</code> dan VIP + 100M olib tashlandi!")
+                fb_put(f"players/{tid_user}", pl)
+        send(chat, f"{'✅' if ok else '❌'} ID <code>{tid_user}</code> dan <b>{t['name']}</b> olib tashlandi!")
     elif cmd == "find" and is_staff(user):
         if len(parts) < 2:
             return send(chat, "ℹ️ Ishlatish: <code>/find @username</code> yoki <code>/find ID</code>")
@@ -794,9 +880,12 @@ class Health(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             body = json.loads(self.rfile.read(min(n, 4096)) or b"{}")
             uid = str(body.get("userId") or "")
+            theme_id = str(body.get("themeId") or body.get("item") or "admin_royal")
+            if theme_id not in VIP_CATALOG:
+                theme_id = "admin_royal"
             if not re.fullmatch(r"\d{3,20}", uid):
                 raise ValueError("Invalid userId")
-            inv = create_vip_invoice_link(int(uid))
+            inv = create_vip_invoice_link(int(uid), theme_id)
             if not inv:
                 raise RuntimeError("Invoice yaratilmadi")
             out = json.dumps({"invoiceUrl": inv}).encode()
