@@ -1,18 +1,10 @@
-ARCO COIN v14 — O'RNATISH YO'RIQNOMASI
+ARCO COIN v15 — O'RNATISH YO'RIQNOMASI
 =======================================
 
-1) GitHub Pages (o'yinni yangilash):
-   - Repozitoriyning ASOSIY (root) papkasiga quyidagilarni yuklang:
-     * index.html
-     * assets/ papkasi (barcha 50 ta rasm, jumladan theme_owner_bg.jpg va theme_owner_coin.webp)
+1) GitHub Pages: index.html va assets/ (50 ta rasm) ni root papkaga yuklang.
+2) Render: bot.py ni yangilab 'Manual Deploy' bosing (v15 kesh-yangilash avtomatik).
 
-2) Render (botni yangilash):
-   - bot.py faylini yangilang va Render'da 'Manual Deploy' bosing.
-   - Cache-busting avtomatik (v14-timestamp).
-
-3) v14 yangiliklari:
-   - Owner Supreme tema: 220 Stars (+2.5B $ARCO, +25M/soat, +250/tap)
-   - 10 ta yangi VIP tema: 20 Stars - 150 Stars (jami 12 ta pulli VIP/Owner tema)
-   - Zamonaviy ARCO Shop: 7 ta tezkor $ARCO paket + PUBG UC / Boost haqida halol buyurtma eslatmasi
-   - Barcha 12 VIP/Owner tema faqat Owner tasdig'i bilan ochiladi (adminlar uchun ham yopiq).
-   - Bot buyruqlari (faqat Owner): /givevip ID [tema_id] , /delvip ID [tema_id]
+v15 yangiligi:
+- 1000% BOOST (Turbo): endi har 12 soatda avtomatik 3/3 ga tiklanadi (taymer bilan).
+- Shop'dan sotib olingan qo'shimcha Turbo zaryadlari o'chmaydi.
+- v14 dagi barcha yangiliklar (Owner Supreme 220 Stars, 10 ta VIP tema, ARCO Shop, iOS 27 Glass) to'liq saqlangan.
