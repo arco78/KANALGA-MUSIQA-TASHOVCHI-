@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>ARCO Coin — Zumrad Qishki Mavsum</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -44,15 +47,19 @@ input{user-select:text;-webkit-user-select:text}
 .sub-card{position:relative;padding:10px 12px;min-height:88px;overflow:hidden;display:flex;align-items:center;flex-shrink:0;background:linear-gradient(90deg,rgba(12,50,38,.76) 0%,rgba(12,50,38,.52) 55%,rgba(12,50,38,.12) 100%)}
 .santa-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 22%;z-index:0;pointer-events:none}
 .sub-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,22,.82) 0%,rgba(8,36,27,.62) 54%,rgba(8,36,27,0) 78%);z-index:1;pointer-events:none}
-.sub-left{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-width:68%}
-.sub-top{display:flex;align-items:center;gap:9px}
-.sub-ico{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);display:grid;place-items:center;flex-shrink:0}
-.sub-title{font-size:13px;font-weight:800;line-height:1.2;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.sub-rew{font-size:13.5px;font-weight:800;color:var(--gold);margin-top:2px;text-shadow:0 0 10px rgba(240,204,108,.45)}
-.sub-btns{display:flex;gap:7px;flex-wrap:nowrap}
-.pill-btn{height:30px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border:1px solid rgba(110,235,175,.5);background:linear-gradient(180deg,rgba(28,96,70,.78),rgba(10,46,34,.86));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.pill-btn.gold{border-color:rgba(240,204,108,.75);background:linear-gradient(180deg,rgba(132,102,42,.78),rgba(68,50,18,.86));color:var(--gold-lt)}
-.pill-btn.done{border-color:rgba(92,235,172,.78);color:#a7f3d0}
+.sub-left{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;width:100%;max-width:74%}
+.sub-top{display:flex;align-items:center;gap:7px}
+.sub-ico{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);display:grid;place-items:center;flex-shrink:0}
+.sub-title{font-size:11.5px;font-weight:800;line-height:1.15;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.sub-rew{font-size:11px;font-weight:800;color:var(--gold);margin-top:1px;text-shadow:0 0 10px rgba(240,204,108,.45)}
+.sub-ch-list{display:flex;flex-direction:column;gap:4px;margin-top:1px}
+.sub-ch{display:flex;align-items:center;justify-content:space-between;gap:5px;background:rgba(4,16,12,.58);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:3px 4px 3px 8px}
+.sub-ch-n{font-size:10.5px;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.sub-ch-b{display:flex;gap:4px;flex-shrink:0}
+.sub-btns{display:flex;gap:6px;flex-wrap:nowrap}
+.pill-btn{height:24px;padding:0 9px;border-radius:999px;font-size:10px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;border:1px solid rgba(110,235,175,.5);background:linear-gradient(180deg,rgba(28,96,70,.82),rgba(10,46,34,.9));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.pill-btn.gold{border-color:rgba(240,204,108,.78);background:linear-gradient(180deg,rgba(132,102,42,.82),rgba(68,50,18,.9));color:var(--gold-lt)}
+.pill-btn.done{border-color:rgba(92,235,172,.78);background:rgba(16,86,58,.75);color:#a7f3d0}
 /* User Bar */
 .userbar{padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
 .ub-l{display:flex;align-items:center;gap:10px;min-width:0}
@@ -216,6 +223,11 @@ input{user-select:text;-webkit-user-select:text}
 .theme-card.admin-card .theme-pcoin{width:88px;height:88px;margin-top:8px}
 .theme-card.admin-card .theme-info{background:linear-gradient(180deg,rgba(24,10,10,.94),rgba(10,6,4,.96));border-top:1px solid rgba(245,207,107,.45)}
 .theme-badge.admin-b{background:linear-gradient(180deg,#f7d774,#9f1239);color:#fff9db;border-color:#ffe89c}
+.vip-perks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:4px 0}
+.vip-perk{background:rgba(245,207,107,.1);border:1px solid rgba(245,207,107,.38);border-radius:10px;padding:6px 8px;font-size:10.5px;font-weight:800;color:#fff4c4;text-align:center}
+.vip-list{display:flex;flex-direction:column;gap:5px;max-height:170px;overflow-y:auto;padding-right:2px}
+.vip-row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(245,207,107,.24);border-radius:10px;padding:5px 8px;font-size:11px}
+.theme-studio-bar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;flex-shrink:0}
 .lb-row.me{border-color:rgba(240,204,108,.82);box-shadow:0 0 14px rgba(240,204,108,.25)}
 /* Modal & Toast */
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(2,12,8,.78);display:none;align-items:center;justify-content:center;padding:16px}
@@ -246,7 +258,7 @@ input{user-select:text;-webkit-user-select:text}
       </svg>
     </div>
     <div class="hdr-r">
-      <a class="ico-btn" href="https://t.me/arcoxan" onclick="return openSupport(event)" title="Support">
+      <a class="ico-btn" href="https://t.me/ra1kxim" onclick="return openSupport(event)" title="Support">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#7ce8ff" stroke="#e6fbff" stroke-width="1"/></svg>
       </a>
       <button class="ico-btn gold" id="ownerBtn" style="display:none" onclick="openOwner()" title="Owner">
@@ -272,16 +284,28 @@ input{user-select:text;-webkit-user-select:text}
         <div class="sub-left">
           <div class="sub-top">
             <div class="sub-ico">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5"/><path d="M19 8v6M16 11h6"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5"/><path d="M19 8v6M16 11h6"/></svg>
             </div>
             <div>
-              <div class="sub-title" data-i="subTitle">Majburiy obuna: @arco_muzzz</div>
-              <div class="sub-rew">+100K $ARCO</div>
+              <div class="sub-title" data-i="subTitle">2 ta majburiy kanalga obuna</div>
+              <div class="sub-rew">+100K $ARCO (har biri +50K)</div>
             </div>
           </div>
-          <div class="sub-btns">
-            <button class="pill-btn" onclick="openChannel()" data-i="subBtn">Obuna bo'lish ↗</button>
-            <button class="pill-btn gold" id="verifyBtn" onclick="verifySub()" data-i="checkBtn">✓ Tekshirish</button>
+          <div class="sub-ch-list">
+            <div class="sub-ch">
+              <span class="sub-ch-n">📢 @arco_muzzz</span>
+              <div class="sub-ch-b">
+                <button class="pill-btn" onclick="openChannel(1)">Ochish ↗</button>
+                <button class="pill-btn gold" id="verifyBtn1" onclick="verifySub(1)">+50K</button>
+              </div>
+            </div>
+            <div class="sub-ch">
+              <span class="sub-ch-n">📰 @arcocoin_news</span>
+              <div class="sub-ch-b">
+                <button class="pill-btn" onclick="openChannel(2)">Ochish ↗</button>
+                <button class="pill-btn gold" id="verifyBtn2" onclick="verifySub(2)">+50K</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -382,12 +406,12 @@ input{user-select:text;-webkit-user-select:text}
             <img class="tcard-bg" src="./assets/frame_forest.webp" alt="">
             <div class="tcard-pill">QO'LLAB-QUVVAT</div>
             <div class="tcard-in">
-              <div class="tcard-t">Support (@arcoxan)</div>
+              <div class="tcard-t">Support (@ra1kxim)</div>
               <div class="tcard-ico">⭐</div>
               <div class="tcard-rew">+500 $ARCO</div>
               <div class="tcard-sub">Rasmiy aloqa</div>
             </div>
-            <button class="fbtn red" id="tSup" onclick="doTask('sup','https://t.me/arcoxan',500)">KO'RISH</button>
+            <button class="fbtn red" id="tSup" onclick="doTask('sup','https://t.me/ra1kxim',500)">KO'RISH</button>
           </div>
         </div>
         <div class="sec-h" style="margin-top:2px"><div class="sec-t">🏆 Barcha Vazifalar</div><div class="sec-s" id="taskDoneTxt">0 / 56</div></div>
@@ -420,7 +444,7 @@ input{user-select:text;-webkit-user-select:text}
     <section class="view" id="v-shop">
       <div class="tools" style="gap:5px">
         <button class="chip active" id="stSkins" onclick="setShopMode('skins')">🎨 1,000 Skin</button>
-        <button class="chip" id="stThemes" onclick="setShopMode('themes')">🎭 Temalar (14)</button>
+        <button class="chip" id="stThemes" onclick="setShopMode('themes')">🎭 Temalar (1M+)</button>
         <button class="chip" id="stTop" onclick="setShopMode('top')">🏆 Top</button>
       </div>
       <div id="shopSkinsPane" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
@@ -440,10 +464,23 @@ input{user-select:text;-webkit-user-select:text}
         </div>
         <div class="theme-grid" id="seasonList"></div>
         <div class="gcard" style="padding:10px">
-          <div class="sec-h"><div class="sec-t">🎨 Doimiy Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
-          <div class="sec-s" style="margin-top:4px">Istalgan temani tanlang — fon, qorbobo, tanga va barcha ranglar 1 ga 1 o‘zgaradi!</div>
+          <div class="sec-h"><div class="sec-t">🎨 Doimiy HD Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
+          <div class="sec-s" style="margin-top:4px">Istalgan temani tanlang — fon, banner, tanga va barcha ranglar o‘zgaradi!</div>
         </div>
         <div class="theme-grid" id="themeList"></div>
+        <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-h">
+            <div class="sec-t">🌈 1,000,000 Tema Studio</div>
+            <button class="btn em" style="padding:5px 10px;font-size:10.5px" onclick="randomGenTheme()">🎲 Tasodifiy</button>
+          </div>
+          <div class="sec-s">1 dan 1,000,000 gacha cheksiz zamonaviy rang, neon va effekt kombinatsiyalari!</div>
+          <div class="theme-studio-bar">
+            <input class="search" id="genThemeSearch" type="number" min="1" max="1000000" placeholder="Raqam (1 – 1,000,000)..." oninput="onGenThemeJump(this.value)">
+          </div>
+          <div class="chips" id="genThemeChips"></div>
+          <div class="theme-grid" id="genThemeList"></div>
+          <div class="pager"><button class="btn" onclick="genThemePage(-1)">◀</button><span class="sec-s" id="genThemePg">1 / 83,334</span><button class="btn" onclick="genThemePage(1)">▶</button></div>
+        </div>
       </div>
       <div id="shopTopPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
         <div class="gcard" style="padding:10px">
@@ -470,11 +507,29 @@ input{user-select:text;-webkit-user-select:text}
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
-const OWNER_ID='6546431946',OWNER_USER='arcoxan',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/arcoxan',CHANNEL_URL='https://t.me/arco_muzzz',BOT_USER='arco_muzzz',PAGE_SIZE=12;
-const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{},myId=tgUser.id?String(tgUser.id):'local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})()),myName=tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player'),myPhoto=(tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:'';
-const isOwner=(tgUser.id&&String(tgUser.id)===OWNER_ID)||(String(tgUser.username||'').toLowerCase()===OWNER_USER);
+const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_muzzz',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_1_NAME='@arco_muzzz',CHANNEL_2_NAME='@arcocoin_news',BOT_USER='arco_muzzz',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=1000000;
+const resolveTgUser=()=>{
+  const clean=u=>{if(!u||typeof u!=='object'||!u.id)return null;const id=String(u.id).replace(/[^0-9]/g,'');if(!id)return null;return {id,username:u.username?String(u.username).replace(/^@/,''):'',first_name:u.first_name?String(u.first_name):'',photo_url:(u.photo_url&&/^https?:\/\//i.test(u.photo_url))?String(u.photo_url):''};};
+  const fromInitStr=raw=>{try{if(!raw)return null;const p=new URLSearchParams(raw);const u=p.get('user');return u?clean(JSON.parse(u)):null;}catch(e){return null;}};
+  try{
+    const direct=clean(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user);
+    if(direct){try{localStorage.setItem('arco_last_tg_user',JSON.stringify(direct));}catch(e){}return direct;}
+    const fromTd=fromInitStr(tg&&tg.initData);
+    if(fromTd){try{localStorage.setItem('arco_last_tg_user',JSON.stringify(fromTd));}catch(e){}return fromTd;}
+    const h=String(location.hash||'').replace(/^#/,'');
+    if(h){const hp=new URLSearchParams(h);const fromH=fromInitStr(hp.get('tgWebAppData'))||fromInitStr(h);if(fromH){try{localStorage.setItem('arco_last_tg_user',JSON.stringify(fromH));}catch(e){}return fromH;}}
+    const q=String(location.search||'').replace(/^\?/,'');
+    if(q){const qp=new URLSearchParams(q);const fromQ=fromInitStr(qp.get('tgWebAppData'))||fromInitStr(q);if(fromQ){try{localStorage.setItem('arco_last_tg_user',JSON.stringify(fromQ));}catch(e){}return fromQ;}}
+    const cached=localStorage.getItem('arco_last_tg_user');
+    if(cached){const c=clean(JSON.parse(cached));if(c)return c;}
+  }catch(e){}
+  return {};
+};
+const tgUser=resolveTgUser(),hasRealTg=!!tgUser.id,myId=hasRealTg?String(tgUser.id):'local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})()),myName=tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player'),myPhoto=(tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:'';
+const isOwner=(hasRealTg&&String(tgUser.id)===OWNER_ID)||(String(tgUser.username||'').toLowerCase()===OWNER_USER);
 const SAVE_KEY='arco_emerald_v7_'+myId;
-const I18N={UZ:{subTitle:'Majburiy obuna: @arco_muzzz',subBtn:"Obuna bo'lish ↗",checkBtn:'✓ Tekshirish',perTap:'Har tap',perHr:'Soatlik',played:"O'ynagan vaqt",changeSkin:"Tanga skinni o'zgartirish",boostTitle:'⚡ Kuchaytirgichlar',earnTitle:'🎁 Bonus & Vazifalar'},RU:{subTitle:'Подписка: @arco_muzzz',subBtn:'Подписаться ↗',checkBtn:'✓ Проверить',perTap:'За тап',perHr:'В час',played:'Время в игре',changeSkin:'Сменить скин монеты',boostTitle:'⚡ Усилители',earnTitle:'🎁 Бонус и Задания'},EN:{subTitle:'Subscribe: @arco_muzzz',subBtn:'Subscribe ↗',checkBtn:'✓ Verify',perTap:'Per tap',perHr:'Per hour',played:'Played time',changeSkin:'Change coin skin',boostTitle:'⚡ Boosters',earnTitle:'🎁 Bonus & Tasks'}};
+let cloudReady=!hasRealTg,cloudBestBal=0,cloudBestTaps=0,cloudHydrating=false;
+const I18N={UZ:{subTitle:'2 ta majburiy kanalga obuna',subBtn:"Ochish ↗",checkBtn:'✓ Tekshirish',perTap:'Har tap',perHr:'Soatlik',played:"O'ynagan vaqt",changeSkin:"Tanga skinni o'zgartirish",boostTitle:'⚡ Kuchaytirgichlar',earnTitle:'🎁 Bonus & Vazifalar'},RU:{subTitle:'2 обязательных канала',subBtn:'Открыть ↗',checkBtn:'✓ Проверить',perTap:'За тап',perHr:'В час',played:'Время в игре',changeSkin:'Сменить скин монеты',boostTitle:'⚡ Усилители',earnTitle:'🎁 Бонус и Задания'},EN:{subTitle:'2 mandatory channels',subBtn:'Open ↗',checkBtn:'✓ Verify',perTap:'Per tap',perHr:'Per hour',played:'Played time',changeSkin:'Change coin skin',boostTitle:'⚡ Boosters',earnTitle:'🎁 Bonus & Tasks'}};
 const TIERS=['ALL','COMMON','RARE','EPIC','LEGEND','MYTHIC'],CARD_CATS=['ALL','Winter','Crypto','Mining','Festival','VIP'];
 const ADJ=['Emerald','Frost','Golden','Aurora','Pine','Velvet','Crystal','Arctic','Solar','Lunar','Titan','Royal','Jade','Nebula','Polar','Apex','Winter','Forest','Crown','Garnet'],NOUN=['Star','Core','Crown','Pulse','Vault','Edge','Crest','Shard','Flame','Comet','Node','Gem','Blade','Shield','Aegis','Orbit','Halo','Peak','Ring','Mint'];
 const SKINS=Array.from({length:1000},(_,i)=>{if(i===0)return{id:'skin_0',name:'Yangi Qishki Skin',tier:'COMMON',price:0,tapBonus:0,hourBonus:0,c1:'#2fa875',hue:0};const tier=i<250?'COMMON':i<550?'RARE':i<800?'EPIC':i<950?'LEGEND':'MYTHIC',base=tier==='COMMON'?500:tier==='RARE'?5000:tier==='EPIC'?45000:tier==='LEGEND'?280000:1500000,price=Math.round(base*(1+(i%50)*.08)),h=(i*37)%360;return{id:'skin_'+i,name:`${ADJ[i%ADJ.length]} ${NOUN[(i*7)%NOUN.length]} #${i+1}`,tier,price,tapBonus:Math.max(1,Math.round(Math.pow(i,.85)/6)),hourBonus:Math.round(price*.06),c1:`hsl(${h},78%,50%)`,hue:h};});
@@ -504,11 +559,62 @@ const THEMES=[
   {id:'aurora',emoji:'🌌',name:'Shimoliy Yog‘du',sub:'Yashil & binafsha osmon',bg:'./assets/theme_aurora_bg.jpg',santa:'./assets/theme_aurora_santa.jpg',coin:'./assets/theme_aurora_coin.webp',hdr:'#081824',dark:'#05121c',glass:'rgba(16,44,58,.48)',glassHi:'rgba(28,78,88,.4)',line:'rgba(134,239,172,.34)',lineEm:'rgba(94,234,212,.42)',gold:'#7cf5d0',goldLt:'#e6fff7',goldDk:'#0f766e',glow:'#2dd4bf',enGrad:'linear-gradient(90deg,#10b981 0%,#2dd4bf 45%,#a78bfa 100%)',enGlow:'rgba(45,212,191,.58)',fx:'snow'},
   {id:'steampunk',emoji:'⚙️',name:'Bronza Mexanika',sub:'Steampunk shesternya',bg:'./assets/theme_steampunk_bg.jpg',santa:'./assets/theme_steampunk_santa.jpg',coin:'./assets/theme_steampunk_coin.webp',hdr:'#1f140a',dark:'#170f07',glass:'rgba(52,36,20,.56)',glassHi:'rgba(84,58,32,.46)',line:'rgba(217,168,108,.4)',lineEm:'rgba(217,155,78,.36)',gold:'#e5b56d',goldLt:'#ffecc7',goldDk:'#8a5a1e',glow:'#d97706',enGrad:'linear-gradient(90deg,#92400e 0%,#d97706 52%,#fde68a 100%)',enGlow:'rgba(217,119,6,.58)',fx:'sun'},
 ];
-const ADMIN_THEME={id:'admin_royal',adminOnly:true,emoji:'👑',name:'Imperial Admin',sub:'Faqat Owner (@arcoxan) uchun eksklyuziv',bg:'./assets/theme_admin_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_admin_coin.webp',hdr:'#120b05',dark:'#090603',glass:'rgba(28,16,12,.62)',glassHi:'rgba(56,28,20,.5)',line:'rgba(245,208,97,.56)',lineEm:'rgba(225,29,72,.44)',gold:'#f5cf6b',goldLt:'#fff4c4',goldDk:'#9c6f16',glow:'#fbbf24',enGrad:'linear-gradient(90deg,#991b1b 0%,#e11d48 28%,#f5cf6b 68%,#fff6c8 100%)',enGlow:'rgba(245,207,107,.72)',fx:'crown'};
+const ADMIN_THEME={id:'admin_royal',adminOnly:true,paid:true,stars:ADMIN_STARS_PRICE,emoji:'👑',name:'Imperial Admin',sub:`${ADMIN_STARS_PRICE} ⭐ Stars · +100M $ARCO · +1M/soat`,bg:'./assets/theme_admin_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_admin_coin.webp',hdr:'#120b05',dark:'#090603',glass:'rgba(28,16,12,.62)',glassHi:'rgba(56,28,20,.5)',line:'rgba(245,208,97,.56)',lineEm:'rgba(225,29,72,.44)',gold:'#f5cf6b',goldLt:'#fff4c4',goldDk:'#9c6f16',glow:'#fbbf24',enGrad:'linear-gradient(90deg,#991b1b 0%,#e11d48 28%,#f5cf6b 68%,#fff6c8 100%)',enGlow:'rgba(245,207,107,.72)',fx:'crown'};
 const ALL_THEMES=[ADMIN_THEME,...SEASON_THEMES,...THEMES];
-const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),cards:{},tasks:{},subDone:false,claimedTiers:[],streak:0,lastDaily:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
-let S=(()=>{try{const r=localStorage.getItem(SAVE_KEY);const s=r?Object.assign(defaultState(),JSON.parse(r)):defaultState();if(!s.fbUrl)s.fbUrl=DEFAULT_FB_URL;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();if(s.theme==='admin_royal'&&!isOwner)s.theme='season_'+cs;if(s.autoSeason&&s.theme!=='admin_royal'&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||!ALL_THEMES.some(t=>t.id===s.theme))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
-let skinFilter='ALL',skinQ='',skinPgNum=1,cardFilter='ALL',cardQ='',cardPgNum=1,taskFilter='ALL',earnMode='tasks',lbData=[];
+const GEN_STYLES=[
+  {k:'ALL',n:'Hammasi',h0:0,h1:360,fx:'snow'},
+  {k:'Neon',n:'Neon',h0:155,h1:320,fx:'crown'},
+  {k:'Oltin',n:'Oltin',h0:22,h1:58,fx:'sun'},
+  {k:'Muz',n:'Muz',h0:180,h1:228,fx:'snow'},
+  {k:'Olov',n:'Olov',h0:0,h1:36,fx:'leaves'},
+  {k:'Zumrad',n:'Zumrad',h0:110,h1:168,fx:'snow'},
+  {k:'Kosmos',n:'Kosmos',h0:230,h1:288,fx:'crown'},
+  {k:'Qizil',n:'Qizil',h0:330,h1:360,fx:'crown'},
+  {k:'Binafsha',n:'Binafsha',h0:260,h1:310,fx:'petals'},
+  {k:'Pastel',n:'Pastel',h0:290,h1:355,fx:'petals'},
+];
+const GEN_WORDS=['Nova','Astra','Aura','Solis','Lumen','Vortex','Pulse','Prism','Echo','Zenith','Apex','Mythic','Royal','Cyber','Flux','Velvet','Crystal','Titan','Mirage','Crown'];
+const GEN_BASES=[...THEMES,...SEASON_THEMES];
+function getGenTheme(idNum){
+  const n=Math.max(1,Math.min(GEN_THEME_TOTAL,Math.floor(Number(idNum)||1)));
+  const seed=(n*2654435761)>>>0;
+  const base=GEN_BASES[seed%GEN_BASES.length];
+  const hue=seed%360;
+  const sat=108+((seed>>>8)%48);
+  const bri=84+((seed>>>16)%22);
+  const st=GEN_STYLES[1+((seed>>>4)%(GEN_STYLES.length-1))];
+  const nm=`${GEN_WORDS[(seed>>>5)%GEN_WORDS.length]} ${st.n} #${n.toLocaleString('en-US')}`;
+  const c1=`hsl(${hue},88%,68%)`,c2=`hsl(${(hue+42)%360},90%,58%)`,c3=`hsl(${(hue+85)%360},95%,86%)`;
+  return {
+    id:'gen_'+n,genId:n,emoji:st.k==='Olov'?'🔥':st.k==='Muz'?'🧊':st.k==='Oltin'?'✨':st.k==='Binafsha'||st.k==='Pastel'?'🌸':st.k==='Kosmos'?'🌌':'🎨',
+    name:nm,sub:`${st.n} kolleksiya · #${n.toLocaleString('en-US')}`,
+    bg:base.bg,santa:base.santa,coin:base.coin,hueShift:(hue-(seed%3)*12),sat,bri,
+    hdr:`hsl(${hue},38%,9%)`,dark:`hsl(${hue},42%,6%)`,
+    glass:`hsla(${hue},42%,14%,.52)`,glassHi:`hsla(${hue},44%,22%,.44)`,
+    line:`hsla(${hue},82%,72%,.38)`,lineEm:`hsla(${(hue+40)%360},85%,68%,.42)`,
+    gold:c1,goldLt:c3,goldDk:`hsl(${hue},68%,34%)`,glow:c2,
+    enGrad:`linear-gradient(90deg,${c2} 0%,${c1} 55%,${c3} 100%)`,
+    enGlow:`hsla(${hue},90%,65%,.58)`,fx:st.fx
+  };
+}
+const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,claimedTiers:[],streak:0,lastDaily:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
+const safeHttpsUrl=u=>{u=String(u||'').trim().replace(/\/+$/,'');return /^https:\/\/[a-z0-9.-]+/i.test(u)?u:'';};
+const safeNum=(v,min=0,max=1e15)=>{v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;};
+const loadBestLocalSave=()=>{
+  const keys=[SAVE_KEY,'arco_emerald_v6_'+myId,'arco_emerald_v5_'+myId,'arco_emerald_v4_'+myId,'arco_emerald_v3_'+myId];
+  let best=null,bestScore=-1;
+  for(const k of keys){
+    try{
+      const raw=localStorage.getItem(k);if(!raw)continue;
+      const obj=JSON.parse(raw);if(!obj||typeof obj!=='object')continue;
+      const sc=safeNum(obj.totalEarned)+safeNum(obj.balance)+safeNum(obj.totalTaps)*10;
+      if(sc>bestScore){bestScore=sc;best=obj;}
+    }catch(e){}
+  }
+  return best;
+};
+let S=(()=>{try{const loaded=loadBestLocalSave();const s=loaded?Object.assign(defaultState(),loaded):defaultState();s.fbUrl=safeHttpsUrl(s.fbUrl)||DEFAULT_FB_URL;s.starsApiUrl=safeHttpsUrl(s.starsApiUrl);s.balance=safeNum(s.balance);s.totalEarned=safeNum(s.totalEarned);s.totalTaps=safeNum(s.totalTaps);s.playTime=safeNum(s.playTime);s.maxEnergy=safeNum(s.maxEnergy,1500,1e7);s.energy=safeNum(s.energy,0,s.maxEnergy);s.hourBonus=safeNum(s.hourBonus);if(s.subDone&&!s.sub1Done)s.sub1Done=true;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();if(s.theme==='admin_royal'&&!s.adminOwned)s.theme='season_'+cs;const isGen=typeof s.theme==='string'&&/^gen_\d+$/.test(s.theme);if(s.autoSeason&&s.theme!=='admin_royal'&&!isGen&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||(!isGen&&!ALL_THEMES.some(t=>t.id===s.theme)))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
+let skinFilter='ALL',skinQ='',skinPgNum=1,cardFilter='ALL',cardQ='',cardPgNum=1,taskFilter='ALL',earnMode='tasks',lbData=[],genFilter='ALL',genPgNum=1,genJump=0;
 const TASK_CATS=['ALL','Tap','Balans','Karta','Skin','Vaqt','Bonus'];
 const totalCardsLv=()=>Object.values(S.cards||{}).reduce((a,b)=>a+(Number(b)||0),0);
 const TASKS=[
@@ -558,7 +664,8 @@ const TASKS=[
   {id:'tm_6h',cat:'Vaqt',ico:'🌙',t:'6 soat qishki marafon',r:140000,target:21600,diff:'EPIK',isTime:1,val:()=>S.playTime},
   {id:'tm_12h',cat:'Vaqt',ico:'☀️',t:'12 soat legenda',r:350000,target:43200,diff:'AFSONA',isTime:1,val:()=>S.playTime},
   // BONUS & SOZLAMALAR (16)
-  {id:'bn_sub',cat:'Bonus',ico:'📢',t:'Kanalga obuna tekshirish',r:2500,target:1,diff:'OSON',val:()=>S.subDone?1:0},
+  {id:'bn_sub',cat:'Bonus',ico:'📢',t:'@arco_muzzz obunasi',r:2500,target:1,diff:'OSON',val:()=>S.sub1Done?1:0},
+  {id:'bn_sub2',cat:'Bonus',ico:'📰',t:'@arcocoin_news obunasi',r:2500,target:1,diff:'OSON',val:()=>S.sub2Done?1:0},
   {id:'bn_pph500',cat:'Bonus',ico:'⚙️',t:'Soatlik +500 / hr',r:2000,target:500,diff:'OSON',val:()=>getPPH()},
   {id:'bn_pph5k',cat:'Bonus',ico:'🏭',t:'Soatlik +5,000 / hr',r:15000,target:5000,diff:'O‘RTA',val:()=>getPPH()},
   {id:'bn_pph25k',cat:'Bonus',ico:'💹',t:'Soatlik +25,000 / hr',r:60000,target:25000,diff:'QIYIN',val:()=>getPPH()},
@@ -579,22 +686,23 @@ const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('en-
 let toastT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200);}
 function openModal(h){$('modalBox').innerHTML=h;$('modalBg').classList.add('open');}function closeModal(){$('modalBg').classList.remove('open');}
 function openSupport(e){if(e)e.preventDefault();if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(SUPPORT_URL);return false;}catch(x){}}location.href=SUPPORT_URL;return false;}
-function openChannel(){if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(CHANNEL_URL);return;}catch(x){}}location.href=CHANNEL_URL;}
+function openChannel(n){const u=n===2?CHANNEL_2_URL:CHANNEL_URL;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
 function setUserAvatar(){const el=$('userAva');if(!el)return;if(myPhoto)el.innerHTML=`<img src="${esc(myPhoto)}" alt="" onerror="this.parentElement.textContent='${esc((myName||'A').replace(/^@/,'').slice(0,1).toUpperCase())}'">`;else el.textContent=(myName||'A').replace(/^@/,'').slice(0,1).toUpperCase();}
-const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapLevel+sk.tapBonus;return Date.now()<S.turboUntil?b*10:b;},getPPH=()=>{let h=S.hourBonus||0;for(const k in S.cards){const c=CARDS[parseInt(k.slice(2),10)];if(c)h+=c.pph*S.cards[k];}const sk=SKINS.find(x=>x.id===S.activeSkin);if(sk)h+=sk.hourBonus;return h+S.botLevel*450;},getRank=b=>b>=1e7?{n:'ARCO IMPERATOR ❄️',p:100}:b>=1e6?{n:'QOR CHEMPION ❄️',p:b/1e7*100}:b>=2e5?{n:'MUZ OLMOS ❄️',p:b/1e6*100}:b>=1e5?{n:'SOVUQ OLTIN ❄️',p:b/2e5*100}:b>=1e4?{n:'QOR KUMUSHI ❄️',p:b/1e5*100}:{n:'QOR BRONZA ❄️',p:Math.max(4,b/1e4*100)};
+const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapLevel+sk.tapBonus;return Date.now()<S.turboUntil?b*10:b;},getPPH=()=>{let h=S.hourBonus||0;for(const k in S.cards){const c=CARDS[parseInt(k.slice(2),10)];if(c)h+=c.pph*S.cards[k];}const sk=SKINS.find(x=>x.id===S.activeSkin);if(sk)h+=sk.hourBonus;return h+S.botLevel*450;},getRank=b=>b>=1e8?{n:'ARCO IMPERATOR 👑',p:100}:b>=1e7?{n:'QOR CHEMPION ❄️',p:b/1e8*100}:b>=1e6?{n:'MUZ OLMOS ❄️',p:b/1e7*100}:b>=2e5?{n:'SOVUQ OLTIN ❄️',p:b/1e6*100}:b>=1e4?{n:'QOR KUMUSHI ❄️',p:b/2e5*100}:{n:'QOR BRONZA ❄️',p:Math.max(4,b/1e4*100)};
 function applyLang(){const d=I18N[S.lang]||I18N.UZ;$('langBtn').textContent=S.lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k];});}
 function cycleLang(){S.lang=S.lang==='UZ'?'RU':S.lang==='RU'?'EN':'UZ';applyLang();save();toast('Til: '+S.lang);}
-function getTheme(){return ALL_THEMES.find(t=>t.id===S.theme)||SEASON_THEMES.find(t=>t.season===getRealSeason())||THEMES[0];}
+function resolveTheme(id){if(typeof id==='string'&&/^gen_\d+$/.test(id))return getGenTheme(parseInt(id.slice(4),10));return ALL_THEMES.find(t=>t.id===id)||SEASON_THEMES.find(t=>t.season===getRealSeason())||THEMES[0];}
+function getTheme(){return resolveTheme(S.theme);}
 function applyTheme(id){
-  if(id==='admin_royal'&&!isOwner)id='season_'+getRealSeason();
-  const t=ALL_THEMES.find(x=>x.id===id)||SEASON_THEMES.find(x=>x.season===getRealSeason())||THEMES[0];
+  if(id==='admin_royal'&&!S.adminOwned)id='season_'+getRealSeason();
+  const t=resolveTheme(id);
   S.theme=t.id;
   const r=document.documentElement.style;
   r.setProperty('--em-dark',t.dark);r.setProperty('--glass',t.glass);r.setProperty('--glass-hi',t.glassHi);
   r.setProperty('--line',t.line);r.setProperty('--line-em',t.lineEm);
   r.setProperty('--gold',t.gold);r.setProperty('--gold-lt',t.goldLt);r.setProperty('--gold-dk',t.goldDk);r.setProperty('--em-glow',t.glow);
-  const bg=$('bgImg');if(bg){bg.style.display='block';bg.src=t.bg;}
-  const sa=$('santaImg');if(sa){sa.style.display='block';sa.src=t.santa;}
+  const bg=$('bgImg');if(bg){bg.style.display='block';bg.src=t.bg;bg.style.filter=t.genId?`hue-rotate(${t.hueShift}deg) saturate(${t.sat}%) brightness(${t.bri}%)`:'';}
+  const sa=$('santaImg');if(sa){sa.style.display='block';sa.src=t.santa;sa.style.filter=t.genId?`hue-rotate(${t.hueShift}deg) saturate(${t.sat}%)`:'';}
   const ci=$('coinImg');if(ci){ci.src=t.coin;}
   const ef=$('enFill');if(ef){ef.style.background=t.enGrad;ef.style.boxShadow='0 0 16px '+t.enGlow;}
   const tl=$('themeCurLbl');if(tl)tl.textContent=t.name;
@@ -630,34 +738,112 @@ function toggleAutoSeason(){
   else toast('⏸ Avto-fasl o‘chirildi.');
   renderSeasons();renderThemes();save();
 }
+function grantAdminPack(source){
+  if(S.adminOwned&&S.adminPackClaimed){applyTheme('admin_royal');renderThemes();save();return;}
+  S.adminOwned=true;
+  if(!S.adminPackClaimed){
+    S.adminPackClaimed=true;
+    S.balance+=ADMIN_BONUS_COINS;
+    S.totalEarned+=ADMIN_BONUS_COINS;
+    S.hourBonus=(S.hourBonus||0)+ADMIN_BONUS_PPH;
+  }
+  applyTheme('admin_royal');renderThemes();renderTop();save();
+  pushScore().then(()=>syncLeaderboard(true));
+  closeModal();
+  toast(`👑 Imperial Admin ochildi! +100M $ARCO va +1M/soat qo‘shildi!${source?' ('+source+')':''}`);
+}
 function renderAdminTheme(){
   const el=$('adminThemeBox');if(!el)return;
-  const t=ADMIN_THEME,act=S.theme===t.id,locked=!isOwner;
-  const badge=act?'✓ FAOL ADMIN':isOwner?'👑 EKSKLYUZIV':'🔒 OWNER ONLY';
-  const btnTxt=act?'✓ FAOL ADMIN TEMA':isOwner?'👑 ADMIN TEMANI YOQISH':'FAQAT ADMIN UCHUN';
-  const btnCls=act?'done':isOwner?'':'lock';
-  el.innerHTML=`<div class="theme-card admin-card ${act?'active':''} ${locked?'locked':''}" onclick="selectAdminTheme()"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy">${locked?`<div class="theme-lock"><b>👑🔒</b><span>Faqat Owner uchun</span></div>`:''}<div class="season-tag">👑 ADMIN TEMA</div><div class="theme-badge admin-b">${badge}</div></div><div class="theme-info"><div class="theme-name">${t.emoji} ${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${btnCls}" style="width:100%;padding:6px 10px;font-size:11px">${btnTxt}</button></div></div>`;
+  const t=ADMIN_THEME,owned=!!S.adminOwned,act=S.theme===t.id&&owned;
+  const badge=act?'✓ FAOL VIP':owned?'✓ OLINGAN':`⭐ ${ADMIN_STARS_PRICE} STARS`;
+  const btnTxt=act?'✓ FAOL ADMIN TEMA':owned?'👑 YOQISH':`⭐ ${ADMIN_STARS_PRICE} STARSGA OLISH`;
+  const btnCls=act?'done':owned?'em':'';
+  el.innerHTML=`<div class="theme-card admin-card ${act?'active':''}" onclick="selectAdminTheme()"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"><div class="season-tag">👑 VIP PAKET</div><div class="theme-badge admin-b">${badge}</div></div><div class="theme-info"><div class="theme-name">${t.emoji} ${esc(t.name)} — ${ADMIN_STARS_PRICE} ⭐</div><div class="theme-sub">${owned?'Sizda faol — istalgan vaqt yoqing!':'+100M $ARCO · +1M/soat · Topga chiqish'}</div><button class="btn ${btnCls}" style="width:100%;padding:6px 10px;font-size:11px;border-color:#ffe58a">${btnTxt}</button></div></div>`;
 }
 function selectAdminTheme(){
-  if(!isOwner)return toast('🔒 Bu tema faqat ARCO Coin Admin / Owner (@arcoxan) uchun!');
-  applyTheme('admin_royal');renderThemes();save();
-  toast('👑 Imperial Admin temasi yoqildi!');
+  if(S.adminOwned){applyTheme('admin_royal');renderThemes();save();return toast('👑 Imperial Admin temasi yoqildi!');}
+  openAdminBuyModal();
+}
+function openAdminBuyModal(){
+  const hasApi=!!safeHttpsUrl(S.starsApiUrl);
+  openModal(`<h3>👑 Imperial Admin — ${ADMIN_STARS_PRICE} ⭐</h3><p>Hamma (adminlar ham) uchun pulli eksklyuziv paket:</p><div class="vip-perks"><div class="vip-perk">👑 Admin Tema</div><div class="vip-perk">💰 +100,000,000 $ARCO</div><div class="vip-perk">⚡ +1,000,000 / soat</div><div class="vip-perk">🏆 Jonli Top’ga kirish</div></div>${hasApi?`<button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.45),rgba(159,18,57,.5));color:#fff9db" onclick="payAdminStarsApi()">⭐ ${ADMIN_STARS_PRICE} Stars bilan to‘lash</button>`:`<button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.45),rgba(159,18,57,.5));color:#fff9db" onclick="openSupport()">📩 @ra1kxim ga ${ADMIN_STARS_PRICE} ⭐ yuborish</button><p style="font-size:10.5px">Telegramda <b>@ra1kxim</b> ga <b>${ADMIN_STARS_PRICE} ta Stars</b> yuboring (ID: <b>${esc(myId)}</b>), so‘ng quyidagi tugmani bosing:</p>`}<div style="display:flex;gap:8px"><button class="btn em" style="flex:1" onclick="checkVipGrant(false)">✓ To‘lovni tekshirish</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);
+}
+async function payAdminStarsApi(){
+  const api=safeHttpsUrl(S.starsApiUrl);if(!api)return toast('Stars API ulanmagan!');
+  try{
+    toast('⭐ Telegram invoice ochilmoqda...');
+    const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:myId,username:myName,item:'admin_royal',stars:ADMIN_STARS_PRICE})});
+    const data=await res.json();
+    if(data&&data.invoiceUrl&&tg&&tg.openInvoice){
+      tg.openInvoice(data.invoiceUrl,status=>{
+        if(status==='paid'){grantAdminPack('Telegram Stars');}
+        else if(status==='cancelled'){toast('To‘lov bekor qilindi.');}
+        else{toast('To‘lov tasdiqlanmadi: '+status);}
+      });
+    }else{toast('Invoice havolasi olinmadi — API ni tekshiring.');}
+  }catch(e){toast('Stars API xatoligi — @ra1kxim bilan bog‘laning.');}
+}
+async function checkVipGrant(silent){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base||!tgUser.id){if(!silent)toast('Telegram orqali kiring!');return false;}
+  try{
+    const r=await fetch(`${base}/vip_grants/${encodeURIComponent(myId)}.json`);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const v=await r.json();
+    if(v&&Number(v.stars)>=ADMIN_STARS_PRICE){
+      if(!S.adminOwned||!S.adminPackClaimed)grantAdminPack('15⭐ Tasdiqlandi');
+      else if(!silent)toast('👑 Sizda Imperial Admin allaqachon faol!');
+      return true;
+    }else{
+      if(!silent)toast(`Hali ${ADMIN_STARS_PRICE} ⭐ to‘lov tasdiqlanmadi. @ra1kxim ga yozing!`);
+      return false;
+    }
+  }catch(e){if(!silent)toast('Tekshirib bo‘lmadi — keyinroq urinib ko‘ring.');return false;}
+}
+function renderGenThemeChips(){const el=$('genThemeChips');if(!el)return;el.innerHTML=GEN_STYLES.map(s=>`<button class="chip ${genFilter===s.k?'active':''}" onclick="setGenFilter('${s.k}')">${s.n}</button>`).join('');}
+function setGenFilter(k){genFilter=k;genJump=0;genPgNum=1;renderGenThemeChips();renderGenThemes();}
+function onGenThemeJump(v){const n=parseInt(v,10);if(n>=1&&n<=GEN_THEME_TOTAL){genJump=n;genPgNum=Math.ceil(n/PAGE_SIZE);}else{genJump=0;}renderGenThemes();}
+function genThemePage(d){genJump=0;const maxP=Math.ceil(GEN_THEME_TOTAL/PAGE_SIZE);genPgNum=Math.min(maxP,Math.max(1,genPgNum+d));renderGenThemes();}
+function randomGenTheme(){const r=1+Math.floor(Math.random()*GEN_THEME_TOTAL);genJump=r;genPgNum=Math.ceil(r/PAGE_SIZE);const inp=$('genThemeSearch');if(inp)inp.value=r;setTheme('gen_'+r);renderGenThemes();}
+function renderGenThemes(){
+  const el=$('genThemeList');if(!el)return;
+  const maxP=Math.ceil(GEN_THEME_TOTAL/PAGE_SIZE);
+  const pg=$('genThemePg');if(pg)pg.textContent=`${genPgNum.toLocaleString('en-US')} / ${maxP.toLocaleString('en-US')}`;
+  const start=genJump>0?Math.max(1,Math.min(GEN_THEME_TOTAL-PAGE_SIZE+1,genJump)):((genPgNum-1)*PAGE_SIZE+1);
+  const items=[];
+  const filterOff=genFilter==='ALL'?0:GEN_STYLES.findIndex(x=>x.k===genFilter)*97;
+  for(let i=0;i<PAGE_SIZE;i++){
+    const id=((start+i+filterOff-1)%GEN_THEME_TOTAL)+1;
+    items.push(getGenTheme(id));
+  }
+  el.innerHTML=items.map(t=>{
+    const act=S.theme===t.id;
+    return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev" style="height:112px"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy" style="filter:hue-rotate(${t.hueShift}deg) saturate(${t.sat}%) brightness(${t.bri}%)"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy" style="width:58px;height:58px;margin-top:8px;filter:hue-rotate(${t.hueShift}deg) saturate(${t.sat}%) drop-shadow(0 6px 12px rgba(0,0,0,.7))"><div class="theme-badge">${act?'✓ FAOL':'#'+t.genId.toLocaleString('en-US')}</div></div><div class="theme-info"><div class="theme-name">${t.emoji} ${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:4px 6px;font-size:10px">${act?'FAOL':'QO‘LLASH'}</button></div></div>`;
+  }).join('');
 }
 function renderThemes(){
   renderAdminTheme();
   renderSeasons();
-  const el=$('themeList');if(!el)return;
-  el.innerHTML=THEMES.map(t=>{
-    const act=S.theme===t.id;
-    return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"><div class="theme-badge">${act?'✓ FAOL':'BEPUL'}</div></div><div class="theme-info"><div class="theme-name">${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:5px 8px;font-size:10.5px">${act?'FAOL TEMA':"QO'LLASH"}</button></div></div>`;
-  }).join('');
+  const el=$('themeList');if(el){
+    el.innerHTML=THEMES.map(t=>{
+      const act=S.theme===t.id;
+      return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy"><div class="theme-badge">${act?'✓ FAOL':'BEPUL'}</div></div><div class="theme-info"><div class="theme-name">${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:5px 8px;font-size:10.5px">${act?'FAOL TEMA':"QO'LLASH"}</button></div></div>`;
+    }).join('');
+  }
+  renderGenThemeChips();
+  renderGenThemes();
 }
-function setTheme(id){if(id==='admin_royal'&&!isOwner)return toast('🔒 Bu tema faqat ARCO Coin Admin / Owner uchun!');applyTheme(id);renderThemes();save();const t=getTheme();toast(`${t.emoji||'🎭'} Tema: ${t.name} yoqildi!`);}
-function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');if(img)img.style.filter=sk.id==='skin_0'?`drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`:`hue-rotate(${sk.hue}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;$('activeSkinLbl').textContent=`${em} ARCO • ${sk.id==='skin_0'?t.name:sk.name} ${em}`;}
-function renderTop(){const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);$('userName').textContent=myName;$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent='1000% BOOST';}if(S.subDone){$('verifyBtn').textContent='✓ Tasdiqlandi';$('verifyBtn').className='pill-btn done';$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}$('boostLeft').textContent=`Turbo: ${S.turboCharges}/3`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;}
+function setTheme(id){if(id==='admin_royal'&&!S.adminOwned)return openAdminBuyModal();applyTheme(id);renderThemes();save();const t=getTheme();toast(`${t.emoji||'🎭'} Tema: ${t.name} yoqildi!`);}
+function applyCoinSkin(){const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');if(img){const baseF=t.genId?`hue-rotate(${t.hueShift}deg) saturate(${t.sat}%) `:'';img.style.filter=sk.id==='skin_0'?`${baseF}drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`:`hue-rotate(${sk.hue}deg) drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${sk.c1}88)`;}$('activeSkinLbl').textContent=`${em} ARCO • ${sk.id==='skin_0'?t.name:sk.name} ${em}`;}
+function renderTop(){const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);$('userName').textContent=myName;$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent='1000% BOOST';}const b1=$('verifyBtn1'),b2=$('verifyBtn2');if(b1&&S.sub1Done){b1.textContent='✓ OLINGAN';b1.className='pill-btn done';}if(b2&&S.sub2Done){b2.textContent='✓ OLINGAN';b2.className='pill-btn done';}if(S.sub1Done&&S.sub2Done&&$('tChan')){$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}$('boostLeft').textContent=`Turbo: ${S.turboCharges}/3`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;}
 (()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0){const g=pph*(dt/3600);S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!`),500);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));})();
 $('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
-function verifySub(){if(S.subDone)return toast('Allaqachon tasdiqlangan!');S.subDone=true;S.balance+=100000;S.totalEarned+=100000;toast('✅ @arco_muzzz obunasi tasdiqlandi! +100K $ARCO');renderTop();save();}
+function verifySub(n){
+  if(!n){if(!S.sub1Done)verifySub(1);if(!S.sub2Done)verifySub(2);return;}
+  if(n===1){if(S.sub1Done)return toast('@arco_muzzz allaqachon tasdiqlangan!');S.sub1Done=true;S.subDone=S.sub1Done&&S.sub2Done;S.balance+=50000;S.totalEarned+=50000;toast(`✅ ${CHANNEL_1_NAME} tasdiqlandi! +50K $ARCO`);}
+  else{if(S.sub2Done)return toast('@arcocoin_news allaqachon tasdiqlangan!');S.sub2Done=true;S.subDone=S.sub1Done&&S.sub2Done;S.balance+=50000;S.totalEarned+=50000;toast(`✅ ${CHANNEL_2_NAME} tasdiqlandi! +50K $ARCO`);}
+  renderTop();save();
+}
 function activateTurbo(){if(Date.now()<S.turboUntil)return toast('BOOST allaqachon ishlayapti!');if(S.turboCharges<=0)return toast('Turbo tugagan (0/3)');S.turboCharges--;S.turboUntil=Date.now()+20000;toast('🔥 1000% BOOST (10x) yoqildi! 20s');renderTop();save();}
 function useFullEnergy(){if(S.fullCharges<=0)return toast('Bugungi tiklash tugagan!');S.fullCharges--;S.energy=S.maxEnergy;toast('⚡ Energiya 100% tiklandi!');renderTop();save();}
 function buyBoost(k){if(k==='tap'){const c=Math.round(100*Math.pow(2,S.tapLevel-1));if(S.balance<c)return toast('Mablag‘ yetarli emas!');S.balance-=c;S.tapLevel++;toast(`Multitap Lv ${S.tapLevel}!`);}else if(k==='en'){const c=Math.round(150*Math.pow(2,S.enLevel-1));if(S.balance<c)return toast('Mablag‘ yetarli emas!');S.balance-=c;S.enLevel++;S.maxEnergy+=500;S.energy=S.maxEnergy;toast('Energy Limit +500!');}else{const c=Math.round(2500*Math.pow(2.2,S.botLevel));if(S.balance<c)return toast('Mablag‘ yetarli emas!');S.balance-=c;S.botLevel++;toast(`Auto-Tap Bot Lv ${S.botLevel}!`);}renderTop();save();}
@@ -715,13 +901,127 @@ function setSkinFilter(t){skinFilter=t;skinPgNum=1;renderSkinChips();renderSkins
 const fSkins=()=>SKINS.filter(s=>(skinFilter==='ALL'||s.tier===skinFilter)&&(!skinQ||s.name.toLowerCase().includes(skinQ)));
 function renderSkins(){const l=fSkins(),t=Math.max(1,Math.ceil(l.length/PAGE_SIZE));if(skinPgNum>t)skinPgNum=t;$('skinPg').textContent=`${skinPgNum} / ${t}`;const sl=l.slice((skinPgNum-1)*PAGE_SIZE,skinPgNum*PAGE_SIZE);$('skinList').innerHTML=sl.length?sl.map(s=>{const own=S.ownedSkins.includes(s.id),act=S.activeSkin===s.id;return `<div class="gcard cat-card"><div class="cat-top"><div class="skin-orb" style="border-color:${s.c1};color:${s.c1};box-shadow:0 0 10px ${s.c1}66">A</div><div style="min-width:0"><div class="tier-tag">${s.tier}</div><div class="cat-name">${s.name}</div></div></div><div class="cat-meta">+${s.tapBonus} tap · +${fmtS(s.hourBonus)}/hr</div><button class="btn ${act?'done':own?'em':''}" onclick="useSkin('${s.id}')">${act?'ACTIVE':own?'EQUIP':fmtS(s.price)+' $ARCO'}</button></div>`;}).join(''):`<div class="empty" style="grid-column:span 2">Topilmadi</div>`;}
 function useSkin(id){const s=SKINS.find(x=>x.id===id);if(!s)return;if(!S.ownedSkins.includes(id)){if(S.balance<s.price)return toast('Mablag‘ yetarli emas!');S.balance-=s.price;S.ownedSkins.push(id);toast(`${s.name} olindi!`);}S.activeSkin=id;applyCoinSkin();renderTop();renderSkins();save();}
-async function pushScore(){const url=(S.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');if(!url||!tgUser.id)return;try{await fetch(`${url}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),pt:Math.floor(S.playTime||0),photo:myPhoto,t:Date.now()})});}catch(e){}}
-async function syncLeaderboard(silent){const hint=$('lbHint'),base=(S.fbUrl||DEFAULT_FB_URL).trim().replace(/\/+$/,'');if(!base){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];hint.textContent="Hozircha faqat sizning real natijangiz.";renderLB();return;}try{if(tgUser.id){const pr=await fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),pt:Math.floor(S.playTime||0),photo:myPhoto,t:Date.now()})});if(!pr.ok)throw new Error('HTTP '+pr.status);}const gr=await fetch(`${base}/players.json`);if(!gr.ok)throw new Error('HTTP '+gr.status);const obj=await gr.json();lbData=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0,taps:Number(v.taps)||0,photo:(v.photo&&/^https?:\/\//i.test(v.photo))?v.photo:''})).sort((a,b)=>b.bal-a.bal).slice(0,100):[];hint.textContent=lbData.length?`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`:`Jonli baza ulangan — birinchi o'yinchi bo'ling!`;if(!silent)toast('Reyting yangilandi!');}catch(e){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];const isDenied=String(e&&e.message).includes('401')||String(e&&e.message).includes('403');hint.textContent=isDenied?"Firebase Rules ruxsati yopiq — Rules da .read/.write: true qiling.":"Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";}renderLB();}
+function applyCloudBackup(cs){
+  if(!cs||typeof cs!=='object')return false;
+  let changed=false;
+  const cBal=safeNum(cs.balance),cEarn=safeNum(cs.totalEarned),cTaps=safeNum(cs.totalTaps),cPt=safeNum(cs.playTime);
+  if(cBal>S.balance){S.balance=cBal;changed=true;}
+  if(cEarn>S.totalEarned){S.totalEarned=cEarn;changed=true;}
+  if(cTaps>S.totalTaps){S.totalTaps=cTaps;changed=true;}
+  if(cPt>S.playTime){S.playTime=cPt;changed=true;}
+  if(safeNum(cs.tapLevel,1,1000)>S.tapLevel){S.tapLevel=safeNum(cs.tapLevel,1,1000);changed=true;}
+  if(safeNum(cs.enLevel,1,1000)>S.enLevel){S.enLevel=safeNum(cs.enLevel,1,1000);S.maxEnergy=Math.max(S.maxEnergy,safeNum(cs.maxEnergy,1500,1e7));S.energy=Math.min(S.maxEnergy,Math.max(S.energy,safeNum(cs.energy,0,S.maxEnergy)));changed=true;}
+  if(safeNum(cs.botLevel,0,1000)>S.botLevel){S.botLevel=safeNum(cs.botLevel,0,1000);changed=true;}
+  if(safeNum(cs.hourBonus)>S.hourBonus){S.hourBonus=safeNum(cs.hourBonus);changed=true;}
+  if(cs.cards&&typeof cs.cards==='object'){for(const k in cs.cards){const lv=safeNum(cs.cards[k],0,500);if(lv>(S.cards[k]||0)){S.cards[k]=lv;changed=true;}}}
+  if(cs.tasks&&typeof cs.tasks==='object'){for(const k in cs.tasks){if(cs.tasks[k]&&!S.tasks[k]){S.tasks[k]=true;changed=true;}}}
+  if(Array.isArray(cs.ownedSkins)){for(const sk of cs.ownedSkins){if(typeof sk==='string'&&!S.ownedSkins.includes(sk)){S.ownedSkins.push(sk);changed=true;}}}
+  if(Array.isArray(cs.claimedTiers)){for(const tr of cs.claimedTiers){if(!S.claimedTiers.includes(tr)){S.claimedTiers.push(tr);changed=true;}}}
+  if(cs.sub1Done&&!S.sub1Done){S.sub1Done=true;changed=true;}
+  if(cs.sub2Done&&!S.sub2Done){S.sub2Done=true;changed=true;}
+  if(cs.subDone&&!S.subDone){S.subDone=true;if(!S.sub1Done)S.sub1Done=true;changed=true;}
+  if(cs.adminOwned&&!S.adminOwned){S.adminOwned=true;changed=true;}
+  if(cs.adminPackClaimed&&!S.adminPackClaimed){S.adminPackClaimed=true;changed=true;}
+  return changed;
+}
+let cloudHydratePromise=null;
+async function hydrateFromCloud(){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base||!hasRealTg){cloudReady=true;return false;}
+  if(cloudHydratePromise)return cloudHydratePromise;
+  cloudHydrating=true;
+  cloudHydratePromise=(async()=>{
+    let restored=false;
+    try{
+      const [csR,plR]=await Promise.all([
+        fetch(`${base}/cloud_saves/${encodeURIComponent(myId)}.json`).catch(()=>null),
+        fetch(`${base}/players/${encodeURIComponent(myId)}.json`).catch(()=>null)
+      ]);
+      if(csR&&csR.ok){
+        const cs=await csR.json().catch(()=>null);
+        if(cs&&applyCloudBackup(cs))restored=true;
+      }
+      if(plR&&plR.ok){
+        const pl=await plR.json().catch(()=>null);
+        if(pl&&typeof pl==='object'){
+          const pBal=safeNum(pl.bal),pTaps=safeNum(pl.taps),pPt=safeNum(pl.pt);
+          cloudBestBal=Math.max(cloudBestBal,pBal);
+          cloudBestTaps=Math.max(cloudBestTaps,pTaps);
+          if(pBal>S.balance){S.balance=pBal;S.totalEarned=Math.max(S.totalEarned,pBal);restored=true;}
+          if(pTaps>S.totalTaps){S.totalTaps=pTaps;restored=true;}
+          if(pPt>S.playTime){S.playTime=pPt;restored=true;}
+        }
+      }
+      if(restored){save();applyTheme(S.theme);renderTop();renderThemes();toast('☁️ Natijangiz bulutdan tiklandi!');}
+    }catch(e){}
+    cloudHydrating=false;
+    cloudHydratePromise=null;
+    cloudReady=true;
+    return restored;
+  })();
+  return cloudHydratePromise;
+}
+async function pushScore(){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base||!hasRealTg)return;
+  if(!cloudReady){await hydrateFromCloud();}
+  if(S.balance<cloudBestBal&&S.totalTaps<cloudBestTaps)return;
+  try{
+    const balNow=Math.floor(safeNum(S.balance)),tapsNow=Math.floor(safeNum(S.totalTaps)),ptNow=Math.floor(safeNum(S.playTime));
+    const snap={balance:balNow,totalEarned:Math.floor(safeNum(S.totalEarned)),totalTaps:tapsNow,playTime:ptNow,energy:Math.floor(safeNum(S.energy)),maxEnergy:Math.floor(safeNum(S.maxEnergy,1500,1e7)),tapLevel:S.tapLevel,enLevel:S.enLevel,botLevel:S.botLevel,hourBonus:Math.floor(safeNum(S.hourBonus)),cards:S.cards,tasks:S.tasks,ownedSkins:S.ownedSkins,claimedTiers:S.claimedTiers,subDone:S.subDone,sub1Done:S.sub1Done,sub2Done:S.sub2Done,adminOwned:!!S.adminOwned,adminPackClaimed:!!S.adminPackClaimed,updatedAt:Date.now()};
+    await Promise.all([
+      fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:balNow,taps:tapsNow,pt:ptNow,photo:myPhoto,t:Date.now()})}),
+      fetch(`${base}/cloud_saves/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(snap)})
+    ]);
+    cloudBestBal=Math.max(cloudBestBal,balNow);cloudBestTaps=Math.max(cloudBestTaps,tapsNow);
+  }catch(e){}
+}
+async function syncLeaderboard(silent){
+  const hint=$('lbHint'),base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];hint.textContent="Hozircha faqat sizning real natijangiz.";renderLB();return;}
+  try{
+    if(hasRealTg){await pushScore();}
+    const gr=await fetch(`${base}/players.json`);if(!gr.ok)throw new Error('HTTP '+gr.status);
+    const obj=await gr.json();
+    lbData=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0,taps:Number(v.taps)||0,photo:(v.photo&&/^https?:\/\//i.test(v.photo))?v.photo:''})).sort((a,b)=>b.bal-a.bal).slice(0,100):[];
+    hint.textContent=lbData.length?`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`:`Jonli baza ulangan — birinchi o'yinchi bo'ling!`;
+    if(!silent)toast('Reyting yangilandi!');
+  }catch(e){
+    lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];
+    const isDenied=String(e&&e.message).includes('401')||String(e&&e.message).includes('403');
+    hint.textContent=isDenied?"Firebase Rules ruxsati yopiq — Rules da .read/.write: true qiling.":"Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";
+  }
+  renderLB();
+}
 function renderLB(){$('lbList').innerHTML=lbData.map((u,i)=>{const av=u.photo?`<img src="${esc(u.photo)}" alt="" onerror="this.remove()">`:esc((u.name||'P').replace(/^@/,'').slice(0,1).toUpperCase());return `<div class="gcard row lb-row ${u.id===myId?'me':''}"><div class="row-l"><div style="width:20px;font-size:12px;font-weight:900;text-align:center">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div class="row-ico" style="width:32px;height:32px;border-radius:50%;font-size:12px">${av}</div><div style="min-width:0"><div class="row-t">${esc(u.name)}</div><div class="row-s">${fmt(u.taps||0)} tap</div></div></div><div class="sec-t" style="font-size:12px;color:var(--gold)">${fmt(u.bal)}</div></div>`;}).join('');}
 function openOwner(){if(!isOwner)return;openModal(`<h3>👑 Owner Panel</h3><p>PIN kod:</p><input class="search" id="pinInp" type="password" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button><button class="btn red" onclick="closeModal()">Yopish</button></div>`);}
-function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Admin Sozlamalar</h3><button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.42),rgba(159,18,57,.48));color:#fff7d6" onclick="selectAdminTheme();closeModal()">👑 Imperial Admin Temani Yoqish</button><p>Real reyting uchun Firebase RTDB URL:</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p style="margin-top:4px">📦 Fasllar Arxivi (Test rejimi):</p><div class="season-row-btns"><button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button><button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button><button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button><button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="resetZero()">Hammasini 0 ga</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
+function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Admin Sozlamalar</h3><button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.42),rgba(159,18,57,.48));color:#fff7d6" onclick="openOwnerVipModal()">⭐ 15 Stars VIP Tasdiqlash (O‘yinchilar)</button><p>Firebase RTDB URL (https://):</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p>Avto Telegram Stars API URL (ixtiyoriy):</p><input class="search" id="starsApiInp" value="${esc(S.starsApiUrl)}" placeholder="https://worker.../create-invoice"><p style="margin-top:2px">📦 Fasllar Arxivi (Test rejimi):</p><div class="season-row-btns"><button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button><button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button><button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button><button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="confirmResetZero()">0 ga tushirish</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
+async function openOwnerVipModal(){
+  if(!isOwner)return;
+  openModal(`<h3>⭐ 15 Stars VIP Tasdiqlash</h3><p>O‘yinchi sizga <b>15 ⭐ Stars</b> yuborganidan keyin uning yonidagi tugmani bosing — unga <b>Admin Tema + 100M $ARCO + 1M/soat</b> beriladi!</p><div class="vip-list" id="vipPlayerList"><div class="empty">Yuklanmoqda...</div></div><input class="search" id="vipUidInp" placeholder="Yoki Telegram ID kiriting..."><div style="display:flex;gap:8px"><button class="btn em" style="flex:1" onclick="grantVipById(($('vipUidInp').value||'').trim())">ID ga berish</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    const r=await fetch(`${base}/players.json`);
+    const obj=await r.json();
+    const list=$('vipPlayerList');if(!list)return;
+    const rows=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0})):[];
+    list.innerHTML=rows.length?rows.map(u=>`<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.name)}</div><div class="sec-s" style="font-size:9.5px">ID: ${esc(u.id)} · ${fmtS(u.bal)}</div></div><button class="btn" style="padding:4px 8px;font-size:10px" onclick="grantVipById('${esc(u.id)}')">+15⭐ VIP</button></div>`).join(''):`<div class="empty">O‘yinchilar topilmadi</div>`;
+  }catch(e){const list=$('vipPlayerList');if(list)list.innerHTML=`<div class="empty">Firebase ulanmadi</div>`;}
+}
+async function grantVipById(uid){
+  if(!isOwner)return;
+  if(!/^[a-zA-Z0-9_-]{3,40}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    const r=await fetch(`${base}/vip_grants/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({stars:ADMIN_STARS_PRICE,grantedBy:myId,at:Date.now()})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    toast(`✅ ID ${uid} ga 15⭐ Imperial Admin tasdiqlandi!`);
+    if(uid===myId)grantAdminPack('15⭐ Tasdiqlandi');
+  }catch(e){toast('Xatolik: Firebase Rules ni tekshiring!');}
+}
 function ownerForceSeason(key){if(!isOwner)return;const s=SEASONS.find(x=>x.key===key);if(!s)return;applyTheme(s.themeId);renderSeasons();renderThemes();save();toast(`👑 Test: ${s.emoji} ${s.name} fasli yoqildi!`);}
-function saveFbUrl(){if(!isOwner)return;S.fbUrl=($('fbInp').value||'').trim();save();closeModal();toast('Firebase URL saqlandi!');syncLeaderboard();}
+function saveFbUrl(){if(!isOwner)return;const fb=safeHttpsUrl($('fbInp').value);const sa=safeHttpsUrl($('starsApiInp').value);if($('fbInp').value.trim()&&!fb)return toast('Firebase URL https:// bilan boshlanishi kerak!');if($('starsApiInp').value.trim()&&!sa)return toast('Stars API URL https:// bilan boshlanishi kerak!');S.fbUrl=fb||DEFAULT_FB_URL;S.starsApiUrl=sa;save();closeModal();toast('Sozlamalar saqlandi!');syncLeaderboard();}
+function confirmResetZero(){if(!isOwner)return;openModal(`<h3>⚠️ Tasdiqlash</h3><p>Faqat sizning lokal saqlangan natijangiz 0 ga tushadi. Davom etasizmi?</p><div style="display:flex;gap:8px"><button class="btn red" style="flex:1" onclick="resetZero()">Ha, 0 ga</button><button class="btn" style="flex:1" onclick="closeModal()">Bekor qilish</button></div>`);}
 function resetZero(){if(!isOwner)return;localStorage.removeItem(SAVE_KEY);S=defaultState();save();applyTheme(S.theme);renderThemes();renderTop();closeModal();toast('Barcha natija 0 ga tushirildi!');}
 let audioCtx=null,mTimer=null,mStart=false,nIdx=0;
 const MELODY=[[659,.24],[659,.24],[659,.48],[659,.24],[659,.24],[659,.48],[659,.24],[784,.24],[523,.32],[587,.16],[659,.72],[698,.24],[698,.24],[698,.32],[698,.16],[698,.24],[659,.24],[659,.24],[659,.24],[659,.24],[587,.24],[587,.24],[659,.24],[587,.44],[784,.48],[392,.24],[523,.24],[523,.14],[587,.14],[523,.14],[494,.14],[440,.24],[440,.24],[440,.24],[587,.24],[587,.14],[659,.14],[587,.14],[523,.14],[494,.24],[392,.24]];
@@ -732,7 +1032,7 @@ document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=(fx==='sun'||fx==='crown')?-f.vy*.52:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0){const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
 setInterval(save,5000);
-if(tgUser.id){setTimeout(pushScore,2500);setInterval(pushScore,30000);}
+if(hasRealTg){hydrateFromCloud().finally(()=>{setTimeout(pushScore,1800);setInterval(pushScore,30000);});if(!S.adminPackClaimed)setTimeout(()=>checkVipGrant(true),3200);}
 if(isOwner&&$('ownerBtn'))$('ownerBtn').style.display='flex';
 $('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyLang();applyTheme(S.theme);renderThemes();renderTop();
 if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window._seasonChangedToast;setTimeout(()=>toast(`${ns.emoji} ${ns.name} mavsumi boshlandi! Yangi fasl ochildi!`),700);}
