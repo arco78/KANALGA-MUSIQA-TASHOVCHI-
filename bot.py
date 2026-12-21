@@ -1,14 +1,14 @@
-"""ARCO COIN boti v2. Qo'shimcha kutubxona kerak emas (faqat Python 3.8+).
+"""ARCO COIN boti v3. Qo'shimcha kutubxona kerak emas (faqat Python 3.8+).
 Render: Start command -> python bot.py ; Environment -> BOT_TOKEN
 """
-import csv, html, io, json, os, re, sqlite3, threading, time, urllib.error, urllib.request, uuid
+import copy, csv, html, io, json, os, re, sqlite3, threading, time, urllib.error, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN = os.environ.get("BOT_TOKEN", "")
 BASE_WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/").strip()
 if not BASE_WEBAPP_URL.endswith("/") and "?" not in BASE_WEBAPP_URL:
     BASE_WEBAPP_URL += "/"
-WEBAPP_VER = "9"
+WEBAPP_VER = f"13-{int(time.time())}"
 WEBAPP_URL = BASE_WEBAPP_URL if "?" in BASE_WEBAPP_URL else f"{BASE_WEBAPP_URL}?v={WEBAPP_VER}"
 
 OWNER_USERNAME = "ra1kxim"
@@ -22,10 +22,11 @@ VIP_PAYLOAD_PREFIX = "arco_vip_admin_royal:"
 # Premium emoji to'plamlari (birinchisi ustun)
 EMOJI_SETS = ["Arcoemojis", "giftstgnew", "Hamster_Kombat1",
               "adaptive3_by_TgEmojiBot", "neprobiwaemiy_by_TgEmodziBot"]
-EMOJI = {}          # oddiy emoji -> custom_emoji_id
+EMOJI = {}
 BOT_NAME = ""
 BROADCAST_LOCK = threading.Lock()
 BROADCAST_RUNNING = False
+ADMIN_CACHE = {"ids": set(), "at": 0}
 
 db = sqlite3.connect(DB_PATH, check_same_thread=False)
 db.execute("""CREATE TABLE IF NOT EXISTS users(
@@ -69,6 +70,20 @@ def get_rank(bal):
     if bal >= 1e4:
         return "🥈 QOR KUMUSHI"
     return "🥉 QOR BRONZA"
+
+
+def strip_btn_styles(kb):
+    """Agar Telegram eski serverda 'style' maydonini rad etsa, oddiy holatga qaytaradi."""
+    if not isinstance(kb, dict):
+        return kb
+    cp = copy.deepcopy(kb)
+    for key in ("keyboard", "inline_keyboard"):
+        if key in cp and isinstance(cp[key], list):
+            for row in cp[key]:
+                for btn in row:
+                    if isinstance(btn, dict):
+                        btn.pop("style", None)
+    return cp
 
 
 def api(method, data=None, body=None, content_type="application/json", timeout=70):
@@ -116,6 +131,28 @@ def fb_put(path, payload):
         return False
 
 
+def fb_delete(path):
+    if not FB_URL.startswith("https://"):
+        return False
+    url = f"{FB_URL}/{path.lstrip('/')}.json"
+    req = urllib.request.Request(url, method="DELETE")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return 200 <= r.status < 300
+    except Exception as e:
+        print("Firebase DELETE xato:", type(e).__name__, e)
+        return False
+
+
+def get_admin_ids(force=False):
+    now = time.time()
+    if force or now - ADMIN_CACHE["at"] > 30:
+        obj = fb_get("admins")
+        ADMIN_CACHE["ids"] = {str(k) for k, v in obj.items() if v} if isinstance(obj, dict) else set()
+        ADMIN_CACHE["at"] = now
+    return ADMIN_CACHE["ids"]
+
+
 # ---------- Premium emoji ----------
 def load_emoji():
     for name in EMOJI_SETS:
@@ -138,7 +175,7 @@ def premium(text):
 
 
 CHANNEL = "arco_muzzz"
-REQUIRED = ["arco_muzzz", "arcocoin_news"]     # bot ikkalasida ADMIN bo'lishi shart
+REQUIRED = ["arco_muzzz", "arcocoin_news"]
 MENU = {
     "🎮 ARCO Coin o'ynash": "play",
     "⭐ 15 Stars VIP": "vip",
@@ -148,38 +185,41 @@ MENU = {
     "📢 Kanal": "channel",
     "🆘 Yordam": "help",
     "📖 Qo'llanma": "guide",
+    "🛡️ Admin": "admin",
 }
 
 
-def menu_keyboard():
-    """Pastdagi tugmalar. O'ynash tugmasi inline web_app yuboradi — barcha profillarda real ID beradi."""
-    return {
-        "keyboard": [
-            [{"text": "🎮 ARCO Coin o'ynash"}, {"text": "⭐ 15 Stars VIP"}],
-            [{"text": "🏆 Top 10"}, {"text": "👤 Profilim"}],
-            [{"text": "👥 Do'stlarim"}, {"text": "📢 Kanal"}],
-            [{"text": "📖 Qo'llanma"}, {"text": "🆘 Yordam"}],
-        ],
-        "resize_keyboard": True,
-        "is_persistent": True,
-    }
+def menu_keyboard(staff=False):
+    """Rangli tugmalar (Bot API 9.4+): success=yashil, primary=ko'k, danger=qizil."""
+    rows = [
+        [{"text": "🎮 ARCO Coin o'ynash", "style": "success"}, {"text": "⭐ 15 Stars VIP", "style": "danger"}],
+        [{"text": "🏆 Top 10", "style": "primary"}, {"text": "👤 Profilim", "style": "success"}],
+        [{"text": "👥 Do'stlarim", "style": "primary"}, {"text": "📢 Kanal", "style": "primary"}],
+        [{"text": "📖 Qo'llanma", "style": "primary"}, {"text": "🆘 Yordam", "style": "danger"}],
+    ]
+    if staff:
+        rows.append([{"text": "🛡️ Admin", "style": "danger"}])
+    return {"keyboard": rows, "resize_keyboard": True, "is_persistent": True}
 
 
 def play_inline_keyboard():
-    b = {"text": "🎮 ARCO COIN o'ynash", "web_app": {"url": WEBAPP_URL}}
+    b = {"text": "🎮 ARCO COIN o'ynash", "web_app": {"url": WEBAPP_URL}, "style": "success"}
     if "🎄" in EMOJI:
         b["icon_custom_emoji_id"] = EMOJI["🎄"]
     return {"inline_keyboard": [[b]]}
 
 
-def admin_inline_keyboard():
-    return {
-        "inline_keyboard": [
-            [{"text": "📊 Statistika", "callback_data": "adm_stats"}, {"text": "🏆 Top 10", "callback_data": "adm_top"}],
-            [{"text": "⭐ VIP ro'yxat", "callback_data": "adm_vip"}, {"text": "📥 CSV baza", "callback_data": "adm_db"}],
-            [{"text": "📢 Rassilka yo'riqnomasi", "callback_data": "adm_bcast"}],
-        ]
-    }
+def admin_inline_keyboard(owner_flag=False):
+    rows = [
+        [{"text": "📊 Statistika", "callback_data": "adm_stats", "style": "primary"}, {"text": "🏆 Top 10", "callback_data": "adm_top", "style": "success"}],
+        [{"text": "🛡️ Adminlar", "callback_data": "adm_list", "style": "primary"}],
+    ]
+    if owner_flag:
+        rows[1].insert(0, {"text": "⭐ VIP ro'yxat", "callback_data": "adm_vip", "style": "danger"})
+        rows.append([{"text": "📥 CSV baza", "callback_data": "adm_db", "style": "success"}, {"text": "📢 Buyruqlar", "callback_data": "adm_bcast", "style": "danger"}])
+    else:
+        rows.append([{"text": "📢 Buyruqlar", "callback_data": "adm_bcast", "style": "primary"}])
+    return {"inline_keyboard": rows}
 
 
 def missing_channels(uid):
@@ -198,8 +238,8 @@ def missing_channels(uid):
 
 
 def ask_subscribe(chat_id, missing):
-    rows = [[{"text": "📢 @" + ch, "url": "https://t.me/" + ch}] for ch in missing]
-    rows.append([{"text": "✅ Tekshirish", "callback_data": "chk"}])
+    rows = [[{"text": "📢 @" + ch, "url": "https://t.me/" + ch, "style": "primary"}] for ch in missing]
+    rows.append([{"text": "✅ Tekshirish", "callback_data": "chk", "style": "success"}])
     send(
         chat_id,
         "🔒 Botdan foydalanish uchun quyidagi kanallarga obuna bo'ling, so'ng <b>Tekshirish</b>ni bosing:",
@@ -216,6 +256,8 @@ def send(chat_id, text, button=False, keyboard=None):
     res = api("sendMessage", data)
     if not res.get("ok"):
         data["text"] = text
+        if "reply_markup" in data:
+            data["reply_markup"] = strip_btn_styles(data["reply_markup"])
         if button and "inline_keyboard" in data.get("reply_markup", {}):
             data["reply_markup"]["inline_keyboard"][0][0].pop("icon_custom_emoji_id", None)
         res = api("sendMessage", data)
@@ -225,7 +267,7 @@ def send(chat_id, text, button=False, keyboard=None):
 
 
 def send_vip_invoice(chat_id, uid):
-    """Hamma (adminlar ham) uchun 15 ⭐ Stars Imperial Admin invoice yuboradi."""
+    """Hamma (adminlar va egasi ham) uchun 15 ⭐ Stars Imperial Admin invoice yuboradi."""
     payload = f"{VIP_PAYLOAD_PREFIX}{uid}:{int(time.time())}"
     res = api("sendInvoice", {
         "chat_id": chat_id,
@@ -263,7 +305,7 @@ def grant_vip_firebase(uid, stars, charge_id=""):
     })
 
 
-# ---------- Baza & Reyting ----------
+# ---------- Baza & Rollar ----------
 def register(user, ref=None):
     now, uid = int(time.time()), user["id"]
     name = " ".join(x for x in (user.get("first_name"), user.get("last_name")) if x)
@@ -290,6 +332,10 @@ def is_owner(user):
     return user["id"] == OWNER_ID or (user.get("username") or "").lower() == OWNER_USERNAME
 
 
+def is_staff(user):
+    return is_owner(user) or str(user["id"]) in get_admin_ids()
+
+
 def send_db(chat_id):
     out = io.StringIO()
     w = csv.writer(out)
@@ -307,6 +353,7 @@ def send_db(chat_id):
 
 def send_top10(chat_id):
     obj = fb_get("players")
+    admins = get_admin_ids(force=True)
     if not obj or not isinstance(obj, dict):
         return send(chat_id, "⚠️ Hozircha reyting yuklanmadi — keyinroq urinib ko'ring.", button=True)
     rows = []
@@ -319,8 +366,8 @@ def send_top10(chat_id):
     lines = ["🏆 <b>ARCO COIN — TOP 10 (JONLI)</b>\n"]
     for i, (uid, name, bal, taps) in enumerate(rows[:10]):
         m = medals[i] if i < 3 else f"<b>{i + 1}.</b>"
-        own = "👑 <b>[OWNER]</b> " if uid == str(OWNER_ID) else ""
-        lines.append(f"{m} {own}{html.escape(name)} — <b>{fmt(bal)}</b> $ARCO <i>({fmt(taps)} tap)</i>")
+        tag = "👑 <b>[OWNER]</b> " if uid == str(OWNER_ID) else ("🛡️ <b>[ADMIN]</b> " if uid in admins else "")
+        lines.append(f"{m} {tag}{html.escape(name)} — <b>{fmt(bal)}</b> $ARCO <i>({fmt(taps)} tap)</i>")
     lines.append(f"\n👥 Jami o'yinchilar: <b>{len(rows)}</b>")
     send(chat_id, "\n".join(lines), button=True)
 
@@ -330,17 +377,18 @@ def send_profile(chat_id, user):
     nick = "@" + user["username"] if user.get("username") else (user.get("first_name") or "Player")
     pl = fb_get(f"players/{uid}") or {}
     vip = fb_get(f"vip_grants/{uid}")
+    admins = get_admin_ids(force=True)
     bal = int(pl.get("bal") or 0) if isinstance(pl, dict) else 0
     taps = int(pl.get("taps") or 0) if isinstance(pl, dict) else 0
     pt = int(pl.get("pt") or 0) if isinstance(pl, dict) else 0
     has_vip = isinstance(vip, dict) and int(vip.get("stars") or 0) >= VIP_STARS_PRICE
     one = count("SELECT COUNT(*) FROM users WHERE ref_by=?", uid)
     two = count("SELECT COUNT(*) FROM users WHERE ref_by IN (SELECT id FROM users WHERE ref_by=?)", uid)
-    own_tag = "👑 <b>[OWNER]</b> " if uid == OWNER_ID else ""
+    tag = "👑 <b>[OWNER]</b> " if uid == OWNER_ID else ("🛡️ <b>[ADMIN]</b> " if str(uid) in admins else "")
     send(
         chat_id,
         "👤 <b>SIZNING PROFILINGIZ</b>\n\n"
-        f"• Nick: {own_tag}{html.escape(nick)}\n"
+        f"• Nick: {tag}{html.escape(nick)}\n"
         f"• Telegram ID: <code>{uid}</code>\n"
         f"• Daraja: <b>{get_rank(bal)}</b>\n"
         f"• Balans: <b>{fmt(bal)} $ARCO</b>\n"
@@ -352,6 +400,20 @@ def send_profile(chat_id, user):
     )
 
 
+def send_admin_list(chat_id):
+    admins = sorted(get_admin_ids(force=True))
+    lines = ["🛡️ <b>ARCO COIN ADMINLARI</b>\n", f"👑 <b>[OWNER]</b> @{OWNER_USERNAME} (<code>{OWNER_ID}</code>)"]
+    if admins:
+        for aid in admins:
+            row = db.execute("SELECT username, name FROM users WHERE id=?", (int(aid),)).fetchone() if aid.isdigit() else None
+            lbl = ("@" + row[0] if row and row[0] else (row[1] if row and row[1] else "Admin"))
+            lines.append(f"• 🛡️ {html.escape(lbl)} — <code>{html.escape(aid)}</code>")
+    else:
+        lines.append("\n<i>Hozircha tayinlangan adminlar yo'q.</i>")
+    lines.append("\n<i>Admin berish:</i> <code>/addadmin ID</code>\n<i>Admin olish:</i> <code>/deladmin ID</code>")
+    send(chat_id, "\n".join(lines))
+
+
 def send_owner_stats(chat_id, user):
     day = int(time.time()) - 86400
     nick = "@" + user["username"] if user.get("username") else user.get("first_name", "")
@@ -359,18 +421,20 @@ def send_owner_stats(chat_id, user):
     ban_cnt = count("SELECT COUNT(*) FROM bans")
     fb_players = fb_get("players")
     fb_cnt = len(fb_players) if isinstance(fb_players, dict) else 0
+    adm_cnt = len(get_admin_ids(force=True))
     send(
         chat_id,
-        "📊 <b>OWNER STATISTIKASI</b>\n\n"
-        f"👑 Owner: {html.escape(nick)} (<code>{user['id']}</code>)\n\n"
+        "📊 <b>ADMIN / OWNER STATISTIKASI</b>\n\n"
+        f"👤 Siz: {html.escape(nick)} (<code>{user['id']}</code>)\n\n"
         f"👥 Bot foydalanuvchilari: <b>{count('SELECT COUNT(*) FROM users')}</b>\n"
         f"🎮 O'yindagi o'yinchilar (Firebase): <b>{fb_cnt}</b>\n"
+        f"🛡️ Adminlar: <b>{adm_cnt}</b>\n"
         f"✨ 24 soatda yangi: <b>{count('SELECT COUNT(*) FROM users WHERE joined>?', day)}</b>\n"
         f"🔥 24 soatda faol: <b>{count('SELECT COUNT(*) FROM users WHERE seen>?', day)}</b>\n"
         f"🔗 Taklif bilan kelgan: <b>{count('SELECT COUNT(*) FROM users WHERE ref_by IS NOT NULL')}</b>\n"
         f"⭐ 15 Stars VIP olganlar: <b>{vip_cnt}</b>\n"
         f"🚫 Bloklanganlar: <b>{ban_cnt}</b>",
-        keyboard=admin_inline_keyboard(),
+        keyboard=admin_inline_keyboard(is_owner(user)),
     )
 
 
@@ -418,9 +482,9 @@ def run_broadcast(owner_chat, text=None, from_chat=None, from_msg_id=None):
 
 
 # ---------- Buyruqlar ----------
-def welcome(chat):
+def welcome(chat, user=None):
     send(chat, "🎄 <b>ARCO COIN</b> ga xush kelibsiz!\n🪙 Tangani bosing, 🚀 kartalarni oling, 🎁 mukofotlarni yig'ing.", button=True)
-    send(chat, "👇 Pastdagi menyudan foydalaning", keyboard=menu_keyboard())
+    send(chat, "👇 Pastdagi menyudan foydalaning", keyboard=menu_keyboard(is_staff(user) if user else False))
 
 
 def handle_pre_checkout(pq):
@@ -466,14 +530,14 @@ def handle_callback(cb):
     user, data = cb["from"], cb.get("data")
     chat = cb["message"]["chat"]["id"] if cb.get("message") else user["id"]
     if data == "chk":
-        missing = [] if is_owner(user) else missing_channels(user["id"])
+        missing = [] if is_staff(user) else missing_channels(user["id"])
         if missing:
             api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Hali hamma kanalga obuna bo'lmadingiz", "show_alert": True})
             return
         api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "✅ Rahmat!"})
-        return welcome(chat)
+        return welcome(chat, user)
     if data and data.startswith("adm_"):
-        if not is_owner(user):
+        if not is_staff(user):
             return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Ruxsat yo'q", "show_alert": True})
         api("answerCallbackQuery", {"callback_query_id": cb["id"]})
         if data == "adm_stats":
@@ -481,21 +545,40 @@ def handle_callback(cb):
         if data == "adm_top":
             return send_top10(chat)
         if data == "adm_vip":
+            if not is_owner(user):
+                return send(chat, "❌ VIP bo'limi faqat Owner uchun!")
             return send_vip_list(chat)
+        if data == "adm_list":
+            return send_admin_list(chat)
         if data == "adm_db":
+            if not is_owner(user):
+                return send(chat, "❌ Faqat Owner uchun!")
             if not send_db(chat).get("ok"):
                 send(chat, "❌ Bazani yuborib bo'lmadi")
             return
         if data == "adm_bcast":
+            if is_owner(user):
+                return send(
+                    chat,
+                    "👑 <b>Owner buyruqlari:</b>\n\n"
+                    "• <code>/addadmin ID</code> — admin berish\n"
+                    "• <code>/deladmin ID</code> — admin olish\n"
+                    "• <code>/admins</code> — adminlar ro'yxati\n"
+                    "• <code>/givevip ID</code> — 15 ⭐ VIP berish\n"
+                    "• <code>/delvip ID</code> — VIPni bekor qilish\n"
+                    "• <code>/find @user_yoki_ID</code> — o'yinchini qidirish\n"
+                    "• <code>/send Xabar</code> — rassilka\n"
+                    "• <code>/ban ID</code> / <code>/unban ID</code>\n"
+                    "• <code>/stats</code> · <code>/db</code> · <code>/admin</code>",
+                )
             return send(
                 chat,
-                "📢 <b>Rassilka & Owner buyruqlari:</b>\n\n"
-                "• <code>/send Xabar matni</code> — barchaga matn yuborish\n"
-                "• Rasm/video/postga reply qilib <code>/send</code> — postni barchaga tarqatish\n"
-                "• <code>/givevip ID</code> — 15 ⭐ VIP berish\n"
+                "🛡️ <b>Admin buyruqlari (Tartib nazorati):</b>\n\n"
                 "• <code>/find @user_yoki_ID</code> — o'yinchini qidirish\n"
-                "• <code>/ban ID</code> / <code>/unban ID</code> — bloklash/ochish\n"
-                "• <code>/stats</code> · <code>/db</code> · <code>/admin</code>",
+                "• <code>/ban ID</code> — qoidabuzarni bloklash\n"
+                "• <code>/unban ID</code> — blokdan chiqarish\n"
+                "• <code>/top</code> · <code>/stats</code> · <code>/admins</code>\n"
+                "<i>VIP va balans faqat Owner vakolatida.</i>",
             )
     return api("answerCallbackQuery", {"callback_query_id": cb["id"]})
 
@@ -514,7 +597,7 @@ def handle(update):
     if msg.get("successful_payment"):
         register(user)
         return handle_successful_payment(chat, user, msg["successful_payment"])
-    if not is_owner(user) and is_banned(user["id"]):
+    if not is_staff(user) and is_banned(user["id"]):
         return
     text = (msg.get("text") or msg.get("caption") or "").strip()
     if not text:
@@ -525,7 +608,7 @@ def handle(update):
     if cmd == "start" and len(parts) > 1 and re.fullmatch(r"ref_\d{1,15}", parts[1]):
         ref = int(parts[1][4:])
     new = register(user, ref)
-    if not is_owner(user):
+    if not is_staff(user):
         missing = missing_channels(user["id"])
         if missing:
             if new:
@@ -535,7 +618,7 @@ def handle(update):
             return ask_subscribe(chat, missing)
 
     if cmd == "start":
-        welcome(chat)
+        welcome(chat, user)
         if new:
             row = db.execute("SELECT ref_by FROM users WHERE id=?", (user["id"],)).fetchone()
             if row and row[0]:
@@ -569,30 +652,41 @@ def handle(update):
         one = count("SELECT COUNT(*) FROM users WHERE ref_by=?", user["id"])
         two = count("SELECT COUNT(*) FROM users WHERE ref_by IN (SELECT id FROM users WHERE ref_by=?)", user["id"])
         send(chat, f"👥 1-daraja do'stlar: <b>{one}</b>\n👥 2-daraja do'stlar: <b>{two}</b>\n🔗 https://t.me/{BOT_NAME}?start=ref_{user['id']}")
-    # ---------- Faqat OWNER buyruqlari ----------
-    elif cmd in ("admin", "panel") and is_owner(user):
-        send(chat, "👑 <b>OWNER BOSHQARUV PANELI</b>\nKerakli bo'limni tanlang:", keyboard=admin_inline_keyboard())
-    elif cmd in ("stats", "stat") and is_owner(user):
+    # ---------- Admin & Owner buyruqlari ----------
+    elif cmd in ("admin", "panel") and is_staff(user):
+        title = "👑 <b>OWNER & ADMIN PANEL</b>" if is_owner(user) else "🛡️ <b>ADMIN PANEL</b>"
+        send(chat, f"{title}\nKerakli bo'limni tanlang:", keyboard=admin_inline_keyboard(is_owner(user)))
+    elif cmd in ("stats", "stat") and is_staff(user):
         send_owner_stats(chat, user)
-    elif cmd == "db" and is_owner(user):
-        if not send_db(chat).get("ok"):
-            send(chat, "❌ Bazani yuborib bo'lmadi")
-    elif cmd in ("send", "broadcast") and is_owner(user):
-        reply = msg.get("reply_to_message")
-        body = text.split(None, 1)[1].strip() if len(parts) > 1 else ""
-        if reply:
-            run_broadcast(chat, from_chat=reply["chat"]["id"], from_msg_id=reply["message_id"])
-        elif body:
-            run_broadcast(chat, text=body)
-        else:
-            send(chat, "ℹ️ Ishlatish: <code>/send Xabar matni</code> yoki postga reply qilib <code>/send</code> yozing.")
+    elif cmd == "admins" and is_staff(user):
+        send_admin_list(chat)
     elif cmd == "givevip" and is_owner(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
             return send(chat, "ℹ️ Ishlatish: <code>/givevip 8455798841</code>")
         tid = int(parts[1])
-        ok = grant_vip_firebase(tid, VIP_STARS_PRICE, f"owner_{int(time.time())}")
+        fb_delete(f"revoked_vip/{tid}")
+        ok = grant_vip_firebase(tid, VIP_STARS_PRICE, f"owner_{user['id']}_{int(time.time())}")
         send(chat, f"{'✅' if ok else '❌'} ID <code>{tid}</code> ga 15⭐ Imperial Admin VIP {'berildi!' if ok else 'yozishda xatolik!'}")
-    elif cmd == "find" and is_owner(user):
+    elif cmd == "delvip" and is_owner(user):
+        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
+            return send(chat, "ℹ️ Ishlatish: <code>/delvip 8455798841</code>")
+        tid = str(parts[1])
+        fb_delete(f"vip_grants/{tid}")
+        now_ms = int(time.time() * 1000)
+        ok = fb_put(f"revoked_vip/{tid}", {"at": now_ms, "by": str(user["id"])})
+        cs = fb_get(f"cloud_saves/{tid}")
+        if isinstance(cs, dict) and (cs.get("adminOwned") or cs.get("adminPackClaimed")):
+            new_bal = max(0, int(cs.get("balance") or 0) - 100000000)
+            new_earn = max(0, int(cs.get("totalEarned") or 0) - 100000000)
+            new_hr = max(0, int(cs.get("hourBonus") or 0) - 1000000)
+            cs.update({"adminOwned": False, "adminPackClaimed": False, "balance": new_bal, "totalEarned": new_earn, "hourBonus": new_hr, "updatedAt": now_ms})
+            fb_put(f"cloud_saves/{tid}", cs)
+            pl = fb_get(f"players/{tid}")
+            if isinstance(pl, dict):
+                pl.update({"bal": new_bal, "t": now_ms})
+                fb_put(f"players/{tid}", pl)
+        send(chat, f"{'✅' if ok else '❌'} ID <code>{tid}</code> dan VIP + 100M olib tashlandi!")
+    elif cmd == "find" and is_staff(user):
         if len(parts) < 2:
             return send(chat, "ℹ️ Ishlatish: <code>/find @username</code> yoki <code>/find ID</code>")
         q = parts[1].lstrip("@")
@@ -606,27 +700,68 @@ def handle(update):
         pl = fb_get(f"players/{uid}") or {}
         bal = int(pl.get("bal") or 0) if isinstance(pl, dict) else 0
         taps = int(pl.get("taps") or 0) if isinstance(pl, dict) else 0
+        role = "👑 OWNER" if uid == OWNER_ID else ("🛡️ ADMIN" if str(uid) in get_admin_ids() else "O'yinchi")
         banned = "🚫 Bloklangan" if is_banned(uid) else "✅ Faol"
-        send(chat, f"🔍 <b>QIDIRUV NATIJASI</b>\n• ID: <code>{uid}</code>\n• Nick: @{html.escape(row[1] or '-')}\n• Ism: {html.escape(row[2] or '-')}\n• Balans: <b>{fmt(bal)} $ARCO</b> ({fmt(taps)} tap)\n• Holat: {banned}")
-    elif cmd == "ban" and is_owner(user):
+        send(chat, f"🔍 <b>QIDIRUV NATIJASI</b>\n• ID: <code>{uid}</code>\n• Nick: @{html.escape(row[1] or '-')}\n• Rol: <b>{role}</b>\n• Ism: {html.escape(row[2] or '-')}\n• Balans: <b>{fmt(bal)} $ARCO</b> ({fmt(taps)} tap)\n• Holat: {banned}")
+    elif cmd == "ban" and is_staff(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
             return send(chat, "ℹ️ Ishlatish: <code>/ban 123456789</code>")
         tid = int(parts[1])
         if tid == OWNER_ID:
             return send(chat, "❌ Egasini bloklab bo'lmaydi.")
+        if str(tid) in get_admin_ids() and not is_owner(user):
+            return send(chat, "❌ Adminni bloklab bo'lmaydi.")
         db.execute("REPLACE INTO bans VALUES(?,?)", (tid, int(time.time())))
         db.commit()
-        send(chat, f"🚫 ID <code>{tid}</code> bloklandi.")
-    elif cmd == "unban" and is_owner(user):
+        fb_put(f"banned/{tid}", {"by": str(user["id"]), "at": int(time.time() * 1000)})
+        send(chat, f"🚫 ID <code>{tid}</code> bloklandi (bot va o'yinda).")
+    elif cmd == "unban" and is_staff(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
             return send(chat, "ℹ️ Ishlatish: <code>/unban 123456789</code>")
         tid = int(parts[1])
         db.execute("DELETE FROM bans WHERE user_id=?", (tid,))
         db.commit()
+        fb_delete(f"banned/{tid}")
         send(chat, f"✅ ID <code>{tid}</code> blokdan chiqarildi.")
+    # ---------- Faqat OWNER buyruqlari ----------
+    elif cmd == "addadmin" and is_owner(user):
+        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
+            return send(chat, "ℹ️ Ishlatish: <code>/addadmin 8455798841</code>")
+        tid = parts[1]
+        if tid == str(OWNER_ID):
+            return send(chat, "👑 Siz allaqachon asosiy Ownersiz.")
+        ok = fb_put(f"admins/{tid}", {"by": str(user["id"]), "at": int(time.time() * 1000)})
+        if ok:
+            ADMIN_CACHE["ids"].add(tid)
+            send(chat, f"🛡️ ID <code>{tid}</code> ga <b>ADMIN</b> huquqi berildi! (Tartib nazorati uchun)")
+            send(int(tid), "🛡️ Sizga <b>ARCO COIN Admin</b> (tartib nazorati) huquqi berildi. /start bosing!", keyboard=menu_keyboard(staff=True))
+        else:
+            send(chat, "❌ Firebase ga yozishda xato!")
+    elif cmd == "deladmin" and is_owner(user):
+        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
+            return send(chat, "ℹ️ Ishlatish: <code>/deladmin 8455798841</code>")
+        tid = parts[1]
+        ok = fb_delete(f"admins/{tid}")
+        if ok:
+            ADMIN_CACHE["ids"].discard(tid)
+            send(chat, f"✅ ID <code>{tid}</code> dan ADMIN huquqi olindi.")
+        else:
+            send(chat, "❌ Firebase dan o'chirishda xato!")
+    elif cmd == "db" and is_owner(user):
+        if not send_db(chat).get("ok"):
+            send(chat, "❌ Bazani yuborib bo'lmadi")
+    elif cmd in ("send", "broadcast") and is_owner(user):
+        reply = msg.get("reply_to_message")
+        body = text.split(None, 1)[1].strip() if len(parts) > 1 else ""
+        if reply:
+            run_broadcast(chat, from_chat=reply["chat"]["id"], from_msg_id=reply["message_id"])
+        elif body:
+            run_broadcast(chat, text=body)
+        else:
+            send(chat, "ℹ️ Ishlatish: <code>/send Xabar matni</code> yoki postga reply qilib <code>/send</code> yozing.")
 
 
-# ---------- HTTP Server (Render health + optional Stars invoice API) ----------
+# ---------- HTTP Server (Render health + Stars invoice API) ----------
 class Health(BaseHTTPRequestHandler):
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -642,7 +777,7 @@ class Health(BaseHTTPRequestHandler):
         self.send_response(200)
         self._cors()
         self.end_headers()
-        self.wfile.write(b"ARCO COIN bot v2 ishlayapti")
+        self.wfile.write(b"ARCO COIN bot v3 ishlayapti")
 
     def do_HEAD(self):
         self.send_response(200)
@@ -682,6 +817,64 @@ class Health(BaseHTTPRequestHandler):
         pass
 
 
+def firebase_sync_loop():
+    """Owner o'yin ichidan yuborgan bot xabarlari, kanallar va banlarni sinxronlaydi."""
+    base_req = ["arco_muzzz", "arcocoin_news"]
+    while True:
+        try:
+            # 1) Dinamik kanallar (config/channels)
+            chs = fb_get("config/channels")
+            dyn = list(base_req)
+            if isinstance(chs, dict):
+                for v in chs.values():
+                    if isinstance(v, dict):
+                        uname = re.sub(r"[^a-zA-Z0-9_]", "", str(v.get("username") or "").lstrip("@"))
+                        if uname and uname.lower() not in [x.lower() for x in dyn]:
+                            dyn.append(uname)
+            REQUIRED[:] = dyn
+
+            # 2) Ban ro'yxati sinxroni
+            bobj = fb_get("banned")
+            if isinstance(bobj, dict):
+                for k, v in bobj.items():
+                    if v and re.fullmatch(r"\d{3,20}", str(k)) and int(k) != OWNER_ID:
+                        db.execute("REPLACE INTO bans VALUES(?,?)", (int(k), int(time.time())))
+                db.commit()
+
+            # 3) O'yindan yuborilgan bot rassilkasi (bot_broadcasts)
+            bq = fb_get("bot_broadcasts")
+            if isinstance(bq, dict):
+                for key, item in bq.items():
+                    if not isinstance(item, dict) or item.get("status") != "pending":
+                        continue
+                    if str(item.get("by") or "") != str(OWNER_ID):
+                        fb_put(f"bot_broadcasts/{key}", {"status": "rejected", "at": int(time.time() * 1000)})
+                        continue
+                    msg_txt = str(item.get("text") or "").strip()
+                    if not msg_txt:
+                        fb_delete(f"bot_broadcasts/{key}")
+                        continue
+                    fb_put(f"bot_broadcasts/{key}", {**item, "status": "sending"})
+                    uids = [r[0] for r in db.execute("SELECT id FROM users").fetchall()]
+                    ok_c = fail_c = 0
+                    safe_txt = html.escape(msg_txt)
+                    for uid in uids:
+                        if is_banned(uid):
+                            continue
+                        r = api("sendMessage", {"chat_id": uid, "text": f"👑 <b>ARCO COIN E'LON:</b>\n\n{safe_txt}", "parse_mode": "HTML"})
+                        if r.get("ok"):
+                            ok_c += 1
+                        else:
+                            fail_c += 1
+                        time.sleep(0.04)
+                    fb_put(f"bot_broadcasts/{key}", {**item, "status": "sent", "sent": ok_c, "failed": fail_c, "doneAt": int(time.time() * 1000)})
+                    if OWNER_ID:
+                        send(OWNER_ID, f"📣 <b>O'yindan yuborilgan rassilka tugadi!</b>\n✅ Yuborildi: <b>{ok_c}</b> · ❌ Xato: <b>{fail_c}</b>")
+        except Exception as e:
+            print("FB sync xato:", e)
+        time.sleep(12)
+
+
 def main():
     global BOT_NAME
     if not TOKEN:
@@ -703,12 +896,14 @@ def main():
             {"command": "top", "description": "Top 10 reyting (jonli)"},
             {"command": "profile", "description": "Mening profilim"},
             {"command": "vip", "description": "15 Stars Imperial Admin VIP"},
+            {"command": "admin", "description": "Admin / Owner panel"},
             {"command": "ref", "description": "Taklif havolasi"},
             {"command": "channel", "description": "Rasmiy kanallar"},
             {"command": "help", "description": "Yordam"},
         ]
     })
     load_emoji()
+    threading.Thread(target=firebase_sync_loop, daemon=True).start()
     offset = 0
     while True:
         try:

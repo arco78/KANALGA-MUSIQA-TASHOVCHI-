@@ -33,8 +33,8 @@ input{user-select:text;-webkit-user-select:text}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 7px;flex-shrink:0}
 .brand{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .hdr-r{display:flex;align-items:center;gap:6px}
-.ico-btn{width:35px;height:35px;border-radius:50%;background:linear-gradient(145deg,rgba(24,72,54,.68),rgba(8,30,22,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(240,204,108,.5);color:var(--gold-lt);display:grid;place-items:center;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px rgba(0,0,0,.35);padding:0;text-decoration:none}
-.ico-btn svg{display:block;margin:auto}
+.ico-btn{width:35px;height:35px;min-width:35px;min-height:35px;border-radius:50%;background:linear-gradient(145deg,rgba(24,72,54,.68),rgba(8,30,22,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(240,204,108,.5);color:var(--gold-lt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px rgba(0,0,0,.35);padding:0;margin:0;line-height:0;text-decoration:none;flex-shrink:0;position:relative;box-sizing:border-box}
+.ico-btn svg{display:block;flex-shrink:0;pointer-events:none;margin:0}
 .ico-btn.gold{border-color:rgba(240,204,108,.82);box-shadow:0 0 14px rgba(240,204,108,.3),inset 0 1px 0 rgba(255,244,196,.4)}
 .ico-btn.muted{opacity:.55;border-color:rgba(255,255,255,.22)}
 /* Glass Panels */
@@ -128,18 +128,32 @@ input{user-select:text;-webkit-user-select:text}
   .stage{min-height:118px}
   .coin-hit{width:clamp(124px,min(48vw,22vh),156px);height:clamp(124px,min(48vw,22vh),156px)}
 }
-/* Bottom Dock — 100% transparent across ALL themes (1M+ / 10M+) */
-.dock{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;border-radius:20px;padding:5px;margin-top:6px;flex-shrink:0;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid transparent!important;box-shadow:none!important}
+/* Bottom Dock — iOS 27 Liquid Glass transparent capsule across ALL themes (1M+ / 10M+) */
+.dock{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;border-radius:999px;padding:5px 6px;margin-top:6px;flex-shrink:0;background:transparent!important;backdrop-filter:saturate(135%);-webkit-backdrop-filter:saturate(135%);border:1px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(255,255,255,.16),0 10px 28px rgba(0,0,0,.22)!important;overflow:hidden}
+.dock::before{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 42%,rgba(255,255,255,.04) 100%);z-index:0}
 .dock.has-admin{grid-template-columns:repeat(6,1fr)}
-.tab{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid transparent;border-radius:15px;color:rgba(255,255,255,.9);padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8);filter:drop-shadow(0 1px 4px rgba(0,0,0,.85));box-shadow:none!important}
-.tab.active{color:#fff;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:rgba(240,204,108,.9);box-shadow:none!important}
-.tab[data-v="mine"].active{border-color:rgba(245,207,107,.95);color:#fef08a;background:transparent!important}
-.tab[data-v="boost"].active{border-color:rgba(52,211,153,.95);color:#a7f3d0;background:transparent!important}
-.tab[data-v="earn"].active{border-color:rgba(251,146,60,.95);color:#fed7aa;background:transparent!important}
-.tab[data-v="friends"].active{border-color:rgba(56,189,248,.95);color:#bae6fd;background:transparent!important}
-.tab[data-v="shop"].active{border-color:rgba(192,132,252,.95);color:#e9d5ff;background:transparent!important}
+.dock.has-owner-admin{grid-template-columns:repeat(7,1fr);gap:1.5px;padding:5px 4px}
+.dock.has-owner-admin .tab{font-size:8.3px;padding:5px 1px;gap:2px}
+.tab{position:relative;z-index:1;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid transparent;border-radius:999px;color:rgba(255,255,255,.92);padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5px;font-size:9.5px;font-weight:700;cursor:pointer;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.75);filter:drop-shadow(0 1px 3px rgba(0,0,0,.85));box-shadow:none!important;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .18s,color .18s,box-shadow .18s}
+.tab:active{transform:scale(.94)}
+.tab.active{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:rgba(255,255,255,.58);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.2)!important}
+.tab[data-v="mine"].active{border-color:rgba(245,207,107,.88);color:#fef08a;box-shadow:inset 0 1px 0 rgba(255,248,200,.72),inset 0 -1px 0 rgba(245,207,107,.24),0 0 14px rgba(245,207,107,.28)!important}
+.tab[data-v="boost"].active{border-color:rgba(52,211,153,.88);color:#a7f3d0;box-shadow:inset 0 1px 0 rgba(209,250,229,.72),inset 0 -1px 0 rgba(52,211,153,.24),0 0 14px rgba(52,211,153,.28)!important}
+.tab[data-v="earn"].active{border-color:rgba(251,146,60,.88);color:#fed7aa;box-shadow:inset 0 1px 0 rgba(255,237,213,.72),inset 0 -1px 0 rgba(251,146,60,.24),0 0 14px rgba(251,146,60,.28)!important}
+.tab[data-v="friends"].active{border-color:rgba(56,189,248,.88);color:#bae6fd;box-shadow:inset 0 1px 0 rgba(224,242,254,.72),inset 0 -1px 0 rgba(56,189,248,.24),0 0 14px rgba(56,189,248,.28)!important}
+.tab[data-v="shop"].active{border-color:rgba(192,132,252,.88);color:#e9d5ff;box-shadow:inset 0 1px 0 rgba(243,232,255,.72),inset 0 -1px 0 rgba(192,132,252,.24),0 0 14px rgba(192,132,252,.28)!important}
+.tab[data-v="owner"]{color:#fde68a}
+.tab[data-v="owner"].active{border-color:rgba(250,204,21,.95);color:#fef9c3;box-shadow:inset 0 1px 0 rgba(254,249,195,.8),inset 0 -1px 0 rgba(250,204,21,.3),0 0 16px rgba(250,204,21,.38)!important}
 .tab[data-v="admin"]{color:#fda4af}
-.tab[data-v="admin"].active{border-color:rgba(251,113,133,.95);color:#ffe4e6;background:transparent!important}
+.tab[data-v="admin"].active{border-color:rgba(251,113,133,.92);color:#ffe4e6;box-shadow:inset 0 1px 0 rgba(255,228,230,.72),inset 0 -1px 0 rgba(251,113,133,.28),0 0 14px rgba(251,113,133,.3)!important}
+.ann-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:13px;background:linear-gradient(90deg,rgba(180,120,18,.42),rgba(120,40,18,.38));border:1px solid rgba(250,204,21,.55);font-size:11px;font-weight:700;color:#fef9c3;flex-shrink:0}
+.ann-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ban-overlay{position:fixed;inset:0;z-index:200;background:rgba(10,4,6,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px}
+.ban-overlay.open{display:flex}
+.chat-feed{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;padding-right:2px}
+.chat-msg{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:7px 9px;font-size:11.5px;line-height:1.35}
+.chat-msg-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;color:var(--gold-lt);font-weight:800;margin-bottom:3px}
+.adm-stats-4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 /* Secondary Views */
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0;flex-shrink:0}
 .sec-t{font-size:14px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.65)}
@@ -303,9 +317,11 @@ input{user-select:text;-webkit-user-select:text}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#7ce8ff" stroke="#e6fbff" stroke-width="1"/></svg>
       </a>
       <button class="ico-btn gold" id="ownerBtn" style="display:none" onclick="openOwner()" title="Owner">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M3 18L5 8l4.5 4L12 5l2.5 7L19 8l2 10H3z" fill="url(#vg)" stroke="#fff3c4" stroke-width=".9" stroke-linejoin="round"/>
-          <rect x="4" y="18.3" width="16" height="2.2" rx="1" fill="url(#vg)"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="position:absolute;inset:0;margin:auto">
+          <g transform="translate(0,-0.75)">
+            <path d="M3 18L5 8l4.5 4L12 5l2.5 7L19 8l2 10H3z" fill="url(#vg)" stroke="#fff3c4" stroke-width=".9" stroke-linejoin="round"/>
+            <rect x="4" y="18.3" width="16" height="2.2" rx="1" fill="url(#vg)"/>
+          </g>
         </svg>
       </button>
       <button class="ico-btn" id="langBtn" onclick="cycleLang()">UZ</button>
@@ -319,6 +335,11 @@ input{user-select:text;-webkit-user-select:text}
 
   <main class="views">
     <section class="view active" id="v-mine">
+      <div class="ann-bar" id="annBanner">
+        <span class="ann-txt" id="annText" onclick="openGameChat()">📢 E'lon</span>
+        <button class="pill-btn gold" style="height:22px;padding:0 8px" onclick="openGameChat()">💬 Chat</button>
+        <button class="pill-btn" style="height:22px;padding:0 7px" onclick="dismissAnn()">×</button>
+      </div>
       <div class="gcard sub-card">
         <img class="santa-bg" id="santaImg" src="./assets/emerald_santa.jpg" alt="" onerror="this.style.display='none'">
         <div class="sub-scrim"></div>
@@ -328,11 +349,11 @@ input{user-select:text;-webkit-user-select:text}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5"/><path d="M19 8v6M16 11h6"/></svg>
             </div>
             <div>
-              <div class="sub-title" data-i="subTitle">2 ta majburiy kanalga obuna</div>
-              <div class="sub-rew">+100K $ARCO (har biri +50K)</div>
+              <div class="sub-title" id="subTitleLbl" data-i="subTitle">2 ta majburiy kanalga obuna</div>
+              <div class="sub-rew" id="subRewLbl">+100K $ARCO (har biri +50K)</div>
             </div>
           </div>
-          <div class="sub-ch-list">
+          <div class="sub-ch-list" id="subChList">
             <div class="sub-ch">
               <span class="sub-ch-n">📢 @arco_muzzz</span>
               <div class="sub-ch-b">
@@ -537,60 +558,124 @@ input{user-select:text;-webkit-user-select:text}
       </div>
       <div id="shopProfilePane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0"></div>
     </section>
-    <section class="view" id="v-admin">
-      <div class="gcard" style="padding:11px">
+    <section class="view" id="v-owner">
+      <div class="gcard" style="padding:11px;border-color:rgba(250,204,21,.6)">
         <div class="sec-h">
-          <div class="sec-t" id="admTitle">🛡️ Admin Panel</div>
-          <button class="btn em" style="padding:5px 9px;font-size:10px" onclick="refreshAdminPanel()">Yangilash</button>
+          <div class="sec-t" style="color:#fef08a">👑 Owner Panel (Faqat siz)</div>
+          <button class="btn em" style="padding:5px 9px;font-size:10px" onclick="refreshOwnerPanel()">Yangilash</button>
         </div>
-        <div class="adm-stats" style="margin-top:8px">
-          <div class="adm-stat"><b id="admPlayersCnt">0</b><span>O'yinchilar</span></div>
-          <div class="adm-stat"><b id="admAdminsCnt">0</b><span>Adminlar</span></div>
-          <div class="adm-stat"><b id="admVipsCnt">0</b><span>15⭐ VIP</span></div>
+        <div class="adm-stats-4" style="margin-top:8px">
+          <div class="adm-stat"><b id="ownPlayersCnt">0</b><span>O'yinchi</span></div>
+          <div class="adm-stat"><b id="ownAdminsCnt">0</b><span>Admin</span></div>
+          <div class="adm-stat"><b id="ownVipsCnt">0</b><span>15⭐ VIP</span></div>
+          <div class="adm-stat"><b id="ownBansCnt">0</b><span>Ban</span></div>
         </div>
       </div>
-      <div class="gcard" id="admManageBox" style="padding:11px;display:none;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">👑 Admin berish / olish (Faqat Owner)</div>
-        <div class="sec-s">Quyidagi o'yinchiga admin bering — uning pastgi menyusida <b>Admin</b> bo'limi va niki oldida <b>ADMIN</b> belgisi ochiladi.</div>
-        <div style="display:flex;gap:6px">
-          <input class="search" id="admAddUidInp" placeholder="Telegram ID kiriting..." style="flex:1">
-          <button class="btn em" style="padding:6px 10px;font-size:11px" onclick="setAdminRole(($('admAddUidInp').value||'').trim(),true)">+ Admin</button>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
+        <div class="sec-t" style="font-size:12.5px">📣 Chat & Botga xabar yuborish</div>
+        <input class="search" id="ownMsgInp" placeholder="O'yin chati / e'lon yoki bot xabari...">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#ffe58a" onclick="sendOwnerAnnouncement()">💬 Chat + E'lon</button>
+          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="sendBotBroadcastFromGame()">🤖 Botga hammaga</button>
+          <button class="btn red" style="padding:6px 8px;font-size:10.5px" onclick="clearOwnerAnnouncement()">E'lonni o'chir</button>
         </div>
-        <div class="vip-list" id="admPlayersList"><div class="empty">Yuklanmoqda...</div></div>
+        <div class="sec-s" id="ownBcastStatus"></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">⭐ 15 Stars VIP Tasdiqlash</div>
-        <div class="sec-s">15 ⭐ yuborgan o'yinchiga <b>Imperial Admin Tema + 100M $ARCO + 1M/soat</b> bering.</div>
+        <div class="sec-t" style="font-size:12.5px">📢 Kanal qo'shish / o'chirish</div>
         <div style="display:flex;gap:6px">
-          <input class="search" id="admVipUidInp" placeholder="Telegram ID kiriting..." style="flex:1">
-          <button class="btn" style="padding:6px 10px;font-size:11px;border-color:#ffe58a" onclick="grantVipById(($('admVipUidInp').value||'').trim())">+15⭐</button>
+          <input class="search" id="ownChUserInp" placeholder="@kanal_nomi" style="flex:1.4">
+          <input class="search" id="ownChRewInp" type="number" min="0" value="50000" placeholder="Bonus" style="flex:0.8">
+          <button class="btn em" style="padding:6px 9px;font-size:10.5px" onclick="addCustomChannel()">+ Qo'sh</button>
         </div>
-        <div class="vip-list" id="admVipList"><div class="empty">Yuklanmoqda...</div></div>
+        <div class="vip-list" id="ownChList"><div class="empty">Faqat asosiy 2 kanal</div></div>
       </div>
-      <div class="gcard" id="admOwnerTools" style="padding:11px;display:none;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">📦 Fasllar Arxivi (Test rejimi)</div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-t" style="font-size:12.5px">⭐ 15 Stars VIP boshqaruvi (Faqat Owner!)</div>
+        <div class="sec-s">Adminlar VIP bera olmaydi — faqat siz berasiz yoki bekor qilasiz (100M + 1M/soat).</div>
+        <div style="display:flex;gap:6px">
+          <input class="search" id="ownVipUidInp" placeholder="Telegram ID..." style="flex:1">
+          <button class="btn" style="padding:6px 9px;font-size:10.5px;border-color:#ffe58a" onclick="grantVipById(($('ownVipUidInp').value||'').trim())">+15⭐</button>
+          <button class="btn red" style="padding:6px 9px;font-size:10.5px" onclick="revokeVipById(($('ownVipUidInp').value||'').trim())">VIP o'chir</button>
+        </div>
+        <div class="vip-list" id="ownVipList"><div class="empty">Yuklanmoqda...</div></div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-t" style="font-size:12.5px">👑 Admin berish / olish (Faqat tartib nazorati)</div>
+        <div style="display:flex;gap:6px">
+          <input class="search" id="ownAdmUidInp" placeholder="Telegram ID..." style="flex:1">
+          <button class="btn em" style="padding:6px 10px;font-size:11px" onclick="setAdminRole(($('ownAdmUidInp').value||'').trim(),true)">+ Admin</button>
+        </div>
+        <div class="vip-list" id="ownAdmList"><div class="empty">Yuklanmoqda...</div></div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-t" style="font-size:12.5px">💰 Balansni boshqarish</div>
+        <div style="display:flex;gap:5px">
+          <input class="search" id="ownBalUidInp" placeholder="ID" style="flex:1.1">
+          <input class="search" id="ownBalAmtInp" type="number" placeholder="Summa" style="flex:1">
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('add')">+ Qo'sh</button>
+          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('sub')">- Ayir</button>
+          <button class="btn red" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('zero')">0 ga</button>
+        </div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-t" style="font-size:12.5px">📦 Fasllar Test & Sozlamalar</div>
         <div class="season-row-btns">
           <button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button>
           <button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button>
           <button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button>
           <button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button>
         </div>
-        <div class="sec-s" style="margin-top:2px">Firebase RTDB / Stars API sozlamalari:</div>
-        <button class="btn em" style="width:100%" onclick="openOwner()">⚙️ URL & Reset Sozlamalar</button>
+        <button class="btn em" style="width:100%" onclick="openOwner()">⚙️ Firebase URL / Stars API / Reset</button>
+      </div>
+    </section>
+    <section class="view" id="v-admin">
+      <div class="gcard" style="padding:11px">
+        <div class="sec-h">
+          <div class="sec-t" id="admTitle">🛡️ Admin — Tartib Nazorati</div>
+          <button class="btn em" style="padding:5px 9px;font-size:10px" onclick="refreshAdminPanel()">Yangilash</button>
+        </div>
+        <div class="sec-s" style="margin-top:4px">Adminlar faqat tartibni saqlaydi (VIP, tanga, kanal va rassilka faqat Owner’da).</div>
+        <div class="adm-stats" style="margin-top:8px">
+          <div class="adm-stat"><b id="admPlayersCnt">0</b><span>O'yinchilar</span></div>
+          <div class="adm-stat"><b id="admAdminsCnt">0</b><span>Adminlar</span></div>
+          <div class="adm-stat"><b id="admBansCnt">0</b><span>Bloklangan</span></div>
+        </div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-t" style="font-size:12.5px">🚫 Qoidabuzarlarni boshqarish (Ban / Unban)</div>
+        <input class="search" id="admSearchInp" placeholder="Ism, @nick yoki ID qidirish..." oninput="renderAdminModList()">
+        <div class="vip-list" id="admModList"><div class="empty">Yuklanmoqda...</div></div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-h">
+          <div class="sec-t" style="font-size:12.5px">💬 E'lon va Chat nazorati</div>
+          <button class="btn" style="padding:4px 8px;font-size:10px" onclick="openGameChat()">Ochish</button>
+        </div>
+        <div class="chat-feed" id="admChatList"><div class="empty">Xabarlar yo'q</div></div>
       </div>
     </section>
   </main>
 
   <nav class="dock" id="bottomDock">
-    <button class="tab active" data-v="mine" onclick="go('mine')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#f0cc6c" stroke-width="2.2"/><circle cx="12" cy="12" r="4.5" fill="#f0cc6c" opacity=".35"/></svg><span>Mine</span></button>
-    <button class="tab" data-v="boost" onclick="go('boost')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.2-2 5-2 5s3.8-.5 5-2l9-9a4 4 0 00-5.6-5.6l-9 9z"/><path d="M12 8l4 4"/></svg><span>Boost</span></button>
-    <button class="tab" data-v="earn" onclick="go('earn')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c0-1.1-1.1-1.9-2.5-1.9s-2.5.8-2.5 1.9 1.1 1.6 2.5 1.9 2.5.9 2.5 2-1.1 1.9-2.5 1.9-2.5-.8-2.5-1.9M12 6v12" stroke-linecap="round"/></svg><span>Earn</span></button>
-    <button class="tab" data-v="friends" onclick="go('friends')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.5-4.8 6-4.8s6 1.8 6 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M17.5 14.2c2.2.4 3.5 1.8 3.5 4.2"/></svg><span>Do'stlar</span></button>
-    <button class="tab" data-v="shop" onclick="go('shop')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 01-12 0V4z"/><path d="M6 6H3v2a3 3 0 003 3M18 6h3v2a3 3 0 01-3 3M12 14v4M8 20h8"/></svg><span>Tema/Top</span></button>
-    <button class="tab" id="adminTab" data-v="admin" style="display:none" onclick="go('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></button>
+    <button class="tab active" data-v="mine" onclick="go('mine')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#f0cc6c" stroke-width="2.2"/><circle cx="12" cy="12" r="4.5" fill="#f0cc6c" opacity=".35"/></svg><span>Mine</span></button>
+    <button class="tab" data-v="boost" onclick="go('boost')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.2-2 5-2 5s3.8-.5 5-2l9-9a4 4 0 00-5.6-5.6l-9 9z"/><path d="M12 8l4 4"/></svg><span>Boost</span></button>
+    <button class="tab" data-v="earn" onclick="go('earn')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c0-1.1-1.1-1.9-2.5-1.9s-2.5.8-2.5 1.9 1.1 1.6 2.5 1.9 2.5.9 2.5 2-1.1 1.9-2.5 1.9-2.5-.8-2.5-1.9M12 6v12" stroke-linecap="round"/></svg><span>Earn</span></button>
+    <button class="tab" data-v="friends" onclick="go('friends')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.5-4.8 6-4.8s6 1.8 6 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M17.5 14.2c2.2.4 3.5 1.8 3.5 4.2"/></svg><span>Do'stlar</span></button>
+    <button class="tab" data-v="shop" onclick="go('shop')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 01-12 0V4z"/><path d="M6 6H3v2a3 3 0 003 3M18 6h3v2a3 3 0 01-3 3M12 14v4M8 20h8"/></svg><span>Tema/Top</span></button>
+    <button class="tab" id="ownerTab" data-v="owner" style="display:none" onclick="go('owner')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 17L5 8l4.5 4L12 5l2.5 7L19 8l2 9H3z"/><rect x="4" y="18" width="16" height="2" rx="1"/></svg><span>Owner</span></button>
+    <button class="tab" id="adminTab" data-v="admin" style="display:none" onclick="go('admin')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></button>
   </nav>
 </div>
 
+<div class="ban-overlay" id="banOverlay">
+  <div style="font-size:48px">🚫</div>
+  <h2 style="margin:0;color:#fca5a5">Hisobingiz bloklangan</h2>
+  <p style="margin:0;color:var(--sub);font-size:13px;max-width:300px">Qoidabuzarlik sababli kirish cheklangan. Murojaat uchun @ra1kxim ga yozing.</p>
+  <button class="btn" onclick="openSupport()">📩 @ra1kxim bilan bog'lanish</button>
+</div>
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -687,10 +772,10 @@ function getGenTheme(idNum){
     enGlow:`hsla(${hue},90%,65%,.58)`,fx:st.fx
   };
 }
-let adminIds=new Set();
+let adminIds=new Set(),bannedIds=new Set(),extraChannels=[],curAnn=null,gameChat=[],admRowsCache=[];
 const isAdminUser=id=>adminIds.has(String(id||''));
 const isStaff=()=>isOwner||isAdminUser(myId);
-const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
+const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
 const safeHttpsUrl=u=>{u=String(u||'').trim().replace(/\/+$/,'');return /^https:\/\/[a-z0-9.-]+/i.test(u)?u:'';};
 const safeNum=(v,min=0,max=1e15)=>{v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;};
 const loadBestLocalSave=()=>{
@@ -935,7 +1020,7 @@ function verifySub(n){
   if(!n){if(!S.sub1Done)verifySub(1);if(!S.sub2Done)verifySub(2);return;}
   if(n===1){if(S.sub1Done)return toast('@arco_muzzz allaqachon tasdiqlangan!');S.sub1Done=true;S.subDone=S.sub1Done&&S.sub2Done;S.balance+=50000;S.totalEarned+=50000;toast(`✅ ${CHANNEL_1_NAME} tasdiqlandi! +50K $ARCO`);}
   else{if(S.sub2Done)return toast('@arcocoin_news allaqachon tasdiqlangan!');S.sub2Done=true;S.subDone=S.sub1Done&&S.sub2Done;S.balance+=50000;S.totalEarned+=50000;toast(`✅ ${CHANNEL_2_NAME} tasdiqlandi! +50K $ARCO`);}
-  renderTop();save();
+  renderDynamicChannels();renderTop();save();
 }
 function activateTurbo(){if(Date.now()<S.turboUntil)return toast('BOOST allaqachon ishlayapti!');if(S.turboCharges<=0)return toast('Turbo tugagan (0/3)');S.turboCharges--;S.turboUntil=Date.now()+20000;toast('🔥 1000% BOOST (10x) yoqildi! 20s');renderTop();save();}
 function useFullEnergy(){if(S.fullCharges<=0)return toast('Bugungi tiklash tugagan!');S.fullCharges--;S.energy=S.maxEnergy;toast('⚡ Energiya 100% tiklandi!');renderTop();save();}
@@ -946,7 +1031,7 @@ function claimTier(req,lbl){const k='t_'+req;if(S.claimedTiers.includes(k))retur
 function openContest(){openModal(`<h3>🏆 10-Kunlik Konkurs</h3><p>Eng ko'p $ARCO yig'gan g'oliblar Winner Coin va mukofotlarni oladi. Hozirgi balansingiz: <b>${fmt(S.balance)} $ARCO</b>.</p><button class="btn" onclick="closeModal()">Yopish</button>`);}
 function copyRef(){navigator.clipboard&&navigator.clipboard.writeText($('refUrl').textContent).catch(()=>{});toast('Havola nusxalandi!');}
 function shareRef(){const u=`https://t.me/share/url?url=${encodeURIComponent($('refUrl').textContent)}&text=${encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsumda 0 dan boshlang! 🎄')}`;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
-function go(v){if(v==='admin'&&!isStaff())return toast('Faqat Owner va Adminlar uchun!');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const vw=$('v-'+v);if(vw)vw.classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();renderSpinWheel();}if(v==='shop'){renderThemes();syncLeaderboard(true);if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}if(v==='admin'){refreshAdminPanel();}}
+function go(v){if(v==='owner'&&!isOwner)return toast('Faqat Owner uchun!');if(v==='admin'&&!isStaff())return toast('Faqat Owner va Adminlar uchun!');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const vw=$('v-'+v);if(vw)vw.classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();renderSpinWheel();}if(v==='shop'){renderThemes();syncLeaderboard(true);if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}if(v==='owner'){refreshOwnerPanel();}if(v==='admin'){refreshAdminPanel();}}
 function setEarnMode(m){earnMode=m;$('etTasks').classList.toggle('active',m==='tasks');$('etCards').classList.toggle('active',m==='cards');if($('etSpin'))$('etSpin').classList.toggle('active',m==='spin');$('earnTasksPane').style.display=m==='tasks'?'flex':'none';$('earnCardsPane').style.display=m==='cards'?'flex':'none';if($('earnSpinPane'))$('earnSpinPane').style.display=m==='spin'?'flex':'none';if(m==='tasks'){renderTaskChips();renderTasks();}else if(m==='cards'){renderCardChips();renderCards();}else{renderSpinWheel();updateSpinUI();}}
 const SPIN_PRIZES=[
   {lbl:'+2.5K',val:2500,type:'coin',col:'#0f766e'},
@@ -1139,6 +1224,7 @@ function renderProfile(){
       <div class="prof-row"><span>Til / Musiqa</span><b>${esc(S.lang)} · ${S.musicOn?'🔊 ON':'🔇 OFF'}</b></div>
       <div class="prof-row"><span>Bulut sinxroni</span><b>${syncStatus}</b></div>
       <div class="prof-row"><span>Oxirgi saqlash</span><b>${fmtDate(S.lastTick)}</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v13 (iOS 27 Glass)</b></div>
     </div>
   `;
 }
@@ -1219,26 +1305,136 @@ async function pushScore(){
     cloudBestBal=Math.max(cloudBestBal,balNow);cloudBestTaps=Math.max(cloudBestTaps,tapsNow);
   }catch(e){}
 }
-async function fetchAdmins(){
+function renderDynamicChannels(){
+  const el=$('subChList');if(!el)return;
+  const rows=[
+    {key:'_1',username:'arco_muzzz',ico:'📢',rew:50000,done:!!S.sub1Done,builtIn:1},
+    {key:'_2',username:'arcocoin_news',ico:'📰',rew:50000,done:!!S.sub2Done,builtIn:2},
+  ];
+  for(const ch of extraChannels){
+    if(!ch||!ch.username)continue;
+    rows.push({key:ch.key,username:ch.username,ico:'📣',rew:safeNum(ch.reward,0,1e9),done:!!(S.extraSubs&&S.extraSubs[ch.key]),builtIn:0});
+  }
+  const totalRew=rows.reduce((a,b)=>a+b.rew,0);
+  if($('subTitleLbl'))$('subTitleLbl').textContent=`${rows.length} ta majburiy kanalga obuna`;
+  if($('subRewLbl'))$('subRewLbl').textContent=`+${fmtS(totalRew)} $ARCO`;
+  el.innerHTML=rows.map(r=>{
+    const oClk=r.builtIn?`openChannel(${r.builtIn})`:`openTgUser('${esc(r.username)}')`;
+    const vClk=r.builtIn?`verifySub(${r.builtIn})`:`verifyExtraSub('${esc(r.key)}',${Math.floor(r.rew)})`;
+    const vid=r.builtIn?`id="verifyBtn${r.builtIn}" `:'';
+    return `<div class="sub-ch"><span class="sub-ch-n">${r.ico} @${esc(r.username)}</span><div class="sub-ch-b"><button class="pill-btn" onclick="${oClk}">Ochish ↗</button><button ${vid}class="pill-btn ${r.done?'done':'gold'}" onclick="${vClk}">${r.done?'✓ OLINGAN':'+'+fmtS(r.rew)}</button></div></div>`;
+  }).join('');
+}
+function openTgUser(u){const url='https://t.me/'+String(u||'').replace(/^@/,'');if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(url);return;}catch(x){}}location.href=url;}
+function verifyExtraSub(key,rew){
+  if(!S.extraSubs)S.extraSubs={};
+  if(S.extraSubs[key])return toast('Bu kanal allaqachon tasdiqlangan!');
+  S.extraSubs[key]=true;
+  const r=safeNum(rew,0,1e9);
+  S.balance+=r;S.totalEarned+=r;
+  renderDynamicChannels();renderTop();save();
+  toast(`✅ Kanal tasdiqlandi! +${fmt(r)} $ARCO`);
+}
+function renderAnnBanner(){
+  const b=$('annBanner'),t=$('annText');if(!b||!t)return;
+  if(curAnn&&curAnn.text&&safeNum(curAnn.at)>safeNum(S.dismissedAnn)){
+    t.textContent=`📢 ${curAnn.text}`;
+    b.style.display='flex';
+  }else b.style.display='none';
+}
+function dismissAnn(){if(curAnn&&curAnn.at)S.dismissedAnn=safeNum(curAnn.at);save();renderAnnBanner();}
+function renderChatItems(list){
+  if(!list||!list.length)return `<div class="empty">Hozircha xabarlar yo'q</div>`;
+  return list.map(m=>{
+    const delBtn=isStaff()?`<button class="btn red" style="padding:2px 6px;font-size:9px" onclick="deleteChatMsg('${esc(m.key)}')">O'chir</button>`:'';
+    return `<div class="chat-msg"><div class="chat-msg-h"><span>${m.role==='OWNER'?'👑 OWNER':'💬 E\'lon'} · ${fmtDate(m.at)}</span>${delBtn}</div><div>${esc(m.text)}</div></div>`;
+  }).join('');
+}
+function openGameChat(){
+  openModal(`<h3>💬 ARCO News & Chat</h3><div class="chat-feed">${renderChatItems(gameChat)}</div><button class="btn" style="width:100%" onclick="closeModal()">Yopish</button>`);
+}
+async function deleteChatMsg(key){
+  if(!isStaff())return toast('Ruxsat yo‘q!');
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   try{
-    const r=await fetch(`${base}/admins.json`);
-    if(r&&r.ok){
-      const obj=await r.json();
-      adminIds=new Set(obj&&typeof obj==='object'?Object.keys(obj).filter(k=>obj[k]):[]);
+    await fetch(`${base}/game_chat/${encodeURIComponent(key)}.json`,{method:'DELETE'});
+    gameChat=gameChat.filter(x=>x.key!==key);
+    toast('Xabar o‘chirildi!');
+    if($('admChatList'))$('admChatList').innerHTML=renderChatItems(gameChat);
+    if($('modalBg').classList.contains('open'))openGameChat();
+  }catch(e){toast('Xatolik!');}
+}
+async function syncConfigAndStatus(){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base)return;
+  try{
+    const [ar,br,cr,anr,chr,rvr,adjr]=await Promise.all([
+      fetch(`${base}/admins.json`).catch(()=>null),
+      fetch(`${base}/banned.json`).catch(()=>null),
+      fetch(`${base}/config/channels.json`).catch(()=>null),
+      fetch(`${base}/config/announcement.json`).catch(()=>null),
+      fetch(`${base}/game_chat.json`).catch(()=>null),
+      hasRealTg?fetch(`${base}/revoked_vip/${encodeURIComponent(myId)}.json`).catch(()=>null):Promise.resolve(null),
+      hasRealTg?fetch(`${base}/owner_adjustments/${encodeURIComponent(myId)}.json`).catch(()=>null):Promise.resolve(null),
+    ]);
+    if(ar&&ar.ok){const ao=await ar.json();adminIds=new Set(ao&&typeof ao==='object'?Object.keys(ao).filter(k=>ao[k]):[]);}
+    if(br&&br.ok){const bo=await br.json();bannedIds=new Set(bo&&typeof bo==='object'?Object.keys(bo).filter(k=>bo[k]):[]);}
+    if(cr&&cr.ok){
+      const co=await cr.json();
+      extraChannels=co&&typeof co==='object'?Object.entries(co).filter(([,v])=>v&&v.username).map(([key,v])=>({key,username:String(v.username).replace(/^@/,''),reward:safeNum(v.reward,0,1e9)})):[];
+      renderDynamicChannels();
     }
+    if(anr&&anr.ok){curAnn=await anr.json();renderAnnBanner();}
+    if(chr&&chr.ok){
+      const cho=await chr.json();
+      gameChat=cho&&typeof cho==='object'?Object.entries(cho).filter(([,v])=>v&&v.text).map(([key,v])=>({key,text:String(v.text),role:String(v.role||'OWNER'),at:safeNum(v.at)})).sort((a,b)=>b.at-a.at).slice(0,40):[];
+      if($('admChatList'))$('admChatList').innerHTML=renderChatItems(gameChat);
+    }
+    if(rvr&&rvr.ok){
+      const rv=await rvr.json();
+      const rvAt=rv&&typeof rv==='object'?safeNum(rv.at):0;
+      if(rvAt>safeNum(S.lastRevokeAt)){
+        S.lastRevokeAt=rvAt;
+        if(S.adminOwned||S.adminPackClaimed){
+          if(S.adminPackClaimed){
+            S.balance=Math.max(0,S.balance-ADMIN_BONUS_COINS);
+            S.totalEarned=Math.max(0,S.totalEarned-ADMIN_BONUS_COINS);
+            S.hourBonus=Math.max(0,(S.hourBonus||0)-ADMIN_BONUS_PPH);
+          }
+          S.adminOwned=false;S.adminPackClaimed=false;
+          if(S.theme==='admin_royal')S.theme='season_'+getRealSeason();
+          applyTheme(S.theme);renderThemes();
+          toast('⚠️ VIP paket Owner tomonidan bekor qilindi.');
+        }
+        save();renderTop();
+      }
+    }
+    if(adjr&&adjr.ok){
+      const adj=await adjr.json();
+      if(adj&&typeof adj==='object'&&adj.mode){
+        if(adj.mode==='add')S.balance+=safeNum(adj.amount);
+        else if(adj.mode==='sub')S.balance=Math.max(0,S.balance-safeNum(adj.amount));
+        else if(adj.mode==='zero'){S.balance=0;S.totalEarned=0;}
+        save();renderTop();
+        fetch(`${base}/owner_adjustments/${encodeURIComponent(myId)}.json`,{method:'DELETE'}).catch(()=>{});
+        pushScore();
+      }
+    }
+    const bo=$('banOverlay');if(bo)bo.classList.toggle('open',!isOwner&&bannedIds.has(myId));
   }catch(e){}
   updateStaffUI();
 }
+async function fetchAdmins(){return syncConfigAndStatus();}
 function updateStaffUI(){
   const staff=isStaff();
-  const tab=$('adminTab'),dock=$('bottomDock'),ob=$('ownerBtn');
-  if(tab)tab.style.display=staff?'flex':'none';
-  if(dock)dock.classList.toggle('has-admin',staff);
-  if(ob)ob.style.display=isOwner?'grid':'none';
-  if($('admManageBox'))$('admManageBox').style.display=isOwner?'flex':'none';
-  if($('admOwnerTools'))$('admOwnerTools').style.display=isOwner?'flex':'none';
-  if($('admTitle'))$('admTitle').textContent=isOwner?'👑 Owner & Admin Panel':'🛡️ Admin Panel';
+  const aTab=$('adminTab'),oTab=$('ownerTab'),dock=$('bottomDock'),ob=$('ownerBtn');
+  if(oTab)oTab.style.display=isOwner?'flex':'none';
+  if(aTab)aTab.style.display=staff?'flex':'none';
+  if(dock){
+    dock.classList.toggle('has-owner-admin',isOwner);
+    dock.classList.toggle('has-admin',!isOwner&&staff);
+  }
+  if(ob)ob.style.display=isOwner?'flex':'none';
   renderTop();
 }
 async function setAdminRole(uid,add){
@@ -1252,41 +1448,186 @@ async function setAdminRole(uid,add){
       :{method:'DELETE'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     if(add)adminIds.add(uid);else adminIds.delete(uid);
-    toast(add?`🛡️ ID ${uid} ga ADMIN berildi!`:`ID ${uid} dan ADMIN olindi!`);
-    refreshAdminPanel();syncLeaderboard(true);
+    toast(add?`🛡️ ID ${uid} ga ADMIN berildi! (Faqat tartib nazorati)`:`ID ${uid} dan ADMIN olindi!`);
+    refreshOwnerPanel();refreshAdminPanel();syncLeaderboard(true);
   }catch(e){toast('Xatolik: Firebase Rules ni tekshiring!');}
 }
-async function refreshAdminPanel(){
-  if(!isStaff())return;
+async function addCustomChannel(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const u=($('ownChUserInp').value||'').trim().replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,'');
+  const rew=Math.floor(safeNum($('ownChRewInp').value,0,1e9));
+  if(!u||u.length<4)return toast('Kanal nomini to‘g‘ri kiriting (@username)!');
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   try{
-    const [pr,ar,vr]=await Promise.all([
+    const key='ch_'+u.toLowerCase();
+    const r=await fetch(`${base}/config/channels/${encodeURIComponent(key)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,reward:rew,by:myId,at:Date.now()})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('ownChUserInp').value='';
+    toast(`📢 @${u} qo‘shildi! (+${fmtS(rew)} $ARCO)`);
+    await syncConfigAndStatus();refreshOwnerPanel();
+  }catch(e){toast('Xatolik!');}
+}
+async function removeCustomChannel(key){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    await fetch(`${base}/config/channels/${encodeURIComponent(key)}.json`,{method:'DELETE'});
+    toast('Kanal o‘chirildi!');
+    await syncConfigAndStatus();refreshOwnerPanel();
+  }catch(e){toast('Xatolik!');}
+}
+async function sendOwnerAnnouncement(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const txt=($('ownMsgInp').value||'').trim();
+  if(!txt)return toast('Xabar matnini yozing!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    await Promise.all([
+      fetch(`${base}/config/announcement.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,by:myId,at:now})}),
+      fetch(`${base}/game_chat/m_${now}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,role:'OWNER',by:myId,at:now})})
+    ]);
+    $('ownMsgInp').value='';
+    toast('💬 Xabar o‘yin chati va e’longa joylandi!');
+    await syncConfigAndStatus();
+  }catch(e){toast('Xatolik!');}
+}
+async function clearOwnerAnnouncement(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    await fetch(`${base}/config/announcement.json`,{method:'DELETE'});
+    curAnn=null;renderAnnBanner();toast('E’lon o‘chirildi!');
+  }catch(e){toast('Xatolik!');}
+}
+async function sendBotBroadcastFromGame(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const txt=($('ownMsgInp').value||'').trim();
+  if(!txt)return toast('Botga yuborish uchun xabar yozing!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    const r=await fetch(`${base}/bot_broadcasts/b_${now}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,by:myId,status:'pending',at:now})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('ownMsgInp').value='';
+    if($('ownBcastStatus'))$('ownBcastStatus').textContent='⏳ Navbatga qo‘shildi — bot ~12s ichida hammaga yuboradi!';
+    toast('🤖 Bot rassilkaga navbatga qo‘shildi!');
+  }catch(e){toast('Xatolik!');}
+}
+async function adjustPlayerCoins(mode){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const uid=($('ownBalUidInp').value||'').trim();
+  const amt=Math.floor(safeNum($('ownBalAmtInp').value,0,1e14));
+  if(!/^[0-9]{3,25}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  if(mode!=='zero'&&amt<=0)return toast('Summa kiriting!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    const [csR,plR]=await Promise.all([fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`),fetch(`${base}/players/${encodeURIComponent(uid)}.json`)]);
+    const cs=csR.ok?await csR.json():null;
+    const pl=plR.ok?await plR.json():null;
+    const curBal=safeNum((cs&&cs.balance)||(pl&&pl.bal));
+    const newBal=mode==='zero'?0:mode==='add'?curBal+amt:Math.max(0,curBal-amt);
+    const ops=[fetch(`${base}/owner_adjustments/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,amount:amt,by:myId,at:now})})];
+    if(cs&&typeof cs==='object'){cs.balance=newBal;if(mode==='zero')cs.totalEarned=0;cs.updatedAt=now;ops.push(fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cs)}));}
+    if(pl&&typeof pl==='object'){pl.bal=newBal;pl.t=now;ops.push(fetch(`${base}/players/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)}));}
+    await Promise.all(ops);
+    toast(`💰 ID ${uid} balansi yangilandi: ${fmt(newBal)} $ARCO`);
+    refreshOwnerPanel();syncLeaderboard(true);
+  }catch(e){toast('Xatolik!');}
+}
+async function setBanPlayer(uid,ban){
+  if(!isStaff())return toast('Ruxsat yo‘q!');
+  if(!/^[0-9]{3,25}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  if(uid===OWNER_ID)return toast('Ownerni bloklab bo‘lmaydi!');
+  if(adminIds.has(uid)&&!isOwner)return toast('Adminni bloklab bo‘lmaydi!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    const r=await fetch(`${base}/banned/${encodeURIComponent(uid)}.json`,ban
+      ?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({by:myId,at:Date.now()})}
+      :{method:'DELETE'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    if(ban)bannedIds.add(uid);else bannedIds.delete(uid);
+    toast(ban?`🚫 ID ${uid} bloklandi!`:`✅ ID ${uid} blokdan chiqarildi!`);
+    renderAdminModList();refreshOwnerPanel();
+  }catch(e){toast('Xatolik!');}
+}
+async function refreshOwnerPanel(){
+  if(!isOwner)return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    const [pr,ar,vr,br,cr]=await Promise.all([
       fetch(`${base}/players.json`).catch(()=>null),
       fetch(`${base}/admins.json`).catch(()=>null),
       fetch(`${base}/vip_grants.json`).catch(()=>null),
+      fetch(`${base}/banned.json`).catch(()=>null),
+      fetch(`${base}/config/channels.json`).catch(()=>null),
     ]);
     const pObj=pr&&pr.ok?(await pr.json()||{}):{};
     const aObj=ar&&ar.ok?(await ar.json()||{}):{};
     const vObj=vr&&vr.ok?(await vr.json()||{}):{};
+    const bObj=br&&br.ok?(await br.json()||{}):{};
+    const cObj=cr&&cr.ok?(await cr.json()||{}):{};
     adminIds=new Set(Object.keys(aObj).filter(k=>aObj[k]));
+    bannedIds=new Set(Object.keys(bObj).filter(k=>bObj[k]));
+    extraChannels=Object.entries(cObj).filter(([,v])=>v&&v.username).map(([key,v])=>({key,username:String(v.username).replace(/^@/,''),reward:safeNum(v.reward,0,1e9)}));
     const rows=Object.entries(pObj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0})).sort((a,b)=>b.bal-a.bal);
-    if($('admPlayersCnt'))$('admPlayersCnt').textContent=fmt(rows.length);
-    if($('admAdminsCnt'))$('admAdminsCnt').textContent=fmt(adminIds.size);
-    if($('admVipsCnt'))$('admVipsCnt').textContent=fmt(Object.keys(vObj).length);
-    const al=$('admPlayersList');
-    if(al&&isOwner){
-      al.innerHTML=rows.length?rows.map(u=>{
+    admRowsCache=rows;
+    if($('ownPlayersCnt'))$('ownPlayersCnt').textContent=fmt(rows.length);
+    if($('ownAdminsCnt'))$('ownAdminsCnt').textContent=fmt(adminIds.size);
+    if($('ownVipsCnt'))$('ownVipsCnt').textContent=fmt(Object.keys(vObj).length);
+    if($('ownBansCnt'))$('ownBansCnt').textContent=fmt(bannedIds.size);
+    if($('ownChList')){
+      $('ownChList').innerHTML=extraChannels.length?extraChannels.map(c=>`<div class="vip-row"><div><b>@${esc(c.username)}</b> <span class="sec-s">+${fmtS(c.reward)} $ARCO</span></div><button class="btn red" style="padding:3px 8px;font-size:10px" onclick="removeCustomChannel('${esc(c.key)}')">O'chir</button></div>`).join(''):`<div class="empty">Qo‘shimcha kanal yo‘q (asosiy 2 kanal faol)</div>`;
+    }
+    if($('ownAdmList')){
+      $('ownAdmList').innerHTML=rows.length?rows.map(u=>{
         const isOwnU=u.id===OWNER_ID,isAdm=adminIds.has(u.id);
         const btn=isOwnU?`<span class="owner-badge">OWNER</span>`:isAdm?`<button class="btn red" style="padding:4px 8px;font-size:10px" onclick="setAdminRole('${esc(u.id)}',false)">Olish</button>`:`<button class="btn em" style="padding:4px 8px;font-size:10px" onclick="setAdminRole('${esc(u.id)}',true)">+ Admin</button>`;
         return `<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isAdm?'<span class="admin-badge">ADMIN</span> ':''}${esc(u.name)}</div><div class="sec-s" style="font-size:9.5px">ID: ${esc(u.id)} · ${fmtS(u.bal)}</div></div>${btn}</div>`;
       }).join(''):`<div class="empty">O‘yinchilar topilmadi</div>`;
     }
-    const vl=$('admVipList');
-    if(vl){
-      vl.innerHTML=rows.length?rows.map(u=>{
+    if($('ownVipList')){
+      $('ownVipList').innerHTML=rows.length?rows.map(u=>{
         const hasV=!!vObj[u.id];
-        return `<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.name)}</div><div class="sec-s" style="font-size:9.5px">ID: ${esc(u.id)} · ${fmtS(u.bal)}</div></div>${hasV?`<button class="btn done" style="padding:4px 8px;font-size:10px" disabled>✓ VIP</button>`:`<button class="btn" style="padding:4px 8px;font-size:10px" onclick="grantVipById('${esc(u.id)}')">+15⭐ VIP</button>`}</div>`;
+        return `<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.name)}</div><div class="sec-s" style="font-size:9.5px">ID: ${esc(u.id)} · ${fmtS(u.bal)}</div></div>${hasV?`<button class="btn red" style="padding:4px 8px;font-size:10px" onclick="revokeVipById('${esc(u.id)}')">VIP o'chir</button>`:`<button class="btn" style="padding:4px 8px;font-size:10px" onclick="grantVipById('${esc(u.id)}')">+15⭐ VIP</button>`}</div>`;
       }).join(''):`<div class="empty">O‘yinchilar topilmadi</div>`;
+    }
+    renderDynamicChannels();
+  }catch(e){}
+  updateStaffUI();
+}
+function renderAdminModList(){
+  const el=$('admModList');if(!el)return;
+  const q=(($('admSearchInp')&&$('admSearchInp').value)||'').trim().toLowerCase();
+  const list=admRowsCache.filter(u=>!q||u.name.toLowerCase().includes(q)||u.id.includes(q));
+  el.innerHTML=list.length?list.map(u=>{
+    const isOwnU=u.id===OWNER_ID,isAdm=adminIds.has(u.id),isB=bannedIds.has(u.id);
+    const btn=isOwnU?`<span class="owner-badge">OWNER</span>`:(isAdm&&!isOwner)?`<span class="admin-badge">ADMIN</span>`:isB?`<button class="btn em" style="padding:4px 8px;font-size:10px" onclick="setBanPlayer('${esc(u.id)}',false)">Ochish</button>`:`<button class="btn red" style="padding:4px 8px;font-size:10px" onclick="setBanPlayer('${esc(u.id)}',true)">Ban</button>`;
+    return `<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isB?'🚫 ':''}${esc(u.name)}</div><div class="sec-s" style="font-size:9.5px">ID: ${esc(u.id)} · ${fmtS(u.bal)}</div></div>${btn}</div>`;
+  }).join(''):`<div class="empty">Topilmadi</div>`;
+}
+async function refreshAdminPanel(){
+  if(!isStaff())return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    const [pr,ar,br,chr]=await Promise.all([
+      fetch(`${base}/players.json`).catch(()=>null),
+      fetch(`${base}/admins.json`).catch(()=>null),
+      fetch(`${base}/banned.json`).catch(()=>null),
+      fetch(`${base}/game_chat.json`).catch(()=>null),
+    ]);
+    const pObj=pr&&pr.ok?(await pr.json()||{}):{};
+    const aObj=ar&&ar.ok?(await ar.json()||{}):{};
+    const bObj=br&&br.ok?(await br.json()||{}):{};
+    adminIds=new Set(Object.keys(aObj).filter(k=>aObj[k]));
+    bannedIds=new Set(Object.keys(bObj).filter(k=>bObj[k]));
+    admRowsCache=Object.entries(pObj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0})).sort((a,b)=>b.bal-a.bal);
+    if($('admPlayersCnt'))$('admPlayersCnt').textContent=fmt(admRowsCache.length);
+    if($('admAdminsCnt'))$('admAdminsCnt').textContent=fmt(adminIds.size);
+    if($('admBansCnt'))$('admBansCnt').textContent=fmt(bannedIds.size);
+    renderAdminModList();
+    if(chr&&chr.ok){
+      const cho=await chr.json();
+      gameChat=cho&&typeof cho==='object'?Object.entries(cho).filter(([,v])=>v&&v.text).map(([key,v])=>({key,text:String(v.text),role:String(v.role||'OWNER'),at:safeNum(v.at)})).sort((a,b)=>b.at-a.at).slice(0,40):[];
+      if($('admChatList'))$('admChatList').innerHTML=renderChatItems(gameChat);
     }
   }catch(e){}
   updateStaffUI();
@@ -1311,20 +1652,46 @@ async function syncLeaderboard(silent){
   renderLB();
 }
 function renderLB(){$('lbList').innerHTML=lbData.map((u,i)=>{const uid=String(u.id),isOwnRow=uid===OWNER_ID,isAdmRow=!isOwnRow&&adminIds.has(uid);const av=u.photo?`<img src="${esc(u.photo)}" alt="" onerror="this.remove()">`:esc((u.name||'P').replace(/^@/,'').slice(0,1).toUpperCase());const bdg=isOwnRow?`<span class="owner-badge">OWNER</span>`:isAdmRow?`<span class="admin-badge">ADMIN</span>`:'';const nmHtml=bdg?`<span class="lb-name-wrap">${bdg}<span class="uname-txt">${esc(u.name)}</span></span>`:esc(u.name);return `<div class="gcard row lb-row ${uid===myId?'me':''} ${isOwnRow?'owner-row':isAdmRow?'admin-row':''}"><div class="row-l"><div style="width:20px;font-size:12px;font-weight:900;text-align:center">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div class="row-ico" style="width:32px;height:32px;border-radius:50%;font-size:12px">${av}</div><div style="min-width:0"><div class="row-t">${nmHtml}</div><div class="row-s">${fmt(u.taps||0)} tap</div></div></div><div class="sec-t" style="font-size:12px;color:var(--gold)">${fmt(u.bal)}</div></div>`;}).join('');}
-function openOwner(){if(!isOwner)return;openModal(`<h3>👑 Owner Panel</h3><p>PIN kod:</p><input class="search" id="pinInp" type="password" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button><button class="btn red" onclick="closeModal()">Yopish</button></div>`);}
-function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Admin Sozlamalar</h3><button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.42),rgba(159,18,57,.48));color:#fff7d6" onclick="closeModal();go('admin')">🛡️ Admin bo‘limini ochish</button><p>Firebase RTDB URL (https://):</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p>Avto Telegram Stars API URL (ixtiyoriy):</p><input class="search" id="starsApiInp" value="${esc(S.starsApiUrl)}" placeholder="https://worker.../create-invoice"><p style="margin-top:2px">📦 Fasllar Arxivi (Test rejimi):</p><div class="season-row-btns"><button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button><button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button><button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button><button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="confirmResetZero()">0 ga tushirish</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
-async function openOwnerVipModal(){if(!isStaff())return;go('admin');}
+function openOwner(){if(!isOwner)return;openModal(`<h3>👑 Owner Sozlamalar</h3><p>PIN kod:</p><input class="search" id="pinInp" type="password" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button><button class="btn red" onclick="closeModal()">Yopish</button></div>`);}
+function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Owner Sozlamalar</h3><button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.42),rgba(159,18,57,.48));color:#fff7d6" onclick="closeModal();go('owner')">👑 Owner Panelni ochish</button><p>Firebase RTDB URL (https://):</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p>Avto Telegram Stars API URL (ixtiyoriy):</p><input class="search" id="starsApiInp" value="${esc(S.starsApiUrl)}" placeholder="https://worker.../create-invoice"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="confirmResetZero()">0 ga tushirish</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
+async function openOwnerVipModal(){if(!isOwner)return;go('owner');}
 async function grantVipById(uid){
-  if(!isStaff())return toast('Ruxsat yo‘q!');
+  if(!isOwner)return toast('VIP faqat Owner vakolatida!');
   if(!/^[a-zA-Z0-9_-]{3,40}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   try{
+    await fetch(`${base}/revoked_vip/${encodeURIComponent(uid)}.json`,{method:'DELETE'});
     const r=await fetch(`${base}/vip_grants/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({stars:ADMIN_STARS_PRICE,grantedBy:myId,at:Date.now()})});
     if(!r.ok)throw new Error('HTTP '+r.status);
     toast(`✅ ID ${uid} ga 15⭐ Imperial Admin tasdiqlandi!`);
     if(uid===myId)grantAdminPack('15⭐ Tasdiqlandi');
-    refreshAdminPanel();
+    refreshOwnerPanel();
   }catch(e){toast('Xatolik: Firebase Rules ni tekshiring!');}
+}
+async function revokeVipById(uid){
+  if(!isOwner)return toast('Faqat Owner VIPni o‘chira oladi!');
+  if(!/^[a-zA-Z0-9_-]{3,40}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    await Promise.all([
+      fetch(`${base}/vip_grants/${encodeURIComponent(uid)}.json`,{method:'DELETE'}),
+      fetch(`${base}/revoked_vip/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({at:now,by:myId})}),
+    ]);
+    const csR=await fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`);
+    const cs=csR.ok?await csR.json():null;
+    if(cs&&typeof cs==='object'&&(cs.adminOwned||cs.adminPackClaimed)){
+      const newBal=Math.max(0,safeNum(cs.balance)-ADMIN_BONUS_COINS);
+      const newEarn=Math.max(0,safeNum(cs.totalEarned)-ADMIN_BONUS_COINS);
+      const newHr=Math.max(0,safeNum(cs.hourBonus)-ADMIN_BONUS_PPH);
+      cs.adminOwned=false;cs.adminPackClaimed=false;cs.balance=newBal;cs.totalEarned=newEarn;cs.hourBonus=newHr;cs.updatedAt=now;
+      await fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cs)});
+      const plR=await fetch(`${base}/players/${encodeURIComponent(uid)}.json`);
+      const pl=plR.ok?await plR.json():null;
+      if(pl&&typeof pl==='object'){pl.bal=newBal;pl.t=now;await fetch(`${base}/players/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)});}
+    }
+    toast(`✅ ID ${uid} dan VIP + 100M olib tashlandi!`);
+    refreshOwnerPanel();syncLeaderboard(true);
+  }catch(e){toast('Xatolik!');}
 }
 function ownerForceSeason(key){if(!isOwner)return;const s=SEASONS.find(x=>x.key===key);if(!s)return;applyTheme(s.themeId);renderSeasons();renderThemes();save();toast(`👑 Test: ${s.emoji} ${s.name} fasli yoqildi!`);}
 function saveFbUrl(){if(!isOwner)return;const fb=safeHttpsUrl($('fbInp').value);const sa=safeHttpsUrl($('starsApiInp').value);if($('fbInp').value.trim()&&!fb)return toast('Firebase URL https:// bilan boshlanishi kerak!');if($('starsApiInp').value.trim()&&!sa)return toast('Stars API URL https:// bilan boshlanishi kerak!');S.fbUrl=fb||DEFAULT_FB_URL;S.starsApiUrl=sa;save();closeModal();toast('Sozlamalar saqlandi!');syncLeaderboard();}
@@ -1339,8 +1706,8 @@ document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=(fx==='sun'||fx==='crown')?-f.vy*.52:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0){const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
 setInterval(save,5000);
-if(hasRealTg){hydrateFromCloud().finally(()=>{setTimeout(pushScore,1800);setInterval(pushScore,30000);});if(!S.adminPackClaimed)setTimeout(()=>checkVipGrant(true),3200);}
-fetchAdmins();updateStaffUI();
+if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(syncConfigAndStatus,30000);});if(!S.adminPackClaimed)setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
+updateStaffUI();renderDynamicChannels();
 $('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyLang();applyTheme(S.theme);renderThemes();renderTop();renderSpinWheel();
 if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window._seasonChangedToast;setTimeout(()=>toast(`${ns.emoji} ${ns.name} mavsumi boshlandi! Yangi fasl ochildi!`),700);}
 </script>
