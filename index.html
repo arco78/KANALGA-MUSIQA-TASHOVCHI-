@@ -316,6 +316,134 @@ input{user-select:text;-webkit-user-select:text}
 .shop-order-card{padding:11px;border-color:rgba(251,191,36,.52)!important;background:linear-gradient(155deg,rgba(45,25,10,.62),rgba(14,24,32,.68))!important;display:flex;flex-direction:column;gap:7px}
 .shop-order-row{display:flex;align-items:flex-start;gap:8px;font-size:10.5px;color:#e5e7eb;line-height:1.4;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .empty{font-size:12px;color:var(--sub);text-align:center;padding:14px 8px}
+/* ===== Batareya / Quvvat (v16) ===== */
+.hero-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.bat-pill-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:900;color:#d1fae5;background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.52);cursor:pointer;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 3px 10px rgba(0,0,0,.28);transition:transform .12s,background .2s}
+.bat-pill-chip:active{transform:scale(.95)}
+.bat-pill-chip.low{color:#fef3c7;background:rgba(245,158,11,.26);border-color:rgba(251,191,36,.65)}
+.bat-pill-chip.crit,.bat-pill-chip.dead{color:#fecaca;background:rgba(220,38,38,.34);border-color:rgba(248,113,113,.78)}
+.bat-pill-chip.dead{animation:batPulse 1s ease-in-out infinite}
+@keyframes batPulse{50%{box-shadow:0 0 16px rgba(239,68,68,.78);transform:scale(1.04)}}
+.boost-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-shrink:0}
+.boost-tab{padding:9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(18,28,58,.62);color:rgba(226,232,240,.86);font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all .18s}
+.boost-tab.active{color:#fff;background:linear-gradient(135deg,#6366f1 0%,#3b82f6 55%,#22d3ee 100%);border-color:rgba(191,219,254,.75);box-shadow:0 4px 16px rgba(59,130,246,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+.bat-panel{padding:14px 12px 13px;border-radius:20px;background:linear-gradient(165deg,rgba(20,26,70,.72),rgba(10,14,42,.82))!important;border:1px solid rgba(129,140,248,.34)!important;display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0}
+.bat-desc{font-size:11.5px;line-height:1.45;color:#cbd5e1;text-align:left;width:100%}
+.bat-warn{width:100%;padding:7px 10px;border-radius:12px;font-size:11px;font-weight:800;color:#fecaca;background:rgba(220,38,38,.24);border:1px solid rgba(248,113,113,.6);text-align:center;display:none}
+.bat-warn.show{display:block;animation:batPulse 1.2s ease-in-out infinite}
+.bat-btn-wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0 4px;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
+.bat-btn-wrap:active .bat-shell{transform:scale(.955)}
+.bat-cap{width:46px;height:13px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 65%,#64748b 100%);border:1px solid rgba(255,255,255,.7);margin-bottom:-2px;box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.9)}
+.bat-shell{position:relative;width:138px;height:212px;border-radius:26px;padding:6px;background:linear-gradient(160deg,rgba(15,23,42,.92),rgba(30,41,59,.88));border:3px solid #cbd5e1;box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 28px rgba(34,197,94,.28),inset 0 2px 10px rgba(0,0,0,.6);transition:transform .09s ease,box-shadow .25s ease;overflow:hidden}
+.bat-shell.low{box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 28px rgba(245,158,11,.35),inset 0 2px 10px rgba(0,0,0,.6)}
+.bat-shell.crit{box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 30px rgba(239,68,68,.46),inset 0 2px 10px rgba(0,0,0,.6)}
+.bat-track{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(30,41,59,.9));display:flex;align-items:center;justify-content:center}
+.bat-fill{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:17px;background:linear-gradient(180deg,#86efac 0%,#22c55e 42%,#16a34a 100%);transition:height .18s ease,background .25s ease;box-shadow:inset 0 4px 12px rgba(255,255,255,.45)}
+.bat-fill.low{background:linear-gradient(180deg,#fde68a 0%,#f59e0b 48%,#b45309 100%)}
+.bat-fill.crit{background:linear-gradient(180deg,#fca5a5 0%,#ef4444 48%,#991b1b 100%)}
+.bat-gloss{position:absolute;top:10px;bottom:14px;left:10px;width:14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.12) 60%,rgba(255,255,255,0));pointer-events:none;z-index:2}
+.bat-center{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.62)}
+.bat-bolt{font-size:26px;line-height:1;filter:drop-shadow(0 0 10px rgba(253,224,71,.75))}
+.bat-pct{font-size:27px;font-weight:900;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.bat-tap-hint{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#cbd5e1;opacity:.85;margin-top:6px}
+.bat-float{position:absolute;font-size:17px;font-weight:900;color:#86efac;text-shadow:0 2px 10px rgba(0,0,0,.8);pointer-events:none;z-index:10;animation:batFloat .75s ease-out forwards}
+@keyframes batFloat{0%{opacity:1;transform:translate(-50%,0) scale(.9)}100%{opacity:0;transform:translate(-50%,-56px) scale(1.18)}}
+.bat-grid-4{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bat-stat-box{padding:10px 11px;border-radius:14px;background:rgba(15,23,42,.62);border:1px solid rgba(148,163,184,.2);display:flex;flex-direction:column;gap:3px;min-width:0}
+.bat-stat-l{font-size:10.5px;color:#94a3b8;font-weight:700;display:flex;align-items:center;gap:4px}
+.bat-stat-v{font-size:13.5px;color:#f8fafc;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bat-upg-card{width:100%;padding:13px 12px;border-radius:20px;background:linear-gradient(165deg,rgba(20,26,70,.72),rgba(10,14,42,.82))!important;border:1px solid rgba(129,140,248,.34)!important;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.bat-upg-t{font-size:13px;font-weight:900;color:#f8fafc;display:flex;align-items:center;gap:6px}
+.bat-upg-row{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:12px;background:rgba(15,23,42,.58);border:1px solid rgba(148,163,184,.16);font-size:11.5px;color:#cbd5e1;font-weight:700}
+.bat-upg-row b{color:#fff;font-weight:900}
+.bat-upg-btn{width:100%;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.32);font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 18px rgba(34,197,94,.35);transition:transform .12s,opacity .2s}
+.bat-upg-btn:active{transform:scale(.98)}
+.bat-upg-btn.off{background:rgba(100,116,139,.48);color:#cbd5e1;border-color:rgba(148,163,184,.3);box-shadow:none}
+.stat-paused{color:#f87171!important}
+.wb-bat-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;padding:6px 0}
+.wb-bat-btn{width:98px;height:142px;border-radius:20px;border:3px solid #cbd5e1;background:rgba(15,23,42,.9);padding:4px;position:relative;cursor:pointer;overflow:hidden}
+.wb-bat-btn:active{transform:scale(.94)}
+.wb-bat-fill{position:absolute;left:4px;right:4px;bottom:4px;border-radius:14px;background:linear-gradient(180deg,#86efac,#16a34a);transition:height .18s}
+.wb-bat-txt{position:relative;z-index:2;font:900 21px var(--cfont);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+.wb-bat-sub{font-size:11.5px;font-weight:700;opacity:.88;text-align:center}
+/* ===== v17: Coin Auras (100), ARCO Bank & Trade ===== */
+.coin-img{position:relative;z-index:2}
+.coin-tint{z-index:3}.coin-flare{z-index:4}
+.coin-aura-wrap{position:absolute;inset:-24%;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.aura-layer{position:absolute;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.aura-glow{inset:6%;filter:blur(18px);transform:scale(1)}
+.aura-ring{inset:10%;border:2.5px solid transparent}
+.aura-ring2{inset:18%;border:1.5px dashed transparent}
+.aura-orbit{inset:2%;display:block}
+.aura-orbit i{position:absolute;width:8px;height:8px;border-radius:50%;top:0;left:50%;margin-left:-4px;box-shadow:0 0 10px currentColor}
+.aura-orbit i:nth-child(2){top:auto;bottom:0}
+.aura-orbit i:nth-child(3){top:50%;left:0;margin:-4px 0 0 0}
+.aura-orbit i:nth-child(4){top:50%;left:auto;right:0;margin:-4px 0 0 0}
+.coin-aura-wrap.on .aura-glow{opacity:.85;animation:auraPulse 2.4s ease-in-out infinite}
+.coin-aura-wrap.on .aura-ring{opacity:.95;animation:auraSpin 6s linear infinite}
+.coin-aura-wrap.on .aura-ring2{opacity:.8;animation:auraSpinRev 9s linear infinite}
+.coin-aura-wrap.on .aura-orbit{opacity:.95;animation:auraSpin 4.6s linear infinite}
+.coin-aura-wrap.st-fast .aura-ring{animation-duration:2.6s}
+.coin-aura-wrap.st-fast .aura-orbit{animation-duration:2.1s}
+.coin-aura-wrap.st-prism .aura-glow{animation:auraPrism 4s linear infinite,auraPulse 2.2s ease-in-out infinite}
+.coin-aura-wrap.st-wave .aura-ring{animation:auraWave 2s ease-in-out infinite}
+.coin-aura-wrap.st-storm .aura-ring2{animation:auraSpinRev 2.8s linear infinite,auraPulse .9s ease-in-out infinite}
+.coin-aura-wrap.st-crown .aura-ring{border-style:double;border-width:4px}
+@keyframes auraSpin{to{transform:rotate(360deg)}}
+@keyframes auraSpinRev{to{transform:rotate(-360deg)}}
+@keyframes auraPulse{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.1);opacity:1}}
+@keyframes auraWave{0%,100%{transform:scale(.92) rotate(0deg);opacity:.9}50%{transform:scale(1.12) rotate(180deg);opacity:.5}}
+@keyframes auraPrism{to{filter:blur(18px) hue-rotate(360deg)}}
+.shop-tools-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex-shrink:0}
+.shop-tools-5 .chip{padding:6px 2px;font-size:9.6px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.theme-sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex-shrink:0}
+.aura-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-shrink:0}
+.aura-card{padding:8px;display:flex;flex-direction:column;gap:5px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(10,22,22,.56);cursor:pointer;position:relative;overflow:hidden}
+.aura-card.active{border-color:#fde047!important;box-shadow:0 0 18px rgba(250,204,21,.34)}
+.aura-prev{position:relative;height:96px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle,rgba(15,23,42,.55),rgba(2,6,23,.92));overflow:hidden}
+.aura-prev-ring{position:absolute;width:82px;height:82px;border-radius:50%;animation:auraSpin 5s linear infinite}
+.aura-prev-glow{position:absolute;width:72px;height:72px;border-radius:50%;filter:blur(11px);opacity:.78;animation:auraPulse 2.4s ease-in-out infinite}
+.aura-prev-coin{position:relative;z-index:2;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
+.aura-badge{position:absolute;top:5px;left:5px;font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.62);color:#fef08a;border:1px solid rgba(255,255,255,.22);z-index:3}
+.aura-cat-tag{position:absolute;top:5px;right:5px;font-size:8px;font-weight:800;padding:2px 5px;border-radius:999px;background:rgba(255,255,255,.14);color:#e2e8f0;z-index:3}
+.aura-name{font-size:11px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aura-sub{font-size:9.3px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ARCO Bank Card */
+.bank-card{position:relative;width:100%;aspect-ratio:1.62/1;max-height:208px;border-radius:20px;padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 16px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;user-select:none}
+.bank-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.24),transparent 45%),linear-gradient(125deg,rgba(255,255,255,.14),transparent 42%);pointer-events:none}
+.bank-card::after{content:"";position:absolute;right:-36px;bottom:-42px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(255,255,255,.07);pointer-events:none}
+.bank-card-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.bank-card-logo{font-size:12.5px;font-weight:900;letter-spacing:.14em;display:flex;align-items:center;gap:6px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.bank-card-tier{font-size:8.5px;font-weight:900;letter-spacing:.12em;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.36);border:1px solid rgba(255,255,255,.3)}
+.bank-card-mid{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px}
+.bank-card-chip{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#fde68a 0%,#d97706 48%,#fef3c7 100%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(120,53,15,.45)}
+.bank-card-num{font-size:clamp(14px,4.5vw,18px);font-weight:800;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.bank-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;position:relative;z-index:2}
+.bank-card-lbl{font-size:8px;text-transform:uppercase;letter-spacing:.12em;opacity:.75}
+.bank-card-val{font-size:11.5px;font-weight:800;white-space:nowrap}
+.bank-card-net{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;font-size:8.5px;letter-spacing:.11em;font-weight:800;opacity:.92}
+.bank-card-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);font-size:8.5px;font-weight:900;letter-spacing:.1em}
+.bank-cur-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.32);font-size:10px;font-weight:700}
+.bank-card-info{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font-size:10.3px;line-height:1.45;color:rgba(255,255,255,.9)}
+.bank-card-info ul{margin:5px 0 0 15px;padding:0;display:flex;flex-direction:column;gap:3px}
+.bank-card.has-photo{background-size:cover!important;background-position:center!important}
+.bank-card.has-photo::before{background:linear-gradient(155deg,rgba(2,6,23,.58) 0%,rgba(2,6,23,.34) 48%,rgba(2,6,23,.74) 100%)}
+.card-skins-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.card-skin-dot{height:30px;border-radius:9px;border:2px solid rgba(255,255,255,.22);cursor:pointer;font-size:8px;font-weight:900;color:#fff;text-shadow:0 1px 4px #000;display:grid;place-items:center}
+.card-skin-dot.active{border-color:#fde047;box-shadow:0 0 10px rgba(250,204,21,.65)}
+.bank-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex-shrink:0}
+.bank-tab{padding:7px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.58);color:#cbd5e1;font-size:10.5px;font-weight:800;cursor:pointer}
+.bank-tab.active{color:#1f1303;background:linear-gradient(135deg,#fde68a,#f59e0b);border-color:#fff3b8}
+.bank-locked-box{padding:13px;border-radius:16px;background:linear-gradient(155deg,rgba(45,25,10,.62),rgba(12,24,38,.72))!important;border:1px solid rgba(250,204,21,.5)!important;display:flex;flex-direction:column;gap:8px;text-align:center}
+.mkt-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mkt-pair{padding:8px 9px;border-radius:12px;background:rgba(15,23,42,.58);border:1px solid rgba(255,255,255,.14);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.mkt-pair.active{border-color:#fde047;background:rgba(250,204,21,.14)}
+.mkt-chart-box{width:100%;height:112px;border-radius:14px;background:rgba(2,6,23,.68);border:1px solid rgba(148,163,184,.2);padding:8px;position:relative;overflow:hidden}
+.mkt-qty-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mkt-qty-row button{padding:5px 4px;font-size:10px}
+.tx-log{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow-y:auto}
+.tx-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.1);font-size:10.5px}
+.tx-pos{color:#4ade80;font-weight:900}.tx-neg{color:#f87171;font-weight:900}
 </style>
 </head>
 <body>
@@ -414,11 +542,20 @@ input{user-select:text;-webkit-user-select:text}
           <div class="bal-row"><div class="big-coin">$</div><div class="bal" id="balEl">0</div></div>
           <div class="skin-sub" id="activeSkinLbl">❄️ ARCO • Yangi Qishki Skin ❄️</div>
         </div>
-        <button class="boost-pill" id="boostPill" onclick="activateTurbo()">1000% BOOST</button>
+        <div class="hero-r">
+          <button class="bat-pill-chip" id="mineBatChip" onclick="openBatteryView()">🔋 100%</button>
+          <button class="boost-pill" id="boostPill" onclick="activateTurbo()">1000% BOOST</button>
+        </div>
       </div>
 
       <div class="stage">
         <div class="coin-hit" id="coinBtn">
+          <div class="coin-aura-wrap" id="coinAuraWrap">
+            <div class="aura-layer aura-glow" id="auraGlow"></div>
+            <div class="aura-layer aura-ring" id="auraRing"></div>
+            <div class="aura-layer aura-ring2" id="auraRing2"></div>
+            <div class="aura-layer aura-orbit" id="auraOrbit"><i></i><i></i><i></i><i></i></div>
+          </div>
           <img class="coin-img" id="coinImg" src="./assets/emerald_coin.png" alt="ARCO Coin">
           <div class="coin-tint" id="coinTint"></div>
           <svg class="coin-flare" viewBox="0 0 40 40"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="#fff9d6"/></svg>
@@ -437,12 +574,50 @@ input{user-select:text;-webkit-user-select:text}
     </section>
 
     <section class="view" id="v-boost">
-      <div class="sec-h"><div class="sec-t" data-i="boostTitle">⚡ Kuchaytirgichlar</div><div class="sec-s" id="boostLeft">Turbo: 3/3</div></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">🔥</div><div><div class="row-t">1000% Holiday Turbo</div><div class="row-s" id="bTurboSub">20s · 10x coin · har 12 soatda 3 ta</div></div></div><button class="btn" onclick="activateTurbo()">USE</button></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">🔋</div><div><div class="row-t">Full Energy</div><div class="row-s" id="bFullSub">Kunlik tiklash: 3/3</div></div></div><button class="btn em" onclick="useFullEnergy()">FILL</button></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">👆</div><div><div class="row-t">Multitap</div><div class="row-s" id="bTapSub">Lv 1 · +1 har tap</div></div></div><button class="btn" id="bTapBtn" onclick="buyBoost('tap')">100</button></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">⚡</div><div><div class="row-t">Energy Limit</div><div class="row-s" id="bEnSub">Lv 1 · +500 sig'im</div></div></div><button class="btn" id="bEnBtn" onclick="buyBoost('en')">150</button></div>
-      <div class="gcard row"><div class="row-l"><div class="row-ico">🤖</div><div><div class="row-t">Auto-Tap Bot</div><div class="row-s" id="bBotSub">Lv 0 · Avtomatik yig'adi</div></div></div><button class="btn" id="bBotBtn" onclick="buyBoost('bot')">2,500</button></div>
+      <div class="sec-h"><div class="sec-t" data-i="boostTitle">⚡ Quvvat & Boost</div><div class="sec-s" id="boostLeft">Turbo: 3/3</div></div>
+      <div class="boost-tabs">
+        <button class="boost-tab active" id="btBattery" onclick="setBoostMode('bat')">🔋 Batareya</button>
+        <button class="boost-tab" id="btBoosts" onclick="setBoostMode('boosts')">⚡ Boostlar</button>
+      </div>
+      <div id="boostBatPane" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+        <div class="gcard bat-panel">
+          <div class="bat-desc">Barcha botlar va kartalar bitta batareyadan ishlaydi. Batareya bo'sh bo'lsa avtomatik daromad to'xtaydi. Tugmani bosib to'ldiring!</div>
+          <div class="bat-warn" id="batWarn">⚠️ Quvvat 0%! Avtomatik daromad to‘xtatilgan — batareyani bosing!</div>
+          <div class="bat-btn-wrap" id="batBtn" role="button" tabindex="0" aria-label="Batareyani zaryadlash">
+            <div class="bat-cap"></div>
+            <div class="bat-shell" id="batShell">
+              <div class="bat-track">
+                <div class="bat-fill" id="batFill"></div>
+                <div class="bat-gloss"></div>
+                <div class="bat-center">
+                  <div class="bat-bolt">⚡</div>
+                  <div class="bat-pct" id="batPctTxt">100.0%</div>
+                </div>
+              </div>
+            </div>
+            <div class="bat-tap-hint" id="batTapHint">Bosib to‘ldiring (+0.20%)</div>
+          </div>
+          <div class="bat-grid-4">
+            <div class="bat-stat-box"><div class="bat-stat-l">⏳ Yetadi</div><div class="bat-stat-v" id="batLeftTxt">3s 20d</div></div>
+            <div class="bat-stat-box"><div class="bat-stat-l">🕐 1% =</div><div class="bat-stat-v" id="batRateTxt">2 daqiqa</div></div>
+            <div class="bat-stat-box"><div class="bat-stat-l">👆 Bosish:</div><div class="bat-stat-v" id="batTapTxt">+0.20%</div></div>
+            <div class="bat-stat-box"><div class="bat-stat-l">🔋 Batareya darajasi</div><div class="bat-stat-v" id="batLvTxt">1 / 10</div></div>
+          </div>
+        </div>
+        <div class="gcard bat-upg-card" id="batUpgCard">
+          <div class="bat-upg-t" id="batUpgTitle">🔋 Batareyani yaxshilash: 1 → 2</div>
+          <div class="bat-upg-row"><span>🕐 1% =</span><b id="batUpgRate">2 → 3.5 daq</b></div>
+          <div class="bat-upg-row"><span>👆 Bosish:</span><b id="batUpgTap">+0.20% → +0.25%</b></div>
+          <button class="bat-upg-btn" id="batUpgBtn" onclick="upgradeBattery()">50K $ARCO · Yaxshilash</button>
+        </div>
+      </div>
+      <div id="boostListPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
+        <div class="gcard row"><div class="row-l"><div class="row-ico">🔥</div><div><div class="row-t">1000% Holiday Turbo</div><div class="row-s" id="bTurboSub">20s · 10x coin · har 12 soatda 3 ta</div></div></div><button class="btn" onclick="activateTurbo()">USE</button></div>
+        <div class="gcard row"><div class="row-l"><div class="row-ico">🔋</div><div><div class="row-t">Full Energy</div><div class="row-s" id="bFullSub">Kunlik tiklash: 3/3</div></div></div><button class="btn em" onclick="useFullEnergy()">FILL</button></div>
+        <div class="gcard row"><div class="row-l"><div class="row-ico">👆</div><div><div class="row-t">Multitap</div><div class="row-s" id="bTapSub">Lv 1 · +1 har tap</div></div></div><button class="btn" id="bTapBtn" onclick="buyBoost('tap')">100</button></div>
+        <div class="gcard row"><div class="row-l"><div class="row-ico">⚡</div><div><div class="row-t">Energy Limit</div><div class="row-s" id="bEnSub">Lv 1 · +500 sig'im</div></div></div><button class="btn" id="bEnBtn" onclick="buyBoost('en')">150</button></div>
+        <div class="gcard row"><div class="row-l"><div class="row-ico">🤖</div><div><div class="row-t">Auto-Tap Bot</div><div class="row-s" id="bBotSub">Lv 0 · Avtomatik yig'adi</div></div></div><button class="btn" id="bBotBtn" onclick="buyBoost('bot')">2,500</button></div>
+      </div>
     </section>
 
     <section class="view" id="v-earn">
@@ -538,41 +713,59 @@ input{user-select:text;-webkit-user-select:text}
     </section>
 
     <section class="view" id="v-shop">
-      <div class="tools" style="gap:5px">
-        <button class="chip active" id="stThemes" onclick="setShopMode('themes')" style="padding:6px 9px;font-size:10.5px">🎭 Temalar</button>
-        <button class="chip" id="stMarket" onclick="setShopMode('market')" style="padding:6px 9px;font-size:10.5px">🛍️ Shop</button>
-        <button class="chip" id="stTop" onclick="setShopMode('top')" style="padding:6px 9px;font-size:10.5px">🏆 Top</button>
-        <button class="chip" id="stProfile" onclick="setShopMode('profile')" style="padding:6px 9px;font-size:10.5px">👤 Profil</button>
+      <div class="shop-tools-5">
+        <button class="chip active" id="stThemes" onclick="setShopMode('themes')">🎭 Tema</button>
+        <button class="chip" id="stBank" onclick="setShopMode('bank')">🏦 Bank</button>
+        <button class="chip" id="stMarket" onclick="setShopMode('market')">🛍️ Shop</button>
+        <button class="chip" id="stTop" onclick="setShopMode('top')">🏆 Top</button>
+        <button class="chip" id="stProfile" onclick="setShopMode('profile')">👤 Profil</button>
       </div>
       <div id="shopThemesPane" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
-        <div id="adminThemeBox" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0"></div>
-        <div class="gcard" style="padding:10px">
-          <div class="sec-h">
-            <div class="sec-t">📦 Fasllar Arxivi (4 mavsum)</div>
-            <button class="season-auto-btn" id="autoSeasonBtn" onclick="toggleAutoSeason()">Avto: ON</button>
-          </div>
-          <div class="sec-s" id="seasonCurLbl" style="margin-top:4px">Har fasl kelganda avtomatik ochiladi: Bahor → Yoz → Kuz → Qish.</div>
+        <div class="theme-sub-tabs">
+          <button class="boost-tab active" id="thTabAura" onclick="setThemeSubMode('auras')">✨ Auralar (100)</button>
+          <button class="boost-tab" id="thTabTheme" onclick="setThemeSubMode('themes')">🎭 Temalar (24+VIP)</button>
         </div>
-        <div class="theme-grid" id="seasonList"></div>
-        <div class="gcard" style="padding:10px">
-          <div class="sec-h"><div class="sec-t">🎨 Doimiy HD Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
-          <div class="sec-s" style="margin-top:4px">Istalgan temani tanlang — fon, banner, tanga va barcha ranglar o‘zgaradi!</div>
+        <div id="themeAuraSubPane" style="display:flex;flex-direction:column;gap:9px;flex-shrink:0">
+          <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:7px">
+            <div class="sec-h">
+              <div class="sec-t">✨ Tanga Auralari (100 xil)</div>
+              <button class="btn em" style="padding:5px 10px;font-size:10px" onclick="randomAura()">🎲 Tasodifiy</button>
+            </div>
+            <div class="sec-s" id="auraCurLbl">Tanga atrofida yorqin effektlar · 10 tasi bepul, qolganlari $ARCO!</div>
+            <input class="search" id="auraSearch" placeholder="Aura nomi bo‘yicha qidirish..." oninput="onAuraSearch(this.value)">
+            <div class="chips" id="auraCatChips"></div>
+          </div>
+          <div class="aura-grid" id="auraList"></div>
+          <div class="pager"><button class="btn" onclick="auraPage(-1)">◀</button><span class="sec-s" id="auraPg">1 / 9</span><button class="btn" onclick="auraPage(1)">▶</button></div>
         </div>
-        <div class="theme-grid" id="themeList"></div>
-        <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:8px">
-          <div class="sec-h">
-            <div class="sec-t">🌈 1,000,000 Tema Studio</div>
-            <button class="btn em" style="padding:5px 10px;font-size:10.5px" onclick="randomGenTheme()">🎲 Tasodifiy</button>
+        <div id="themeListSubPane" style="display:none;flex-direction:column;gap:10px;flex-shrink:0">
+          <div id="adminThemeBox" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0"></div>
+          <div class="gcard" style="padding:10px">
+            <div class="sec-h">
+              <div class="sec-t">📦 Fasllar Arxivi (4 mavsum)</div>
+              <button class="season-auto-btn" id="autoSeasonBtn" onclick="toggleAutoSeason()">Avto: ON</button>
+            </div>
+            <div class="sec-s" id="seasonCurLbl" style="margin-top:4px">Har fasl kelganda avtomatik ochiladi: Bahor → Yoz → Kuz → Qish.</div>
           </div>
-          <div class="sec-s">1 dan 1,000,000 gacha cheksiz zamonaviy rang, neon va effekt kombinatsiyalari!</div>
-          <div class="theme-studio-bar">
-            <input class="search" id="genThemeSearch" type="number" min="1" max="1000000" placeholder="Raqam (1 – 1,000,000)..." oninput="onGenThemeJump(this.value)">
+          <div class="theme-grid" id="seasonList"></div>
+          <div class="gcard" style="padding:10px">
+            <div class="sec-h"><div class="sec-t">🎨 Asosiy HD Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
+            <div class="sec-s" style="margin-top:4px">Kamaytirilgan sara to‘plam — asosiy o‘rniga 100 ta Aura qo‘shildi!</div>
           </div>
-          <div class="chips" id="genThemeChips"></div>
-          <div class="theme-grid" id="genThemeList"></div>
-          <div class="pager"><button class="btn" onclick="genThemePage(-1)">◀</button><span class="sec-s" id="genThemePg">1 / 83,334</span><button class="btn" onclick="genThemePage(1)">▶</button></div>
+          <div class="theme-grid" id="themeList"></div>
+          <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:8px">
+            <div class="sec-h">
+              <div class="sec-t">🌈 Qo‘shimcha Temalar (15 ta)</div>
+              <button class="btn em" style="padding:5px 10px;font-size:10.5px" onclick="randomGenTheme()">🎲 Tasodifiy</button>
+            </div>
+            <div class="sec-s">Bepul kolleksiya 1,000,000 dan 24 ta sara temaga qisqartirildi (9 HD + 15 Studio).</div>
+            <div class="chips" id="genThemeChips"></div>
+            <div class="theme-grid" id="genThemeList"></div>
+            <div class="pager"><button class="btn" onclick="genThemePage(-1)">◀</button><span class="sec-s" id="genThemePg">1 / 2</span><button class="btn" onclick="genThemePage(1)">▶</button></div>
+          </div>
         </div>
       </div>
+      <div id="shopBankPane" style="display:none;flex-direction:column;gap:10px;flex-shrink:0"></div>
       <div id="shopMarketPane" style="display:none;flex-direction:column;gap:9px;flex-shrink:0">
         <div class="gcard" style="padding:11px;border-color:rgba(250,204,21,.48)">
           <div class="sec-h">
@@ -616,6 +809,14 @@ input{user-select:text;-webkit-user-select:text}
           <div class="adm-stat"><b id="ownVipsCnt">0</b><span>15⭐ VIP</span></div>
           <div class="adm-stat"><b id="ownBansCnt">0</b><span>Ban</span></div>
         </div>
+      </div>
+      <div class="gcard" id="ownTreasuryBox" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(74,222,128,.5)">
+        <div class="sec-h">
+          <div class="sec-t" style="font-size:12.5px;color:#86efac">🏦 Owner Xazina (Karta 100K + Treyd 300K)</div>
+          <button class="btn em" style="padding:4px 8px;font-size:10px" onclick="claimOwnerTreasury(true)">Qabul qilish</button>
+        </div>
+        <div class="sec-s" id="ownTreasurySum">Jami tushum: 0 $ARCO</div>
+        <div class="tx-log" id="ownTreasuryList"><div class="empty">Hozircha to‘lovlar yo‘q</div></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
         <div class="sec-t" style="font-size:12.5px">📣 Chat & Botga xabar yuborish</div>
@@ -729,7 +930,7 @@ input{user-select:text;-webkit-user-select:text}
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
-const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_muzzz',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_1_NAME='@arco_muzzz',CHANNEL_2_NAME='@arcocoin_news',BOT_USER='arcocoin_app',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=1000000;
+const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_muzzz',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_1_NAME='@arco_muzzz',CHANNEL_2_NAME='@arcocoin_news',BOT_USER='arcocoin_app',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=15,BANK_CARD_COST=100000,TRADE_UNLOCK_COST=300000;
 const resolveTgUser=()=>{
   const clean=u=>{if(!u||typeof u!=='object'||!u.id)return null;const id=String(u.id).replace(/[^0-9]/g,'');if(!id)return null;return {id,username:u.username?String(u.username).replace(/^@/,''):'',first_name:u.first_name?String(u.first_name):'',photo_url:(u.photo_url&&/^https?:\/\//i.test(u.photo_url))?String(u.photo_url):''};};
   const fromInitStr=raw=>{try{if(!raw)return null;const p=new URLSearchParams(raw);const u=p.get('user');return u?clean(JSON.parse(u)):null;}catch(e){return null;}};
@@ -840,7 +1041,80 @@ let adminIds=new Set(),bannedIds=new Set(),extraChannels=[],curAnn=null,gameChat
 const isAdminUser=id=>adminIds.has(String(id||''));
 const isStaff=()=>isOwner||isAdminUser(myId);
 const TURBO_MAX_CHARGES=3,TURBO_REFILL_MS=12*3600*1000;
-const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,turboRefillAt:0,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,vipOwned:{},vipClaimed:{},lastVipRevokeMap:{},starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,refPaid:0,ref2Earned:0,lastTick:Date.now()});
+const BAT_LEVELS=[
+  {lv:1,minPerPct:2,tap:0.20,cost:0},
+  {lv:2,minPerPct:3.5,tap:0.25,cost:50000},
+  {lv:3,minPerPct:5.5,tap:0.30,cost:250000},
+  {lv:4,minPerPct:8,tap:0.35,cost:1000000},
+  {lv:5,minPerPct:11,tap:0.40,cost:5000000},
+  {lv:6,minPerPct:15,tap:0.50,cost:20000000},
+  {lv:7,minPerPct:19,tap:0.60,cost:75000000},
+  {lv:8,minPerPct:22.5,tap:0.75,cost:200000000},
+  {lv:9,minPerPct:28,tap:0.90,cost:500000000},
+  {lv:10,minPerPct:36,tap:1.10,cost:1200000000}
+];
+const AURA_CATS=[
+  {k:'ALL',n:'Hammasi',e:'✨'},
+  {k:'Olov',n:'Olov',e:'🔥'},
+  {k:'Muz',n:'Muz',e:'🧊'},
+  {k:'Neon',n:'Neon',e:'💫'},
+  {k:'Kosmos',n:'Kosmos',e:'🌌'},
+  {k:'Oltin',n:'Oltin',e:'👑'},
+  {k:'Elektr',n:'Elektr',e:'⚡'},
+  {k:'Tabiat',n:'Tabiat',e:'🌿'},
+  {k:'Qorong‘u',n:'Qorong‘u',e:'🖤'},
+  {k:'Kamalak',n:'Kamalak',e:'🌈'}
+];
+const AURA_NAMES=['Nuri','Halqasi','Toji','Shulasi','Girdobi','Yulduzi','To‘lqini','Olov','Qalqoni','Impulsi'];
+const AURA_PALETTES={
+  'Olov':['#ff5722','#ff9800','#fff176'],
+  'Muz':['#38bdf8','#7dd3fc','#e0f2fe'],
+  'Neon':['#22d3ee','#e879f9','#a3e635'],
+  'Kosmos':['#818cf8','#c084fc','#f472b6'],
+  'Oltin':['#facc15','#f59e0b','#fef9c3'],
+  'Elektr':['#60a5fa','#facc15','#ffffff'],
+  'Tabiat':['#10b981','#34d399','#a7f3d0'],
+  'Qorong‘u':['#6366f1','#ef4444','#1e293b'],
+  'Kamalak':['#f43f5e','#22d3ee','#facc15']
+};
+const AURA_STYLES=['pulse','fast','prism','wave','storm','crown'];
+const AURAS=Array.from({length:100},(_,idx)=>{
+  const n=idx+1,catObj=AURA_CATS[1+(idx%9)],cat=catObj.k,pal=AURA_PALETTES[cat];
+  const shift=((idx*23)%70)-35;
+  const st=AURA_STYLES[idx%AURA_STYLES.length];
+  let cost=0,tapBonus=0,rarity='BEPUL';
+  if(n<=10){cost=0;tapBonus=0;rarity='BEPUL';}
+  else if(n<=40){cost=5000+(n-10)*1250;tapBonus=1+Math.floor((n-10)/10);rarity='ODDIY';}
+  else if(n<=70){cost=50000+(n-40)*6500;tapBonus=4+Math.floor((n-40)/10);rarity='NOYOB';}
+  else if(n<=90){cost=300000+(n-70)*55000;tapBonus=8+Math.floor((n-70)/5);rarity='EPIK';}
+  else{cost=2000000+(n-90)*800000;tapBonus=15+(n-90);rarity='AFSONA';}
+  const word=AURA_NAMES[Math.floor(idx/9)%AURA_NAMES.length];
+  return {
+    id:'aura_'+n,num:n,cat,emoji:catObj.e,rarity,style:st,cost,tapBonus,
+    name:`${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
+  };
+});
+const CARD_SKINS=[
+  {id:'obsidian',n:'Obs',tier:'CLASSIC',bg:'linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#334155 100%)',accent:'#fde047'},
+  {id:'emerald',n:'Zum',tier:'EMERALD',bg:'linear-gradient(135deg,#052e16 0%,#047857 52%,#d4af37 100%)',accent:'#fef08a'},
+  {id:'platinum',n:'Plt',tier:'PLATINUM',bg:'linear-gradient(135deg,#334155 0%,#94a3b8 48%,#e2e8f0 100%)',accent:'#0f172a'},
+  {id:'crimson',n:'Qiz',tier:'ROYAL',bg:'linear-gradient(135deg,#450a0a 0%,#b91c1c 55%,#f59e0b 100%)',accent:'#fef08a'},
+  {id:'cyber',n:'Cyb',tier:'NEON',bg:'linear-gradient(135deg,#083344 0%,#0891b2 48%,#c026d3 100%)',accent:'#a5f3fc'},
+  {id:'violet',n:'Bin',tier:'MYSTIC',bg:'linear-gradient(135deg,#2e1065 0%,#7e22ce 55%,#ec4899 100%)',accent:'#fae8ff'},
+  {id:'solar',n:'Quy',tier:'GOLD',bg:'linear-gradient(135deg,#451a03 0%,#d97706 52%,#fef08a 100%)',accent:'#fffbeb'},
+  {id:'ocean',n:'Oke',tier:'SAPPHIRE',bg:'linear-gradient(135deg,#0c4a6e 0%,#0284c7 52%,#38bdf8 100%)',accent:'#e0f2fe'},
+  {id:'rose',n:'Ros',tier:'DIAMOND',bg:'linear-gradient(135deg,#4c0519 0%,#e11d48 52%,#fda4af 100%)',accent:'#fff1f2'},
+  {id:'owner',n:'Own',tier:'OWNER BLACK',bg:'linear-gradient(135deg,#09090b 0%,#27272a 48%,#a16207 100%)',accent:'#facc15'}
+];
+const MARKET_PAIRS=[
+  {id:'STAR',sym:'ARCO/STAR',name:'Star Index',base:100,vol:0.06,col:'#facc15'},
+  {id:'EMRD',sym:'ARCO/EMRD',name:'Zumrad Coin',base:250,vol:0.08,col:'#34d399'},
+  {id:'GOLD',sym:'ARCO/GOLD',name:'Oltin Rezerv',base:500,vol:0.04,col:'#fb923c'},
+  {id:'TONX',sym:'ARCO/TONX',name:'Kripto Indeks',base:1000,vol:0.11,col:'#38bdf8'}
+];
+const CARD_BIN='9860 19',CARD_BANK='ALOQABANK • HUMO',CARD_TYPE='ARCOPAY • AURAFLOW',CURRENCY_CODE='AURA',CURRENCY_SYM='₳',CURRENCY_RATE=1000;
+const fmtAura=v=>{const x=Number(v||0)/CURRENCY_RATE;return x>=1e6?(x/1e6).toFixed(2)+'M':x>=1e3?(x/1e3).toFixed(2)+'K':x.toFixed(2);};
+const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,batPct:100,batLv:1,hourBonus:0,turboCharges:3,turboRefillAt:0,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],activeAura:'aura_1',ownedAuras:['aura_1','aura_2','aura_3','aura_4','aura_5','aura_6','aura_7','aura_8','aura_9','aura_10'],bankCard:null,cardSkin:'obsidian',cardPhoto:'',tradeUnlocked:false,bankLog:[],tradeHold:{},claimedTxIds:[],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,vipOwned:{},vipClaimed:{},lastVipRevokeMap:{},starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,refPaid:0,ref2Earned:0,lastTick:Date.now()});
 const safeHttpsUrl=u=>{u=String(u||'').trim().replace(/\/+$/,'');return /^https:\/\/[a-z0-9.-]+/i.test(u)?u:'';};
 const safeNum=(v,min=0,max=1e15)=>{v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;};
 const loadBestLocalSave=()=>{
@@ -856,7 +1130,8 @@ const loadBestLocalSave=()=>{
   }
   return best;
 };
-let S=(()=>{try{const loaded=loadBestLocalSave();const s=loaded?Object.assign(defaultState(),loaded):defaultState();s.fbUrl=safeHttpsUrl(s.fbUrl)||DEFAULT_FB_URL;s.starsApiUrl=safeHttpsUrl(s.starsApiUrl);s.balance=safeNum(s.balance);s.totalEarned=safeNum(s.totalEarned);s.totalTaps=safeNum(s.totalTaps);s.playTime=safeNum(s.playTime);s.maxEnergy=safeNum(s.maxEnergy,1500,1e7);s.energy=safeNum(s.energy,0,s.maxEnergy);s.hourBonus=safeNum(s.hourBonus);s.turboCharges=safeNum(s.turboCharges,0,999);s.turboRefillAt=safeNum(s.turboRefillAt,0,1e15);if(!s.vipOwned||typeof s.vipOwned!=='object')s.vipOwned={};if(!s.vipClaimed||typeof s.vipClaimed!=='object')s.vipClaimed={};if(!s.lastVipRevokeMap||typeof s.lastVipRevokeMap!=='object')s.lastVipRevokeMap={};if(s.subDone&&!s.sub1Done)s.sub1Done=true;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();const ownsSaved=id=>id==='admin_royal'?!!s.adminOwned:!!(s.vipOwned&&s.vipOwned[id]);if(isPaidThemeId(s.theme)&&!ownsSaved(s.theme))s.theme='season_'+cs;const isGen=typeof s.theme==='string'&&/^gen_\d+$/.test(s.theme);if(s.autoSeason&&!isPaidThemeId(s.theme)&&!isGen&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||(!isGen&&!ALL_THEMES.some(t=>t.id===s.theme)))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
+let S=(()=>{try{const loaded=loadBestLocalSave();const s=loaded?Object.assign(defaultState(),loaded):defaultState();s.fbUrl=safeHttpsUrl(s.fbUrl)||DEFAULT_FB_URL;s.starsApiUrl=safeHttpsUrl(s.starsApiUrl);s.balance=safeNum(s.balance);s.totalEarned=safeNum(s.totalEarned);s.totalTaps=safeNum(s.totalTaps);s.playTime=safeNum(s.playTime);s.maxEnergy=safeNum(s.maxEnergy,1500,1e7);s.energy=safeNum(s.energy,0,s.maxEnergy);s.batLv=Math.round(safeNum(loaded&&loaded.batLv!==undefined?loaded.batLv:1,1,10));s.batPct=safeNum(loaded&&loaded.batPct!==undefined?loaded.batPct:100,0,100);s.hourBonus=safeNum(s.hourBonus);s.turboCharges=safeNum(s.turboCharges,0,999);s.turboRefillAt=safeNum(s.turboRefillAt,0,1e15);if(!Array.isArray(s.ownedAuras)||!s.ownedAuras.length)s.ownedAuras=['aura_1','aura_2','aura_3','aura_4','aura_5','aura_6','aura_7','aura_8','aura_9','aura_10'];if(!Array.isArray(s.bankLog))s.bankLog=[];if(!Array.isArray(s.claimedTxIds))s.claimedTxIds=[];if(!s.tradeHold||typeof s.tradeHold!=='object')s.tradeHold={};if(!s.vipOwned||typeof s.vipOwned!=='object')s.vipOwned={};if(!s.vipClaimed||typeof s.vipClaimed!=='object')s.vipClaimed={};if(!s.lastVipRevokeMap||typeof s.lastVipRevokeMap!=='object')s.lastVipRevokeMap={};if(s.subDone&&!s.sub1Done)s.sub1Done=true;if(s.autoSeason===undefined)s.autoSeason=true;const cs=getRealSeason();const ownsSaved=id=>id==='admin_royal'?!!s.adminOwned:!!(s.vipOwned&&s.vipOwned[id]);if(isPaidThemeId(s.theme)&&!ownsSaved(s.theme))s.theme='season_'+cs;const gm=typeof s.theme==='string'&&/^gen_(\d+)$/.exec(s.theme);if(gm&&Number(gm[1])>GEN_THEME_TOTAL)s.theme='gen_'+(((Number(gm[1])-1)%GEN_THEME_TOTAL)+1);const isGen=typeof s.theme==='string'&&/^gen_\d+$/.test(s.theme);if(s.autoSeason&&!isPaidThemeId(s.theme)&&!isGen&&s.lastSeason!==cs){s.theme='season_'+cs;s.lastSeason=cs;window._seasonChangedToast=SEASONS.find(x=>x.key===cs);}if(!s.theme||(!isGen&&!ALL_THEMES.some(t=>t.id===s.theme)))s.theme='season_'+cs;return s;}catch(e){return defaultState();}})();
+let boostMode='bat',themeSubMode='auras',auraCat='ALL',auraQ='',auraPgNum=1,bankSubMode='p2p',cardMask=true,activeMktPair='STAR',mktPrices={STAR:[100],EMRD:[250],GOLD:[500],TONX:[1000]},ownerTreasuryCache=[];
 let skinFilter='ALL',skinQ='',skinPgNum=1,cardFilter='ALL',cardQ='',cardPgNum=1,taskFilter='ALL',earnMode='tasks',lbData=[],genFilter='ALL',genPgNum=1,genJump=0;
 const TASK_CATS=['ALL','Tap','Balans','Karta','Vaqt','Bonus'];
 const totalCardsLv=()=>Object.values(S.cards||{}).reduce((a,b)=>a+(Number(b)||0),0);
@@ -932,7 +1207,9 @@ function openSupport(e){if(e)e.preventDefault();if(tg&&tg.openTelegramLink){try{
 function openChannel(n){const u=n===2?CHANNEL_2_URL:CHANNEL_URL;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
 function setUserAvatar(){const el=$('userAva');if(!el)return;if(myPhoto)el.innerHTML=`<img src="${esc(myPhoto)}" alt="" onerror="this.parentElement.textContent='${esc((myName||'A').replace(/^@/,'').slice(0,1).toUpperCase())}'">`;else el.textContent=(myName||'A').replace(/^@/,'').slice(0,1).toUpperCase();}
 const getVipTapBonus=()=>{let t=0;if(S.adminOwned)t+=ADMIN_THEME.tapBonus||0;for(const v of PAID_THEMES){if(v.id!=='admin_royal'&&S.vipOwned&&S.vipOwned[v.id])t+=v.tapBonus||0;}return t;};
-const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapLevel+sk.tapBonus+getVipTapBonus();return Date.now()<S.turboUntil?b*10:b;},getPPH=()=>{let h=S.hourBonus||0;for(const k in S.cards){const c=CARDS[parseInt(k.slice(2),10)];if(c)h+=c.pph*S.cards[k];}const sk=SKINS.find(x=>x.id===S.activeSkin);if(sk)h+=sk.hourBonus;return h+S.botLevel*450;},getRank=b=>b>=1e8?{n:'ARCO IMPERATOR 👑',p:100}:b>=1e7?{n:'QOR CHEMPION ❄️',p:b/1e8*100}:b>=1e6?{n:'MUZ OLMOS ❄️',p:b/1e7*100}:b>=2e5?{n:'SOVUQ OLTIN ❄️',p:b/1e6*100}:b>=1e4?{n:'QOR KUMUSHI ❄️',p:b/2e5*100}:{n:'QOR BRONZA ❄️',p:Math.max(4,b/1e4*100)};
+const getAuraObj=id=>AURAS.find(a=>a.id===id)||null;
+const getAuraTapBonus=()=>{const a=getAuraObj(S.activeAura);return a?a.tapBonus:0;};
+const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapLevel+sk.tapBonus+getVipTapBonus()+getAuraTapBonus();return Date.now()<S.turboUntil?b*10:b;},getPPH=()=>{let h=S.hourBonus||0;for(const k in S.cards){const c=CARDS[parseInt(k.slice(2),10)];if(c)h+=c.pph*S.cards[k];}const sk=SKINS.find(x=>x.id===S.activeSkin);if(sk)h+=sk.hourBonus;return h+S.botLevel*450;},getRank=b=>b>=1e8?{n:'ARCO IMPERATOR 👑',p:100}:b>=1e7?{n:'QOR CHEMPION ❄️',p:b/1e8*100}:b>=1e6?{n:'MUZ OLMOS ❄️',p:b/1e7*100}:b>=2e5?{n:'SOVUQ OLTIN ❄️',p:b/1e6*100}:b>=1e4?{n:'QOR KUMUSHI ❄️',p:b/2e5*100}:{n:'QOR BRONZA ❄️',p:Math.max(4,b/1e4*100)};
 function applyLang(){const d=I18N[S.lang]||I18N.UZ;$('langBtn').textContent=S.lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k];});}
 function cycleLang(){S.lang=S.lang==='UZ'?'RU':S.lang==='RU'?'EN':'UZ';applyLang();save();toast('Til: '+S.lang);}
 function resolveTheme(id){if(typeof id==='string'&&/^gen_\d+$/.test(id))return getGenTheme(parseInt(id.slice(4),10));return ALL_THEMES.find(t=>t.id===id)||SEASON_THEMES.find(t=>t.season===getRealSeason())||THEMES[0];}
@@ -1103,6 +1380,63 @@ function renderGenThemes(){
     return `<div class="theme-card ${act?'active':''}" onclick="setTheme('${t.id}')"><div class="theme-prev" style="height:112px"><img class="theme-pbg" src="${t.bg}" alt="" loading="lazy" style="filter:hue-rotate(${t.hueShift}deg) saturate(${t.sat}%) brightness(${t.bri}%)"><img class="theme-pcoin" src="${t.coin}" alt="" loading="lazy" style="width:58px;height:58px;margin-top:8px;filter:hue-rotate(${t.hueShift}deg) saturate(${t.sat}%) drop-shadow(0 6px 12px rgba(0,0,0,.7))"><div class="theme-badge">${act?'✓ FAOL':'#'+t.genId.toLocaleString('en-US')}</div></div><div class="theme-info"><div class="theme-name">${t.emoji} ${esc(t.name)}</div><div class="theme-sub">${esc(t.sub)}</div><button class="btn ${act?'done':'em'}" style="width:100%;padding:4px 6px;font-size:10px">${act?'FAOL':'QO‘LLASH'}</button></div></div>`;
   }).join('');
 }
+function setThemeSubMode(m){
+  themeSubMode=m==='themes'?'themes':'auras';
+  if($('thTabAura'))$('thTabAura').classList.toggle('active',themeSubMode==='auras');
+  if($('thTabTheme'))$('thTabTheme').classList.toggle('active',themeSubMode==='themes');
+  if($('themeAuraSubPane'))$('themeAuraSubPane').style.display=themeSubMode==='auras'?'flex':'none';
+  if($('themeListSubPane'))$('themeListSubPane').style.display=themeSubMode==='themes'?'flex':'none';
+  if(themeSubMode==='auras'){renderAuraChips();renderAuras();}else{renderThemes();}
+}
+function renderAuraChips(){
+  const el=$('auraCatChips');if(!el)return;
+  el.innerHTML=AURA_CATS.map(c=>`<button class="chip ${auraCat===c.k?'active':''}" onclick="setAuraCat('${c.k}')">${c.e} ${c.n}</button>`).join('');
+}
+function setAuraCat(c){auraCat=c;auraPgNum=1;renderAuraChips();renderAuras();}
+function onAuraSearch(v){auraQ=String(v||'').trim().toLowerCase();auraPgNum=1;renderAuras();}
+function filteredAuras(){return AURAS.filter(a=>(auraCat==='ALL'||a.cat===auraCat)&&(!auraQ||a.name.toLowerCase().includes(auraQ)||a.cat.toLowerCase().includes(auraQ)||String(a.num)===auraQ));}
+function auraPage(d){const t=Math.max(1,Math.ceil(filteredAuras().length/PAGE_SIZE));auraPgNum=Math.min(t,Math.max(1,auraPgNum+d));renderAuras();}
+function randomAura(){const r=AURAS[Math.floor(Math.random()*AURAS.length)];if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraCat='ALL';auraQ='';auraPgNum=Math.ceil(r.num/PAGE_SIZE);renderAuraChips();renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}buyOrEquipAura(r.id);}
+function applyCoinAura(){
+  const wrap=$('coinAuraWrap'),glow=$('auraGlow'),ring=$('auraRing'),ring2=$('auraRing2'),orb=$('auraOrbit');
+  if(!wrap)return;
+  const a=getAuraObj(S.activeAura);
+  if(!a){wrap.className='coin-aura-wrap';return;}
+  wrap.className=`coin-aura-wrap on st-${a.style}`;
+  wrap.style.filter=`hue-rotate(${a.hueShift}deg)`;
+  if(glow)glow.style.background=`radial-gradient(circle, ${a.c3} 0%, ${a.c1} 45%, ${a.c2} 72%, transparent 82%)`;
+  if(ring){ring.style.borderColor=`${a.c1} transparent ${a.c2} transparent`;ring.style.boxShadow=`0 0 22px ${a.c1}, inset 0 0 18px ${a.c2}`;}
+  if(ring2){ring2.style.borderColor=`${a.c3} ${a.c2} transparent ${a.c1}`;}
+  if(orb){orb.style.color=a.c3;orb.querySelectorAll('i').forEach((d,i)=>{d.style.background=i%2?a.c1:a.c3;});}
+  if($('auraCurLbl'))$('auraCurLbl').textContent=`Faol aura: ${a.emoji} ${a.name} (+${a.tapBonus}/tap) · ${S.ownedAuras.length}/100 ochilgan`;
+}
+function buyOrEquipAura(id){
+  const a=getAuraObj(id);if(!a)return;
+  if(!Array.isArray(S.ownedAuras))S.ownedAuras=['aura_1'];
+  if(!S.ownedAuras.includes(id)){
+    if(a.cost>0&&S.balance<a.cost)return toast(`Yetarli emas! ${fmt(a.cost)} $ARCO kerak.`);
+    if(a.cost>0)S.balance-=a.cost;
+    S.ownedAuras.push(id);
+    toast(`✨ Yangi aura ochildi: ${a.name} (+${a.tapBonus}/tap)!`);
+  }else{
+    toast(`✨ Aura yoqildi: ${a.name}`);
+  }
+  S.activeAura=id;applyCoinAura();renderAuras();renderTop();save();
+}
+function renderAuras(){
+  const el=$('auraList');if(!el)return;
+  const list=filteredAuras(),maxP=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
+  if(auraPgNum>maxP)auraPgNum=maxP;
+  if($('auraPg'))$('auraPg').textContent=`${auraPgNum} / ${maxP}`;
+  const coinSrc=(getTheme()&&getTheme().coin)||'./assets/emerald_coin.png';
+  const sl=list.slice((auraPgNum-1)*PAGE_SIZE,auraPgNum*PAGE_SIZE);
+  el.innerHTML=sl.length?sl.map(a=>{
+    const own=Array.isArray(S.ownedAuras)&&S.ownedAuras.includes(a.id),act=S.activeAura===a.id;
+    const btnTxt=act?'✓ FAOL':own?'QO‘LLASH':a.cost===0?'BEPUL':`${fmtS(a.cost)} $ARCO`;
+    return `<div class="aura-card ${act?'active':''}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.emoji}</span><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 55%,transparent 78%)"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 12px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
+  }).join(''):`<div class="empty" style="grid-column:span 2">Aura topilmadi</div>`;
+  if($('auraCurLbl')){const cur=getAuraObj(S.activeAura);$('auraCurLbl').textContent=cur?`Faol aura: ${cur.emoji} ${cur.name} (+${cur.tapBonus}/tap) · ${S.ownedAuras.length}/100 ochilgan`:`${S.ownedAuras.length}/100 ochilgan`;}
+}
 function renderThemes(){
   renderAdminTheme();
   renderSeasons();
@@ -1114,13 +1448,80 @@ function renderThemes(){
   }
   renderGenThemeChips();
   renderGenThemes();
+  renderAuraChips();
+  renderAuras();
 }
 function setTheme(id){if(isPaidThemeId(id)&&!hasVipTheme(id))return openVipBuyModal(id);applyTheme(id);renderThemes();save();const t=getTheme();toast(`${t.emoji||'🎭'} Tema: ${t.name} yoqildi!`);}
-function applyCoinSkin(){const t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');if(img){const baseF=(t.genId||t.hueShift)?`hue-rotate(${t.hueShift||0}deg) saturate(${t.sat||115}%) `:'';img.style.filter=`${baseF}drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`;}$('activeSkinLbl').textContent=`${em} ARCO • ${t.name} ${em}`;}
+function applyCoinSkin(){const t=getTheme(),em=t.emoji||'❄️',img=$('coinImg');if(img){const baseF=(t.genId||t.hueShift)?`hue-rotate(${t.hueShift||0}deg) saturate(${t.sat||115}%) `:'';img.style.filter=`${baseF}drop-shadow(0 18px 26px rgba(0,0,0,.68)) drop-shadow(0 0 28px ${t.enGlow})`;}$('activeSkinLbl').textContent=`${em} ARCO • ${t.name} ${em}`;applyCoinAura();}
 function checkTurboRefill(silent){const now=Date.now(),cur=safeNum(S.turboCharges,0,999);if(cur<TURBO_MAX_CHARGES){if(!safeNum(S.turboRefillAt)){S.turboRefillAt=now+TURBO_REFILL_MS;return false;}if(now>=S.turboRefillAt){S.turboCharges=TURBO_MAX_CHARGES;S.turboRefillAt=0;if(!silent)toast('🔥 1000% BOOST (3/3) qayta tiklandi!');return true;}}else if(S.turboRefillAt){S.turboRefillAt=0;}return false;}
 function getTurboRefillLeft(){if(safeNum(S.turboCharges,0,999)>=TURBO_MAX_CHARGES)return 0;if(!safeNum(S.turboRefillAt))return TURBO_REFILL_MS;return Math.max(0,S.turboRefillAt-Date.now());}
-function renderTop(){checkTurboRefill(false);const pph=getPPH(),tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);const un=$('userName');if(un){const bdg=isOwner?`<span class="owner-badge">OWNER</span>`:isAdminUser(myId)?`<span class="admin-badge">ADMIN</span>`:'';un.innerHTML=bdg?`<span class="uname-wrap">${bdg}<span class="uname-txt">${esc(myName)}</span></span>`:esc(myName);}$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;$('statHour').textContent=`+${fmtS(pph)}`;$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent=S.turboCharges>0?'1000% BOOST':`⏳ ${fmtTime(Math.ceil(getTurboRefillLeft()/1000))}`;}const b1=$('verifyBtn1'),b2=$('verifyBtn2');if(b1&&S.sub1Done){b1.textContent='✓ OLINGAN';b1.className='pill-btn done';}if(b2&&S.sub2Done){b2.textContent='✓ OLINGAN';b2.className='pill-btn done';}if(S.sub1Done&&S.sub2Done&&$('tChan')){$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}const tRem=getTurboRefillLeft();$('boostLeft').textContent=tRem>0?`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES} · ⏳ ${fmtTime(Math.ceil(tRem/1000))}`:`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES}`;if($('bTurboSub'))$('bTurboSub').textContent=tRem>0?`20s · 10x coin · tiklanish: ${fmtTime(Math.ceil(tRem/1000))}`:`20s · 10x coin · har 12 soatda 3 ta`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;updateSpinUI();if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}
-(()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0){const g=pph*(dt/3600);S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!`),500);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));checkTurboRefill(true);})();
+function getBatCfg(lv){const i=Math.max(1,Math.min(BAT_LEVELS.length,Math.round(safeNum(lv!==undefined?lv:S.batLv,1,BAT_LEVELS.length))))-1;return BAT_LEVELS[i];}
+function getBatLeftSec(){const cfg=getBatCfg();return Math.max(0,safeNum(S.batPct,0,100)*cfg.minPerPct*60);}
+function fmtBatTime(sec){sec=Math.max(0,Math.floor(sec||0));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);if(h>0)return `${h} soat ${m} daq`;if(m>0)return `${m} daq ${sec%60}s`;return `${sec}s`;}
+function setBoostMode(m){boostMode=m==='boosts'?'boosts':'bat';if($('btBattery'))$('btBattery').classList.toggle('active',boostMode==='bat');if($('btBoosts'))$('btBoosts').classList.toggle('active',boostMode==='boosts');if($('boostBatPane'))$('boostBatPane').style.display=boostMode==='bat'?'flex':'none';if($('boostListPane'))$('boostListPane').style.display=boostMode==='boosts'?'flex':'none';if(boostMode==='bat')renderBatteryPane();}
+function openBatteryView(){go('boost');setBoostMode('bat');}
+function renderBatteryPane(){
+  const pct=safeNum(S.batPct,0,100),cfg=getBatCfg(),nxt=cfg.lv<BAT_LEVELS.length?BAT_LEVELS[cfg.lv]:null;
+  const fill=$('batFill'),shell=$('batShell'),warn=$('batWarn'),pctTxt=$('batPctTxt');
+  if(!fill||!shell||!pctTxt)return;
+  const cls=pct<=0?'crit':pct<20?'crit':pct<=50?'low':'';
+  fill.style.height=Math.max(0,Math.min(100,pct)).toFixed(2)+'%';
+  fill.className='bat-fill'+(cls?' '+cls:'');
+  shell.className='bat-shell'+(cls?' '+cls:'');
+  pctTxt.textContent=pct.toFixed(1)+'%';
+  if(warn)warn.classList.toggle('show',pct<=0);
+  if($('batTapHint'))$('batTapHint').textContent=pct>=100?'Batareya to‘liq (100%)':`Bosib to‘ldiring (+${cfg.tap.toFixed(2)}%)`;
+  if($('batLeftTxt'))$('batLeftTxt').textContent=pct<=0?'0 daq (To‘xtagan)':fmtBatTime(getBatLeftSec());
+  if($('batRateTxt'))$('batRateTxt').textContent=`${cfg.minPerPct} daqiqa`;
+  if($('batTapTxt'))$('batTapTxt').textContent=`+${cfg.tap.toFixed(2)}%`;
+  if($('batLvTxt'))$('batLvTxt').textContent=`${cfg.lv} / ${BAT_LEVELS.length}`;
+  if($('batUpgCard')){
+    if(!nxt){
+      $('batUpgTitle').textContent=`🏆 Maksimal daraja (${cfg.lv} / ${BAT_LEVELS.length})`;
+      $('batUpgRate').textContent=`${cfg.minPerPct} daqiqa / 1%`;
+      $('batUpgTap').textContent=`+${cfg.tap.toFixed(2)}% har bosishda`;
+      const btn=$('batUpgBtn');btn.textContent='✓ MAKSIMAL DARAJA';btn.className='bat-upg-btn off';btn.disabled=true;
+    }else{
+      $('batUpgTitle').textContent=`🔋 Batareyani yaxshilash: ${cfg.lv} → ${nxt.lv}`;
+      $('batUpgRate').textContent=`${cfg.minPerPct} → ${nxt.minPerPct} daq`;
+      $('batUpgTap').textContent=`+${cfg.tap.toFixed(2)}% → +${nxt.tap.toFixed(2)}%`;
+      const btn=$('batUpgBtn'),ok=S.balance>=nxt.cost;
+      btn.textContent=`${fmtS(nxt.cost)} $ARCO · Yaxshilash`;
+      btn.className='bat-upg-btn'+(ok?'':' off');btn.disabled=false;
+    }
+  }
+}
+function tapBattery(ev){
+  const cur=safeNum(S.batPct,0,100),cfg=getBatCfg();
+  if(cur>=100){toast('🔋 Batareya allaqachon 100%!');return;}
+  const wasDead=cur<=0;
+  const gain=Math.min(100-cur,cfg.tap);
+  S.batPct=Math.min(100,Number((cur+gain).toFixed(4)));
+  if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}
+  const bw=$('batBtn');
+  if(bw){
+    const r=bw.getBoundingClientRect(),fx=document.createElement('div');
+    fx.className='bat-float';fx.textContent=`+${gain.toFixed(2)}%`;
+    const cx=ev&&ev.clientX?ev.clientX-r.left:r.width/2;
+    const cy=ev&&ev.clientY?ev.clientY-r.top:r.height*0.42;
+    fx.style.left=Math.max(24,Math.min(r.width-24,cx))+'px';
+    fx.style.top=Math.max(12,Math.min(r.height-40,cy))+'px';
+    bw.appendChild(fx);setTimeout(()=>fx.remove(),760);
+  }
+  if(wasDead)toast('⚡ Batareya zaryadlandi — avto-daromad qayta yoqildi!');
+  renderBatteryPane();renderTop();save();
+}
+function upgradeBattery(){
+  const cfg=getBatCfg(),nxt=cfg.lv<BAT_LEVELS.length?BAT_LEVELS[cfg.lv]:null;
+  if(!nxt)return toast('🔋 Batareya maksimal darajada!');
+  if(S.balance<nxt.cost)return toast(`Yetarli emas! ${fmt(nxt.cost)} $ARCO kerak.`);
+  S.balance-=nxt.cost;S.batLv=nxt.lv;
+  toast(`🔋 Batareya Lv ${nxt.lv}! 1% = ${nxt.minPerPct} daq, +${nxt.tap.toFixed(2)}%`);
+  renderBatteryPane();renderTop();save();
+}
+if($('batBtn'))$('batBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();tapBattery(e);});
+function renderTop(){checkTurboRefill(false);const pph=getPPH(),batPct=safeNum(S.batPct,0,100),batOn=batPct>0,tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance);const un=$('userName');if(un){const bdg=isOwner?`<span class="owner-badge">OWNER</span>`:isAdminUser(myId)?`<span class="admin-badge">ADMIN</span>`:'';un.innerHTML=bdg?`<span class="uname-wrap">${bdg}<span class="uname-txt">${esc(myName)}</span></span>`:esc(myName);}$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;const sh=$('statHour');if(sh){if(pph>0&&!batOn){sh.textContent='0 (Quvvat 0%)';sh.classList.add('stat-paused');}else{sh.textContent=`+${fmtS(pph)}`;sh.classList.remove('stat-paused');}}$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const mbc=$('mineBatChip');if(mbc){mbc.textContent=batPct<=0?'🪫 0% TO‘XTADI':`🔋 ${batPct.toFixed(batPct<10?1:0)}%`;mbc.className='bat-pill-chip'+(batPct<=0?' dead':batPct<20?' crit':batPct<=50?' low':'');}const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent=S.turboCharges>0?'1000% BOOST':`⏳ ${fmtTime(Math.ceil(getTurboRefillLeft()/1000))}`;}const b1=$('verifyBtn1'),b2=$('verifyBtn2');if(b1&&S.sub1Done){b1.textContent='✓ OLINGAN';b1.className='pill-btn done';}if(b2&&S.sub2Done){b2.textContent='✓ OLINGAN';b2.className='pill-btn done';}if(S.sub1Done&&S.sub2Done&&$('tChan')){$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}const tRem=getTurboRefillLeft();$('boostLeft').textContent=tRem>0?`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES} · ⏳ ${fmtTime(Math.ceil(tRem/1000))}`:`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES}`;if($('bTurboSub'))$('bTurboSub').textContent=tRem>0?`20s · 10x coin · tiklanish: ${fmtTime(Math.ceil(tRem/1000))}`:`20s · 10x coin · har 12 soatda 3 ta`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr${batOn?'':' · ⏸ Quvvat 0%'}`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;updateSpinUI();if($('v-boost')&&$('v-boost').classList.contains('active')&&boostMode==='bat')renderBatteryPane();if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}
+(()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),maxSec=safeNum(S.batPct,0,100)*cfg.minPerPct*60,activeDt=Math.min(dt,maxSec);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-activeDt/(cfg.minPerPct*60));const g=pph*(activeDt/3600);if(g>0){S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!${activeDt<dt?' (Batareya tugadi!)':''}`),500);}}else if(dt>10&&pph>0&&safeNum(S.batPct,0,100)<=0){setTimeout(()=>toast('🪫 Batareya 0%! Botlar to‘xtagan, zaryadlang!'),700);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));checkTurboRefill(true);})();
 $('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
 function verifySub(n){
   if(!n){if(!S.sub1Done)verifySub(1);if(!S.sub2Done)verifySub(2);return;}
@@ -1137,7 +1538,7 @@ function claimTier(req,lbl){const k='t_'+req;if(S.claimedTiers.includes(k))retur
 function openContest(){openModal(`<h3>🏆 10-Kunlik Konkurs</h3><p>Eng ko'p $ARCO yig'gan g'oliblar Winner Coin va mukofotlarni oladi. Hozirgi balansingiz: <b>${fmt(S.balance)} $ARCO</b>.</p><button class="btn" onclick="closeModal()">Yopish</button>`);}
 function copyRef(){navigator.clipboard&&navigator.clipboard.writeText($('refUrl').textContent).catch(()=>{});toast('Havola nusxalandi!');}
 function shareRef(){const u=`https://t.me/share/url?url=${encodeURIComponent($('refUrl').textContent)}&text=${encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsumda 0 dan boshlang! 🎄')}`;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
-function go(v){if(v==='owner'&&!isOwner)return toast('Faqat Owner uchun!');if(v==='admin'&&!isStaff())return toast('Faqat Owner va Adminlar uchun!');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const vw=$('v-'+v);if(vw)vw.classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();renderSpinWheel();}if(v==='shop'){renderThemes();renderShopMarket();syncLeaderboard(true);if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}if(v==='owner'){refreshOwnerPanel();}if(v==='admin'){refreshAdminPanel();}}
+function go(v){if(v==='owner'&&!isOwner)return toast('Faqat Owner uchun!');if(v==='admin'&&!isStaff())return toast('Faqat Owner va Adminlar uchun!');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const vw=$('v-'+v);if(vw)vw.classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='boost'){setBoostMode(boostMode);}if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();renderSpinWheel();}if(v==='shop'){setThemeSubMode(themeSubMode);renderShopMarket();renderBankPane();syncLeaderboard(true);if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}if(v==='owner'){refreshOwnerPanel();}if(v==='admin'){refreshAdminPanel();}}
 function setEarnMode(m){earnMode=m;$('etTasks').classList.toggle('active',m==='tasks');$('etCards').classList.toggle('active',m==='cards');if($('etSpin'))$('etSpin').classList.toggle('active',m==='spin');$('earnTasksPane').style.display=m==='tasks'?'flex':'none';$('earnCardsPane').style.display=m==='cards'?'flex':'none';if($('earnSpinPane'))$('earnSpinPane').style.display=m==='spin'?'flex':'none';if(m==='tasks'){renderTaskChips();renderTasks();}else if(m==='cards'){renderCardChips();renderCards();}else{renderSpinWheel();updateSpinUI();}}
 const SPIN_PRIZES=[
   {lbl:'+2.5K',val:2500,type:'coin',col:'#0f766e'},
@@ -1297,6 +1698,7 @@ function renderProfile(){
         <div class="prof-item"><span>Multitap</span><b>Lv ${S.tapLevel}</b></div>
         <div class="prof-item"><span>Energy Limit</span><b>Lv ${S.enLevel}</b></div>
         <div class="prof-item"><span>Auto-Tap Bot</span><b>Lv ${S.botLevel} (+${fmt(S.botLevel*450)}/soat)</b></div>
+        <div class="prof-item"><span>Batareya (Quvvat)</span><b style="color:${safeNum(S.batPct,0,100)>0?'#86efac':'#fca5a5'}">${safeNum(S.batPct,0,100).toFixed(1)}% · Lv ${getBatCfg().lv}/10</b></div>
         <div class="prof-item"><span>Kunlik tiklash</span><b>${S.fullCharges} / 3</b></div>
       </div>
     </div>
@@ -1330,7 +1732,11 @@ function renderProfile(){
       <div class="prof-row"><span>Til / Musiqa</span><b>${esc(S.lang)} · ${S.musicOn?'🔊 ON':'🔇 OFF'}</b></div>
       <div class="prof-row"><span>Bulut sinxroni</span><b>${syncStatus}</b></div>
       <div class="prof-row"><span>Oxirgi saqlash</span><b>${fmtDate(S.lastTick)}</b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v15 (12h Turbo + Shop + 12 VIP)</b></div>
+      <div class="prof-row"><span>Joriy aura</span><b>${(getAuraObj(S.activeAura)||{}).emoji||'✨'} ${esc((getAuraObj(S.activeAura)||{}).name||'Yo‘q')} (${(S.ownedAuras||[]).length}/100)</b></div>
+      <div class="prof-row"><span>Karta (AloqaBank Humo)</span><b>${(S.bankCard||isOwner)?'✅ '+esc(CARD_TYPE)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (100K)'}</b></div>
+      <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
+      <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v19 (Humo + Galereya Karta + ₳ AURA + Treyd)</b></div>
     </div>
   `;
 }
@@ -1372,7 +1778,321 @@ function buyShopItem(id){
   }
   toast(msg);renderTop();renderShopMarket();save();
 }
-function setShopMode(m){if(m==='skins')m='themes';if($('stThemes'))$('stThemes').classList.toggle('active',m==='themes');if($('stMarket'))$('stMarket').classList.toggle('active',m==='market');if($('stTop'))$('stTop').classList.toggle('active',m==='top');if($('stProfile'))$('stProfile').classList.toggle('active',m==='profile');if($('shopThemesPane'))$('shopThemesPane').style.display=m==='themes'?'flex':'none';if($('shopMarketPane'))$('shopMarketPane').style.display=m==='market'?'flex':'none';if($('shopTopPane'))$('shopTopPane').style.display=m==='top'?'flex':'none';if($('shopProfilePane'))$('shopProfilePane').style.display=m==='profile'?'flex':'none';if(m==='themes')renderThemes();if(m==='market')renderShopMarket();if(m==='top')syncLeaderboard();if(m==='profile')renderProfile();}
+function genCardNumber(uid){
+  let h=0;const s=String(uid||'0');for(let i=0;i<s.length;i++)h=((h*31)+s.charCodeAt(i))>>>0;
+  const p2=String(10+(h%90)),g2=String(1000+(((h*7)+13)%9000)),g3=String(1000+(((h*13)+97)%9000));
+  return `${CARD_BIN}${p2} ${g2} ${g3}`;
+}
+function logBankTx(title,amount,type){
+  if(!Array.isArray(S.bankLog))S.bankLog=[];
+  S.bankLog.unshift({title:String(title),amount:Math.floor(amount),type:type||'info',at:Date.now()});
+  if(S.bankLog.length>25)S.bankLog=S.bankLog.slice(0,25);
+}
+async function pushOwnerTreasury(type,amount){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;if(!base)return;
+  const txId=`${Date.now()}_${Math.floor(Math.random()*99999)}`;
+  const body={id:txId,from:String(myId),name:String(myName||'Player'),type:String(type),amount:Math.floor(amount),at:Date.now(),claimed:false};
+  try{await fetch(`${base}/owner_treasury/${encodeURIComponent(txId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}catch(e){}
+}
+async function claimOwnerTreasury(manual){
+  if(!isOwner)return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;if(!base)return;
+  try{
+    const r=await fetch(`${base}/owner_treasury.json`).catch(()=>null);
+    if(!r||!r.ok)return;
+    const obj=await r.json().catch(()=>({}))||{};
+    const arr=Object.entries(obj).filter(([,v])=>v&&typeof v==='object').map(([k,v])=>Object.assign({key:k},v)).sort((a,b)=>(b.at||0)-(a.at||0));
+    ownerTreasuryCache=arr;
+    let added=0;
+    for(const tx of arr){
+      const amt=safeNum(tx.amount,0,1e12);
+      if(!tx.claimed&&amt>0){
+        const rPatch=await fetch(`${base}/owner_treasury/${encodeURIComponent(tx.key)}/claimed.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'true'}).catch(()=>null);
+        if(rPatch&&rPatch.ok){
+          S.balance+=amt;S.totalEarned+=amt;added+=amt;tx.claimed=true;
+          logBankTx(`${tx.type==='trade_unlock'?'Treyd to‘lovi':'Karta to‘lovi'} (${tx.name||tx.from})`,amt,'in');
+        }
+      }
+    }
+    if(added>0){save();renderTop();toast(`🏦 Owner xazina: +${fmt(added)} $ARCO balansingizga tushdi!`);}
+    else if(manual){toast('🏦 Yangi to‘lovlar yo‘q.');}
+    renderOwnerTreasury();
+  }catch(e){}
+}
+function renderOwnerTreasury(){
+  const sum=$('ownTreasurySum'),el=$('ownTreasuryList');if(!sum||!el)return;
+  const total=ownerTreasuryCache.reduce((a,b)=>a+safeNum(b.amount,0,1e12),0);
+  const cnt=ownerTreasuryCache.length;
+  sum.textContent=`Jami tushum: ${fmt(total)} $ARCO · ${cnt} ta to‘lov`;
+  el.innerHTML=cnt?ownerTreasuryCache.slice(0,15).map(t=>`<div class="tx-row"><div><b>${t.type==='trade_unlock'?'🔓 Treyd (300K)':'💳 Karta (100K)'}</b><div class="sec-s" style="font-size:9px">${esc(t.name||'Player')} · ${fmtDate(t.at)}</div></div><span class="tx-pos">+${fmtS(t.amount)}</span></div>`).join(''):`<div class="empty">Hozircha to‘lovlar yo‘q</div>`;
+}
+async function syncIncomingTransfers(){
+  if(!hasRealTg)return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;if(!base)return;
+  try{
+    const r=await fetch(`${base}/transfers/${encodeURIComponent(myId)}.json`).catch(()=>null);
+    if(!r||!r.ok)return;
+    const obj=await r.json().catch(()=>({}))||{};
+    if(!Array.isArray(S.claimedTxIds))S.claimedTxIds=[];
+    let added=0;
+    for(const [key,tx] of Object.entries(obj)){
+      if(!tx||tx.claimed||S.claimedTxIds.includes(key))continue;
+      const amt=safeNum(tx.amount,0,1e12);if(amt<=0)continue;
+      S.claimedTxIds.push(key);S.balance+=amt;added+=amt;
+      logBankTx(`P2P: ${tx.fromName||tx.from}${tx.memo?' · '+tx.memo:''}`,amt,'in');
+      fetch(`${base}/transfers/${encodeURIComponent(myId)}/${encodeURIComponent(key)}/claimed.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'true'}).catch(()=>{});
+    }
+    if(added>0){save();renderTop();toast(`💳 Sizga +${fmt(added)} $ARCO o‘tkazma keldi!`);}
+  }catch(e){}
+}
+function issueBankCard(){
+  if(S.bankCard||isOwner)return toast('💳 Virtual kartangiz allaqachon faol!');
+  if(S.balance<BANK_CARD_COST)return toast(`Yetarli emas! Karta uchun ${fmt(BANK_CARD_COST)} $ARCO kerak.`);
+  S.balance-=BANK_CARD_COST;
+  S.bankCard={num:genCardNumber(myId),bank:CARD_BANK,type:CARD_TYPE,currency:CURRENCY_CODE,exp:'12/29',cvv:String(100+(parseInt(String(myId).slice(-3),10)||777)%900),openedAt:Date.now()};
+  logBankTx('AloqaBank Humo / ARCOPAY karta ochildi',-BANK_CARD_COST,'out');
+  pushOwnerTreasury('bank_card',BANK_CARD_COST);
+  toast(`💳 ${CARD_TYPE} kartangiz ochildi! (${CARD_BIN} · 100K → Owner)`);
+  renderBankPane();renderTop();save();
+}
+function selectCardSkin(id){if(!CARD_SKINS.some(c=>c.id===id))return;if(id==='owner'&&!isOwner)return toast('Bu dizayn faqat Owner uchun!');S.cardSkin=id;S.cardPhoto='';save();renderBankPane();}
+function isSafeCardPhoto(v){return typeof v==='string'&&/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);}
+function openCardPhotoPicker(){const inp=$('cardPhotoInp');if(inp){inp.value='';inp.click();}}
+function onCardPhotoSelect(ev){
+  const f=ev&&ev.target&&ev.target.files&&ev.target.files[0];if(!f)return;
+  if(!/^image\//i.test(f.type||''))return toast('Faqat rasm faylini tanlang!');
+  if(f.size>12*1024*1024)return toast('Rasm hajmi juda katta (maks 12MB)!');
+  const reader=new FileReader();
+  reader.onerror=()=>toast('Rasmni o‘qib bo‘lmadi!');
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>toast('Rasm formati qo‘llab-quvvatlanmadi!');
+    img.onload=()=>{
+      try{
+        const W=720,H=450,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+        const ctx=cv.getContext('2d');
+        const ir=img.width/img.height,tr=W/H;
+        let sx=0,sy=0,sw=img.width,sh=img.height;
+        if(ir>tr){sw=img.height*tr;sx=(img.width-sw)/2;}else{sh=img.width/tr;sy=(img.height-sh)/2;}
+        ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+        const dataUrl=cv.toDataURL('image/jpeg',0.78);
+        if(!isSafeCardPhoto(dataUrl))return toast('Rasmni saqlab bo‘lmadi!');
+        S.cardPhoto=dataUrl;
+        try{save();}catch(e){toast('Xotira to‘lgan — kichikroq rasm tanlang.');return;}
+        renderBankPane();
+        toast('🖼️ Kartangizga galereya rasmi o‘rnatildi!');
+      }catch(e){toast('Rasmni qayta ishlashda xato yuz berdi.');}
+    };
+    img.src=String(reader.result||'');
+  };
+  reader.readAsDataURL(f);
+}
+function clearCardPhoto(){S.cardPhoto='';save();renderBankPane();toast('🗑️ Karta rasmi olib tashlandi.');}
+function toggleCardMask(){cardMask=!cardMask;renderBankPane();}
+function copyCardNumber(){const num=genCardNumber(myId);try{navigator.clipboard&&navigator.clipboard.writeText(num.replace(/\s+/g,'')).catch(()=>{});}catch(e){}toast(`📋 Karta raqami nusxalandi: ${num}`);}
+function unlockTrade(){
+  if(S.tradeUnlocked||isOwner)return toast('🔓 Treyd tizimi allaqachon ochiq!');
+  if(S.balance<TRADE_UNLOCK_COST)return toast(`Yetarli emas! Treydni ochish uchun ${fmt(TRADE_UNLOCK_COST)} $ARCO kerak.`);
+  S.balance-=TRADE_UNLOCK_COST;S.tradeUnlocked=true;
+  logBankTx('Treyd tizimi ochildi (Owner’ga)',-TRADE_UNLOCK_COST,'out');
+  pushOwnerTreasury('trade_unlock',TRADE_UNLOCK_COST);
+  openModal(`<h3>🔓 ARCO Treyd Ochildi!</h3><p><b>300,000 $ARCO</b> to‘lov Owner (@ra1kxim) balansiga yuborildi. Endi sizda <b>P2P o‘tkazmalar</b> va <b>Jonli Bozor (4 juftlik)</b> ochiq!</p><button class="btn em" style="width:100%" onclick="closeModal()">Ajoyib!</button>`);
+  renderBankPane();renderTop();save();
+}
+function setBankSubMode(m){bankSubMode=m;renderBankPane();}
+async function sendP2PTransfer(){
+  if(!(S.tradeUnlocked||isOwner))return toast('Avval Treydni oching (300,000 $ARCO)!');
+  const toRaw=(($('p2pToInp')&&$('p2pToInp').value)||'').trim();
+  const amt=Math.floor(safeNum($('p2pAmtInp')&&$('p2pAmtInp').value,0,1e12));
+  const memo=(($('p2pMemoInp')&&$('p2pMemoInp').value)||'').trim().slice(0,40);
+  if(!toRaw)return toast('Qabul qiluvchi ID raqamini kiriting!');
+  if(!/^\d{3,16}$/.test(toRaw))return toast('Faqat Telegram ID raqamini kiriting!');
+  if(toRaw===String(myId))return toast('O‘zingizga o‘tkaza olmaysiz!');
+  if(amt<1000)return toast('Minimal o‘tkazma: 1,000 $ARCO');
+  if(S.balance<amt)return toast('Balansda mablag‘ yetarli emas!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  const txId=`${Date.now()}_${Math.floor(Math.random()*99999)}`;
+  S.balance-=amt;
+  logBankTx(`P2P → ID ${toRaw}${memo?' · '+memo:''}`,-amt,'out');
+  if(base){
+    try{await fetch(`${base}/transfers/${encodeURIComponent(toRaw)}/${encodeURIComponent(txId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:String(myId),fromName:String(myName||'Player'),amount:amt,memo,at:Date.now(),claimed:false})});}catch(e){}
+  }
+  toast(`✅ ${fmt(amt)} $ARCO → ID ${toRaw} ga yuborildi!`);
+  if($('p2pAmtInp'))$('p2pAmtInp').value='';if($('p2pMemoInp'))$('p2pMemoInp').value='';
+  renderBankPane();renderTop();save();
+}
+function tickMarketPrices(){
+  for(const p of MARKET_PAIRS){
+    const arr=mktPrices[p.id]||(mktPrices[p.id]=[p.base]);
+    const last=arr[arr.length-1]||p.base;
+    const chg=(Math.random()-0.495)*p.vol;
+    const nxt=Math.max(p.base*0.35,Math.min(p.base*2.8,last*(1+chg)));
+    arr.push(Number(nxt.toFixed(2)));
+    if(arr.length>28)arr.shift();
+  }
+}
+for(let i=0;i<18;i++)tickMarketPrices();
+function setMktPair(id){activeMktPair=id;renderBankPane();}
+function buildMktSvg(arr,col){
+  if(!arr||arr.length<2)return '';
+  const min=Math.min(...arr)*0.98,max=Math.max(...arr)*1.02,span=Math.max(1,max-min);
+  const pts=arr.map((v,i)=>`${((i/(arr.length-1))*280).toFixed(1)},${(86-((v-min)/span)*76).toFixed(1)}`).join(' ');
+  const fill=`0,92 ${pts} 280,92`;
+  return `<svg viewBox="0 0 280 94" style="width:100%;height:100%;overflow:visible"><polygon points="${fill}" fill="${col}" fill-opacity="0.16"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function tradeMarket(side,frac){
+  if(!(S.tradeUnlocked||isOwner))return toast('Avval Treydni oching!');
+  const p=MARKET_PAIRS.find(x=>x.id===activeMktPair)||MARKET_PAIRS[0];
+  const arr=mktPrices[p.id],price=arr[arr.length-1];
+  if(!S.tradeHold||typeof S.tradeHold!=='object')S.tradeHold={};
+  const h=S.tradeHold[p.id]||{qty:0,avg:price};
+  if(side==='buy'){
+    const spend=Math.floor(S.balance*frac);
+    if(spend<500)return toast('Kamida 500 $ARCO kerak!');
+    const qty=spend/price;
+    const newQty=h.qty+qty;
+    h.avg=((h.qty*h.avg)+spend)/newQty;h.qty=newQty;
+    S.balance-=spend;S.tradeHold[p.id]=h;
+    logBankTx(`Sotib olindi: ${p.id} (${qty.toFixed(2)})`,-spend,'out');
+    toast(`📈 ${qty.toFixed(2)} ${p.id} @ ${price.toFixed(1)} $ARCO`);
+  }else{
+    if(!h.qty||h.qty<=0)return toast(`${p.id} balansingiz yo‘q!`);
+    const sellQty=h.qty*frac,gain=Math.floor(sellQty*price);
+    h.qty=Math.max(0,h.qty-sellQty);
+    if(h.qty<0.0001)delete S.tradeHold[p.id];else S.tradeHold[p.id]=h;
+    S.balance+=gain;
+    logBankTx(`Sotildi: ${p.id} (${sellQty.toFixed(2)})`,gain,'in');
+    toast(`💰 +${fmt(gain)} $ARCO (${p.id} sotildi)`);
+  }
+  renderBankPane();renderTop();save();
+}
+function renderBankPane(){
+  const el=$('shopBankPane');if(!el)return;
+  const hasCard=!!(S.bankCard||isOwner),hasTrade=!!(S.tradeUnlocked||isOwner);
+  const skin=CARD_SKINS.find(c=>c.id===S.cardSkin)||(isOwner?CARD_SKINS[9]:CARD_SKINS[0]);
+  if(S.bankCard&&(!String(S.bankCard.num||'').startsWith(CARD_BIN)||S.bankCard.type!==CARD_TYPE)){S.bankCard.num=genCardNumber(myId);S.bankCard.bank=CARD_BANK;S.bankCard.type=CARD_TYPE;S.bankCard.currency=CURRENCY_CODE;}
+  const fullNum=genCardNumber(myId);
+  const shownNum=cardMask?`${CARD_BIN}•• •••• ${fullNum.slice(-4)}`:fullNum;
+  const hasPhoto=isSafeCardPhoto(S.cardPhoto);
+  const cardBgStyle=hasPhoto?`background-image:url(${S.cardPhoto});background-color:#0f172a`:`background:${skin.bg}`;
+  const cardHtml=`
+    <div class="bank-card ${hasPhoto?'has-photo':''}" style="${cardBgStyle}" onclick="toggleCardMask()">
+      <div class="bank-card-top">
+        <div class="bank-card-logo">🏦 ${CARD_BANK}</div>
+        <span class="bank-card-tier" style="color:${skin.accent}">${hasCard?skin.tier:'PREVIEW'}</span>
+      </div>
+      <div class="bank-card-mid">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:8px"><div class="bank-card-chip"></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round"><path d="M8.5 16.5a5 5 0 0 1 0-9"/><path d="M12 19a8.5 8.5 0 0 1 0-14"/><path d="M15.5 21.5a12 12 0 0 1 0-19"/></svg></div>
+          <span class="bank-card-badge" style="color:${skin.accent}">⚡ ${CARD_TYPE}</span>
+        </div>
+        <div class="bank-card-num">${shownNum}</div>
+      </div>
+      <div class="bank-card-foot">
+        <div><div class="bank-card-lbl">Karta egasi</div><div class="bank-card-val">${esc(myName)}</div></div>
+        <div><div class="bank-card-lbl">${CURRENCY_CODE} Balans</div><div class="bank-card-val" style="color:${skin.accent}">${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE}</div><div style="font-size:8.5px;opacity:.72">${fmtS(S.balance)} $ARCO</div></div>
+        <div style="text-align:right"><div class="bank-card-lbl">Muddat</div><div class="bank-card-val">12/29</div></div>
+      </div>
+    </div>
+    <div class="bank-cur-bar"><span>💱 Yangi valyuta: <b>1 ${CURRENCY_SYM} ${CURRENCY_CODE} = ${fmt(CURRENCY_RATE)} $ARCO</b></span><span style="color:#6ee7b7"><b>${CURRENCY_SYM}${fmtAura(S.balance)}</b></span></div>`;
+  const skinsHtml=`<div class="card-skins-row">${CARD_SKINS.map(c=>`<button class="card-skin-dot ${skin.id===c.id?'active':''}" style="background:${c.bg}" onclick="selectCardSkin('${c.id}')" title="${c.tier}">${c.n}</button>`).join('')}</div>`;
+  let bodyHtml='';
+  if(!hasTrade){
+    bodyHtml=`
+      <div class="gcard bank-locked-box">
+        <div style="font-size:28px">🔒</div>
+        <div class="sec-t" style="justify-content:center;color:#fef08a">ARCO Treyd Tizimi</div>
+        <div class="sec-s" style="line-height:1.45">Treyd tizimini ochish uchun bir martalik <b>300,000 $ARCO</b> to‘lanadi. To‘lov <b>Owner (@ra1kxim)</b> balansiga tushadi! Ochilgach, <b>P2P o‘tkazma</b> va <b>Jonli Bozor</b> ishlaydi.</div>
+        <button class="btn em" style="width:100%;padding:10px;font-size:12px" onclick="unlockTrade()">🔓 Treydni ochish — 300,000 $ARCO</button>
+      </div>`;
+  }else{
+    const pairObj=MARKET_PAIRS.find(x=>x.id===activeMktPair)||MARKET_PAIRS[0];
+    const pArr=mktPrices[pairObj.id]||[pairObj.base],curP=pArr[pArr.length-1],prevP=pArr[pArr.length-2]||curP,pctChg=((curP-prevP)/prevP)*100;
+    const hold=S.tradeHold&&S.tradeHold[pairObj.id];
+    const holdVal=hold?hold.qty*curP:0;
+    const pnl=hold?(curP-hold.avg)*hold.qty:0;
+    const subPane=bankSubMode==='p2p'?`
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px">
+        <div class="sec-t" style="font-size:12px">🤝 P2P O‘tkazma ($ARCO yuborish)</div>
+        <input class="search" id="p2pToInp" type="number" placeholder="Qabul qiluvchi Telegram ID...">
+        <input class="search" id="p2pAmtInp" type="number" placeholder="Summa (min 1,000 $ARCO)...">
+        <input class="search" id="p2pMemoInp" maxlength="40" placeholder="Izoh (ixtiyoriy)...">
+        <button class="btn em" style="width:100%;padding:9px;font-size:11.5px" onclick="sendP2PTransfer()">📤 Yuborish</button>
+        <div class="sec-s" style="font-size:9.8px">O‘tkazma qabul qiluvchining o‘yiniga avtomatik tushadi.</div>
+      </div>`:bankSubMode==='market'?`
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-h"><div class="sec-t" style="font-size:12px">📈 Jonli Virtual Bozor</div><span class="shop-tag">${pairObj.sym}</span></div>
+        <div class="mkt-pair-grid">${MARKET_PAIRS.map(p=>{const ar=mktPrices[p.id]||[p.base],c=ar[ar.length-1],pr=ar[ar.length-2]||c,ch=((c-pr)/pr)*100;return `<div class="mkt-pair ${activeMktPair===p.id?'active':''}" onclick="setMktPair('${p.id}')"><div><b style="font-size:10.5px">${p.id}</b><div class="sec-s" style="font-size:8.8px">${p.name}</div></div><div style="text-align:right"><b style="font-size:10.5px;color:${p.col}">${c.toFixed(1)}</b><div style="font-size:8.8px;color:${ch>=0?'#4ade80':'#f87171'}">${ch>=0?'+':''}${ch.toFixed(1)}%</div></div></div>`;}).join('')}</div>
+        <div class="mkt-chart-box">${buildMktSvg(pArr,pairObj.col)}<div style="position:absolute;top:6px;left:10px;font-size:11px;font-weight:900;color:${pairObj.col}">${curP.toFixed(2)} $ARCO <span style="color:${pctChg>=0?'#4ade80':'#f87171'}">(${pctChg>=0?'+':''}${pctChg.toFixed(2)}%)</span></div></div>
+        <div class="sec-s" style="font-size:10px">Sizda: <b>${hold?hold.qty.toFixed(2):'0.00'} ${pairObj.id}</b> (~${fmt(holdVal)} $ARCO)${hold?` · PnL: <b style="color:${pnl>=0?'#4ade80':'#f87171'}">${pnl>=0?'+':''}${fmt(pnl)}</b>`:''}</div>
+        <div class="mkt-qty-row">
+          <button class="btn em" onclick="tradeMarket('buy',0.1)">Ol 10%</button>
+          <button class="btn em" onclick="tradeMarket('buy',0.25)">Ol 25%</button>
+          <button class="btn em" onclick="tradeMarket('buy',0.5)">Ol 50%</button>
+          <button class="btn em" onclick="tradeMarket('buy',1)">MAX Ol</button>
+        </div>
+        <div class="mkt-qty-row">
+          <button class="btn red" onclick="tradeMarket('sell',0.25)">Sot 25%</button>
+          <button class="btn red" onclick="tradeMarket('sell',0.5)">Sot 50%</button>
+          <button class="btn red" onclick="tradeMarket('sell',1)" style="grid-column:span 2">Hammasini Sot</button>
+        </div>
+      </div>`:`
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px">
+        <div class="sec-t" style="font-size:12px">🧾 Bank & Treyd Tarixi</div>
+        <div class="tx-log">${(S.bankLog||[]).length?(S.bankLog||[]).slice(0,20).map(t=>`<div class="tx-row"><div><b>${esc(t.title)}</b><div class="sec-s" style="font-size:9px">${fmtDate(t.at)}</div></div><span class="${t.amount>=0?'tx-pos':'tx-neg'}">${t.amount>=0?'+':''}${fmtS(t.amount)}</span></div>`).join(''):`<div class="empty">Hozircha tranzaksiyalar yo‘q</div>`}</div>
+      </div>`;
+    bodyHtml=`
+      <div class="bank-tabs">
+        <button class="bank-tab ${bankSubMode==='p2p'?'active':''}" onclick="setBankSubMode('p2p')">🤝 P2P</button>
+        <button class="bank-tab ${bankSubMode==='market'?'active':''}" onclick="setBankSubMode('market')">📈 Bozor</button>
+        <button class="bank-tab ${bankSubMode==='log'?'active':''}" onclick="setBankSubMode('log')">🧾 Tarix</button>
+      </div>${subPane}`;
+  }
+  el.innerHTML=`
+    <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:9px">
+      <div class="sec-h"><div class="sec-t">🏦 AloqaBank Humo · ${CARD_TYPE}</div><span class="shop-tag">${hasCard?'FAOL':'100K $ARCO'}</span></div>
+      ${cardHtml}
+      <div style="display:flex;gap:6px">
+        ${hasCard?`<button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="copyCardNumber()">📋 Karta raqamini nusxalash</button><button class="btn" style="padding:6px 10px;font-size:10.5px" onclick="toggleCardMask()">${cardMask?'👁️ Ko‘rish':'🙈 Yashirish'}</button>`:`<button class="btn em" style="width:100%;padding:9px;font-size:11.5px" onclick="issueBankCard()">💳 ${CARD_TYPE} Karta ochish — 100,000 $ARCO</button>`}
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <input type="file" id="cardPhotoInp" accept="image/*" style="display:none" onchange="onCardPhotoSelect(event)">
+        <button class="btn" style="flex:1;padding:7px 9px;font-size:10.5px" onclick="openCardPhotoPicker()">🖼️ ${hasPhoto?'Rasmni almashtirish':'Galereyadan rasm qo‘yish'}</button>
+        ${hasPhoto?`<button class="btn red" style="padding:7px 10px;font-size:10.5px" onclick="clearCardPhoto()">🗑️</button>`:''}
+      </div>
+      <div><div class="sec-s" style="font-size:9.8px;margin-bottom:3px">Karta dizayni (10 xil):</div>${skinsHtml}</div>
+      <div class="bank-card-info">
+        <b style="color:#fef08a">ℹ️ Kartaning vazifasi nima?</b>
+        <ul>
+          <li><b>Shaxsiy virtual karta:</b> <b>AloqaBank Humo (${CARD_BIN}XX XXXX XXXX)</b> — <b>${CARD_TYPE}</b> tarmog‘idagi o‘yin ichidagi shaxsiy raqamingiz (100,000 $ARCO → Owner @ra1kxim balansiga tushadi).</li>
+          <li><b>O‘z rasmingiz &amp; dizayn:</b> galereyadan o‘z rasmingizni yoki 10 xil tayyor dizaynni qo‘yib bezaysiz.</li>
+          <li><b>${CURRENCY_SYM} ${CURRENCY_CODE} valyutasi:</b> balansingizni yangi kursda ko‘rasiz (<b>1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO</b>).</li>
+          <li><b>Treyd bilan bog‘liqligi:</b> <b>300,000 $ARCO</b> to‘lab (Owner balansiga tushadi) Treydni ochsangiz, <b>P2P o‘tkazma</b> (ID bo‘yicha) va <b>4 juftlikli Jonli Bozor</b> ishlaydi.</li>
+          <li><b>Muhim:</b> bu haqiqiy bank kartasi emas — faqat o‘yin ichidagi virtual karta.</li>
+        </ul>
+      </div>
+    </div>
+    ${bodyHtml}
+  `;
+}
+function setShopMode(m){
+  if(m==='skins')m='themes';
+  if($('stThemes'))$('stThemes').classList.toggle('active',m==='themes');
+  if($('stBank'))$('stBank').classList.toggle('active',m==='bank');
+  if($('stMarket'))$('stMarket').classList.toggle('active',m==='market');
+  if($('stTop'))$('stTop').classList.toggle('active',m==='top');
+  if($('stProfile'))$('stProfile').classList.toggle('active',m==='profile');
+  if($('shopThemesPane'))$('shopThemesPane').style.display=m==='themes'?'flex':'none';
+  if($('shopBankPane'))$('shopBankPane').style.display=m==='bank'?'flex':'none';
+  if($('shopMarketPane'))$('shopMarketPane').style.display=m==='market'?'flex':'none';
+  if($('shopTopPane'))$('shopTopPane').style.display=m==='top'?'flex':'none';
+  if($('shopProfilePane'))$('shopProfilePane').style.display=m==='profile'?'flex':'none';
+  if(m==='themes')setThemeSubMode(themeSubMode);
+  if(m==='bank')renderBankPane();
+  if(m==='market')renderShopMarket();
+  if(m==='top')syncLeaderboard();
+  if(m==='profile')renderProfile();
+}
 function renderSkinChips(){}function setSkinFilter(){}function onSkinSearch(){}function skinPage(){}function renderSkins(){}function useSkin(){}
 function applyCloudBackup(cs){
   if(!cs||typeof cs!=='object')return false;
@@ -1385,10 +2105,15 @@ function applyCloudBackup(cs){
   if(safeNum(cs.tapLevel,1,1000)>S.tapLevel){S.tapLevel=safeNum(cs.tapLevel,1,1000);changed=true;}
   if(safeNum(cs.enLevel,1,1000)>S.enLevel){S.enLevel=safeNum(cs.enLevel,1,1000);S.maxEnergy=Math.max(S.maxEnergy,safeNum(cs.maxEnergy,1500,1e7));S.energy=Math.min(S.maxEnergy,Math.max(S.energy,safeNum(cs.energy,0,S.maxEnergy)));changed=true;}
   if(safeNum(cs.botLevel,0,1000)>S.botLevel){S.botLevel=safeNum(cs.botLevel,0,1000);changed=true;}
+  if(safeNum(cs.batLv,1,10)>S.batLv){S.batLv=Math.round(safeNum(cs.batLv,1,10));changed=true;}
+  if(typeof cs.batPct==='number'&&S.totalTaps<=safeNum(cs.totalTaps)&&safeNum(cs.updatedAt)>safeNum(S.lastTick)){S.batPct=safeNum(cs.batPct,0,100);changed=true;}
   if(safeNum(cs.hourBonus)>S.hourBonus){S.hourBonus=safeNum(cs.hourBonus);changed=true;}
   if(cs.cards&&typeof cs.cards==='object'){for(const k in cs.cards){const lv=safeNum(cs.cards[k],0,500);if(lv>(S.cards[k]||0)){S.cards[k]=lv;changed=true;}}}
   if(cs.tasks&&typeof cs.tasks==='object'){for(const k in cs.tasks){if(cs.tasks[k]&&!S.tasks[k]){S.tasks[k]=true;changed=true;}}}
   if(Array.isArray(cs.ownedSkins)){for(const sk of cs.ownedSkins){if(typeof sk==='string'&&!S.ownedSkins.includes(sk)){S.ownedSkins.push(sk);changed=true;}}}
+  if(Array.isArray(cs.ownedAuras)){if(!Array.isArray(S.ownedAuras))S.ownedAuras=[];for(const au of cs.ownedAuras){if(typeof au==='string'&&!S.ownedAuras.includes(au)){S.ownedAuras.push(au);changed=true;}}}
+  if(cs.bankCard&&!S.bankCard){S.bankCard=cs.bankCard;changed=true;}
+  if(cs.tradeUnlocked&&!S.tradeUnlocked){S.tradeUnlocked=true;changed=true;}
   if(Array.isArray(cs.claimedTiers)){for(const tr of cs.claimedTiers){if(!S.claimedTiers.includes(tr)){S.claimedTiers.push(tr);changed=true;}}}
   if(cs.sub1Done&&!S.sub1Done){S.sub1Done=true;changed=true;}
   if(cs.sub2Done&&!S.sub2Done){S.sub2Done=true;changed=true;}
@@ -1482,7 +2207,7 @@ async function pushScore(){
   if(S.balance<cloudBestBal&&S.totalTaps<cloudBestTaps)return;
   try{
     const balNow=Math.floor(safeNum(S.balance)),tapsNow=Math.floor(safeNum(S.totalTaps)),ptNow=Math.floor(safeNum(S.playTime));
-    const snap={balance:balNow,totalEarned:Math.floor(safeNum(S.totalEarned)),totalTaps:tapsNow,playTime:ptNow,energy:Math.floor(safeNum(S.energy)),maxEnergy:Math.floor(safeNum(S.maxEnergy,1500,1e7)),tapLevel:S.tapLevel,enLevel:S.enLevel,botLevel:S.botLevel,hourBonus:Math.floor(safeNum(S.hourBonus)),turboCharges:Math.floor(safeNum(S.turboCharges,0,999)),turboRefillAt:Math.floor(safeNum(S.turboRefillAt,0,1e15)),cards:S.cards,tasks:S.tasks,ownedSkins:S.ownedSkins,claimedTiers:S.claimedTiers,subDone:S.subDone,sub1Done:S.sub1Done,sub2Done:S.sub2Done,adminOwned:!!S.adminOwned,adminPackClaimed:!!S.adminPackClaimed,vipOwned:S.vipOwned||{},vipClaimed:S.vipClaimed||{},updatedAt:Date.now()};
+    const snap={balance:balNow,totalEarned:Math.floor(safeNum(S.totalEarned)),totalTaps:tapsNow,playTime:ptNow,energy:Math.floor(safeNum(S.energy)),maxEnergy:Math.floor(safeNum(S.maxEnergy,1500,1e7)),tapLevel:S.tapLevel,enLevel:S.enLevel,botLevel:S.botLevel,batPct:Number(safeNum(S.batPct,0,100).toFixed(2)),batLv:Math.round(safeNum(S.batLv,1,10)),activeAura:S.activeAura||'aura_1',ownedAuras:S.ownedAuras||[],bankCard:S.bankCard||null,cardSkin:S.cardSkin||'obsidian',tradeUnlocked:!!S.tradeUnlocked,hourBonus:Math.floor(safeNum(S.hourBonus)),turboCharges:Math.floor(safeNum(S.turboCharges,0,999)),turboRefillAt:Math.floor(safeNum(S.turboRefillAt,0,1e15)),cards:S.cards,tasks:S.tasks,ownedSkins:S.ownedSkins,claimedTiers:S.claimedTiers,subDone:S.subDone,sub1Done:S.sub1Done,sub2Done:S.sub2Done,adminOwned:!!S.adminOwned,adminPackClaimed:!!S.adminPackClaimed,vipOwned:S.vipOwned||{},vipClaimed:S.vipClaimed||{},updatedAt:Date.now()};
     await Promise.all([
       fetch(`${base}/players/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,bal:balNow,taps:tapsNow,pt:ptNow,photo:myPhoto,t:Date.now()})}),
       fetch(`${base}/cloud_saves/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(snap)})
@@ -1815,6 +2540,7 @@ async function refreshOwnerPanel(){
       }).join(''):`<div class="empty">O‘yinchilar topilmadi</div>`;
     }
     renderDynamicChannels();
+    if(isOwner)await claimOwnerTreasury(false);
   }catch(e){}
   updateStaffUI();
 }
@@ -1944,84 +2670,19 @@ function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx
 function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=(fx==='sun'||fx==='crown')?-f.vy*.52:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
-setInterval(()=>{S.playTime++;const p=getPPH();if(p>0){const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
+setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
 setInterval(save,5000);
-if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(syncConfigAndStatus,30000);registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
+setInterval(()=>{tickMarketPrices();if($('shopBankPane')&&$('shopBankPane').style.display!=='none'&&bankSubMode==='market')renderBankPane();},2500);
+if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);},30000);registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
 updateStaffUI();renderDynamicChannels();
-$('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyLang();applyTheme(S.theme);renderThemes();renderTop();renderSpinWheel();
+$('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyLang();applyTheme(S.theme);applyCoinAura();renderThemes();renderTop();renderSpinWheel();
 if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window._seasonChangedToast;setTimeout(()=>toast(`${ns.emoji} ${ns.name} mavsumi boshlandi! Yangi fasl ochildi!`),700);}
 </script>
-<!-- ================= ARCO OS v1.0 ================= -->
+<!-- ================= ARCO Watch OS v1.0 ================= -->
 <style>
-#os{--tx:#fff;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ir:19px;--gloss:1;--gbg:rgba(255,255,255,.14);--gbd:1px solid rgba(255,255,255,.2);--blur:24px;--wr:26px;--dr:30px;--acc:#34c759;--opc:#ff9f0a;--appbg:rgba(10,18,16,.82);--rbg:rgba(255,255,255,.1);--kbg:rgba(255,255,255,.18);--tf:none;--wbl:.78;--wbh:.62;--cw:700;--cfont:ui-rounded,"SF Pro Rounded","SF Pro Display",system-ui,sans-serif;--ish:0 8px 18px rgba(0,0,0,.38);--sh:0 10px 28px rgba(0,0,0,.28);--tint:rgba(0,0,0,.35);--lab:1;position:fixed;inset:0;z-index:100;color:var(--tx);font-family:var(--font);overflow:hidden;background:#000;opacity:0;pointer-events:none;visibility:hidden;transform:scale(1.04);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
-#os.on{opacity:1;pointer-events:auto;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
-#os *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#os .os-ta{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;font-size:16px}
-.os-wall{position:absolute;inset:-20px;background:#06120e center/cover no-repeat;filter:saturate(1.15) brightness(var(--wbl)) blur(0px);transition:filter .5s,transform .5s}
-#os[data-s="home"] .os-wall,#os[data-s="app"] .os-wall{filter:saturate(1.2) brightness(var(--wbh)) blur(10px);transform:scale(1.06)}
-.os-tint{position:absolute;inset:0;background:linear-gradient(180deg,var(--tint) 0%,rgba(0,0,0,0) 30%,var(--tint) 100%),linear-gradient(var(--wm,transparent),var(--wm,transparent))}
-.os-status{position:absolute;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 8px) 20px 6px;font-size:14px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.os-status .r{display:flex;align-items:center;gap:7px}
-.os-chip{padding:2px 9px;border-radius:999px;background:var(--gbg);border:var(--gbd);font-size:11.5px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.os-bat{display:none;align-items:center;gap:3px;font-size:11px}
-.os-bat i{display:inline-block;width:22px;height:11px;border:1.5px solid rgba(255,255,255,.9);border-radius:3.5px;position:relative;padding:1px}
-.os-bat i b{display:block;height:100%;background:#7CFFB2;border-radius:1.5px;width:80%}
-.os-bat i:after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:4px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.9)}
-.os-layer{position:absolute;inset:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
-/* BOOT */
-#osBoot{z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s}
-#os:not([data-s="boot"]) #osBoot{opacity:0;pointer-events:none}
-.os-logo{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 30% 25%,#fff3b0,#f0cc6c 45%,#9a6a10);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#3a2400;box-shadow:0 0 50px rgba(240,204,108,.55);animation:osPulse 1.4s ease-in-out infinite}
 @keyframes osPulse{50%{transform:scale(1.07);box-shadow:0 0 70px rgba(240,204,108,.8)}}
-.os-bt{font-weight:800;letter-spacing:.35em;font-size:15px;opacity:.95}
-.os-bp{width:150px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
-.os-bp b{display:block;height:100%;width:0;background:#f0cc6c;border-radius:4px;transition:width 1.5s ease}
-/* LOCK */
-#osLock{z-index:20;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 70px) 20px calc(env(safe-area-inset-bottom,0px) + 40px)}
-#os[data-s="home"] #osLock,#os[data-s="app"] #osLock{transform:translateY(-105%);opacity:0;pointer-events:none}
-#os[data-s="boot"] #osLock{opacity:0}
-.os-ldate{font:600 20px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;letter-spacing:.2px;opacity:.92;text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.os-lclock{font-family:var(--cfont);font-size:112px;font-weight:var(--cw);letter-spacing:-5px;line-height:.98;font-variant-numeric:tabular-nums;color:var(--tx);background:linear-gradient(180deg,var(--tx) 0%,color-mix(in srgb,var(--tx) 70%,transparent) 48%,color-mix(in srgb,var(--tx) 38%,transparent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--tx) 42%,transparent);filter:drop-shadow(0 8px 26px rgba(0,0,0,.38));margin-top:2px}
-.os-notifs{width:100%;max-width:380px;margin-top:26px;display:flex;flex-direction:column;gap:9px}
-.os-n{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:calc(var(--wr) - 6px);background:var(--gbg);border:var(--gbd);backdrop-filter:blur(var(--blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%);box-shadow:var(--sh);text-align:left;cursor:pointer}
-.os-n .ic{width:34px;height:34px;border-radius:calc(var(--ir) * .5);display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--rbg);flex:none}
-.os-n b{display:block;font-size:13.5px}.os-n span{display:block;font-size:12px;opacity:.82;margin-top:1px}
-.os-unlock{margin-top:auto;font-size:13.5px;font-weight:600;opacity:.9;animation:osHint 1.8s ease-in-out infinite;text-shadow:0 1px 8px rgba(0,0,0,.6);padding:10px 20px}
-@keyframes osHint{50%{transform:translateY(-7px);opacity:.55}}
-/* HOME */
-#osHome{z-index:10;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:scale(.92);opacity:0;pointer-events:none}
-#os[data-s="home"] #osHome{transform:none;opacity:1;pointer-events:auto}
-.os-pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-height:0}
-.os-pages::-webkit-scrollbar{display:none}
-.os-page{flex:0 0 100%;scroll-snap-align:start;padding:6px 18px 0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;scrollbar-width:none}
-.os-page::-webkit-scrollbar{display:none}
-.os-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.os-w{border-radius:var(--wr);padding:13px 14px;background:var(--gbg);border:var(--gbd);backdrop-filter:blur(var(--blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%);box-shadow:var(--sh);min-height:112px;position:relative;overflow:hidden}
-.os-w.wide{grid-column:1/3;min-height:0}
-.os-w h6{margin:0 0 5px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.os-w .big{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
-.os-w .sm{font-size:11.5px;opacity:.8;margin-top:3px}
-.os-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:10px}
-.os-bar b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#34d399,#fde047);width:50%;transition:width .5s}
-.os-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
-.os-ap{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--tx);font:600 11px system-ui,sans-serif;cursor:pointer;padding:0;position:relative}
-.os-ap .t{filter:var(--tf);width:62px;height:62px;border-radius:var(--ir);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:var(--ish),inset 0 1px 0 rgba(255,255,255,calc(.5 * var(--gloss))),inset 0 -2px 6px rgba(0,0,0,.25);position:relative;overflow:hidden;transition:transform .15s}
-.os-ap .t:after{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));opacity:var(--gloss);border-radius:var(--ir) var(--ir) 40% 40%}
-.os-ap:active .t{transform:scale(.88)}
-.os-ap span{opacity:var(--lab);text-shadow:0 1px 5px rgba(0,0,0,.5);max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.os-badge{position:absolute;top:-4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#ff3b30;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;z-index:2;border:1.5px solid rgba(0,0,0,.2)}
-.os-dots{display:flex;justify-content:center;gap:7px;padding:10px 0 8px}
-.os-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:.25s}
-.os-dots i.on{background:#fff;transform:scale(1.2)}
-.os-dock{margin:0 14px;padding:12px 14px;border-radius:var(--dr);background:var(--gbg);border:var(--gbd);backdrop-filter:blur(var(--blur)) saturate(190%);-webkit-backdrop-filter:blur(var(--blur)) saturate(190%);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 12px 34px rgba(0,0,0,.4)}
-.os-dock .os-ap span{display:none}
-/* APP WINDOW */
-#osApp{z-index:15;display:flex;flex-direction:column;background:var(--appbg);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);transform:translateY(100%);padding-top:calc(env(safe-area-inset-top,0px) + 38px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 26px)}
-#os[data-s="app"] #osApp{transform:none}
-.os-at{display:flex;align-items:center;gap:10px;padding:8px 14px}
-.os-at button{min-height:40px;min-width:44px;border:0;background:var(--rbg);color:var(--tx);border-radius:999px;padding:7px 13px;font:700 13px system-ui,sans-serif;cursor:pointer}
-.os-at h3{margin:0;font-size:17px;flex:1;text-align:center;padding-right:60px}
-.os-ab{flex:1;overflow-y:auto;padding:8px 16px 16px;min-height:0}
+@keyframes osBlink{50%{opacity:0}}
+@keyframes wtUp{to{transform:translateY(-70px);opacity:0}}
 .os-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-radius:calc(var(--wr) - 10px);background:var(--rbg);border:var(--gbd);margin-bottom:8px;font-size:14px;font-weight:600}
 .os-row small{display:block;font-weight:500;opacity:.7;font-size:11.5px;margin-top:2px}
 .os-sw{width:48px;height:28px;border-radius:14px;background:rgba(255,255,255,.25);position:relative;flex:none;border:0;cursor:pointer;transition:.25s}
@@ -2029,123 +2690,19 @@ if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window
 .os-sw.on{background:var(--acc)}.os-sw.on:after{left:22px}
 .os-btn{border:0;border-radius:12px;padding:9px 14px;background:var(--rbg);color:var(--tx);font:700 13px system-ui,sans-serif;cursor:pointer}
 .os-btn.g{background:var(--acc);color:#fff}
-.os-walls{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
-.os-walls button{height:88px;border-radius:16px;border:2px solid transparent;color:#fff;font:700 11px system-ui;cursor:pointer;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;text-shadow:0 1px 4px #000}
-.os-walls button.on{border-color:var(--acc)}
-/* calculator */
 .os-calc{max-width:340px;margin:0 auto}
 .os-cd{text-align:right;font-size:54px;font-weight:300;padding:10px 6px 14px;min-height:84px;overflow:hidden;white-space:nowrap}
 .os-ck{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .os-ck button{height:68px;border-radius:calc(var(--ir) * 1.8);border:0;background:var(--kbg);color:var(--tx);font:500 26px system-ui;cursor:pointer}
 .os-ck button:active{filter:brightness(1.4)}
 .os-ck .op{background:var(--opc);color:#fff}.os-ck .fn{background:var(--rbg)}.os-ck .z{grid-column:1/3;border-radius:34px;text-align:left;padding-left:28px}
-/* notes / clock */
 .os-ta{width:100%;min-height:55vh;border-radius:16px;border:var(--gbd);background:var(--rbg);color:var(--tx);padding:14px;font:16px/1.5 system-ui;resize:none;outline:0;user-select:text}
 .os-sw-d{font-size:64px;font-weight:200;text-align:center;font-variant-numeric:tabular-nums;margin:20px 0}
 .os-laps{max-height:34vh;overflow:auto}
-/* control center */
-#osCC{z-index:40;position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 40px);padding:14px;border-radius:var(--wr);background:var(--cc,rgba(30,34,40,.62));border:var(--gbd);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(-160%);visibility:hidden;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;max-width:420px;margin:0 auto}
-#osCC.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.os-cct{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.os-cct button{aspect-ratio:1;border-radius:calc(var(--ir) + 3px);border:0;background:var(--rbg);color:var(--tx);font:700 10.5px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
-.os-cct button i{font-style:normal;font-size:24px}.os-cct button.on{background:var(--acc);color:#fff}
-.os-br{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:18px}
-.os-br input{flex:1;accent-color:var(--acc)}
-/* home indicator + game pill */
-#osInd{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 7px);width:134px;height:5px;border-radius:5px;background:var(--tx);opacity:.85;transform:translateX(-50%);z-index:50;box-shadow:0 0 8px rgba(0,0,0,.5)}
-#osIndHit{position:absolute;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 30px);z-index:49}
 #osPill{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.7);transform:translateX(-50%);z-index:90;display:none;box-shadow:0 0 6px rgba(0,0,0,.6)}
 #osPillHit{position:fixed;left:50%;bottom:0;width:190px;height:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:91;display:none}
 body.os-game #osPill,body.os-game #osPillHit{display:block}
 #osDim{position:fixed;inset:0;z-index:9990;background:#000;opacity:0;pointer-events:none}
-/* iOS 26 uslubidagi soat vidjeti */
-.os-ck26{display:flex;align-items:center;gap:16px;min-height:0}
-.os-ck26 svg{flex:none;width:86px;height:86px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.os-ck26 .tx{min-width:0;display:flex;flex-direction:column}
-.os-ck26 .dn{font:700 11px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-.os-ck26 .tm{font:600 50px/1.02 ui-rounded,"SF Pro Rounded","SF Pro Display",system-ui,sans-serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;color:var(--tx);background:linear-gradient(180deg,var(--tx) 10%,color-mix(in srgb,var(--tx) 52%,transparent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.28))}
-.os-ck26 .dt{font:500 12.5px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;opacity:.8;margin-top:3px}
-/* Smart soat oynasi */
-.wt-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:30px}
-.wt-box{position:relative;width:360px;height:440px;transform-origin:top center;flex:none}
-.wt-strap{position:absolute;left:50%;width:200px;height:90px;transform:translateX(-50%);background:linear-gradient(90deg,#0b0f14,#1c2530 50%,#0b0f14)}
-.wt-strap.t{top:-80px;border-radius:26px 26px 0 0}.wt-strap.b{bottom:-80px;border-radius:0 0 26px 26px}
-.wt-case{position:absolute;inset:0;border-radius:96px;background:linear-gradient(145deg,#d9dde3,#6b7480 40%,#2a313a 60%,#aab1bb);padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.7)}
-.wt-crown{position:absolute;right:-13px;top:120px;width:20px;height:62px;border:0;padding:0;border-radius:6px;background:linear-gradient(90deg,#8c939c,#e7eaee,#7a828b);cursor:pointer;z-index:5}
-.wt-crown:active{filter:brightness(.8)}
-.wt-scr{width:100%;height:100%;border-radius:86px;background:#000;position:relative;overflow:hidden}
-.wt-bg{position:absolute;inset:0;background:center/cover;filter:brightness(.38) saturate(1.2)}
-.wt-track{position:absolute;inset:0;width:200%;display:flex;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.wt-pg{width:50%;height:100%;position:relative;color:#fff;font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
-.wt-t{position:absolute;top:34px;left:0;right:0;text-align:center;font-weight:700;font-size:20px}
-.wt-h{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:15px;font-weight:700;letter-spacing:.2em;opacity:.85}
-.wt-coin{position:absolute;left:50%;top:52%;width:218px;height:218px;margin:-109px 0 0 -109px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;transition:transform .08s}
-.wt-coin:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.55),rgba(250,204,21,0) 68%)}
-.wt-coin:active{transform:scale(.93)}
-.wt-coin img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));pointer-events:none}
-.wt-bal{position:absolute;bottom:40px;left:0;right:0;text-align:center}
-.wt-bal b{display:block;font-size:30px;letter-spacing:-.5px}.wt-bal span{font-size:14px;opacity:.75}
-.wt-fl{position:absolute;font-weight:800;font-size:30px;color:#fde68a;text-shadow:0 2px 10px #000;pointer-events:none;animation:wtUp .8s ease-out forwards;z-index:6}
-@keyframes wtUp{to{transform:translateY(-70px);opacity:0}}
-.wt-ring{position:absolute;inset:0;width:100%;height:100%}
-.wt-big{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center}
-.wt-big .p{font-size:78px;font-weight:700;letter-spacing:-3px;line-height:1}
-.wt-big .l{font-size:16px;letter-spacing:.2em;opacity:.8;margin-top:6px;font-weight:700}
-.wt-bat{margin:14px auto 0;width:108px;height:48px;border:4px solid #fff;border-radius:13px;padding:4px;position:relative}
-.wt-bat:after{content:"";position:absolute;right:-11px;top:13px;width:6px;height:16px;border-radius:0 4px 4px 0;background:#fff}
-.wt-bat i{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#86efac,#16a34a);transition:width .4s}
-.wt-row{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:10px;font-size:15px;font-weight:700}
-.wt-row div{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
-.wt-dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:4}
-.wt-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}.wt-dots i.on{background:#fff}
-.wt-tabs{display:flex;gap:8px;position:relative;z-index:8;margin-bottom:46px}
-.wt-tabs button{border:0;border-radius:999px;padding:9px 18px;background:var(--rbg);color:var(--tx);font:700 13px system-ui,sans-serif;cursor:pointer}
-.wt-tabs button.on{background:var(--acc);color:#fff}
-/* ===== 20 ta qulf ekran dizayni ===== */
-.os-lclock{display:flex;align-items:center;justify-content:center;position:relative}
-.os-lclock .c{margin:0 .03em;transform:translateY(-.05em)}
-#osLAn{display:none;margin:12px 0 4px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.4))}
-#osLAn svg{width:230px;height:230px;color:var(--tx)}
-#os[data-lk="thin"] .os-lclock,#os[data-lk="left"] .os-lclock,#os[data-lk="seg"] .os-lclock,#os[data-lk="serif"] .os-lclock,#os[data-lk="mini"] .os-lclock,#os[data-lk="arcade"] .os-lclock,#os[data-lk="italic"] .os-lclock,#os[data-lk="pill"] .os-lclock,#os[data-lk="mono"] .os-lclock,#os[data-lk="bigdate"] .os-lclock,#os[data-lk="right"] .os-lclock,#os[data-lk="card"] .os-lclock,#os[data-lk="disc"] .os-lclock,#os[data-lk="twotone"] .os-lclock,#os[data-lk="bottom"] .os-lclock{background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;color:var(--tx);filter:drop-shadow(0 4px 16px rgba(0,0,0,.4))}
-#os[data-lk="thin"] .os-lclock{font-weight:200;font-size:100px;letter-spacing:-3px}
-#os[data-lk="stack"] .os-lclock{flex-direction:column;font-size:140px;line-height:.82;letter-spacing:-7px;margin-top:6px}
-#os[data-lk="stack"] .os-lclock .c{display:none}
-#os[data-lk="left"] #osLock,#os[data-lk="right"] #osLock{align-items:flex-start;text-align:left}
-#os[data-lk="right"] #osLock{align-items:flex-end;text-align:right}
-#os[data-lk="left"] .os-lclock{justify-content:flex-start;font-size:96px;font-weight:500;letter-spacing:-4px}
-#os[data-lk="right"] .os-lclock{justify-content:flex-end;font-size:96px;font-weight:300;letter-spacing:-4px}
-#os[data-lk="left"] .os-notifs,#os[data-lk="right"] .os-notifs{max-width:none}
-#os[data-lk="neon"] .os-lclock{background:none;-webkit-text-fill-color:transparent;-webkit-text-stroke:2.2px var(--acc);filter:drop-shadow(0 0 16px var(--acc));font-weight:800}
-#os[data-lk="seg"] .os-lclock{font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:88px;letter-spacing:2px;color:var(--acc);-webkit-text-fill-color:var(--acc);text-shadow:0 0 18px var(--acc)}
-#os[data-lk="serif"] .os-lclock{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:104px;letter-spacing:-2px}
-#os[data-lk="serif"] .os-ldate{font-family:Georgia,serif;font-style:italic}
-#os[data-lk="mini"] .os-lclock{font-size:54px;font-weight:600;letter-spacing:-1px}
-#os[data-lk="mini"] .os-ldate{font-size:15px}
-#os[data-lk="bigdate"] .os-ldate{font-size:46px;font-weight:800;line-height:1.05;max-width:320px;text-align:center}
-#os[data-lk="bigdate"] .os-lclock{font-size:42px;font-weight:500;letter-spacing:1px;margin-top:6px}
-#os[data-lk="arcade"] .os-lclock{font-family:"Courier New",monospace;font-weight:900;font-size:90px;letter-spacing:-2px;color:var(--acc);-webkit-text-fill-color:var(--acc);text-shadow:5px 5px 0 #000}
-#os[data-lk="arcade"] .os-ldate{font-family:"Courier New",monospace;text-transform:uppercase}
-#os[data-lk="rainbow"] .os-lclock{background:linear-gradient(90deg,#f87171,#fbbf24,#34d399,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;font-weight:800;font-size:104px}
-#os[data-lk="italic"] .os-lclock{font-style:italic;font-weight:300;font-size:108px;letter-spacing:-4px}
-#os[data-lk="twotone"] .os-lclock{font-weight:800;font-size:108px;letter-spacing:-4px}
-#os[data-lk="twotone"] .os-lclock .m{color:var(--acc);-webkit-text-fill-color:var(--acc)}
-#os[data-lk="disc"] .os-lclock{width:236px;height:236px;border-radius:50%;background:var(--gbg);border:var(--gbd);backdrop-filter:blur(var(--blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%);font-size:64px;letter-spacing:-2px;margin-top:6px;box-shadow:var(--sh)}
-#os[data-lk="pill"] .os-lclock{border-radius:999px;background:var(--gbg);border:var(--gbd);backdrop-filter:blur(var(--blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%);padding:8px 38px;font-size:66px;letter-spacing:-2px;margin-top:8px;box-shadow:var(--sh)}
-#os[data-lk="bottom"] #osLock{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
-#os[data-lk="bottom"] .os-notifs{order:1;margin-top:0}
-#os[data-lk="bottom"] .os-ldate{order:2;margin-top:auto}
-#os[data-lk="bottom"] .os-lclock{order:3;font-size:104px}
-#os[data-lk="bottom"] #osLAn{order:3}
-#os[data-lk="bottom"] .os-unlock{order:4;margin-top:6px}
-#os[data-lk="analog"] .os-lclock{display:none}
-#os[data-lk="analog"] #osLAn{display:block}
-#os[data-lk="card"] .os-lclock{display:grid;grid-template-columns:auto auto auto;justify-content:center;justify-items:center;border-radius:36px;background:var(--gbg);border:var(--gbd);backdrop-filter:blur(var(--blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%);padding:26px 46px 20px;font-size:82px;letter-spacing:-3px;margin-top:6px;box-shadow:var(--sh);line-height:1}
-#os[data-lk="card"] .os-lclock:before{grid-column:1/-1;content:"ARCO OS";font:700 11px system-ui;letter-spacing:.3em;opacity:.7;margin-bottom:6px}
-#os[data-lk="card"] .os-lclock:after{grid-column:1/-1;content:attr(data-b);font:700 15px system-ui;letter-spacing:0;margin-top:8px;padding:4px 14px;border-radius:999px;background:var(--rbg)}
-#os[data-lk="mono"] .os-lclock{font-family:ui-monospace,Menlo,"Courier New",monospace;font-weight:400;font-size:78px;letter-spacing:-3px}
-#os[data-lk="mono"] .os-lclock .c{animation:osBlink 1s steps(2,start) infinite}
-#os[data-lk="mono"] .os-ldate{font-family:ui-monospace,Menlo,monospace;text-transform:lowercase;letter-spacing:.08em}
-@keyframes osBlink{50%{opacity:0}}
 /* ===== ARCO Watch OS ===== */
 #wos{--wa:#f0cc6c;--tx:#fff;--rbg:rgba(255,255,255,.13);--gbg:rgba(255,255,255,.12);--gbd:1px solid rgba(255,255,255,.18);--acc:var(--wa);--opc:#ff9f0a;--kbg:rgba(255,255,255,.18);--wr:22px;--ir:50%;--blur:16px;--cfont:ui-rounded,"SF Pro Rounded","SF Pro Display",system-ui,sans-serif;
  position:fixed;inset:0;z-index:100;color:#fff;font-family:ui-rounded,"SF Pro Rounded",-apple-system,"SF Pro Display",system-ui,sans-serif;background:radial-gradient(circle at 50% 35%,#16324a,#060d16 72%);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s;overflow:hidden}
@@ -2154,7 +2711,7 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #wos .os-ta{-webkit-user-select:text;user-select:text;font-size:16px;min-height:250px}
 .w-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;font:800 12px system-ui;letter-spacing:.32em;opacity:.7}
 .w-bot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;justify-content:center;gap:10px;padding:0 12px;flex-wrap:wrap}
-.w-bot button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:10px 16px;font:700 13px system-ui;cursor:pointer}
+.w-bot button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:10px 18px;font:700 13px system-ui;cursor:pointer}
 .w-bot button:active{filter:brightness(1.4)}
 .w-stage{position:absolute;left:50%;top:50%;width:360px;height:440px;margin:-232px 0 0 -180px;transform-origin:center}
 .w-strap{position:absolute;left:50%;width:200px;height:110px;transform:translateX(-50%);background:linear-gradient(90deg,#0b0f14,#1c2530 50%,#0b0f14)}
@@ -2167,25 +2724,22 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 .w-bg{position:absolute;inset:0;background:#000 center/cover;filter:brightness(.4) saturate(1.2);transition:opacity .4s}
 .w-l{position:absolute;inset:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .w-time{position:absolute;top:30px;right:56px;font:700 15px var(--cfont);opacity:.9;z-index:4}
-/* boot */
 #wBoot{background:#000;z-index:30;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .5s}
 #wos:not([data-s="boot"]) #wBoot{opacity:0;pointer-events:none}
 #wBoot .lg{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff3b0,#f0cc6c 45%,#9a6a10);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#3a2400;box-shadow:0 0 40px rgba(240,204,108,.6);animation:osPulse 1.3s ease-in-out infinite}
 #wBoot b{letter-spacing:.3em;font-size:13px}
-/* face */
 #wFace{z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 24px 74px;text-align:center}
 #wos:not([data-s="face"]) #wFace{opacity:0;pointer-events:none;transform:scale(1.12)}
 .wf-date{font:600 17px var(--cfont);opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.6);margin-bottom:2px}
 .wf-clock{display:flex;align-items:center;justify-content:center;font-family:var(--cfont);font-size:84px;font-weight:700;letter-spacing:-4px;line-height:1;font-variant-numeric:tabular-nums;color:var(--tx);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.7) 48%,rgba(255,255,255,.4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4);filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));position:relative}
 .wf-clock .c{margin:0 .03em;transform:translateY(-.05em)}
 #wfAn{display:none}#wfAn svg{width:226px;height:226px;color:#fff;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
-.wf-comp{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;gap:9px;z-index:3}
-.wf-chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-radius:999px;padding:7px 13px;font:700 14px var(--cfont);cursor:pointer}
+.wf-comp{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;gap:6px;z-index:3;padding:0 10px}
+.wf-chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-radius:999px;padding:6px 10px;font:700 12px var(--cfont);cursor:pointer;white-space:nowrap}
 .wf-chip:active{transform:scale(.94)}
 .wf-hint{position:absolute;bottom:20px;left:0;right:0;font-size:10.5px;letter-spacing:.14em;opacity:.55;font-weight:700}
 .wf-toast{position:absolute;top:64px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.25);font:700 13px system-ui;z-index:20;white-space:nowrap;animation:wtUp2 1.4s forwards}
 @keyframes wtUp2{0%{opacity:0;transform:translate(-50%,6px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-/* face variants */
 #wos[data-wf="thin"] .wf-clock,#wos[data-wf="left"] .wf-clock,#wos[data-wf="seg"] .wf-clock,#wos[data-wf="serif"] .wf-clock,#wos[data-wf="mini"] .wf-clock,#wos[data-wf="arcade"] .wf-clock,#wos[data-wf="italic"] .wf-clock,#wos[data-wf="pill"] .wf-clock,#wos[data-wf="mono"] .wf-clock,#wos[data-wf="bigdate"] .wf-clock,#wos[data-wf="right"] .wf-clock,#wos[data-wf="card"] .wf-clock,#wos[data-wf="disc"] .wf-clock,#wos[data-wf="twotone"] .wf-clock,#wos[data-wf="bottom"] .wf-clock{background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;color:#fff}
 #wos[data-wf="thin"] .wf-clock{font-weight:200;font-size:88px;letter-spacing:-3px}
 #wos[data-wf="stack"] .wf-clock{flex-direction:column;font-size:128px;line-height:.82;letter-spacing:-6px}
@@ -2215,12 +2769,11 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #wos[data-wf="analog"] .wf-clock{display:none}#wos[data-wf="analog"] #wfAn{display:block}
 #wos[data-wf="analog"] #wFace{padding-top:34px}
 #wos[data-wf="card"] .wf-clock{display:grid;grid-template-columns:auto auto auto;justify-content:center;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px 30px 14px;font-size:64px;letter-spacing:-3px;margin-top:6px}
-#wos[data-wf="card"] .wf-clock:before{grid-column:1/-1;content:"ARCO OS";font:700 10px system-ui;letter-spacing:.3em;opacity:.7;margin-bottom:4px;text-align:center}
+#wos[data-wf="card"] .wf-clock:before{grid-column:1/-1;content:"ARCO WATCH";font:700 10px system-ui;letter-spacing:.3em;opacity:.7;margin-bottom:4px;text-align:center}
 #wos[data-wf="card"] .wf-clock:after{grid-column:1/-1;content:attr(data-b);font:700 13px system-ui;letter-spacing:0;margin-top:6px;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.14);justify-self:center}
 #wos[data-wf="mono"] .wf-clock{font-family:ui-monospace,Menlo,"Courier New",monospace;font-weight:400;font-size:62px;letter-spacing:-3px}
 #wos[data-wf="mono"] .wf-clock .c{animation:osBlink 1s steps(2,start) infinite}
 #wos[data-wf="mono"] .wf-date{font-family:ui-monospace,Menlo,monospace;text-transform:lowercase}
-/* grid (honeycomb) */
 #wGrid{z-index:12;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:56px 0 70px;-webkit-overflow-scrolling:touch}
 #wGrid::-webkit-scrollbar{display:none}
 #wos:not([data-s="grid"]) #wGrid{opacity:0;pointer-events:none;transform:scale(.7)}
@@ -2231,7 +2784,6 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 .wg-ap:active i{transform:scale(.86)}
 .wg-ap span{max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
 .wg-ap em{position:absolute;top:2px;right:6px;font-style:normal;font-size:11px;background:rgba(0,0,0,.55);border-radius:8px;padding:0 4px;z-index:2}
-/* app */
 #wApp{z-index:14;background:rgba(0,0,0,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;padding-top:34px}
 #wos:not([data-s="app"]) #wApp{transform:translateX(100%);pointer-events:none}
 .wa-h{display:flex;align-items:center;gap:8px;padding:0 54px 4px 58px;min-height:34px}
@@ -2249,7 +2801,6 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #wos .os-calc{max-width:none}
 #wos .os-sw-d{font-size:46px;margin:6px 0}
 #wos .os-laps{max-height:120px}
-/* tap / energy pages */
 .wp-coin{position:absolute;left:50%;top:50%;width:196px;height:196px;margin:-98px 0 0 -98px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;transition:transform .08s}
 .wp-coin:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.5),rgba(250,204,21,0) 68%)}
 .wp-coin:active{transform:scale(.93)}
@@ -2279,41 +2830,31 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 .wa-sw{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}.wa-sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.wa-sw button.on{border-color:#fff}
 .wa-list button{display:block;width:100%;text-align:left;padding:9px 12px;margin-bottom:5px;border:0;border-radius:12px;background:var(--rbg);color:#fff;font:600 13px system-ui;cursor:pointer}.wa-list button.on{background:var(--wa);color:#1d1400}
 .w-time{display:none}
-#osBtn{font-size:12px;font-weight:900;letter-spacing:.02em;color:#fde68a}
+#osBtn{font-size:15px;font-weight:900;color:#fde68a}
 </style>
 
-<div id="os" data-s="boot" aria-hidden="true">
-  <div class="os-wall" id="osWall"></div><div class="os-tint"></div>
-  <div class="os-status" id="osStatus"><span id="osTime">--:--</span><div class="r"><span class="os-chip" id="osBal">0</span><svg width="17" height="13" viewBox="0 0 17 13" fill="#fff"><path d="M8.5 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.6 10.6 0 008.5 1 10.6 10.6 0 00.9 3.8L2 5a8.9 8.9 0 016.5-2.4zm0 3.6c1.4 0 2.6.5 3.6 1.4l1.1-1.2a7.2 7.2 0 00-9.4 0l1.1 1.2c1-.9 2.2-1.4 3.6-1.4zm0 3.5c.7 0 1.3.3 1.8.7L8.5 12.3 6.7 10.4c.5-.4 1.1-.7 1.8-.7z"/></svg><span class="os-bat"><span id="osBatT">100%</span><i><b id="osBatB"></b></i></span></div></div>
-  <div class="os-layer" id="osBoot"><div class="os-logo">A</div><div class="os-bt">ARCO OS</div><div class="os-bp"><b id="osBp"></b></div></div>
-  <div class="os-layer" id="osLock"><div class="os-ldate" id="osLDate"></div><div class="os-lclock" id="osLClock">--:--</div><div id="osLAn"></div><div class="os-notifs" id="osNotifs"></div><div class="os-unlock" id="osUnlockHint">⌃ Ochish uchun tepaga suring</div></div>
-  <div class="os-layer" id="osHome"><div class="os-pages" id="osPages"></div><div class="os-dots" id="osDots"></div><div class="os-dock" id="osDock"></div></div>
-  <div class="os-layer" id="osApp"><div class="os-at"><button id="osBack">‹ Orqaga</button><h3 id="osAT"></h3></div><div class="os-ab" id="osAB"></div></div>
-  <div id="osCC"><div class="os-cct" id="osCCT"></div><div class="os-br">🔆<input type="range" id="osBr" min="30" max="100" value="100"></div></div>
-  <div id="osIndHit"></div><div id="osInd"></div>
-</div>
 <div id="osPill"></div><div id="osPillHit"></div><div id="osDim"></div>
 <div id="wos" data-s="boot" data-wf="glass" aria-hidden="true">
   <div class="w-top">ARCO WATCH OS</div>
   <div class="w-stage" id="wStage"><div class="w-strap t"></div><div class="w-strap b"></div>
     <div class="w-case"><button class="w-crown" id="wCrown" type="button" aria-label="Crown"></button><button class="w-side" id="wSide" type="button" aria-label="Yon tugma"></button>
       <div class="w-scr" id="wScr"><div class="w-bg" id="wBg"></div>
-        <div class="w-l" id="wBoot"><div class="lg">A</div><b>ARCO OS</b></div>
+        <div class="w-l" id="wBoot"><div class="lg">A</div><b>ARCO WATCH</b></div>
         <div class="w-l" id="wFace"><div class="wf-date" id="wfDate"></div><div class="wf-clock" id="wfClock"></div><div id="wfAn"></div>
-          <div class="wf-comp"><button class="wf-chip" id="wfB" type="button">🪙 0</button><button class="wf-chip" id="wfE" type="button">⚡ 100%</button></div>
+          <div class="wf-comp"><button class="wf-chip" id="wfB" type="button">🪙 0</button><button class="wf-chip" id="wfE" type="button">⚡ 100%</button><button class="wf-chip" id="wfBat" type="button">🔋 100%</button></div>
           <div class="wf-hint">⌃ ILOVALAR · USHLAB TURING: SIFERBLAT</div></div>
         <div class="w-l" id="wGrid"></div>
         <div class="w-l" id="wApp"><div class="wa-h"><button id="wBack" type="button" aria-label="Orqaga">‹</button><h4 id="wAT"></h4></div><div class="wa-b" id="wAB"></div></div>
         <div class="w-time" id="wTime"></div>
         <div class="w-l" id="wCC"><div class="t" id="wCCT"></div><div class="br">🔆<input type="range" id="wBr" min="30" max="100" value="100"></div></div>
       </div></div></div>
-  <div class="w-bot"><button id="wGameBtn" type="button">🎮 To‘liq o‘yin</button><button id="wPhoneBtn" type="button">📱 Telefon rejimi</button></div>
+  <div class="w-bot"><button id="wGameBtn" type="button">🎮 To‘liq o‘yin</button></div>
 </div>
 
 <script>
 (function(){
 'use strict';
-var G=function(id){return document.getElementById(id)},os=G('os'),K='arco_os_v1_';
+var G=function(id){return document.getElementById(id)},K='arco_os_v1_';
 function ls(k,d){try{var v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}}
 function lw(k,v){try{localStorage.setItem(K+k,v)}catch(e){}}
 function hap(){try{window.Telegram.WebApp.HapticFeedback.impactOccurred('light')}catch(e){}}
@@ -2323,59 +2864,20 @@ function F(n){try{return fmtS(n)}catch(e){return String(Math.floor(n))}}
 var DAYS=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'],MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
 function p2(n){return n<10?'0'+n:''+n}
 function tm(d){return p2(d.getHours())+':'+p2(d.getMinutes())}
-var state='boot',bootDone=false,curApp=null;
-function setS(s){state=s;os.setAttribute('data-s',s)}
-
-/* ---------- 20 ta uslub ---------- */
-var STY=[
- {id:'ios',n:'iOS Glass',d:'#34c759'},
- {id:'material',n:'Material You',d:'#a8c7fa',v:{'--ir':'50%','--gloss':0,'--gbg':'rgba(40,44,56,.82)','--gbd':'0 solid transparent','--blur':'8px','--wr':'28px','--dr':'36px','--acc':'#a8c7fa','--opc':'#d0bcff','--appbg':'rgba(26,28,36,.95)','--rbg':'rgba(168,199,250,.14)','--kbg':'rgba(168,199,250,.16)','--font':'Roboto,"Segoe UI",system-ui,sans-serif','--ish':'none','--sh':'none','--cw':400}},
- {id:'neon',n:'Neon Cyber',d:'#22d3ee',v:{'--ir':'14px','--gbg':'rgba(6,10,24,.7)','--gbd':'1px solid #22d3ee','--blur':'12px','--wr':'14px','--dr':'18px','--acc':'#e879f9','--opc':'#22d3ee','--appbg':'rgba(2,4,14,.94)','--rbg':'rgba(34,211,238,.12)','--kbg':'rgba(232,121,249,.16)','--sh':'0 0 18px rgba(34,211,238,.45)','--ish':'0 0 14px rgba(232,121,249,.6)','--wbl':.45,'--wbh':.35,'--cw':800}},
- {id:'terminal',n:'Terminal',d:'#4ade80',v:{'--tx':'#4ade80','--font':'"Courier New",ui-monospace,monospace','--cfont':'"Courier New",monospace','--ir':'4px','--gloss':0,'--gbg':'rgba(0,16,4,.82)','--gbd':'1px solid #4ade80','--blur':'2px','--wr':'4px','--dr':'4px','--acc':'#4ade80','--opc':'#16a34a','--appbg':'rgba(0,10,2,.96)','--rbg':'rgba(74,222,128,.1)','--kbg':'rgba(74,222,128,.14)','--tf':'grayscale(1) sepia(1) hue-rotate(60deg) saturate(3)','--ish':'none','--sh':'none','--wbl':.3,'--wbh':.25,'--cw':400}},
- {id:'fluent',n:'Windows Fluent',d:'#0078d4',v:{'--ir':'8px','--gloss':0,'--gbg':'rgba(32,36,44,.72)','--gbd':'1px solid rgba(255,255,255,.1)','--blur':'30px','--wr':'8px','--dr':'12px','--acc':'#0078d4','--opc':'#0078d4','--appbg':'rgba(28,32,40,.92)','--rbg':'rgba(255,255,255,.07)','--kbg':'rgba(255,255,255,.09)','--font':'"Segoe UI",system-ui,sans-serif','--cw':300}},
- {id:'mono',n:'Monoxrom',d:'#9ca3af',v:{'--tf':'grayscale(1) contrast(1.1)','--acc':'#e5e7eb','--opc':'#9ca3af','--wbl':.5,'--wbh':.4,'--ish':'0 6px 14px rgba(0,0,0,.5)'}},
- {id:'gold',n:'Gold Luxe',d:'#facc15',v:{'--ir':'16px','--gbg':'rgba(18,14,4,.72)','--gbd':'1px solid rgba(250,204,21,.55)','--acc':'#d4a017','--opc':'#d4a017','--appbg':'rgba(10,8,2,.94)','--rbg':'rgba(250,204,21,.1)','--kbg':'rgba(250,204,21,.14)','--tx':'#fff7d6','--sh':'0 10px 28px rgba(250,204,21,.18)','--wbl':.5,'--wbh':.4,'--cfont':'Georgia,serif','--cw':400}},
- {id:'candy',n:'Pastel Candy',d:'#f9a8d4',v:{'--wm':'rgba(255,236,248,.62)','--tx':'#3b2147','--ir':'24px','--gbg':'rgba(255,255,255,.55)','--gbd':'1px solid rgba(255,255,255,.8)','--acc':'#ec4899','--opc':'#f472b6','--appbg':'rgba(255,240,250,.9)','--rbg':'rgba(236,72,153,.1)','--kbg':'rgba(255,255,255,.7)','--tint':'rgba(255,255,255,.15)','--wbl':1.0,'--wbh':.98,'--sh':'0 10px 24px rgba(236,72,153,.2)','--cc':'rgba(255,245,252,.85)','--ish':'0 8px 16px rgba(236,72,153,.28)'}},
- {id:'frost',n:'Frosted Light',d:'#e5e7eb',v:{'--wm':'rgba(255,255,255,.8)','--tx':'#111827','--gbg':'rgba(255,255,255,.6)','--gbd':'1px solid rgba(255,255,255,.85)','--acc':'#2563eb','--opc':'#f59e0b','--appbg':'rgba(244,246,250,.92)','--rbg':'rgba(17,24,39,.07)','--kbg':'rgba(255,255,255,.75)','--tint':'rgba(255,255,255,.18)','--wbl':1.05,'--wbh':1.0,'--sh':'0 10px 24px rgba(0,0,0,.12)','--cc':'rgba(250,250,252,.85)'}},
- {id:'sakura',n:'Sakura',d:'#fb7185',v:{'--ir':'26px','--gbg':'rgba(80,20,40,.5)','--gbd':'1px solid rgba(251,113,133,.5)','--acc':'#fb7185','--opc':'#f472b6','--appbg':'rgba(40,10,22,.9)','--rbg':'rgba(251,113,133,.14)','--kbg':'rgba(251,113,133,.18)','--tx':'#ffe4ea','--wbl':.55,'--wbh':.45}},
- {id:'matrix',n:'Matrix',d:'#22c55e',v:{'--tx':'#86efac','--font':'ui-monospace,Menlo,monospace','--cfont':'ui-monospace,monospace','--ir':'0px','--gloss':0,'--gbg':'rgba(0,0,0,.78)','--gbd':'1px solid #22c55e','--wr':'0px','--dr':'0px','--acc':'#22c55e','--opc':'#15803d','--appbg':'#000','--rbg':'rgba(34,197,94,.1)','--kbg':'rgba(34,197,94,.15)','--tf':'grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.9)','--ish':'0 0 10px rgba(34,197,94,.5)','--sh':'0 0 14px rgba(34,197,94,.3)','--wbl':.22,'--wbh':.18,'--cw':300}},
- {id:'sunset',n:'Sunset',d:'#fb923c',v:{'--gbg':'rgba(90,30,60,.45)','--gbd':'1px solid rgba(253,186,116,.5)','--acc':'#fb923c','--opc':'#f43f5e','--appbg':'rgba(50,14,40,.9)','--rbg':'rgba(251,146,60,.14)','--kbg':'rgba(251,146,60,.2)','--tx':'#fff1e6','--tint':'rgba(120,30,80,.35)','--wbl':.7}},
- {id:'ocean',n:'Okean',d:'#38bdf8',v:{'--gbg':'rgba(6,50,90,.5)','--gbd':'1px solid rgba(125,211,252,.45)','--acc':'#0ea5e9','--opc':'#06b6d4','--appbg':'rgba(4,28,54,.92)','--rbg':'rgba(125,211,252,.12)','--kbg':'rgba(125,211,252,.18)','--tint':'rgba(0,40,90,.4)','--wbl':.65}},
- {id:'emerald',n:'Zumrad',d:'#10b981',v:{'--gbg':'rgba(4,60,40,.55)','--gbd':'1px solid rgba(240,204,108,.5)','--acc':'#10b981','--opc':'#d4a017','--appbg':'rgba(3,28,20,.93)','--rbg':'rgba(52,211,153,.12)','--kbg':'rgba(52,211,153,.18)','--tint':'rgba(0,40,24,.4)'}},
- {id:'ruby',n:'Yoqut',d:'#ef4444',v:{'--gbg':'rgba(70,8,14,.55)','--gbd':'1px solid rgba(248,113,113,.5)','--acc':'#ef4444','--opc':'#f97316','--appbg':'rgba(36,4,8,.93)','--rbg':'rgba(248,113,113,.13)','--kbg':'rgba(248,113,113,.18)','--tint':'rgba(60,0,10,.4)','--wbl':.6}},
- {id:'arcade',n:'Pixel Arcade',d:'#fde047',v:{'--font':'"Courier New",monospace','--cfont':'"Courier New",monospace','--ir':'6px','--gloss':0,'--gbg':'rgba(20,10,50,.88)','--gbd':'3px solid #fde047','--blur':'0px','--wr':'4px','--dr':'4px','--acc':'#fde047','--opc':'#f43f5e','--appbg':'rgba(16,6,40,.97)','--rbg':'rgba(253,224,71,.12)','--kbg':'rgba(253,224,71,.16)','--ish':'4px 4px 0 #000','--sh':'5px 5px 0 #000','--cw':900,'--wbl':.4,'--wbh':.3}},
- {id:'brutal',n:'Brutalist',d:'#ffffff',v:{'--wm':'rgba(255,255,255,.7)','--tx':'#000','--ir':'8px','--gloss':0,'--gbg':'#fff','--gbd':'3px solid #000','--blur':'0px','--wr':'6px','--dr':'6px','--acc':'#000','--opc':'#000','--appbg':'#f5f5f0','--rbg':'#fff','--kbg':'#fff','--ish':'4px 4px 0 #000','--sh':'5px 5px 0 #000','--tint':'rgba(255,255,255,.1)','--wbl':1.0,'--wbh':.95,'--cc':'#fff','--cw':900,'--lab':1}},
- {id:'aurora',n:'Aurora',d:'#a78bfa',v:{'--gbg':'rgba(40,20,90,.45)','--gbd':'1px solid rgba(167,139,250,.5)','--acc':'#8b5cf6','--opc':'#2dd4bf','--appbg':'rgba(20,10,50,.92)','--rbg':'rgba(167,139,250,.14)','--kbg':'rgba(45,212,191,.16)','--tint':'rgba(40,0,90,.4)','--sh':'0 10px 30px rgba(139,92,246,.3)','--wbl':.65}},
- {id:'xmas',n:'Yangi yil',d:'#dc2626',v:{'--gbg':'rgba(10,60,30,.55)','--gbd':'1px solid rgba(248,113,113,.6)','--acc':'#dc2626','--opc':'#16a34a','--appbg':'rgba(6,36,18,.93)','--rbg':'rgba(255,255,255,.1)','--kbg':'rgba(220,38,38,.22)','--tint':'rgba(0,50,20,.4)','--sh':'0 10px 28px rgba(220,38,38,.22)'}},
- {id:'oled',n:'OLED Qora',d:'#ffffff',v:{'--gloss':0,'--gbg':'#000','--gbd':'1px solid rgba(255,255,255,.16)','--blur':'0px','--acc':'#fff','--opc':'#9ca3af','--appbg':'#000','--rbg':'rgba(255,255,255,.07)','--kbg':'rgba(255,255,255,.1)','--ish':'none','--sh':'none','--wbl':.18,'--wbh':.1,'--tint':'rgba(0,0,0,.6)','--cc':'#0a0a0a'}}
-];
-var STY_KEYS=['--wm','--tx','--font','--ir','--gloss','--gbg','--gbd','--blur','--wr','--dr','--acc','--opc','--appbg','--rbg','--kbg','--tf','--wbl','--wbh','--cw','--cfont','--ish','--sh','--tint','--lab','--cc'];
-function applyStyle(id){
-  var st=STY.filter(function(x){return x.id===id})[0]||STY[0];
-  STY_KEYS.forEach(function(k){os.style.removeProperty(k)});
-  var v=st.v||{};for(var k in v)os.style.setProperty(k,String(v[k]));
-  os.setAttribute('data-v',st.id);lw('style',st.id);
-}
-function styleIdx(){var c=ls('style','ios'),i=0;STY.forEach(function(x,k){if(x.id===c)i=k});return i}
+function staff(){try{return !!isStaff()}catch(e){return false}}
+function swipeUp(el,cb,th){var y=null;el.addEventListener('touchstart',function(e){y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){if(y===null)return;var d=e.changedTouches[0].clientY-y;y=null;if(d<-(th||50))cb()},{passive:true})}
 
 var LKS=[
  ['glass','iOS 26 shisha'],['thin','Ingichka'],['stack','Ikki qavat'],['left','Chapga (Pixel)'],['neon','Neon kontur'],
  ['seg','Raqamli (LED)'],['serif','Serif'],['mini','Kichik'],['bigdate','Katta sana'],['arcade','Arcade'],
  ['rainbow','Kamalak'],['italic','Kursiv'],['twotone','Ikki rang'],['disc','Doira'],['pill','Kapsula'],
  ['bottom','Pastda soat'],['right','O‘ngga'],['analog','Analog'],['card','Karta + balans'],['mono','Mono (kod)']];
-function applyLock(id){
-  if(!LKS.some(function(x){return x[0]===id}))id='glass';
-  os.setAttribute('data-lk',id);lw('lk',id);lastClk='';tick();
-}
-function lkIdx(){var c=ls('lk','glass'),i=0;LKS.forEach(function(x,k){if(x[0]===c)i=k});return i}
 function analogSvg(n){
   var hh=n.getHours()%12,mm=n.getMinutes(),ss=n.getSeconds(),tk='',nm='';
   for(var q=0;q<60;q++){var big=q%5===0,r1=big?37:40,r2=43,an=q*6*Math.PI/180;tk+='<line x1="'+(50+r1*Math.sin(an)).toFixed(2)+'" y1="'+(50-r1*Math.cos(an)).toFixed(2)+'" x2="'+(50+r2*Math.sin(an)).toFixed(2)+'" y2="'+(50-r2*Math.cos(an)).toFixed(2)+'" stroke="currentColor" stroke-opacity="'+(big?.9:.4)+'" stroke-width="'+(big?1.5:.7)+'" stroke-linecap="round"/>'}
   [[12,50,25.5],[3,75.5,50],[6,50,75.5],[9,24.5,50]].forEach(function(z){nm+='<text x="'+z[1]+'" y="'+z[2]+'" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="currentColor" font-family="ui-rounded,system-ui,sans-serif">'+z[0]+'</text>'});
   return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5" fill="rgba(255,255,255,.12)" stroke="currentColor" stroke-opacity=".3"/>'+tk+nm+'<g transform="rotate('+((hh+mm/60)*30)+' 50 50)"><line x1="50" y1="54" x2="50" y2="29" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></g><g transform="rotate('+((mm+ss/60)*6)+' 50 50)"><line x1="50" y1="55" x2="50" y2="17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate('+(ss*6)+' 50 50)" style="color:var(--opc)"><line x1="50" y1="60" x2="50" y2="13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g><circle cx="50" cy="50" r="3.2" fill="var(--opc)"/></svg>';
 }
-var lastClk='';
-/* ---------- wallpaper ---------- */
 var WALLS=[
  {id:'theme',n:'Tema'},
  {id:'g1',n:'Aurora',c:'linear-gradient(160deg,#0b1d3a,#0f5e5a 45%,#6a2c91)'},
@@ -2383,149 +2885,7 @@ var WALLS=[
  {id:'g3',n:'Quyosh',c:'linear-gradient(160deg,#2a0a3a,#c2410c 55%,#fde047)'},
  {id:'g4',n:'Tun',c:'linear-gradient(160deg,#000,#0a1330 60%,#1b2a5e)'},
  {id:'g5',n:'Okean',c:'linear-gradient(160deg,#021b33,#0369a1 55%,#67e8f9)'}];
-function applyWall(){
-  var w=ls('wall','theme'),el=G('osWall'),it=WALLS.filter(function(x){return x.id===w})[0]||WALLS[0];
-  if(it.id==='theme'){var im=G('bgImg'),src=im&&im.getAttribute('src');el.style.background=src?'#06120e url("'+src.replace(/"/g,'')+'") center/cover no-repeat':'linear-gradient(160deg,#031a12,#0b6b45)';}
-  else el.style.background=it.c;
-}
-/* ---------- apps ---------- */
-function game(view,mode){return function(){exitToGame();try{go(view)}catch(e){}if(mode){try{setShopMode(mode)}catch(e){}}}}
-function staff(){try{return !!isStaff()}catch(e){return false}}
-var APPS=[
- {id:'mine',n:'Tap',e:'🪙',c:'linear-gradient(145deg,#fde68a,#d97706)',run:game('mine'),dock:1},
- {id:'boost',n:'Boost',e:'⚡',c:'linear-gradient(145deg,#6ee7b7,#059669)',run:game('boost')},
- {id:'earn',n:'Earn',e:'💰',c:'linear-gradient(145deg,#fdba74,#ea580c)',run:game('earn'),dock:1},
- {id:'friends',n:'Do‘stlar',e:'👥',c:'linear-gradient(145deg,#7dd3fc,#0284c7)',run:game('friends'),dock:1},
- {id:'shop',n:'Shop',e:'🛍️',c:'linear-gradient(145deg,#d8b4fe,#7e22ce)',run:game('shop','themes'),dock:1},
- {id:'top',n:'Reyting',e:'🏆',c:'linear-gradient(145deg,#fde047,#ca8a04)',run:game('shop','top')},
- {id:'market',n:'Market',e:'🏪',c:'linear-gradient(145deg,#f9a8d4,#be185d)',run:game('shop','market')},
- {id:'profile',n:'Profil',e:'👤',c:'linear-gradient(145deg,#a5b4fc,#4338ca)',run:game('shop','profile')},
- {id:'daily',n:'Kunlik',e:'🎁',c:'linear-gradient(145deg,#fca5a5,#dc2626)',run:function(){try{claimDaily();renderOSAll()}catch(e){}},badge:function(){return num(function(){return Date.now()-S.lastDaily>=86400000?1:0},0)}},
- {id:'owner',n:'Owner',e:'👑',c:'linear-gradient(145deg,#facc15,#78350f)',run:game('owner'),only:function(){try{return !!isOwner}catch(e){return false}}},
- {id:'admin',n:'Admin',e:'🛡️',c:'linear-gradient(145deg,#fb7185,#9f1239)',run:game('admin'),only:function(){return staff()&&!(function(){try{return isOwner}catch(e){return false}})()}},
- {id:'settings',n:'Sozlamalar',e:'⚙️',c:'linear-gradient(145deg,#cbd5e1,#475569)',win:1,t:'Sozlamalar'},
- {id:'calc',n:'Kalkulyator',e:'🧮',c:'linear-gradient(145deg,#fdba74,#9a3412)',win:1,t:'Kalkulyator'},
- {id:'notes',n:'Eslatma',e:'📝',c:'linear-gradient(145deg,#fef08a,#a16207)',win:1,t:'Eslatmalar'},
- {id:'clock',n:'Soat',e:'⏱️',c:'linear-gradient(145deg,#4b5563,#111827)',win:1,t:'Soat'},
- {id:'watch',n:'Smart soat',e:'⌚',c:'linear-gradient(145deg,#a78bfa,#4c1d95)',win:1,t:'Smart soat'},
- {id:'music',n:'Musiqa',e:'🎵',c:'linear-gradient(145deg,#f472b6,#7c3aed)',run:function(){try{toggleMusic()}catch(e){}renderCC()}},
- {id:'news',n:'Kanal',e:'📢',c:'linear-gradient(145deg,#38bdf8,#1d4ed8)',run:function(){try{openChannel(1)}catch(e){}}},
- {id:'support',n:'Yordam',e:'💬',c:'linear-gradient(145deg,#86efac,#15803d)',run:function(){try{openSupport()}catch(e){}}}
-];
-function appBtn(a,withLabel){
-  var b=document.createElement('button');b.className='os-ap';b.type='button';
-  var bd=a.badge?a.badge():0;
-  b.innerHTML=(bd?'<div class="os-badge">'+bd+'</div>':'')+'<div class="t" style="background:'+a.c+'">'+a.e+'</div><span>'+esc2(a.n)+'</span>';
-  b.addEventListener('click',function(){hap();if(a.win)openWin(a);else if(a.run)a.run()});
-  return b;
-}
-function build(){
-  var pages=G('osPages');pages.innerHTML='';
-  var vis=APPS.filter(function(a){return !a.only||a.only()});
-  var p1=document.createElement('div');p1.className='os-page';
-  p1.innerHTML='<div class="os-widgets"><div class="os-w" id="wBal"></div><div class="os-w" id="wEn"></div><div class="os-w wide" id="wClk"></div></div>';
-  var g1=document.createElement('div');g1.className='os-grid';
-  vis.filter(function(a){return !a.win&&['mine','boost','earn','friends','shop','top','market','profile','daily','owner','admin'].indexOf(a.id)>-1&&!a.dock}).forEach(function(a){g1.appendChild(appBtn(a))});
-  p1.appendChild(g1);
-  var p2e=document.createElement('div');p2e.className='os-page';
-  var g2=document.createElement('div');g2.className='os-grid';
-  vis.filter(function(a){return a.win||['music','news','support'].indexOf(a.id)>-1}).forEach(function(a){g2.appendChild(appBtn(a))});
-  p2e.innerHTML='<div class="os-w wide" id="wTip"><h6>ARCO OS</h6><div class="sm" style="font-size:13px;opacity:.95;line-height:1.5">Tepadagi holat qatorini bosing: Boshqaruv markazi ochiladi. Pastdagi chiziqni tepaga surib bosh ekranga qaytasiz.</div></div>';
-  p2e.appendChild(g2);
-  pages.appendChild(p1);pages.appendChild(p2e);
-  var dk=G('osDock');dk.innerHTML='';
-  APPS.filter(function(a){return a.dock}).forEach(function(a){dk.appendChild(appBtn(a))});
-  var dots=G('osDots');dots.innerHTML='<i class="on"></i><i></i>';
-  pages.onscroll=function(){var i=Math.round(pages.scrollLeft/pages.clientWidth);var d=dots.children;for(var k=0;k<d.length;k++)d[k].className=k===i?'on':''};
-  renderOSAll();
-}
-function renderOSAll(){
-  var bal=num(function(){return S.balance},0),tap=num(function(){return getTap()},0),pph=num(function(){return getPPH()},0),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1;
-  var wB=G('wBal'),wE=G('wEn'),wC=G('wClk'),n=new Date();
-  if(wB)wB.innerHTML='<h6>$ARCO</h6><div class="big">'+F(bal)+'</div><div class="sm">+'+F(tap)+' / tap</div><div class="sm">+'+F(pph)+' / soat</div>';
-  if(wE)wE.innerHTML='<h6>Energiya</h6><div class="big">'+Math.round(en/mx*100)+'%</div><div class="sm">'+Math.floor(en)+' / '+Math.floor(mx)+'</div><div class="os-bar"><b style="width:'+Math.min(100,en/mx*100)+'%"></b></div>';
-  if(wC){wC.classList.add('os-ck26');var hh=n.getHours()%12,mm=n.getMinutes(),ss=n.getSeconds(),ah=(hh+mm/60)*30,am=(mm+ss/60)*6,as=ss*6,tk='',nm='';
-    for(var q=0;q<60;q++){var big=q%5===0,r1=big?37:40,r2=43,an=q*6*Math.PI/180;tk+='<line x1="'+(50+r1*Math.sin(an)).toFixed(2)+'" y1="'+(50-r1*Math.cos(an)).toFixed(2)+'" x2="'+(50+r2*Math.sin(an)).toFixed(2)+'" y2="'+(50-r2*Math.cos(an)).toFixed(2)+'" stroke="currentColor" stroke-opacity="'+(big?.9:.4)+'" stroke-width="'+(big?1.6:.8)+'" stroke-linecap="round"/>'}
-    [[12,50,25.5],[3,75.5,50],[6,50,75.5],[9,24.5,50]].forEach(function(z){nm+='<text x="'+z[1]+'" y="'+z[2]+'" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" fill="currentColor" font-family="ui-rounded,system-ui,sans-serif">'+z[0]+'</text>'});
-    wC.innerHTML='<svg viewBox="0 0 100 100" style="color:var(--tx)"><circle cx="50" cy="50" r="48.5" fill="rgba(255,255,255,.1)" stroke="currentColor" stroke-opacity=".28" stroke-width="1"/><circle cx="50" cy="50" r="48.5" fill="url(#ckg)" opacity=".5"/><defs><radialGradient id="ckg" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'+tk+nm+
-      '<g transform="rotate('+ah+' 50 50)"><line x1="50" y1="54" x2="50" y2="29" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></g>'+
-      '<g transform="rotate('+am+' 50 50)"><line x1="50" y1="55" x2="50" y2="17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g>'+
-      '<g transform="rotate('+as+' 50 50)" style="color:var(--opc)"><line x1="50" y1="60" x2="50" y2="13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g><circle cx="50" cy="50" r="3.2" fill="var(--opc)"/><circle cx="50" cy="50" r="1.2" fill="#000"/></svg>'+
-      '<div class="tx"><div class="dn">'+DAYS[n.getDay()]+'</div><div class="tm">'+tm(n)+'</div><div class="dt">'+n.getDate()+' '+MON[n.getMonth()]+' '+n.getFullYear()+'</div></div>';}
-  G('osBal').textContent='🪙 '+F(bal);
-}
-function tick(){
-  var n=new Date();G('osTime').textContent=tm(n);var tt=tm(n);if(lastClk!==tt+(ls('lk','glass')==='card'?G('osBal').textContent:'')){lastClk=tt+(ls('lk','glass')==='card'?G('osBal').textContent:'');var lc=G('osLClock');lc.innerHTML='<span class="h">'+tt.slice(0,2)+'</span><span class="c">:</span><span class="m">'+tt.slice(3)+'</span>';lc.setAttribute('data-b',G('osBal').textContent)}if(ls('lk','glass')==='analog')G('osLAn').innerHTML=analogSvg(n);G('osLDate').textContent=DAYS[n.getDay()]+', '+n.getDate()+' '+MON[n.getMonth()];
-  if(state==='home'||state==='lock')renderOSAll();
-}
-setInterval(function(){if(os.classList.contains('on'))tick()},1000);
-/* ---------- lock notifications ---------- */
-function notifs(){
-  var L=[],dly=num(function(){return Date.now()-S.lastDaily>=86400000?1:0},0),en=num(function(){return S.energy/S.maxEnergy},1),f1=num(function(){return S.ref1Count},0);
-  if(dly)L.push({e:'🎁',t:'Kunlik bonus tayyor',s:'Bosib oling va seriyani davom ettiring',f:function(){unlock();APPS[8].run()}});
-  L.push({e:'⚡',t:'Energiya '+Math.round(en*100)+'%',s:en<.3?'Energiya kam, tiklash zaryadini ishlating':'Tangani bosishga tayyor',f:function(){unlock();APPS[0].run()}});
-  L.push({e:'👥',t:'Do‘stlar: '+f1+' ta',s:'Havolani ulashing, 10% + 5% bonus oling',f:function(){unlock();APPS[3].run()}});
-  var nb=num(function(){return S.sub1Done&&S.sub2Done?0:1},0);
-  if(nb)L.push({e:'📢',t:'Kanallarga obuna bo‘ling',s:'Obuna uchun mukofot kutmoqda',f:function(){unlock();APPS[2].run()}});
-  var el=G('osNotifs');el.innerHTML='';
-  L.slice(0,4).forEach(function(x){var d=document.createElement('div');d.className='os-n';d.innerHTML='<div class="ic">'+x.e+'</div><div><b>'+esc2(x.t)+'</b><span>'+esc2(x.s)+'</span></div>';d.addEventListener('click',function(){hap();x.f()});el.appendChild(d)});
-}
-/* ---------- state transitions ---------- */
-function lockScreen(){notifs();tick();setS('lock')}
-function unlock(){if(state!=='lock')return;hap();build();setS('home')}
-function goHome(){closeCC();curApp=null;stopSW();build();tick();setS('home');document.body.classList.remove('os-game')}
-function exitToGame(){closeCC();os.classList.remove('on');os.setAttribute('aria-hidden','true');document.body.classList.add('os-game')}
-function openOS(skip){if(ls('dev','watch')==='watch')openWatch(skip);else openPhoneOS(skip)}
-function openPhoneOS(skipBoot){
-  document.body.classList.remove('os-game');applyWall();os.classList.add('on');os.setAttribute('aria-hidden','false');
-  try{window.Telegram.WebApp.disableVerticalSwipes&&window.Telegram.WebApp.disableVerticalSwipes()}catch(e){}
-  if(!bootDone&&!skipBoot){
-    setS('boot');var bp=G('osBp');bp.style.width='0';setTimeout(function(){bp.style.width='100%'},60);
-    setTimeout(function(){bootDone=true;lockScreen()},1700);
-  }else{bootDone=true;build();tick();setS('home')}
-}
-function swipeUp(el,cb,th){var y=null;el.addEventListener('touchstart',function(e){y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){if(y===null)return;var d=e.changedTouches[0].clientY-y;y=null;if(d<-(th||50))cb()},{passive:true})}
-swipeUp(G('osLock'),unlock,60);
-G('osUnlockHint').addEventListener('click',unlock);
-G('osLClock').addEventListener('click',unlock);
-swipeUp(G('osIndHit'),function(){if(state==='app'||state==='home'||state==='lock'){if(state==='lock')unlock();else goHome()}},30);
-G('osIndHit').addEventListener('click',function(){if(state==='lock')unlock();else if(state!=='boot')goHome()});
-swipeUp(G('osPillHit'),function(){hap();openOS(true)},20);
-G('osPillHit').addEventListener('click',function(){hap();openOS(true)});
-G('osBack').addEventListener('click',function(){hap();goHome()});
-/* ---------- windows ---------- */
-function openWin(a){
-  curApp=a.id;G('osAT').textContent=a.t||a.n;var b=G('osAB');b.innerHTML='';
-  if(a.id==='settings')winSettings(b);else if(a.id==='calc')winCalc(b);else if(a.id==='notes')winNotes(b);else if(a.id==='clock')winClock(b);else if(a.id==='watch')winWatch(b);
-  setS('app');
-}
-function winSettings(b){
-  var auto=ls('auto','1')==='1';
-  b.innerHTML='<div class="os-row"><div>ARCO OS bilan boshlash<small>O‘yin ochilganda ARCO OS ko‘rinadi</small></div><button class="os-sw'+(auto?' on':'')+'" id="stAuto"></button></div>'+
-   '<div class="os-row"><div>Musiqa<small>Fon musiqasi</small></div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="stMus"></button></div>'+
-   '<div class="os-row"><div>Til<small>UZ / RU / EN</small></div><button class="os-btn" id="stLang">'+esc2(num(function(){return 0},0)===0?(function(){try{return S.lang}catch(e){return 'UZ'}})():'UZ')+'</button></div>'+
-   '<div style="font-weight:800;margin:14px 2px 8px">OS uslubi (20 ta)</div><div class="os-walls" id="stSty"></div>'+'<div style="font-weight:800;margin:14px 2px 8px">Qulf ekrani (20 ta)</div><div class="os-walls" id="stLk"></div><div class="os-row"><div>Qulf ekranini ko‘rish<small>Tanlangan dizayn bilan</small></div><button class="os-btn g" id="stLkGo">🔒 Ko‘rish</button></div>'+'<div style="font-weight:800;margin:14px 2px 8px">Fon rasmi</div><div class="os-walls" id="stWalls"></div>'+
-   '<div class="os-row"><div>Tema galereyasi<small>176 ta tema</small></div><button class="os-btn g" id="stTh">Ochish</button></div>'+
-   '<div class="os-row"><div>Qurilma rejimi<small>Hozir: Telefon</small></div><button class="os-btn g" id="stDev2">⌚ Soat</button></div>'+'<div class="os-row"><div>Qurilma<small id="stDev"></small></div></div>'+
-   '<div class="os-row"><div>ARCO OS 1.0<small>Telegram Mini App uchun qobiq</small></div></div>';
-  G('stAuto').onclick=function(){var v=ls('auto','1')==='1'?'0':'1';lw('auto',v);this.classList.toggle('on',v==='1')};
-  G('stMus').onclick=function(){try{toggleMusic()}catch(e){}this.classList.toggle('on');renderCC()};
-  G('stLang').onclick=function(){try{cycleLang()}catch(e){}this.textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})()};
-  G('stTh').onclick=function(){game('shop','themes')()};
-  G('stDev2').onclick=function(){lw('dev','watch');os.classList.remove('on');os.setAttribute('aria-hidden','true');openWatch(true)};
-  var cl=ls('lk','glass'),lw2=G('stLk');
-  LKS.forEach(function(x){var bt=document.createElement('button');bt.textContent=x[1];bt.className=x[0]===cl?'on':'';bt.style.cssText='height:46px;background:var(--rbg);color:var(--tx);text-shadow:none;align-items:center;padding-bottom:0';
-    bt.onclick=function(){applyLock(x[0]);Array.prototype.forEach.call(lw2.children,function(c){c.className=''});bt.className='on'};lw2.appendChild(bt)});
-  G('stLkGo').onclick=function(){goHome();lockScreen()};
-  var cs=ls('style','ios'),sw=G('stSty');
-  STY.forEach(function(x){var bt=document.createElement('button');bt.innerHTML='<span style="width:10px;height:10px;border-radius:50%;background:'+x.d+';display:inline-block;margin-right:5px;vertical-align:middle;box-shadow:0 0 0 1px rgba(255,255,255,.5)"></span>'+esc2(x.n);bt.className=x.id===cs?'on':'';bt.style.height='46px';bt.style.background='var(--rbg)';bt.style.color='var(--tx)';bt.style.textShadow='none';bt.style.alignItems='center';bt.style.paddingBottom='0';
-    bt.onclick=function(){applyStyle(x.id);Array.prototype.forEach.call(sw.children,function(c){c.className=''});bt.className='on'};sw.appendChild(bt)});
-  var cur=ls('wall','theme'),w=G('stWalls');
-  WALLS.forEach(function(x){var bt=document.createElement('button');bt.textContent=x.n;bt.className=x.id===cur?'on':'';
-    bt.style.background=x.id==='theme'?(function(){var im=G('bgImg');var s=im&&im.getAttribute('src');return s?'url("'+s.replace(/"/g,'')+'") center/cover':'#0b6b45'})():x.c;
-    bt.onclick=function(){lw('wall',x.id);applyWall();Array.prototype.forEach.call(w.children,function(c){c.className=''});bt.className='on'};w.appendChild(bt)});
-  var dv=G('stDev');try{var tg=window.Telegram.WebApp;dv.textContent=(tg.platform||'web')+' · Telegram '+(tg.version||'?')}catch(e){dv.textContent='web'}
-}
+
 function winCalc(b){
   var cur='0',acc=null,op=null,fresh=true;
   b.innerHTML='<div class="os-calc"><div class="os-cd" id="cD">0</div><div class="os-ck" id="cK"></div></div>';
@@ -2553,43 +2913,6 @@ function winNotes(b){
 }
 var swT=null,swStart=0,swAcc=0,swLaps=[];
 function stopSW(){if(swT){clearInterval(swT);swT=null;swAcc+=Date.now()-swStart}}
-var wtT=null;
-function winWatch(b){
-  b.innerHTML='<div class="wt-wrap" id="wtW"><div class="wt-tabs"><button class="on" id="wtB1" type="button">1 · Bos</button><button id="wtB2" type="button">2 · Quvvat</button></div>'+
-   '<div class="wt-box" id="wtBox"><div class="wt-strap t"></div><div class="wt-strap b"></div><div class="wt-case"><button class="wt-crown" id="wtCr" type="button" aria-label="Almashtirish"></button><div class="wt-scr" id="wtScr"><div class="wt-bg" id="wtBg"></div>'+
-   '<div class="wt-track" id="wtTr">'+
-   '<div class="wt-pg"><div class="wt-t wtClk"></div><div class="wt-h">BOSING</div><button class="wt-coin" id="wtCoin" type="button" aria-label="Tanga"><img id="wtImg" alt=""></button><div class="wt-bal"><b id="wtBal">0</b><span id="wtTap"></span></div></div>'+
-   '<div class="wt-pg"><div class="wt-t wtClk"></div><svg class="wt-ring" viewBox="0 0 338 418" preserveAspectRatio="none"><rect x="16" y="16" width="306" height="386" rx="72" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/><rect id="wtRg" x="16" y="16" width="306" height="386" rx="72" fill="none" stroke="url(#wtG)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="79 21"/><defs><linearGradient id="wtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#fde047"/></linearGradient></defs></svg>'+
-   '<div class="wt-big"><div class="p" id="wtP">0%</div><div class="l">QUVVAT</div><div class="wt-bat"><i id="wtBf"></i></div></div><div class="wt-row"><div id="wtE">⚡ 0</div><div id="wtM">⏱ 0</div></div></div>'+
-   '</div><div class="wt-dots"><i class="on"></i><i></i></div></div></div></div></div>';
-  var box=G('wtBox'),sc=Math.min(1,(innerWidth-70)/360,(innerHeight-330)/440);box.style.transform='scale('+sc+')';box.style.marginBottom=(-440*(1-sc))+'px';
-  var pg=0;
-  function show(i){pg=i;G('wtTr').style.transform='translateX('+(-50*i)+'%)';var d=G('wtScr').querySelectorAll('.wt-dots i');d[0].className=i?'':'on';d[1].className=i?'on':'';G('wtB1').className=i?'':'on';G('wtB2').className=i?'on':''}
-  G('wtB1').onclick=function(){show(0)};G('wtB2').onclick=function(){show(1)};G('wtCr').onclick=function(){hap();show(1-pg)};
-  var x0=null;G('wtScr').addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  G('wtScr').addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(d<-40)show(1);else if(d>40)show(0)},{passive:true});
-  G('wtCoin').addEventListener('pointerdown',function(e){
-    e.preventDefault();hap();
-    var before=num(function(){return S.balance},0);
-    try{G('coinBtn').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}))}catch(x){}
-    var gain=num(function(){return S.balance},0)-before;
-    if(gain>0){var r=G('wtCoin').getBoundingClientRect(),f=document.createElement('div');f.className='wt-fl';f.textContent='+'+F(gain);f.style.left=(Math.max(40,Math.min(260,(e.clientX-G('wtScr').getBoundingClientRect().left)/sc))-20)+'px';f.style.top='70px';G('wtScr').appendChild(f);setTimeout(function(){f.remove()},850)}
-    upd();
-  });
-  function upd(){
-    if(!G('wtBal')){return false}
-    var n=new Date(),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1,pc=Math.max(0,Math.min(100,en/mx*100));
-    Array.prototype.forEach.call(document.querySelectorAll('.wtClk'),function(el){el.textContent=tm(n)});
-    G('wtBal').textContent=num(function(){return Math.floor(S.balance)},0).toLocaleString('en-US');
-    G('wtTap').textContent='$ARCO · +'+F(num(function(){return getTap()},1))+' / tap';
-    G('wtP').textContent=Math.round(pc)+'%';G('wtBf').style.width=pc+'%';G('wtRg').setAttribute('stroke-dasharray',pc.toFixed(1)+' '+(100-pc).toFixed(1));
-    G('wtE').textContent='⚡ '+Math.floor(en)+'/'+Math.floor(mx);
-    var sec=Math.ceil((mx-en)/3),mn=Math.floor(sec/60);G('wtM').textContent=sec<=0?'✅ To‘liq':'⏱ '+(mn>0?mn+' daq':sec+' s');
-    return true;
-  }
-  var im=G('coinImg'),bi=G('bgImg');G('wtImg').src=im?im.getAttribute('src'):'';if(bi&&bi.getAttribute('src'))G('wtBg').style.backgroundImage='url("'+bi.getAttribute('src').replace(/"/g,'')+'")';
-  upd();clearInterval(wtT);wtT=setInterval(function(){if(!upd())clearInterval(wtT)},300);
-}
 function winClock(b){
   b.innerHTML='<div class="os-sw-d" id="swD">00:00.0</div><div style="display:flex;gap:10px;justify-content:center"><button class="os-btn" id="swL">Aylana</button><button class="os-btn g" id="swS">Boshlash</button><button class="os-btn" id="swR">Tozalash</button></div><div class="os-laps" id="swLaps" style="margin-top:14px"></div>';
   function fmtT(ms){var s=ms/1000,m=Math.floor(s/60);return p2(m)+':'+p2(Math.floor(s%60))+'.'+Math.floor((s*10)%10)}
@@ -2601,25 +2924,7 @@ function winClock(b){
   G('swR').onclick=function(){if(swT){clearInterval(swT);swT=null}swAcc=0;swLaps=[];draw();laps()};
   draw();laps();
 }
-/* ---------- control center ---------- */
-function closeCC(){G('osCC').classList.remove('open')}
-function renderCC(){
-  var t=G('osCCT'),mus=num(function(){return S.musicOn?1:0},0),auto=ls('auto','1')==='1';
-  t.innerHTML='';
-  [{e:'🎵',n:'Musiqa',on:mus,f:function(){try{toggleMusic()}catch(e){}renderCC()}},
-   {e:'🌐',n:'Til',on:0,f:function(){try{cycleLang()}catch(e){}}},
-   {e:'🖼️',n:'Fon',on:0,f:function(){var i=0;WALLS.forEach(function(x,k){if(x.id===ls('wall','theme'))i=k});lw('wall',WALLS[(i+1)%WALLS.length].id);applyWall()}},
-   {e:'🎨',n:'Uslub',on:0,f:function(){applyStyle(STY[(styleIdx()+1)%STY.length].id)}},
-   {e:'🔒',n:'Qulf',on:0,f:function(){applyLock(LKS[(lkIdx()+1)%LKS.length][0]);closeCC();goHome();lockScreen()}},
-   {e:'🚀',n:'Avto-OS',on:auto,f:function(){lw('auto',auto?'0':'1');renderCC()}}].forEach(function(x){
-    var b=document.createElement('button');b.className=x.on?'on':'';b.innerHTML='<i>'+x.e+'</i>'+x.n;b.onclick=function(){hap();x.f()};t.appendChild(b)});
-}
-G('osStatus').addEventListener('click',function(){renderCC();G('osCC').classList.toggle('open')});
-os.addEventListener('click',function(e){if(!G('osCC').contains(e.target)&&!G('osStatus').contains(e.target))closeCC()});
-G('osBr').addEventListener('input',function(){G('osDim').style.opacity=String((100-this.value)/130);lw('br',this.value)});
-(function(){var v=ls('br','100');G('osBr').value=v;G('osDim').style.opacity=String((100-v)/130)})();
-/* ---------- battery ---------- */
-try{navigator.getBattery&&navigator.getBattery().then(function(b){document.querySelector('.os-bat').style.display='inline-flex';function u(){var p=Math.round(b.level*100);G('osBatT').textContent=p+'%';G('osBatB').style.width=p+'%'}u();b.addEventListener('levelchange',u)})}catch(e){}
+
 /* ---------- ARCO Watch OS ---------- */
 var wos=G('wos'),wst='boot',wDone=false,wLast='',wTimer=null,wToastEl=null;
 var WACC=['#f0cc6c','#34c759','#0a84ff','#ff375f','#bf5af2','#ff9f0a','#64d2ff','#ffffff'];
@@ -2637,18 +2942,19 @@ function wFace(id){
   wos.setAttribute('data-wf',id);lw('wf',id);wLast='';wFaceUpd();
 }
 function wFaceUpd(){
-  var n=new Date(),tt=tm(n),bal=num(function(){return S.balance},0),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1,bt='🪙 '+F(bal);
+  var n=new Date(),tt=tm(n),bal=num(function(){return S.balance},0),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1,bp=num(function(){return S.batPct},100),bt='🪙 '+F(bal);
   G('wfDate').textContent=DAYS[n.getDay()]+', '+n.getDate()+' '+MON[n.getMonth()];
   var key=tt+'|'+bt;
   if(wLast!==key){wLast=key;var c=G('wfClock');c.innerHTML='<span class="h">'+tt.slice(0,2)+'</span><span class="c">:</span><span class="m">'+tt.slice(3)+'</span>';c.setAttribute('data-b',bt)}
   G('wfB').textContent=bt;G('wfE').textContent='⚡ '+Math.round(en/mx*100)+'%';
+  if(G('wfBat'))G('wfBat').textContent=(bp<=0?'🪫 ':'🔋 ')+bp.toFixed(bp<10?1:0)+'%';
   if(wos.getAttribute('data-wf')==='analog')G('wfAn').innerHTML=analogSvg(n);
   if(wst==='grid'||wst==='app')G('wTime').textContent=tt;
 }
-/* --- ilovalar --- */
-function wGameGo(view,mode){return function(){closeWatch(true);try{go(view)}catch(e){}if(mode){try{setShopMode(mode)}catch(e){}}}}
+function wGameGo(view,mode){return function(){closeWatch(true);try{go(view)}catch(e){}if(mode==='bat'){try{setBoostMode('bat')}catch(e){}}else if(mode){try{setShopMode(mode)}catch(e){}}}}
 var WAPPS=[
  {id:'tap',n:'Bos',e:'🪙',c:'linear-gradient(145deg,#fde68a,#d97706)',page:pgTap,full:1},
+ {id:'bat',n:'Batareya',e:'🔋',c:'linear-gradient(145deg,#4ade80,#15803d)',page:pgBat},
  {id:'en',n:'Quvvat',e:'⚡',c:'linear-gradient(145deg,#6ee7b7,#059669)',page:pgEn,full:1},
  {id:'bal',n:'Balans',e:'💰',c:'linear-gradient(145deg,#fdba74,#ea580c)',page:pgBal},
  {id:'daily',n:'Kunlik',e:'🎁',c:'linear-gradient(145deg,#fca5a5,#dc2626)',page:pgDaily},
@@ -2657,7 +2963,7 @@ var WAPPS=[
  {id:'calc',n:'Kalkulyator',e:'🧮',c:'linear-gradient(145deg,#fdba74,#9a3412)',page:function(b){winCalc(b)}},
  {id:'notes',n:'Eslatma',e:'📝',c:'linear-gradient(145deg,#fef08a,#a16207)',page:function(b){winNotes(b)}},
  {id:'music',n:'Musiqa',e:'🎵',c:'linear-gradient(145deg,#f472b6,#7c3aed)',run:function(){try{toggleMusic()}catch(e){}wToast(num(function(){return S.musicOn?1:0},0)?'🎵 Yoqildi':'🔇 O‘chirildi')}},
- {id:'boost',n:'Boost',e:'🚀',c:'linear-gradient(145deg,#a5f3fc,#0e7490)',run:wGameGo('boost'),game:1},
+ {id:'boost',n:'Boost',e:'🚀',c:'linear-gradient(145deg,#a5f3fc,#0e7490)',run:wGameGo('boost','boosts'),game:1},
  {id:'earn',n:'Earn',e:'💎',c:'linear-gradient(145deg,#fdba74,#c2410c)',run:wGameGo('earn'),game:1},
  {id:'shop',n:'Shop',e:'🛍️',c:'linear-gradient(145deg,#d8b4fe,#7e22ce)',run:wGameGo('shop','themes'),game:1},
  {id:'top',n:'Reyting',e:'🏆',c:'linear-gradient(145deg,#fde047,#ca8a04)',run:wGameGo('shop','top'),game:1},
@@ -2688,7 +2994,6 @@ function wOpen(a){
   wCur=a.id;G('wAT').textContent=a.n;var b=G('wAB');b.innerHTML='';b.className='wa-b'+(a.full?' full':'');
   a.page(b);wSet('app');
 }
-/* tap */
 function pgTap(b){
   b.innerHTML='<div class="wf-hint" style="top:14px;bottom:auto">BOSING</div><button class="wp-coin" id="wpCoin" type="button" aria-label="Tanga"><img id="wpImg" alt=""></button><div class="wp-bal"><b id="wpBal">0</b><span id="wpTap"></span></div>';
   var im=G('coinImg');G('wpImg').src=im?im.getAttribute('src'):'';
@@ -2701,7 +3006,12 @@ function pgTap(b){
   });
   wUpd();
 }
-/* energy */
+function pgBat(b){
+  b.innerHTML='<div class="wb-bat-wrap"><button class="wb-bat-btn" id="wbBtn" type="button" aria-label="Batareyani zaryadlash"><div class="wb-bat-fill" id="wbFill"></div><div class="wb-bat-txt"><span>⚡</span><b id="wbPct">100.0%</b></div></button><div class="wb-bat-sub" id="wbLeft">⏳ --</div><div class="wb-bat-sub" id="wbInfo">👆 +--% · Lv 1/10</div><button class="os-btn g" id="wbOpenFull" type="button" style="width:100%;font-size:11.5px;padding:8px 10px">↗ Batareyani yaxshilash</button></div>';
+  G('wbBtn').addEventListener('pointerdown',function(e){e.preventDefault();hap();try{tapBattery(null)}catch(x){}wUpd();wFaceUpd()});
+  G('wbOpenFull').onclick=function(){wGameGo('boost','bat')()};
+  wUpd();
+}
 function pgEn(b){
   b.innerHTML='<svg class="wp-ring" viewBox="0 0 338 418" preserveAspectRatio="none"><rect x="16" y="16" width="306" height="386" rx="72" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/><rect id="wpRg" x="16" y="16" width="306" height="386" rx="72" fill="none" stroke="url(#wpG)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="79 21"/><defs><linearGradient id="wpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#fde047"/></linearGradient></defs></svg><div class="wp-big"><div class="p" id="wpP">0%</div><div class="l">QUVVAT</div><div class="wp-bat"><i id="wpBf"></i></div></div><div class="wp-row"><div id="wpE">⚡</div><div id="wpM">⏱</div></div>';
   wUpd();
@@ -2718,20 +3028,18 @@ function pgFr(b){
   var link='https://t.me/'+(function(){try{return BOT_USER}catch(e){return 'arcocoin_app'}})()+'?start=ref_'+(function(){try{return myId}catch(e){return ''}})();
   b.innerHTML='<div class="wp-stat"><div>1-daraja (10%)<b id="pfA">0</b></div><div>2-daraja (5%)<b id="pfB">0</b></div></div><div class="os-row" style="margin-top:8px;font-size:11.5px;word-break:break-all;user-select:text">'+esc2(link)+'</div><button class="os-btn g" id="pfC" style="width:100%;margin-bottom:7px">📋 Nusxalash</button><button class="os-btn" id="pfS" style="width:100%">✈️ Telegramda ulashish</button>';
   G('pfC').onclick=function(){var ok=function(){G('pfC').textContent='✅ Nusxalandi'};try{navigator.clipboard.writeText(link).then(ok,function(){wToast('Havolani qo‘lda nusxalang')})}catch(e){wToast('Havolani qo‘lda nusxalang')}};
-  G('pfS').onclick=function(){var u='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('ARCO COIN: tanga yig‘ing!');try{window.Telegram.WebApp.openTelegramLink(u)}catch(e){window.open(u,'_blank')}};
+  G('pfS').onclick=function(){var u='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('ARCO COIN: tanga yig‘ing!');try{window.Telegram.WebApp.openTelegramLink(u)}catch(e){}};
   wUpd();
 }
 function pgSet(b){
   var wf=ls('wf','glass'),w=ls('wall','theme'),ac=ls('wacc',WACC[0]);
-  b.innerHTML='<div class="os-row"><div>Qurilma<small>Hozir: Soat</small></div><button class="os-btn" id="psD">📱 Telefon</button></div>'+
-   '<div class="os-row"><div>Musiqa</div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="psM"></button></div>'+
+  b.innerHTML='<div class="os-row"><div>Musiqa</div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="psM"></button></div>'+
    '<div class="os-row"><div>Til</div><button class="os-btn" id="psL"></button></div>'+
-   '<div class="os-row"><div>ARCO OS bilan boshlash</div><button class="os-sw'+(ls('auto','1')==='1'?' on':'')+'" id="psA"></button></div>'+
+   '<div class="os-row"><div>Soat bilan boshlash</div><button class="os-sw'+(ls('auto','1')==='1'?' on':'')+'" id="psA"></button></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:13px">Rang</div><div class="wa-sw" id="psC"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:13px">Fon</div><div class="wa-list" id="psW"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:13px">Siferblat (20 ta)</div><div class="wa-list" id="psF"></div>';
   G('psL').textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})();
-  G('psD').onclick=function(){lw('dev','phone');closeWatch(false);openPhoneOS(true)};
   G('psM').onclick=function(){try{toggleMusic()}catch(e){}this.classList.toggle('on')};
   G('psL').onclick=function(){try{cycleLang()}catch(e){}this.textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})()};
   G('psA').onclick=function(){var v=ls('auto','1')==='1'?'0':'1';lw('auto',v);this.classList.toggle('on',v==='1')};
@@ -2739,36 +3047,35 @@ function pgSet(b){
   [{id:'theme',n:'Tema rasmi'},{id:'black',n:'OLED qora'}].concat(WALLS.filter(function(x){return x.id!=='theme'})).forEach(function(it){var x=document.createElement('button');x.textContent=it.n;x.className=it.id===w?'on':'';x.onclick=function(){lw('wall',it.id);wBg();Array.prototype.forEach.call(G('psW').children,function(y){y.className=''});x.className='on'};G('psW').appendChild(x)});
   LKS.forEach(function(it){var x=document.createElement('button');x.textContent=it[1];x.className=it[0]===wf?'on':'';x.onclick=function(){wFace(it[0]);Array.prototype.forEach.call(G('psF').children,function(y){y.className=''});x.className='on'};G('psF').appendChild(x)});
 }
-/* jonli yangilanish */
 function wUpd(){
   var bal=num(function(){return S.balance},0),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1,pc=Math.max(0,Math.min(100,en/mx*100));
   var el;
   if(el=G('wpBal')){el.textContent=Math.floor(bal).toLocaleString('en-US');G('wpTap').textContent='$ARCO · +'+F(num(function(){return getTap()},1))+' / tap'}
+  if(el=G('wbFill')){var bp=num(function(){return S.batPct},100),cfg=(typeof getBatCfg==='function'?getBatCfg():{lv:1,tap:0.2,minPerPct:2});el.style.height=Math.max(0,Math.min(100,bp)).toFixed(1)+'%';el.style.background=bp<20?'linear-gradient(180deg,#fca5a5,#dc2626)':bp<=50?'linear-gradient(180deg,#fde68a,#d97706)':'linear-gradient(180deg,#86efac,#16a34a)';if(G('wbPct'))G('wbPct').textContent=bp.toFixed(1)+'%';if(G('wbLeft'))G('wbLeft').textContent=bp<=0?'⚠️ 0% · Bot to‘xtagan':'⏳ '+(typeof fmtBatTime==='function'&&typeof getBatLeftSec==='function'?fmtBatTime(getBatLeftSec()):'--');if(G('wbInfo'))G('wbInfo').textContent='👆 +'+cfg.tap.toFixed(2)+'% · Lv '+cfg.lv+'/10'}
   if(el=G('wpP')){el.textContent=Math.round(pc)+'%';G('wpBf').style.width=pc+'%';G('wpRg').setAttribute('stroke-dasharray',pc.toFixed(1)+' '+(100-pc).toFixed(1));G('wpE').textContent='⚡ '+Math.floor(en)+'/'+Math.floor(mx);var sec=Math.ceil((mx-en)/3),mn=Math.floor(sec/60);G('wpM').textContent=sec<=0?'✅ To‘liq':'⏱ '+(mn>0?mn+' daq':sec+' s')}
   if(el=G('pbB')){el.textContent=F(bal);G('pbT').textContent=F(num(function(){return getTap()},0));G('pbH').textContent=F(num(function(){return getPPH()},0));G('pbE').textContent=F(num(function(){return S.totalEarned},0));G('pbK').textContent=F(num(function(){return S.totalTaps},0))}
   if(el=G('pdS')){var left=num(function(){return 86400000-(Date.now()-S.lastDaily)},0);var ready=left<=0;G('pdB').style.display=ready?'block':'none';el.textContent=ready?'Kunlik bonus tayyor!':'Keyingisi: '+Math.floor(left/3600000)+' soat '+Math.floor(left%3600000/60000)+' daq'}
   if(el=G('pfA')){el.textContent=num(function(){return S.ref1Count},0);G('pfB').textContent=num(function(){return S.ref2Count},0)}
 }
-/* boshqaruv markazi */
 function wCCRender(){
   var t=G('wCCT');t.innerHTML='';var mus=num(function(){return S.musicOn?1:0},0);
   [{e:'🎵',n:'Musiqa',on:mus,f:function(){try{toggleMusic()}catch(e){}wCCRender()}},
    {e:'🌐',n:'Til',on:0,f:function(){try{cycleLang()}catch(e){}}},
    {e:'🎨',n:'Siferblat',on:0,f:function(){var i=0,c=ls('wf','glass');LKS.forEach(function(x,k){if(x[0]===c)i=k});wFace(LKS[(i+1)%LKS.length][0]);wToast(LKS[(i+1)%LKS.length][1])}},
    {e:'🖼️',n:'Fon',on:0,f:function(){var ids=['theme','black'].concat(WALLS.filter(function(x){return x.id!=='theme'}).map(function(x){return x.id})),i=ids.indexOf(ls('wall','theme'));lw('wall',ids[(i+1)%ids.length]);wBg()}},
-   {e:'📱',n:'Telefon',on:0,f:function(){lw('dev','phone');closeWatch(false);openPhoneOS(true)}},
+   {e:'🔋',n:'Batareya',on:0,f:function(){G('wCC').classList.remove('open');wOpen(wById('bat'))}},
    {e:'🎮',n:'O‘yin',on:0,f:function(){wGameGo('mine')()}}].forEach(function(x){var b=document.createElement('button');b.className=x.on?'on':'';b.innerHTML='<i>'+x.e+'</i>'+x.n;b.onclick=function(){hap();x.f()};t.appendChild(b)});
 }
 function wCCToggle(){if(wst==='boot')return;var c=G('wCC');if(!c.classList.contains('open'))wCCRender();c.classList.toggle('open')}
-/* ochish / yopish */
 function openWatch(skipBoot){
-  G('osAB').innerHTML='';os.classList.remove('on');document.body.classList.remove('os-game');
+  document.body.classList.remove('os-game');
   wos.style.setProperty('--wa',ls('wacc',WACC[0]));wBg();wFace(ls('wf','glass'));wBuildGrid();wScale();
   wos.classList.add('on');wos.setAttribute('aria-hidden','false');G('wCC').classList.remove('open');
   try{window.Telegram.WebApp.disableVerticalSwipes&&window.Telegram.WebApp.disableVerticalSwipes()}catch(e){}
   clearInterval(wTimer);wTimer=setInterval(function(){if(!wos.classList.contains('on'))return;wFaceUpd();wUpd()},500);
   if(!wDone&&!skipBoot){wSet('boot');setTimeout(function(){wDone=true;wSet('face')},1500)}else{wDone=true;wSet('face')}
 }
+function openOS(skip){openWatch(skip)}
 function closeWatch(toGame){
   G('wCC').classList.remove('open');G('wAB').innerHTML='';stopSW();wCur=null;
   wos.classList.remove('on');wos.setAttribute('aria-hidden','true');clearInterval(wTimer);
@@ -2780,10 +3087,13 @@ G('wCrown').addEventListener('click',function(){hap();G('wCC').classList.remove(
 G('wSide').addEventListener('click',function(){hap();wCCToggle()});
 G('wBack').addEventListener('click',function(){hap();wSet('grid')});
 G('wGameBtn').addEventListener('click',function(){hap();wGameGo('mine')()});
-G('wPhoneBtn').addEventListener('click',function(){hap();lw('dev','phone');closeWatch(false);openPhoneOS(true)});
 G('wfB').addEventListener('click',function(){hap();wOpen(wById('tap'))});
 G('wfE').addEventListener('click',function(){hap();wOpen(wById('en'))});
+if(G('wfBat'))G('wfBat').addEventListener('click',function(){hap();wOpen(wById('bat'))});
 G('wBr').addEventListener('input',function(){G('osDim').style.opacity=String((100-this.value)/130);lw('br',this.value)});
+(function(){var v=ls('br','100');G('wBr').value=v;G('osDim').style.opacity=String((100-v)/130)})();
+swipeUp(G('osPillHit'),function(){hap();openWatch(true)},20);
+G('osPillHit').addEventListener('click',function(){hap();openWatch(true)});
 (function(){var sx=null,sy=null;var s=G('wScr');
   s.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
   s.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
@@ -2799,16 +3109,15 @@ G('wBr').addEventListener('input',function(){G('osDim').style.opacity=String((10
   ['pointerup','pointercancel','pointerleave'].forEach(function(ev){f.addEventListener(ev,function(){clearTimeout(lp)})});
 })();
 
-/* ---------- entry points ---------- */
-var hb=document.createElement('button');hb.className='ico-btn';hb.id='osBtn';hb.textContent='OS';hb.title='ARCO OS';hb.onclick=function(){hap();openOS(true)};
+var hb=document.createElement('button');hb.className='ico-btn';hb.id='osBtn';hb.textContent='⌚';hb.title='ARCO Watch OS';hb.onclick=function(){hap();openWatch(true)};
 var hr=document.querySelector('.hdr-r');if(hr)hr.insertBefore(hb,hr.firstChild);
-applyStyle(ls('style','ios'));applyLock(ls('lk','glass'));
-window.openOS=openOS;
-window.ARCO_OS={open:openOS,home:goHome};
-setTimeout(function(){if(ls('auto','1')==='1')openOS(false);else document.body.classList.add('os-game')},450);
+window.openOS=openWatch;
+window.openWatch=openWatch;
+window.ARCO_OS={open:openWatch,home:function(){wSet('face')}};
+setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.body.classList.add('os-game')},450);
 })();
 </script>
-<!-- ================= /ARCO OS ================= -->
+<!-- ================= /ARCO Watch OS ================= -->
 
 </body>
 </html>

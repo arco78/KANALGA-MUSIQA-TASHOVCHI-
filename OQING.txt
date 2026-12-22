@@ -1,10 +1,25 @@
-ARCO COIN v15 — O'RNATISH YO'RIQNOMASI
+ARCO COIN — v19 (HAMMASI BITTA ARXIVDA)
 =======================================
 
-1) GitHub Pages: index.html va assets/ (50 ta rasm) ni root papkaga yuklang.
-2) Render: bot.py ni yangilab 'Manual Deploy' bosing (v15 kesh-yangilash avtomatik).
+JOYLASHTIRISH:
+1) GitHub Pages (o'yin):
+   - "index.html" faylini va "assets/" papkasini repository ROOT (asosiy) papkasiga yuklang.
+   - Link: https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/
 
-v15 yangiligi:
-- 1000% BOOST (Turbo): endi har 12 soatda avtomatik 3/3 ga tiklanadi (taymer bilan).
-- Shop'dan sotib olingan qo'shimcha Turbo zaryadlari o'chmaydi.
-- v14 dagi barcha yangiliklar (Owner Supreme 220 Stars, 10 ta VIP tema, ARCO Shop, iOS 27 Glass) to'liq saqlangan.
+2) Render (Telegram bot):
+   - "bot.py" faylini yuklab "Manual Deploy" bosing (WEBAPP_VER: v19).
+
+USHBU BITTA ARXIVDAGI BARCHA YANGILIKLAR (v15 -> v19):
+- AloqaBank Humo virtual karta (9860 19XX XXXX XXXX): 8600 / UzCard / Visa / MasterCard olib tashlandi.
+- Yangi karta turi: ARCOPAY • AURAFLOW (100,000 $ARCO → Owner 6546431946 balansiga tushadi).
+- Yangi valyuta: AURA (belgisi: ₳, kurs: 1 ₳ = 1,000 $ARCO).
+- Galereyadan rasm qo'yish: o'z telefoningiz galereyasidan karta foniga rasm qo'yish, almashtirish va o'chirish (avtomatik siqiladi va saqlanadi).
+- Kartaning vazifasi haqida ma'lumot oynasi bevosita Bank bo'limida joylashgan.
+- ARCO Treyd tizimi (300,000 $ARCO → Owner 6546431946 balansiga tushadi): P2P o'tkazma + 4 juftlikli Jonli Bozor (ARCO/STAR, ARCO/EMRD, ARCO/GOLD, ARCO/TONX) + Owner Xazina + Tarix.
+- Bepul temalar kamaytirildi: 24 ta sara bepul tema (9 HD + 15 Studio) + 4 fasl + 12 VIP/Owner tema.
+- 100 ta jonli tanga Aurasi (9 kategoriya, 10 bepul + 90 $ARCO ga, +0 dan +25/tap bonus).
+- 10 darajali Batareya / Quvvat tizimi (0% da avto-daromad to'xtaydi).
+- ARCO Watch OS (Telefon rejimi olib tashlangan).
+- 12 soatda yangilanuvchi 1000% Boost (3 ta zaryad), ARCO Shop va referal sinxroni (arcocoin_app).
+
+Owner: @ra1kxim (ID: 6546431946)
