@@ -4747,5 +4747,21 @@ setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.bod
 </script>
 <!-- ================= /ARCO Watch · ARCO OS ================= -->
 
+
+<style id="arco-os-liquid">
+#wBg{overflow:hidden}
+#arcoOsLiquid{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:url(#arcoGoo) contrast(1.1);opacity:.9}
+#arcoOsLiquid i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(140,210,255,.75) 38%,rgba(30,110,255,.55) 70%);animation:arcoMerge 8s ease-in-out infinite alternate}
+#arcoOsLiquid i:nth-child(1){width:46%;aspect-ratio:1;left:4%;top:8%}
+#arcoOsLiquid i:nth-child(2){width:38%;aspect-ratio:1;right:6%;top:24%;animation-delay:-2s}
+#arcoOsLiquid i:nth-child(3){width:52%;aspect-ratio:1;left:22%;bottom:-8%;animation-delay:-4s}
+#arcoOsLiquid i:nth-child(4){width:24%;aspect-ratio:1;right:24%;bottom:20%;animation-delay:-1s}
+#arcoOsLiquid i:nth-child(5){width:18%;aspect-ratio:1;left:14%;top:52%;animation-delay:-3s}
+@keyframes arcoMerge{from{transform:translate(0,0) scale(1)}50%{transform:translate(28%,18%) scale(1.18)}to{transform:translate(-18%,-24%) scale(.92)}}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="arcoGoo"><feGaussianBlur stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg>
+<script>
+(function(){function add(){var bg=document.getElementById('wBg');if(!bg||document.getElementById('arcoOsLiquid'))return;if(getComputedStyle(bg).position==='static')bg.style.position='absolute';var d=document.createElement('div');d.id='arcoOsLiquid';d.innerHTML='<i></i><i></i><i></i><i></i><i></i>';bg.appendChild(d);}document.addEventListener('DOMContentLoaded',add);setInterval(add,1500);})();
+</script>
 </body>
 </html>
