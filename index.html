@@ -4300,18 +4300,6 @@ function analogSvg(n){
 }
 var WALLS=[
  {id:'theme',n:'Tema'},
- {id:'w_emwave',n:'Zumrad Aurora',img:'./assets/watch_emerald_wave.jpg'},
- {id:'w_eclipse',n:'Quyosh Tutilish',img:'./assets/watch_solar_eclipse.jpg'},
- {id:'w_goldsilk',n:'Oltin Ipak',img:'./assets/watch_gold_silk.jpg'},
- {id:'w_sapring',n:'Sapphire Halqa',img:'./assets/watch_sapphire_rings.jpg'},
- {id:'w_crimson',n:'Qizil Nebula',img:'./assets/watch_crimson_nebula.jpg'},
- {id:'w_arctic',n:'Muz Shisha',img:'./assets/watch_arctic_frost.jpg'},
- {id:'w_earth',n:'Yer (HD)',img:'./assets/watch_earth.jpg'},
- {id:'w_spartan',n:'Spartan',img:'./assets/watch_spartan.jpg'},
- {id:'w_glass17',n:'Shisha 17',img:'./assets/watch_glass17.jpg'},
- {id:'w_caldark',n:'Xattotlik',img:'./assets/watch_callig_dark.jpg'},
- {id:'w_calsilv',n:'Kumush Xat',img:'./assets/watch_callig_silver.jpg'},
- {id:'w_monogl',n:'Mono Glass',img:'./assets/watch_mono_glass.jpg'},
  {id:'g1',n:'Aurora',c:'linear-gradient(160deg,#0b1d3a,#0f5e5a 45%,#6a2c91)'},
  {id:'g2',n:'Zumrad',c:'linear-gradient(160deg,#031a12,#0b6b45 55%,#d4af37)'},
  {id:'g3',n:'Quyosh',c:'linear-gradient(160deg,#2a0a3a,#c2410c 55%,#fde047)'},
@@ -4369,7 +4357,7 @@ var WACC=['#f0cc6c','#34c759','#0a84ff','#ff375f','#bf5af2','#ff9f0a','#64d2ff',
 function wSet(s){wst=s;wos.setAttribute('data-s',s);var wt=G('wTime');if(wt){wt.style.display=(s==='grid'||s==='app')?'block':'none';wt.textContent=tm(new Date());}if(s!=='app'){stopSW()}}
 function wToast(t){if(wToastEl)wToastEl.remove();var d=document.createElement('div');d.className='wf-toast';d.textContent=t;G('wScr').appendChild(d);wToastEl=d;setTimeout(function(){if(d.parentNode)d.remove()},1450)}
 function wBg(){
-  var w=ls('wall','w_emwave'),el=G('wBg'),it=WALLS.filter(function(x){return x.id===w})[0];
+  var w=ls('wall','g6'),el=G('wBg'),it=WALLS.filter(function(x){return x.id===w})[0]||(w==='black'?void 0:WALLS.filter(function(x){return x.id==='g6'})[0]);
   el.style.filter='brightness(.78) saturate(1.12)';
   if(w==='black'){el.style.background='#000';el.style.filter='none'}
   else if(it&&it.img){el.style.background='#000 url("'+it.img+'") center/cover no-repeat';el.style.filter='brightness(.86) saturate(1.12)'}
@@ -4390,7 +4378,7 @@ function wFrame(id){
   wRenderFrameBar();
   wLast='';wFaceUpd();
 }
-var FACE_WALL={eclipse:'w_eclipse',goldsilk:'w_goldsilk',emwave:'w_emwave',sapring:'w_sapring',crimsonneb:'w_crimson',arcticfrost:'w_arctic',earth:'w_earth',spartan:'w_spartan',glass17:'w_glass17',caldark:'w_caldark',calsilv:'w_calsilv',monoglass:'w_monogl'};
+var FACE_WALL={eclipse:'w_eclipse',goldsilk:'w_goldsilk',emwave:'g6',sapring:'w_sapring',crimsonneb:'w_crimson',arcticfrost:'w_arctic',earth:'w_earth',spartan:'w_spartan',glass17:'w_glass17',caldark:'w_caldark',calsilv:'w_calsilv',monoglass:'w_monogl'};
 function wFace(id){
   if(!LKS.some(function(x){return x[0]===id}))id='s11flow';
   wos.setAttribute('data-wf',id);lw('wf',id);
@@ -4616,7 +4604,7 @@ function nextOsTheme(){
   wApplyOs(nx.id);wToast('🌐 '+nx.n);
 }
 function pgSet(b){
-  var wf=ls('wf','s11flow'),w=ls('wall','w_emwave'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11'),osId=ls('wos','arco');
+  var wf=ls('wf','s11flow'),w=ls('wall','g6'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11'),osId=ls('wos','arco');
   b.innerHTML='<div class="os-row"><div>Musiqa</div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="psM"></button></div>'+
    '<div class="os-row"><div>Til (8 ta)</div><button class="os-btn" id="psL"></button></div>'+
    '<div class="os-row"><div>Soat bilan boshlash</div><button class="os-sw'+(ls('auto','1')==='1'?' on':'')+'" id="psA"></button></div>'+
@@ -4665,7 +4653,7 @@ function nextFace(){
   var nx=LKS[(i+1)%LKS.length];wFace(nx[0]);wToast('🎨 '+nx[1]);
 }
 function nextWall(){
-  var ids=['black'].concat(WALLS.map(function(x){return x.id})),cur=ls('wall','w_emwave'),nx=ids[(ids.indexOf(cur)+1)%ids.length];
+  var ids=['black'].concat(WALLS.map(function(x){return x.id})),cur=ls('wall','g6'),nx=ids[(ids.indexOf(cur)+1)%ids.length];
   lw('wall',nx);wBg();
   var found=WALLS.filter(function(x){return x.id===nx})[0];
   wToast('🖼️ '+(found?found.n:'OLED Qora'));
@@ -4747,5 +4735,20 @@ setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.bod
 </script>
 <!-- ================= /ARCO Watch · ARCO OS ================= -->
 
+<style id="liquid">
+#wApp,#wCC,#wGrid,#wStack,#wos[data-os="ios27"] .wf-chip,#wos[data-os="ios27"] .ws-card,#wos[data-wf="card"] .wf-clock,#wos[data-wf="disc"] .wf-clock,#wos[data-wf="os27"] .wf-date,#wos[data-wf="pill"] .wf-clock,#wos[data-wf="s11flow"] .wf-chip,#wos[data-wf="s11flow"] .wf-notif-pill,#wos[data-wf="s11flux"] .wf-chip,#wos[data-wf="s11flux"] .wf-notif-pill,#wos[data-wframe="glass"] .w-case,.ann-bar,.aura-card,.bank-card-badge,.bank-card-chip,.bank-card-info,.bank-card-tier,.bank-cur-bar,.bat-panel,.bat-pill-chip,.bat-pill-chip.crit,.bat-pill-chip.dead,.bat-pill-chip.low,.bat-upg-card,.boost-pill,.boost-tab,.chip,.chip.active,.en-txt-pill,.energy-bar,.gcard,.hub-card,.hub-chip,.hub-chip.active,.ico-btn,.modal,.notif-ticker,.owner-hero-card,.pill-btn,.pill-btn.done,.pill-btn.gold,.season-tag,.shop-order-card,.skin-btn,.sub-card,.tcard-pill,.tcard-prog,.tcard.canal .tcard-pill,.tcard.crimson .tcard-pill,.tcard.emerald .tcard-pill,.tcard.forest .tcard-pill,.tcard.ice .tcard-pill,.tcard.royal .tcard-pill,.theme-badge,.theme-card,.theme-card.active .theme-badge,.theme-card.admin-card .theme-info,.vip-perk-chip,.w-actions button,.w-frames,.wf-chip,.wf-notif-pill,.wf-toast,.ws-bar-box,.ws-card,.ws-card.bank,.ws-card.boss,.ws-card.hero,.ws-dock button{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 45%,rgba(255,255,255,.09))!important;-webkit-backdrop-filter:blur(7px) saturate(185%) brightness(1.06)!important;backdrop-filter:blur(7px) saturate(185%) brightness(1.06)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.22)!important}
+.modal-bg,.theme-lock{background:rgba(3,14,10,.22)!important;-webkit-backdrop-filter:blur(8px) saturate(170%)!important;backdrop-filter:blur(8px) saturate(170%)!important}
+.sub-scrim{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style id="liquid-max">
+#wApp,#wCC,#wGrid,#wStack,#wos[data-os="ios27"] .wf-chip,#wos[data-os="ios27"] .ws-card,#wos[data-wf="card"] .wf-clock,#wos[data-wf="disc"] .wf-clock,#wos[data-wf="os27"] .wf-date,#wos[data-wf="pill"] .wf-clock,#wos[data-wf="s11flow"] .wf-chip,#wos[data-wf="s11flow"] .wf-notif-pill,#wos[data-wf="s11flux"] .wf-chip,#wos[data-wf="s11flux"] .wf-notif-pill,#wos[data-wframe="glass"] .w-case,.ann-bar,.aura-card,.bank-card-badge,.bank-card-chip,.bank-card-info,.bank-card-tier,.bank-cur-bar,.bat-panel,.bat-pill-chip,.bat-pill-chip.crit,.bat-pill-chip.dead,.bat-pill-chip.low,.bat-upg-card,.boost-pill,.boost-tab,.chip,.chip.active,.en-txt-pill,.energy-bar,.gcard,.hub-card,.hub-chip,.hub-chip.active,.ico-btn,.modal,.notif-ticker,.owner-hero-card,.pill-btn,.pill-btn.done,.pill-btn.gold,.season-tag,.shop-order-card,.skin-btn,.sub-card,.tcard-pill,.tcard-prog,.tcard.canal .tcard-pill,.tcard.crimson .tcard-pill,.tcard.emerald .tcard-pill,.tcard.forest .tcard-pill,.tcard.ice .tcard-pill,.tcard.royal .tcard-pill,.theme-badge,.theme-card,.theme-card.active .theme-badge,.theme-card.admin-card .theme-info,.vip-perk-chip,.w-actions button,.w-frames,.wf-chip,.wf-notif-pill,.wf-toast,.ws-bar-box,.ws-card,.ws-card.bank,.ws-card.boss,.ws-card.hero,.ws-dock button,.sub-ch,.tab.active{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 68%,rgba(255,255,255,.06))!important;-webkit-backdrop-filter:blur(1.5px) saturate(190%) brightness(1.08)!important;backdrop-filter:blur(1.5px) saturate(190%) brightness(1.08)!important;box-shadow:inset 1px 1px 1px rgba(255,255,255,.75),inset -1px -1px 1px rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.12)!important;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.modal-bg,.theme-lock{background:transparent!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
+.en-fill{opacity:.4}.bg-vignette{opacity:.25}
+</style>
+<style id="liquid-cc">
+#wCC{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.10))!important;-webkit-backdrop-filter:blur(7px) saturate(200%)!important;backdrop-filter:blur(7px) saturate(200%)!important;box-shadow:inset 0 -1px 1px rgba(255,255,255,.7)}
+#wCC .t button:not(.on),#wCC .br{background:rgba(255,255,255,.08)!important;box-shadow:inset 1px 1px 1px rgba(255,255,255,.7),inset -1px -1px 1px rgba(255,255,255,.35);text-shadow:0 1px 3px #000}
+#wCC .t button.on{opacity:.8}#wCC .br{padding:6px 10px;border-radius:999px}
+</style>
 </body>
 </html>
