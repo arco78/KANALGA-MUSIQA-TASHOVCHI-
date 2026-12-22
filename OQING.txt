@@ -1,4 +1,4 @@
-ARCO COIN — v19 (HAMMASI BITTA ARXIVDA)
+ARCO COIN — v21 (HAMMASI BITTA ARXIVDA)
 =======================================
 
 JOYLASHTIRISH:
@@ -7,19 +7,15 @@ JOYLASHTIRISH:
    - Link: https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/
 
 2) Render (Telegram bot):
-   - "bot.py" faylini yuklab "Manual Deploy" bosing (WEBAPP_VER: v19).
+   - "bot.py" faylini yuklab "Manual Deploy" bosing (WEBAPP_VER: v21).
 
-USHBU BITTA ARXIVDAGI BARCHA YANGILIKLAR (v15 -> v19):
-- AloqaBank Humo virtual karta (9860 19XX XXXX XXXX): 8600 / UzCard / Visa / MasterCard olib tashlandi.
-- Yangi karta turi: ARCOPAY • AURAFLOW (100,000 $ARCO → Owner 6546431946 balansiga tushadi).
+v21 YANGILIKLARI:
+- Virtual karta: ARCO BANK • ARCO CARD, dunyoda yo'q maxsus bosh kod — 9090 12XX XXXX XXXX.
+- Eski barcha karta bosh kodlari (8600 / 9860 / 5554) avtomatik ravishda 9090 12 ga yangilanadi.
+- Karta narxi: 100,000 $ARCO (Owner 6546431946 balansiga tushadi).
 - Yangi valyuta: AURA (belgisi: ₳, kurs: 1 ₳ = 1,000 $ARCO).
-- Galereyadan rasm qo'yish: o'z telefoningiz galereyasidan karta foniga rasm qo'yish, almashtirish va o'chirish (avtomatik siqiladi va saqlanadi).
-- Kartaning vazifasi haqida ma'lumot oynasi bevosita Bank bo'limida joylashgan.
-- ARCO Treyd tizimi (300,000 $ARCO → Owner 6546431946 balansiga tushadi): P2P o'tkazma + 4 juftlikli Jonli Bozor (ARCO/STAR, ARCO/EMRD, ARCO/GOLD, ARCO/TONX) + Owner Xazina + Tarix.
-- Bepul temalar kamaytirildi: 24 ta sara bepul tema (9 HD + 15 Studio) + 4 fasl + 12 VIP/Owner tema.
-- 100 ta jonli tanga Aurasi (9 kategoriya, 10 bepul + 90 $ARCO ga, +0 dan +25/tap bonus).
-- 10 darajali Batareya / Quvvat tizimi (0% da avto-daromad to'xtaydi).
-- ARCO Watch OS (Telefon rejimi olib tashlangan).
-- 12 soatda yangilanuvchi 1000% Boost (3 ta zaryad), ARCO Shop va referal sinxroni (arcocoin_app).
+- Galereyadan o'z rasmingizni kartaga qo'yish, almashtirish va o'chirish + 10 xil dizayn.
+- Emerald Monarch (VIP I, 20 Stars) rasmi tuzatilgan (barcha 48/48 rasm to'liq ishlaydi).
+- Barcha oldingi imkoniyatlar saqlangan: ARCO Treyd (300,000 $ARCO → Owner balansiga), P2P + 4 juftlikli Jonli Bozor, 100 ta jonli Aura, 24 ta bepul tema, 10 darajali Batareya, ARCO Watch OS, 12 soatlik 1000% Boost va referal sinxroni.
 
 Owner: @ra1kxim (ID: 6546431946)
