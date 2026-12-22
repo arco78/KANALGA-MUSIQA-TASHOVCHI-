@@ -1,29 +1,24 @@
-ARCO COIN — v26 (ARCO Watch S11 Full Dizayn + Jonli S11 Flow & S11 Flux)
-========================================================================
+ARCO COIN — v28 (HAMMASI BITTA ARXIVDA)
+========================================
 
-1. NIMALAR QO‘SHILDI (v26)
-- Yangi asosiy korpus: **ARCO Watch S11 (Jet Black)** to‘liq dizayni:
-  * Yaltiroq qora obsidian korpus, yupqa rom, chiziqli qirrali yorug‘lik.
-  * Korpusga uzluksiz tutashgan keng mat qora sport tasma.
-  * Qora knurled Digital Crown va silliq botiq yon tugma.
-  * Korpus tanlash tugmalari (5 tur): S11, Classic, Ultra, Galaxy ●, Shisha.
-- 2 ta yangi JONLI SVG siferblat (haqiqiy vaqtni ko‘rsatadi, 34 ta siferblat):
-  * **S11 Flow** — qora OLED fonda kumush-shisha 3D suyuq to‘lqinli katta 2x2 raqamlar.
-  * **S11 Flux** — tepa qismi qora fonda oq, pastki qismi kulrang fonda qora bo‘lib ikkiga bo‘lingan yirik geometrik raqamlar (soniya bilan jonli chiziq suriladi).
-- Oldingi v22–v25 barcha funksiyalar to‘liq saqlangan:
-  * Tepaga-pastga suriladigan Smart Stack va jonli ARCO Coin vidjeti ($ARCO, ₳ AURA, Lv X/100, +tap, Quvvat/Batareya, ARCO Bank 9090 12, Boss 20:00, SMS, 22 ta ilova).
-  * Galaxy dumaloq soat rejimi, Control Center, BOSING tugmasi, 12 ta HD oboy, 8 ta to‘liq til, 10 ta Hub bo‘limi, Admin 1M karta, 150 ta Aura.
+1. GITHUB PAGES (O'yin Mini App)
+- Repo: arco78/KANALGA-MUSIQA-TASHOVCHI-
+- Ushbu arxivdagi index.html va assets/ (62 ta fayl) ni repo ildiziga yuklang (Commit).
+- Muhim: assets/aistudio/ papkasini yuklamang (bu arxivda yo'q).
 
-2. FAYLLAR
-- index.html — tayyor Mini App (GitHub Pages root papkaga qo‘ying)
-- assets/    — 62 ta o‘yin va soat rasmlari (GitHub Pages root papkaga papkasi bilan qo‘ying)
-- bot.py     — Telegram bot (Render serverga qo‘ying, Manual Deploy qiling)
-- OQING.txt  — ushbu yo‘riqnoma
+2. RENDER (Telegram Bot)
+- Ushbu arxivdagi bot.py ni Render dagi bot.py bilan almashtiring.
+- Commit / Manual Deploy qiling.
+- Yangi versiya: WEBAPP_VER = 28-...
 
-3. O‘RNATISH
-A) GitHub Pages (https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/):
-   - Repo root papkasidagi eski index.html va assets/ ni yangi index.html va assets/ (62 fayl) bilan almashtiring.
-   - Commit qiling.
-B) Render (bot.py):
-   - Eski bot.py ni yangisi bilan almashtiring (WEBAPP_VER = 26-...).
-   - Manual Deploy -> Deploy latest commit bosing.
+3. v28 YANGILIKLARI (KLAN A'ZOLARI JONLI)
+- Klan ichida (🛡️ Klan bo'limi):
+  * Qo'shilganlar (faol a'zolar): ism, @username, ID, daraja, qo'shilgan vaqt va xazinaga hissasi.
+  * Chiqib ketganlar (tark etganlar): kim va qachon chiqqani alohida ro'yxatda.
+  * Jonli Klan Tarixi (SMS): qo'shildi / qayta qo'shildi / chiqdi / xazina donati.
+  * Barcha klanlar ro'yxati (1 bosishda kirish) + "Chiqish" va "Yangilash" tugmalari.
+  * Eski klan a'zolari o'yinga kirishi bilan avtomatik ro'yxatga tushadi.
+  * Owner va Admin panelida "Barcha Klanlar" jonli kartasi + ARCO Watch SMS ga xabar.
+- Telegram Bot: yangi /klan (va /admin -> "🛡️ Klanlar" tugmasi) — qo'shilgan va chiqqan barcha a'zolar @username va ID bilan.
+- Shuningdek v27 dagi barcha yangiliklar saqlangan: Referal SMS nazorati, tuzatilgan /xabar, haftalik /konkurs,
+  12 talik VIP Do'kon (Stars to'lov), aqlli /givevip, Owner Ultimate, kengaytirilgan Admin, ARCO Watch 12 OS stil / 24 oboy / 38 siferblat.

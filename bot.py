@@ -8,7 +8,7 @@ TOKEN = os.environ.get("BOT_TOKEN", "")
 BASE_WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/").strip()
 if not BASE_WEBAPP_URL.endswith("/") and "?" not in BASE_WEBAPP_URL:
     BASE_WEBAPP_URL += "/"
-WEBAPP_VER = f"26-{int(time.time())}"
+WEBAPP_VER = f"28-{int(time.time())}"
 WEBAPP_URL = BASE_WEBAPP_URL if "?" in BASE_WEBAPP_URL else f"{BASE_WEBAPP_URL}?v={WEBAPP_VER}"
 
 OWNER_USERNAME = "ra1kxim"
@@ -42,6 +42,8 @@ BOT_NAME = ""
 BROADCAST_LOCK = threading.Lock()
 BROADCAST_RUNNING = False
 ADMIN_CACHE = {"ids": set(), "at": 0}
+OWNER_STATE = {}
+ADMIN_BONUS_CD = {}
 
 db = sqlite3.connect(DB_PATH, check_same_thread=False)
 db.execute("""CREATE TABLE IF NOT EXISTS users(
@@ -52,6 +54,11 @@ db.execute("""CREATE TABLE IF NOT EXISTS vip_orders(
     charge_id TEXT PRIMARY KEY, user_id INTEGER, stars INTEGER, created INTEGER)""")
 db.execute("""CREATE TABLE IF NOT EXISTS bans(
     user_id INTEGER PRIMARY KEY, created INTEGER)""")
+db.execute("""CREATE TABLE IF NOT EXISTS ref_events(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    inviter_id INTEGER, inviter_nick TEXT,
+    invitee_id INTEGER, invitee_nick TEXT, invitee_name TEXT,
+    status TEXT, created INTEGER)""")
 db.commit()
 
 
@@ -193,27 +200,36 @@ CHANNEL = "arco_muzzz"
 REQUIRED = ["arco_muzzz", "arcocoin_news"]
 MENU = {
     "🎮 ARCO Coin o'ynash": "play",
+    "⭐ VIP Do'kon": "vip",
     "⭐ 15 Stars VIP": "vip",
     "🏆 Top 10": "top",
+    "🎉 Konkurs": "konkurs",
     "👤 Profilim": "profile",
     "👥 Do'stlarim": "ref",
     "📢 Kanal": "channel",
     "🆘 Yordam": "help",
     "📖 Qo'llanma": "guide",
     "🛡️ Admin": "admin",
+    "👑 Owner": "owner",
+    "📊 Statistika": "stat",
+    "📣 Xabar": "xabar",
 }
 
 
-def menu_keyboard(staff=False):
+def menu_keyboard(staff=False, owner_flag=False):
     """Rangli tugmalar (Bot API 9.4+): success=yashil, primary=ko'k, danger=qizil."""
     rows = [
-        [{"text": "🎮 ARCO Coin o'ynash", "style": "success"}, {"text": "⭐ 15 Stars VIP", "style": "danger"}],
-        [{"text": "🏆 Top 10", "style": "primary"}, {"text": "👤 Profilim", "style": "success"}],
-        [{"text": "👥 Do'stlarim", "style": "primary"}, {"text": "📢 Kanal", "style": "primary"}],
-        [{"text": "📖 Qo'llanma", "style": "primary"}, {"text": "🆘 Yordam", "style": "danger"}],
+        [{"text": "🎮 ARCO Coin o'ynash", "style": "success"}, {"text": "⭐ VIP Do'kon", "style": "danger"}],
+        [{"text": "🏆 Top 10", "style": "primary"}, {"text": "🎉 Konkurs", "style": "success"}],
+        [{"text": "👤 Profilim", "style": "success"}, {"text": "👥 Do'stlarim", "style": "primary"}],
+        [{"text": "📢 Kanal", "style": "primary"}, {"text": "📖 Qo'llanma", "style": "primary"}],
+        [{"text": "🆘 Yordam", "style": "danger"}],
     ]
-    if staff:
-        rows.append([{"text": "🛡️ Admin", "style": "danger"}])
+    if owner_flag:
+        rows[-1].append({"text": "👑 Owner", "style": "danger"})
+        rows.append([{"text": "📊 Statistika", "style": "primary"}, {"text": "📣 Xabar", "style": "danger"}])
+    elif staff:
+        rows[-1].append({"text": "🛡️ Admin", "style": "danger"})
     return {"keyboard": rows, "resize_keyboard": True, "is_persistent": True}
 
 
@@ -227,13 +243,15 @@ def play_inline_keyboard():
 def admin_inline_keyboard(owner_flag=False):
     rows = [
         [{"text": "📊 Statistika", "callback_data": "adm_stats", "style": "primary"}, {"text": "🏆 Top 10", "callback_data": "adm_top", "style": "success"}],
-        [{"text": "🛡️ Adminlar", "callback_data": "adm_list", "style": "primary"}],
+        [{"text": "🎉 Konkurs Top", "callback_data": "adm_konkurs", "style": "success"}, {"text": "🔗 Ref Jurnali", "callback_data": "adm_reflog", "style": "primary"}],
+        [{"text": "🛡️ Klanlar", "callback_data": "adm_klan", "style": "primary"}, {"text": "🛡️ Adminlar", "callback_data": "adm_list", "style": "primary"}],
     ]
     if owner_flag:
-        rows[1].insert(0, {"text": "⭐ VIP ro'yxat", "callback_data": "adm_vip", "style": "danger"})
-        rows.append([{"text": "📥 CSV baza", "callback_data": "adm_db", "style": "success"}, {"text": "📢 Buyruqlar", "callback_data": "adm_bcast", "style": "danger"}])
+        rows[2].insert(0, {"text": "⭐ VIP ro'yxat", "callback_data": "adm_vip", "style": "danger"})
+        rows.append([{"text": "📣 Xabar yuborish", "callback_data": "adm_ask_xabar", "style": "danger"}, {"text": "🎉 Konkurs e'lon", "callback_data": "adm_ask_konkurs", "style": "success"}])
+        rows.append([{"text": "📥 CSV baza", "callback_data": "adm_db", "style": "success"}, {"text": "📋 Buyruqlar", "callback_data": "adm_bcast", "style": "primary"}])
     else:
-        rows.append([{"text": "📢 Buyruqlar", "callback_data": "adm_bcast", "style": "primary"}])
+        rows.append([{"text": "📋 Buyruqlar", "callback_data": "adm_bcast", "style": "primary"}])
     return {"inline_keyboard": rows}
 
 
@@ -279,6 +297,38 @@ def send(chat_id, text, button=False, keyboard=None):
         if not res.get("ok"):
             print("Xabar yuborilmadi:", res.get("description"))
     return res
+
+
+def _resolve_vip_theme(token):
+    tok = str(token or "").strip().lower()
+    if tok in VIP_CATALOG:
+        return tok
+    if tok.isdigit():
+        st = int(tok)
+        for tid, t in VIP_CATALOG.items():
+            if int(t["stars"]) == st:
+                return tid
+    return None
+
+
+def send_vip_shop(chat_id):
+    """Barcha 12 ta VIP temani narxi va bonuslari bilan inline ro'yxatda ko'rsatadi."""
+    lines = ["⭐ <b>ARCO COIN — VIP TEMALAR DO'KONI (12 ta)</b>\n", "Kerakli temani tanlang — to'lov (Telegram Stars) shu botga keladi va tasdiqlangach avtomatik beriladi:\n"]
+    rows = []
+    pair = []
+    for tid, t in VIP_CATALOG.items():
+        lines.append(
+            f"• <b>{html.escape(t['name'])}</b> — <b>{t['stars']} ⭐</b> "
+            f"<i>(+{fmt(t['coins'])} · +{fmt(t['pph'])}/s · +{t['tap']}/tap)</i>"
+        )
+        btn = {"text": f"{t['name']} · {t['stars']}⭐", "callback_data": f"buyvip:{tid}", "style": "danger" if t["stars"] >= 100 else "primary"}
+        pair.append(btn)
+        if len(pair) == 2:
+            rows.append(pair)
+            pair = []
+    if pair:
+        rows.append(pair)
+    send(chat_id, "\n".join(lines), keyboard={"inline_keyboard": rows})
 
 
 def send_vip_invoice(chat_id, uid, theme_id="admin_royal"):
@@ -365,6 +415,208 @@ def fb_register_referral(uid, ref):
         fb_put(f"referrals/{uid}", {"by": ref, "at": int(time.time() * 1000), "src": "bot"})
     except Exception as e:
         print("Referal yozilmadi:", e)
+
+
+def _fmt_user_label(uid):
+    row = db.execute("SELECT username, name FROM users WHERE id=?", (int(uid),)).fetchone() if str(uid).isdigit() else None
+    if row:
+        uname, name = row[0], row[1]
+        return ("@" + uname if uname else (name or f"ID:{uid}")), (name or f"ID:{uid}")
+    return f"ID:{uid}", f"ID:{uid}"
+
+
+def push_global_sms(title, body, kind="konkurs"):
+    """Barcha o'yinchilarning ARCO Watch SMS qismiga jonli bildirishnoma yuboradi."""
+    now_ms = int(time.time() * 1000)
+    payload = {"id": f"gs_{now_ms}", "title": str(title)[:90], "body": str(body)[:280], "kind": kind, "at": now_ms}
+    fb_put("global_sms", payload)
+
+
+def record_and_notify_ref(user, ref, is_new):
+    """Har bir referal urinishini (qo'shildi / avval bor edi / o'zini o'zi) log qilib Owner + ARCO Watch SMS ga yuboradi."""
+    try:
+        uid = int(user["id"])
+        u_nick = "@" + user["username"] if user.get("username") else f"ID:{uid}"
+        u_name = " ".join(x for x in (user.get("first_name"), user.get("last_name")) if x) or "O'yinchi"
+        if ref == uid:
+            status = "self"
+            inv_nick, inv_name = u_nick, u_name
+        else:
+            status = "joined" if is_new else "already"
+            inv_nick, inv_name = _fmt_user_label(ref)
+        now = int(time.time())
+        now_ms = int(time.time() * 1000)
+        db.execute(
+            "INSERT INTO ref_events(inviter_id,inviter_nick,invitee_id,invitee_nick,invitee_name,status,created) VALUES(?,?,?,?,?,?,?)",
+            (int(ref), inv_nick, uid, u_nick, u_name, status, now),
+        )
+        db.commit()
+        day_ago = now - 86400
+        tot_ref = count("SELECT COUNT(*) FROM users WHERE ref_by=?", int(ref))
+        day_ref = count("SELECT COUNT(*) FROM users WHERE ref_by=? AND joined>?", int(ref), day_ago)
+        badge = "✅ QO'SHILDI" if status == "joined" else ("⚠️ AVVAL BOR EDI" if status == "already" else "❌ O'ZINI O'ZI")
+        sms_title = f"REF · {inv_nick} → {u_nick}"
+        sms_body = f"{badge} | {u_name} (ID:{uid}) · {inv_nick} jami: {tot_ref} (bugun: {day_ref})"
+        fb_put(f"owner_ref_sms/r_{now_ms}_{uid}", {
+            "title": sms_title[:90],
+            "body": sms_body[:260],
+            "inviterId": str(ref),
+            "inviterNick": inv_nick,
+            "inviteeId": str(uid),
+            "inviteeNick": u_nick,
+            "inviteeName": u_name,
+            "status": status,
+            "total": tot_ref,
+            "today": day_ref,
+            "at": now_ms,
+        })
+        if OWNER_ID:
+            send(
+                OWNER_ID,
+                f"🔗 <b>REFERAL SMS — {badge}</b>\n\n"
+                f"👤 Taklif qilgan: <b>{html.escape(inv_nick)}</b> ({html.escape(inv_name)} | <code>{ref}</code>)\n"
+                f"🆕 Kelgan odam: <b>{html.escape(u_nick)}</b> ({html.escape(u_name)} | <code>{uid}</code>)\n"
+                f"📊 {html.escape(inv_nick)} natijasi: bugun <b>{day_ref}</b> · jami <b>{tot_ref}</b> ta!",
+            )
+        if status == "joined" and int(ref) != OWNER_ID:
+            send(int(ref), f"🎉 Yangi do'stingiz qo'shildi: <b>{html.escape(u_nick)}</b> ({html.escape(u_name)})!\n📊 Jami takliflaringiz: <b>{tot_ref}</b> ta")
+    except Exception as e:
+        print("record_and_notify_ref xato:", e)
+
+
+def _progress_bar(pct, width=10):
+    p = max(0.0, min(1.0, float(pct or 0)))
+    filled = int(round(p * width))
+    return "▓" * filled + "░" * (width - filled)
+
+
+def get_contest_data():
+    row = db.execute("SELECT v FROM kv WHERE k='contest'").fetchone()
+    if row:
+        try:
+            d = json.loads(row[0])
+            if isinstance(d, dict):
+                return d
+        except Exception:
+            pass
+    fb_c = fb_get("config/contest")
+    return fb_c if isinstance(fb_c, dict) else {"active": False, "title": "Haftalik Referal Konkurs", "prize": "10,000,000 $ARCO", "startedAt": 0, "endAt": 0}
+
+
+def save_contest_data(d):
+    db.execute("REPLACE INTO kv VALUES('contest', ?)", (json.dumps(d),))
+    db.commit()
+    fb_put("config/contest", d)
+
+
+def get_ref_leaderboard(since_ts=0, limit=10):
+    if since_ts > 0:
+        rows = db.execute(
+            "SELECT ref_by, COUNT(*) as c FROM users WHERE ref_by IS NOT NULL AND joined>=? GROUP BY ref_by ORDER BY c DESC LIMIT ?",
+            (int(since_ts), limit),
+        ).fetchall()
+    else:
+        rows = db.execute(
+            "SELECT ref_by, COUNT(*) as c FROM users WHERE ref_by IS NOT NULL GROUP BY ref_by ORDER BY c DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+    out = []
+    for inv_id, cnt in rows:
+        nick, name = _fmt_user_label(inv_id)
+        out.append((str(inv_id), nick, name, int(cnt)))
+    return out
+
+
+def send_konkurs(chat_id, staff_flag=False):
+    c = get_contest_data()
+    day = int(time.time()) - 86400
+    started = int(c.get("startedAt") or 0) // 1000 if int(c.get("startedAt") or 0) > 1e12 else int(c.get("startedAt") or 0)
+    end_at = int(c.get("endAt") or 0) // 1000 if int(c.get("endAt") or 0) > 1e12 else int(c.get("endAt") or 0)
+    active = bool(c.get("active"))
+    top_all = get_ref_leaderboard(0, 10)
+    top_day = get_ref_leaderboard(day, 5)
+    top_c = get_ref_leaderboard(started, 10) if (active and started > 0) else top_all
+    medals = ["🥇", "🥈", "🥉"]
+    lines = [
+        f"🎉 <b>{html.escape(str(c.get('title') or 'Haftalik Konkurs'))}</b>",
+        f"📌 Holat: <b>{'🟢 FAOL' if active else '⚪ Kutilmoqda'}</b>",
+        f"🎁 Mukofot: <b>{html.escape(str(c.get('prize') or 'Kelishiladi'))}</b>",
+    ]
+    if active and end_at > time.time():
+        lines.append(f"⏳ Qoldi: <b>{fmt_time(end_at - time.time())}</b>")
+    lines.append("\n🏆 <b>TOP REFERALLAR (Konkurs / Jami):</b>")
+    if top_c:
+        max_c = max(1, top_c[0][3])
+        for i, (iid, nick, name, cnt) in enumerate(top_c):
+            m = medals[i] if i < 3 else f"<b>{i+1}.</b>"
+            lines.append(f"{m} {html.escape(nick)} — <b>{cnt} ta</b> {_progress_bar(cnt/max_c, 6)}")
+    else:
+        lines.append("<i>Hozircha takliflar yo'q.</i>")
+    lines.append("\n🔥 <b>BUGUNGI (24 SOAT) TOP 5:</b>")
+    if top_day:
+        for i, (iid, nick, name, cnt) in enumerate(top_day):
+            lines.append(f"• {html.escape(nick)} — <b>+{cnt} ta</b>")
+    else:
+        lines.append("<i>Bugun hali referal yo'q.</i>")
+    if staff_flag:
+        lines.append("\n<i>Owner: <code>/konkurs boshla | Nomi | Mukofot | 7</code>\n<code>/konkurs tugat</code> · <code>/reflog</code></i>")
+    send(chat_id, "\n".join(lines), button=True)
+
+
+def send_reflog(chat_id):
+    rows = db.execute(
+        "SELECT inviter_id, inviter_nick, invitee_id, invitee_nick, invitee_name, status, created FROM ref_events ORDER BY id DESC LIMIT 18"
+    ).fetchall()
+    if not rows:
+        return send(chat_id, "🔗 Hozircha referal hodisalari jurnali bo'sh.")
+    lines = ["🔗 <b>OXIRGI REFERAL SMS JURNALI (18 ta)</b>\n"]
+    for inv_id, inv_nick, ue_id, ue_nick, ue_name, st, ts in rows:
+        ico = "✅" if st == "joined" else ("⚠️" if st == "already" else "❌")
+        tstr = time.strftime("%H:%M", time.gmtime(ts + 5 * 3600))
+        lines.append(f"{ico} <code>{tstr}</code> <b>{html.escape(inv_nick or str(inv_id))}</b> → <b>{html.escape(ue_nick or str(ue_id))}</b> ({html.escape(ue_name or '-')})")
+    send(chat_id, "\n".join(lines))
+
+
+def send_clans(chat_id, full=True):
+    """Firebase /clans dan barcha klanlar, qo'shilgan va chiqib ketgan a'zolarni ko'rsatadi."""
+    data = fb_get("clans")
+    if not isinstance(data, dict) or not data:
+        return send(chat_id, "🛡️ Hozircha birorta klan yaratilmagan.")
+    lines = ["🛡️ <b>ARCO COIN — KLANLAR VA A'ZOLAR</b>\n"]
+    items = []
+    for cid, c in data.items():
+        if not isinstance(c, dict):
+            continue
+        m_obj = c.get("members") if isinstance(c.get("members"), dict) else {}
+        active = [m for m in m_obj.values() if isinstance(m, dict) and m.get("status") != "left"]
+        left = [m for m in m_obj.values() if isinstance(m, dict) and m.get("status") == "left"]
+        active.sort(key=lambda x: int(x.get("donated") or 0), reverse=True)
+        items.append((len(active), int(c.get("treasury") or 0), cid, c, active, left))
+    items.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    for _, tr, cid, c, active, left in items[:15]:
+        cname = html.escape(str(c.get("name") or cid))
+        owner_id = str(c.get("ownerId") or "")
+        lines.append(f"🛡️ <b>{cname}</b> — Xazina: <b>{fmt(tr)}</b> $ARCO")
+        lines.append(f"   ✅ Qo'shilganlar: <b>{len(active)}</b> · 🚪 Chiqqanlar: <b>{len(left)}</b>")
+        if full:
+            for m in active[:20]:
+                un = str(m.get("username") or "").lstrip("@")
+                nm = html.escape(str(m.get("name") or m.get("id") or "O'yinchi"))
+                lbl = f"@{html.escape(un)}" if un else nm
+                crown = "👑 " if str(m.get("id") or "") == owner_id else ""
+                don = fmt(int(m.get("donated") or 0))
+                lines.append(f"   • {crown}{lbl} (<code>{html.escape(str(m.get('id') or ''))}</code>) · +{don}")
+            if len(active) > 20:
+                lines.append(f"   <i>... va yana {len(active) - 20} ta a'zo</i>")
+            if left:
+                lnames = ", ".join(
+                    ("@" + html.escape(str(m.get("username")).lstrip("@"))) if m.get("username")
+                    else html.escape(str(m.get("name") or m.get("id") or "?"))
+                    for m in left[:10]
+                )
+                lines.append(f"   🚪 Chiqqanlar: {lnames}" + (f" (+{len(left) - 10})" if len(left) > 10 else ""))
+        lines.append("")
+    send(chat_id, "\n".join(lines)[:4000], button=True)
 
 
 def ref_stats_loop():
@@ -504,25 +756,42 @@ def send_admin_list(chat_id):
 
 
 def send_owner_stats(chat_id, user):
-    day = int(time.time()) - 86400
+    now = int(time.time())
+    day = now - 86400
+    week = now - 7 * 86400
     nick = "@" + user["username"] if user.get("username") else user.get("first_name", "")
+    total_u = max(0, count("SELECT COUNT(*) FROM users"))
+    new_24 = count("SELECT COUNT(*) FROM users WHERE joined>?", day)
+    act_24 = count("SELECT COUNT(*) FROM users WHERE seen>?", day)
+    new_7d = count("SELECT COUNT(*) FROM users WHERE joined>?", week)
+    refs_tot = count("SELECT COUNT(*) FROM users WHERE ref_by IS NOT NULL")
+    refs_24 = count("SELECT COUNT(*) FROM users WHERE ref_by IS NOT NULL AND joined>?", day)
     vip_cnt = count("SELECT COUNT(*) FROM vip_orders")
     ban_cnt = count("SELECT COUNT(*) FROM bans")
     fb_players = fb_get("players")
     fb_cnt = len(fb_players) if isinstance(fb_players, dict) else 0
     adm_cnt = len(get_admin_ids(force=True))
+    ev = fb_get("config/event") or {}
+    ev_m = int(ev.get("mult") or 1) if isinstance(ev, dict) else 1
+    top_ref = get_ref_leaderboard(0, 3)
+    ref_lines = "\n".join(f"   {['🥇','🥈','🥉'][i]} {html.escape(r[1])} — <b>{r[3]} ta</b>" for i, r in enumerate(top_ref)) or "   <i>Hozircha yo'q</i>"
+    act_pct = (act_24 / total_u) if total_u else 0
+    ref_pct = (refs_tot / total_u) if total_u else 0
     send(
         chat_id,
-        "📊 <b>ADMIN / OWNER STATISTIKASI</b>\n\n"
-        f"👤 Siz: {html.escape(nick)} (<code>{user['id']}</code>)\n\n"
-        f"👥 Bot foydalanuvchilari: <b>{count('SELECT COUNT(*) FROM users')}</b>\n"
-        f"🎮 O'yindagi o'yinchilar (Firebase): <b>{fb_cnt}</b>\n"
-        f"🛡️ Adminlar: <b>{adm_cnt}</b>\n"
-        f"✨ 24 soatda yangi: <b>{count('SELECT COUNT(*) FROM users WHERE joined>?', day)}</b>\n"
-        f"🔥 24 soatda faol: <b>{count('SELECT COUNT(*) FROM users WHERE seen>?', day)}</b>\n"
-        f"🔗 Taklif bilan kelgan: <b>{count('SELECT COUNT(*) FROM users WHERE ref_by IS NOT NULL')}</b>\n"
-        f"⭐ 15 Stars VIP olganlar: <b>{vip_cnt}</b>\n"
-        f"🚫 Bloklanganlar: <b>{ban_cnt}</b>",
+        "╔══════════════════════╗\n"
+        "   📊 <b>ARCO COIN STATISTIKA</b>\n"
+        "╚══════════════════════╝\n"
+        f"👤 {html.escape(nick)} (<code>{user['id']}</code>)\n\n"
+        f"👥 Bot obunachilar: <b>{fmt(total_u)}</b>\n"
+        f"🎮 O'yinchilar (Cloud): <b>{fmt(fb_cnt)}</b>\n"
+        f"🔥 24s faol: <b>{fmt(act_24)}</b> ({int(act_pct*100)}%)\n"
+        f"<code>{_progress_bar(act_pct, 12)}</code>\n\n"
+        f"✨ Bugun yangi: <b>+{fmt(new_24)}</b> · Haftalik: <b>+{fmt(new_7d)}</b>\n"
+        f"🔗 Jami referal: <b>{fmt(refs_tot)}</b> ({int(ref_pct*100)}%) · Bugun: <b>+{fmt(refs_24)}</b>\n"
+        f"<code>{_progress_bar(ref_pct, 12)}</code>\n\n"
+        f"🏆 <b>Top 3 Referallar:</b>\n{ref_lines}\n\n"
+        f"⚡ Event: <b>x{ev_m}</b> · 🛡️ Admin: <b>{adm_cnt}</b> · ⭐ VIP: <b>{vip_cnt}</b> · 🚫 Ban: <b>{ban_cnt}</b>",
         keyboard=admin_inline_keyboard(is_owner(user)),
     )
 
@@ -588,8 +857,8 @@ def run_broadcast(owner_chat, text=None, from_chat=None, from_msg_id=None):
 
 # ---------- Buyruqlar ----------
 def welcome(chat, user=None):
-    send(chat, "🎄 <b>ARCO COIN</b> ga xush kelibsiz!\n🪙 Tangani bosing, 🚀 kartalarni oling, 🎁 mukofotlarni yig'ing.", button=True)
-    send(chat, "👇 Pastdagi menyudan foydalaning", keyboard=menu_keyboard(is_staff(user) if user else False))
+    send(chat, "🎄 <b>ARCO COIN</b> ga xush kelibsiz!\n🪙 Tangani bosing, 🚀 kartalarni oling, 🎉 konkurslarda yuting!", button=True)
+    send(chat, "👇 Pastdagi menyudan foydalaning", keyboard=menu_keyboard(is_staff(user) if user else False, is_owner(user) if user else False))
 
 
 def _parse_vip_payload(payload):
@@ -655,6 +924,12 @@ def handle_callback(cb):
             return
         api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "✅ Rahmat!"})
         return welcome(chat, user)
+    if data and data.startswith("buyvip:"):
+        tid = data.split(":", 1)[1].strip()
+        if tid not in VIP_CATALOG:
+            return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Tema topilmadi", "show_alert": True})
+        api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": f"⭐ {VIP_CATALOG[tid]['stars']} Stars to'lov yuborilmoqda..."})
+        return send_vip_invoice(chat, user["id"], tid)
     if data and data.startswith("adm_"):
         if not is_staff(user):
             return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Ruxsat yo'q", "show_alert": True})
@@ -663,12 +938,28 @@ def handle_callback(cb):
             return send_owner_stats(chat, user)
         if data == "adm_top":
             return send_top10(chat)
+        if data == "adm_konkurs":
+            return send_konkurs(chat, True)
+        if data == "adm_reflog":
+            return send_reflog(chat)
+        if data == "adm_klan":
+            return send_clans(chat, True)
         if data == "adm_vip":
             if not is_owner(user):
                 return send(chat, "❌ VIP bo'limi faqat Owner uchun!")
             return send_vip_list(chat)
         if data == "adm_list":
             return send_admin_list(chat)
+        if data == "adm_ask_xabar":
+            if not is_owner(user):
+                return send(chat, "❌ Faqat Owner uchun!")
+            OWNER_STATE[user["id"]] = "await_xabar"
+            return send(chat, "📣 <b>Hammaga yuboriladigan xabar matnini yozing</b> (bekor qilish uchun: <code>/bekor</code>).\nBu xabar botga HAM, ARCO Watch SMS ga HAM boradi!")
+        if data == "adm_ask_konkurs":
+            if not is_owner(user):
+                return send(chat, "❌ Faqat Owner uchun!")
+            OWNER_STATE[user["id"]] = "await_konkurs"
+            return send(chat, "🎉 <b>Haftalik konkurs matnini yozing!</b>\nFormat: <code>Konkurs nomi | Mukofot | Kun soni</code>\nYoki oddiy matn yozsangiz ham barchaga e'lon qilinadi (bekor: <code>/bekor</code>).")
         if data == "adm_db":
             if not is_owner(user):
                 return send(chat, "❌ Faqat Owner uchun!")
@@ -679,25 +970,31 @@ def handle_callback(cb):
             if is_owner(user):
                 return send(
                     chat,
-                    "👑 <b>Owner buyruqlari:</b>\n\n"
-                    "• <code>/addadmin ID</code> — admin berish\n"
-                    "• <code>/deladmin ID</code> — admin olish\n"
-                    "• <code>/admins</code> — adminlar ro'yxati\n"
-                    "• <code>/givevip ID</code> — 15 ⭐ VIP berish\n"
-                    "• <code>/delvip ID</code> — VIPni bekor qilish\n"
-                    "• <code>/find @user_yoki_ID</code> — o'yinchini qidirish\n"
-                    "• <code>/send Xabar</code> — rassilka\n"
-                    "• <code>/ban ID</code> / <code>/unban ID</code>\n"
+                    "👑 <b>OWNER FULL BUYRUQLAR:</b>\n\n"
+                    "• <code>xabar Matn</code> yoki <code>/send Matn</code> — hammaga SMS+Bot\n"
+                    "• <code>/sms Matn</code> — barchaning ARCO Watch SMS ga\n"
+                    "• <code>/konkurs boshla | Nomi | Mukofot | 7</code>\n"
+                    "• <code>/konkurs tugat</code> · <code>/reflog</code>\n"
+                    "• <code>/givecoin ID SUM</code> · <code>/takecoin ID SUM</code> · <code>/zerocoin ID</code>\n"
+                    "• <code>/giveaura ID SUM</code> · <code>/resetuser ID</code>\n"
+                    "• <code>/event x2|x3|x5|off</code>\n"
+                    "• <code>/promo KOD SUMMA LIMIT</code>\n"
+                    "• <code>/addadmin ID</code> · <code>/deladmin ID</code>\n"
+                    "• <code>/givevip ID [tema]</code> · <code>/delvip ID [tema]</code>\n"
+                    "• <code>/find @user</code> · <code>/ban ID</code> · <code>/unban ID</code>\n"
                     "• <code>/stats</code> · <code>/db</code> · <code>/admin</code>",
                 )
             return send(
                 chat,
-                "🛡️ <b>Admin buyruqlari (Tartib nazorati):</b>\n\n"
+                "🛡️ <b>ADMIN BUYRUQLARI (VIP yopiq):</b>\n\n"
                 "• <code>/find @user_yoki_ID</code> — o'yinchini qidirish\n"
-                "• <code>/ban ID</code> — qoidabuzarni bloklash\n"
-                "• <code>/unban ID</code> — blokdan chiqarish\n"
+                "• <code>/reflog</code> — kim kimni qo'shganini ko'rish\n"
+                "• <code>/konkurs</code> — konkurs Top-10\n"
+                "• <code>/bonus ID SUM</code> — kichik bonus (max 50,000, 10d cooldown)\n"
+                "• <code>/energy ID</code> — energiyasini 100% to'ldirish\n"
+                "• <code>/ban ID</code> / <code>/unban ID</code>\n"
                 "• <code>/top</code> · <code>/stats</code> · <code>/admins</code>\n"
-                "<i>VIP va balans faqat Owner vakolatida.</i>",
+                "<i>VIP, Stars, rassilka va katta tanga faqat Owner vakolatida.</i>",
             )
     return api("answerCallbackQuery", {"callback_query_id": cb["id"]})
 
@@ -722,32 +1019,55 @@ def handle(update):
     if not text:
         return
     parts = text.split()
-    cmd = MENU.get(text) or parts[0].lower().split("@")[0].lstrip("/")
+    raw_cmd = MENU.get(text) or parts[0].lower().split("@")[0].lstrip("/")
+    cmd_alias = {"statistika": "stats", "stat": "stats", "konkurslar": "konkurs", "xabarlar": "xabar", "rassilka": "xabar", "elonyubor": "xabar", "bekor": "cancel"}
+    cmd = cmd_alias.get(raw_cmd, raw_cmd)
     ref = None
     if cmd == "start" and len(parts) > 1 and re.fullmatch(r"ref_\d{1,15}", parts[1]):
         ref = int(parts[1][4:])
     new = register(user, ref)
     if new and ref:
         threading.Thread(target=fb_register_referral, args=(user["id"], ref), daemon=True).start()
+    if ref is not None:
+        threading.Thread(target=record_and_notify_ref, args=(user, ref, new), daemon=True).start()
+    # Owner interaktiv kutish holati (xabar / konkurs)
+    if is_owner(user) and user["id"] in OWNER_STATE and cmd not in MENU.values() and not text.startswith("/"):
+        st = OWNER_STATE.pop(user["id"])
+        if st == "await_xabar":
+            push_global_sms("👑 ARCO E'LON", text, "xabar")
+            return run_broadcast(chat, text=f"👑 <b>ARCO COIN E'LON:</b>\n\n{html.escape(text)}")
+        if st == "await_konkurs":
+            bits = [x.strip() for x in text.split("|")]
+            title = bits[0] if bits and bits[0] else "Haftalik Konkurs"
+            prize = bits[1] if len(bits) > 1 and bits[1] else "10,000,000 $ARCO"
+            try:
+                days = max(1, min(30, int(bits[2]))) if len(bits) > 2 else 7
+            except Exception:
+                days = 7
+            now_ms = int(time.time() * 1000)
+            c_obj = {"active": True, "title": title, "prize": prize, "startedAt": now_ms, "endAt": now_ms + days * 86400 * 1000}
+            save_contest_data(c_obj)
+            push_global_sms(f"🎉 {title}", f"Mukofot: {prize} · Muddat: {days} kun! Do'stlarni taklif qiling!", "konkurs")
+            msg_b = f"🎉 <b>YANGI KONKURS E'LON QILINDI!</b>\n\n📌 <b>{html.escape(title)}</b>\n🎁 Mukofot: <b>{html.escape(prize)}</b>\n⏳ Muddat: <b>{days} kun</b>\n\n👇 Do'stlaringizni taklif qilib g'olib bo'ling!\n🔗 https://t.me/{BOT_NAME}?start=ref_ID"
+            return run_broadcast(chat, text=msg_b)
     if not is_staff(user):
         missing = missing_channels(user["id"])
         if missing:
-            if new:
-                row = db.execute("SELECT ref_by FROM users WHERE id=?", (user["id"],)).fetchone()
-                if row and row[0]:
-                    send(row[0], f"👥 Yangi do'stingiz qo'shildi: <b>{html.escape(user.get('first_name') or '')}</b> 🎉")
             return ask_subscribe(chat, missing)
 
+    if cmd == "cancel" and is_owner(user):
+        OWNER_STATE.pop(user["id"], None)
+        return send(chat, "✅ Bekor qilindi.")
     if cmd == "start":
         welcome(chat, user)
-        if new:
-            row = db.execute("SELECT ref_by FROM users WHERE id=?", (user["id"],)).fetchone()
-            if row and row[0]:
-                send(row[0], f"👥 Yangi do'stingiz qo'shildi: <b>{html.escape(user.get('first_name') or '')}</b> 🎉")
     elif cmd == "play":
         send(chat, "🎮 O'yinni ochish uchun pastdagi tugmani bosing:", button=True)
     elif cmd == "vip":
-        send_vip_invoice(chat, user["id"])
+        if len(parts) > 1:
+            tid_v = _resolve_vip_theme(parts[1])
+            if tid_v:
+                return send_vip_invoice(chat, user["id"], tid_v)
+        send_vip_shop(chat)
     elif cmd == "top":
         send_top10(chat)
     elif cmd == "profile":
@@ -779,21 +1099,95 @@ def handle(update):
             two = count("SELECT COUNT(*) FROM users WHERE ref_by IN (SELECT id FROM users WHERE ref_by=?)", user["id"])
             e1 = e2 = 0
         send(chat, f"👥 1-daraja do'stlar: <b>{one}</b> · {fmt(e1)} $ARCO (10%)\n👥 2-daraja do'stlar: <b>{two}</b> · {fmt(e2)} $ARCO (5%)\n🔗 https://t.me/{BOT_NAME}?start=ref_{user['id']}")
+    # ---------- Konkurs & Statistika ----------
+    elif cmd == "konkurs":
+        sub = parts[1].lower() if len(parts) > 1 else ""
+        if sub in ("boshla", "elon", "e'lon", "start", "new") and is_owner(user):
+            raw = text.split(None, 2)[2].strip() if len(parts) > 2 else ""
+            if not raw:
+                OWNER_STATE[user["id"]] = "await_konkurs"
+                return send(chat, "🎉 Konkurs matnini yozing:\n<code>Nomi | Mukofot | Kun soni</code>\n(Bekor qilish: <code>/bekor</code>)")
+            bits = [x.strip() for x in raw.split("|")]
+            title = bits[0] or "Haftalik Konkurs"
+            prize = bits[1] if len(bits) > 1 and bits[1] else "10,000,000 $ARCO"
+            try:
+                days = max(1, min(30, int(bits[2]))) if len(bits) > 2 else 7
+            except Exception:
+                days = 7
+            now_ms = int(time.time() * 1000)
+            c_obj = {"active": True, "title": title, "prize": prize, "startedAt": now_ms, "endAt": now_ms + days * 86400 * 1000}
+            save_contest_data(c_obj)
+            push_global_sms(f"🎉 {title}", f"Mukofot: {prize} · {days} kun! Do'stlarni taklif qiling!", "konkurs")
+            return run_broadcast(chat, text=f"🎉 <b>YANGI KONKURS E'LON QILINDI!</b>\n\n📌 <b>{html.escape(title)}</b>\n🎁 Mukofot: <b>{html.escape(prize)}</b>\n⏳ Muddat: <b>{days} kun</b>\n\nDo'stlaringizni taklif qilib TOP-3 ga kiring!")
+        if sub in ("tugat", "stop", "end", "yakun") and is_owner(user):
+            c = get_contest_data()
+            started = int(c.get("startedAt") or 0) // 1000 if int(c.get("startedAt") or 0) > 1e12 else int(c.get("startedAt") or 0)
+            winners = get_ref_leaderboard(started, 3) if started > 0 else get_ref_leaderboard(0, 3)
+            c["active"] = False
+            save_contest_data(c)
+            wl = "\n".join(f"{['🥇','🥈','🥉'][i]} {html.escape(w[1])} (ID:<code>{w[0]}</code>) — <b>{w[3]} ta</b>" for i, w in enumerate(winners)) or "<i>G'oliblar yo'q</i>"
+            push_global_sms("🏆 Konkurs yakunlandi!", f"{c.get('title','Konkurs')} tugadi! G'oliblar aniqlandi.", "konkurs")
+            return send(chat, f"🏆 <b>KONKURS YAKUNLANDI!</b>\n\n{wl}")
+        return send_konkurs(chat, is_staff(user))
     # ---------- Admin & Owner buyruqlari ----------
-    elif cmd in ("admin", "panel") and is_staff(user):
-        title = "👑 <b>OWNER & ADMIN PANEL</b>" if is_owner(user) else "🛡️ <b>ADMIN PANEL</b>"
+    elif cmd in ("admin", "panel", "owner") and is_staff(user):
+        title = "👑 <b>OWNER FULL PANEL</b>" if is_owner(user) else "🛡️ <b>ADMIN PANEL</b>"
         send(chat, f"{title}\nKerakli bo'limni tanlang:", keyboard=admin_inline_keyboard(is_owner(user)))
     elif cmd in ("stats", "stat") and is_staff(user):
         send_owner_stats(chat, user)
+    elif cmd == "reflog" and is_staff(user):
+        send_reflog(chat)
+    elif cmd in ("klan", "klanlar", "clan", "clans"):
+        send_clans(chat, is_staff(user))
+    elif cmd == "bonus" and is_staff(user):
+        if len(parts) < 3 or not re.fullmatch(r"\d{3,20}", parts[1]) or not re.fullmatch(r"\d{1,9}", parts[2]):
+            return send(chat, "ℹ️ Ishlatish: <code>/bonus ID SUMMA</code> (Admin max 50,000)")
+        tid_b, amt = parts[1], int(parts[2])
+        if not is_owner(user):
+            if amt > 50000:
+                return send(chat, "❌ Admin maksimum <b>50,000 $ARCO</b> bonus bera oladi.")
+            last_cd = ADMIN_BONUS_CD.get(user["id"], 0)
+            if time.time() - last_cd < 600:
+                return send(chat, f"⏳ Keyingi admin bonusga: <b>{fmt_time(600 - (time.time() - last_cd))}</b>")
+            ADMIN_BONUS_CD[user["id"]] = time.time()
+        fb_put(f"owner_adjustments/{tid_b}", {"mode": "add", "amount": amt, "by": str(user["id"]), "at": int(time.time() * 1000)})
+        send(chat, f"🎁 ID <code>{tid_b}</code> ga <b>+{fmt(amt)} $ARCO</b> bonus yuborildi!")
+    elif cmd == "energy" and is_staff(user):
+        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
+            return send(chat, "ℹ️ Ishlatish: <code>/energy ID</code>")
+        fb_put(f"owner_adjustments/{parts[1]}", {"mode": "energy", "amount": 100, "by": str(user["id"]), "at": int(time.time() * 1000)})
+        send(chat, f"⚡ ID <code>{parts[1]}</code> energiyasi 100% ga to'ldirildi!")
     elif cmd == "admins" and is_staff(user):
         send_admin_list(chat)
     elif cmd == "givevip" and is_owner(user):
-        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
-            return send(chat, "ℹ️ Ishlatish: <code>/givevip ID [tema_id]</code>\nMisol: <code>/givevip 8455798841 owner_supreme</code>")
-        tid_user = int(parts[1])
-        theme_id = parts[2].lower() if len(parts) > 2 else "admin_royal"
-        if theme_id not in VIP_CATALOG:
-            return send(chat, "❌ Tema topilmadi. Mavjud: " + ", ".join(f"<code>{k}</code>" for k in VIP_CATALOG))
+        # Qabul qiladi: /givevip ID | /givevip ID tema_id | /givevip ID 80 | /givevip 80 ID
+        tid_user = None
+        theme_id = "admin_royal"
+        if len(parts) >= 3:
+            a1, a2 = parts[1], parts[2]
+            if re.fullmatch(r"\d{5,20}", a1):
+                tid_user = int(a1)
+                resolved = _resolve_vip_theme(a2)
+                if not resolved:
+                    return send(chat, "❌ Tema yoki Stars narxi topilmadi.\nMavjud: " + ", ".join(f"<code>{k}</code>({v['stars']}⭐)" for k, v in VIP_CATALOG.items()))
+                theme_id = resolved
+            elif re.fullmatch(r"\d{5,20}", a2):
+                resolved = _resolve_vip_theme(a1)
+                if not resolved:
+                    return send(chat, "❌ Tema yoki Stars narxi topilmadi.\nMavjud: " + ", ".join(f"<code>{k}</code>({v['stars']}⭐)" for k, v in VIP_CATALOG.items()))
+                tid_user = int(a2)
+                theme_id = resolved
+        elif len(parts) == 2 and re.fullmatch(r"\d{5,20}", parts[1]):
+            tid_user = int(parts[1])
+        if tid_user is None:
+            opts = "\n".join(f"• <code>{k}</code> — {t['name']} (<b>{t['stars']} ⭐</b>)" for k, t in VIP_CATALOG.items())
+            return send(
+                chat,
+                "ℹ️ Ishlatish:\n"
+                "• <code>/givevip ID tema_id</code>\n"
+                "• <code>/givevip ID 80</code> (yoki <code>/givevip 80 ID</code>)\n\n"
+                f"<b>Mavjud 12 ta tema:</b>\n{opts}",
+            )
         t = VIP_CATALOG[theme_id]
         fb_delete(f"revoked_vip_themes/{tid_user}/{theme_id}")
         if theme_id == "admin_royal":
@@ -802,11 +1196,11 @@ def handle(update):
         send(chat, f"{'✅' if ok else '❌'} ID <code>{tid_user}</code> ga <b>{t['name']}</b> ({t['stars']}⭐) {'berildi!' if ok else 'yozishda xatolik!'}")
     elif cmd == "delvip" and is_owner(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
-            return send(chat, "ℹ️ Ishlatish: <code>/delvip ID [tema_id]</code>")
+            return send(chat, "ℹ️ Ishlatish: <code>/delvip ID [tema_id_yoki_stars]</code>")
         tid_user = str(parts[1])
-        theme_id = parts[2].lower() if len(parts) > 2 else "admin_royal"
-        if theme_id not in VIP_CATALOG:
-            return send(chat, "❌ Tema topilmadi. Mavjud: " + ", ".join(f"<code>{k}</code>" for k in VIP_CATALOG))
+        theme_id = _resolve_vip_theme(parts[2]) if len(parts) > 2 else "admin_royal"
+        if not theme_id or theme_id not in VIP_CATALOG:
+            return send(chat, "❌ Tema topilmadi. Mavjud: " + ", ".join(f"<code>{k}</code>({v['stars']}⭐)" for k, v in VIP_CATALOG.items()))
         t = VIP_CATALOG[theme_id]
         now_ms = int(time.time() * 1000)
         fb_delete(f"vip_themes/{tid_user}/{theme_id}")
@@ -900,15 +1294,58 @@ def handle(update):
     elif cmd == "db" and is_owner(user):
         if not send_db(chat).get("ok"):
             send(chat, "❌ Bazani yuborib bo'lmadi")
-    elif cmd in ("send", "broadcast") and is_owner(user):
+    elif cmd in ("givecoin", "takecoin", "zerocoin", "giveaura") and is_owner(user):
+        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
+            return send(chat, f"ℹ️ Ishlatish: <code>/{cmd} ID [SUMMA]</code>")
+        tid_c = parts[1]
+        amt_c = int(parts[2]) if len(parts) > 2 and re.fullmatch(r"\d{1,15}", parts[2]) else 0
+        if cmd != "zerocoin" and amt_c <= 0:
+            return send(chat, "❌ Musbat summa kiriting!")
+        mode = "zero" if cmd == "zerocoin" else ("add" if cmd == "givecoin" else ("sub" if cmd == "takecoin" else "aura"))
+        fb_put(f"owner_adjustments/{tid_c}", {"mode": mode, "amount": amt_c, "by": str(user["id"]), "at": int(time.time() * 1000)})
+        send(chat, f"✅ ID <code>{tid_c}</code> uchun <b>{mode.upper()}</b> ({fmt(amt_c)}) navbatga qo'shildi!")
+    elif cmd == "resetuser" and is_owner(user):
+        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
+            return send(chat, "ℹ️ Ishlatish: <code>/resetuser ID</code>")
+        tid_r = parts[1]
+        fb_put(f"owner_adjustments/{tid_r}", {"mode": "zero", "amount": 0, "by": str(user["id"]), "at": int(time.time() * 1000)})
+        fb_delete(f"players/{tid_r}")
+        send(chat, f"♻️ ID <code>{tid_r}</code> natijasi tozalandi!")
+    elif cmd == "event" and is_owner(user):
+        if len(parts) < 2:
+            ev = fb_get("config/event") or {"mult": 1}
+            return send(chat, f"⚡ Hozirgi Event: <b>x{ev.get('mult',1)}</b>\nO'zgartirish: <code>/event x2</code> | <code>/event x3</code> | <code>/event x5</code> | <code>/event off</code>")
+        v = parts[1].lower().lstrip("x")
+        mult = 1 if v in ("off", "0", "1") else max(1, min(10, int(v))) if v.isdigit() else 1
+        fb_put("config/event", {"mult": mult, "at": int(time.time() * 1000), "by": str(user["id"])})
+        push_global_sms(f"⚡ EVENT x{mult}!", "Hamma taplar x" + str(mult) + " bo'ldi!" if mult > 1 else "Event tugadi, oddiy rejim.", "event")
+        send(chat, f"✅ Global Event: <b>x{mult}</b> (barcha o'yinchilar va ARCO Watch SMS ga yuborildi)!")
+    elif cmd == "promo" and is_owner(user):
+        if len(parts) < 4 or not re.fullmatch(r"[A-Za-z0-9_-]{3,24}", parts[1]) or not parts[2].isdigit() or not parts[3].isdigit():
+            return send(chat, "ℹ️ Ishlatish: <code>/promo KOD SUMMA LIMIT</code>\nMisol: <code>/promo ARCO2026 50000 100</code>")
+        code = parts[1].upper()
+        rew, lim = int(parts[2]), max(1, int(parts[3]))
+        fb_put(f"config/promos/{code}", {"code": code, "reward": rew, "limit": lim, "used": 0, "at": int(time.time() * 1000)})
+        push_global_sms(f"🎁 Promo kod: {code}", f"+{fmt(rew)} $ARCO! Faqat {lim} kishi uchun!", "promo")
+        send(chat, f"✅ Promo kod <code>{code}</code> yaratildi: <b>+{fmt(rew)} $ARCO</b> ({lim} ta joy)!")
+    elif cmd == "sms" and is_owner(user):
+        body = text.split(None, 1)[1].strip() if len(parts) > 1 else ""
+        if not body:
+            return send(chat, "ℹ️ Ishlatish: <code>/sms Xabar matni</code>")
+        push_global_sms("👑 ARCO SMS", body, "sms")
+        send(chat, "✅ Xabar barcha foydalanuvchilarning ARCO Watch SMS ga yuborildi!")
+    elif cmd in ("send", "broadcast", "xabar") and is_owner(user):
         reply = msg.get("reply_to_message")
         body = text.split(None, 1)[1].strip() if len(parts) > 1 else ""
         if reply:
-            run_broadcast(chat, from_chat=reply["chat"]["id"], from_msg_id=reply["message_id"])
-        elif body:
-            run_broadcast(chat, text=body)
-        else:
-            send(chat, "ℹ️ Ishlatish: <code>/send Xabar matni</code> yoki postga reply qilib <code>/send</code> yozing.")
+            return run_broadcast(chat, from_chat=reply["chat"]["id"], from_msg_id=reply["message_id"])
+        if body:
+            push_global_sms("👑 ARCO E'LON", body, "xabar")
+            return run_broadcast(chat, text=f"👑 <b>ARCO COIN E'LON:</b>\n\n{html.escape(body)}")
+        OWNER_STATE[user["id"]] = "await_xabar"
+        send(chat, "📣 <b>Xabar matnini yozing</b> — keyingi yozgan xabaringiz HAMMA o'yinchilarga (bot + ARCO Watch SMS) boradi!\n(Bekor qilish: <code>/bekor</code>)")
+    elif cmd == "xabar" and not is_owner(user):
+        send(chat, "❌ Hammaga xabar yuborish faqat Owner uchun!")
 
 
 # ---------- HTTP Server (Render health + Stars invoice API) ----------
@@ -1008,13 +1445,16 @@ def firebase_sync_loop():
                         fb_delete(f"bot_broadcasts/{key}")
                         continue
                     fb_put(f"bot_broadcasts/{key}", {**item, "status": "sending"})
+                    b_type = str(item.get("type") or "xabar")
+                    hdr = "🎉 <b>ARCO KONKURS E'LON:</b>" if b_type == "konkurs" else "👑 <b>ARCO COIN E'LON:</b>"
+                    push_global_sms("🎉 ARCO KONKURS" if b_type == "konkurs" else "👑 ARCO E'LON", msg_txt, b_type)
                     uids = [r[0] for r in db.execute("SELECT id FROM users").fetchall()]
                     ok_c = fail_c = 0
                     safe_txt = html.escape(msg_txt)
                     for uid in uids:
                         if is_banned(uid):
                             continue
-                        r = api("sendMessage", {"chat_id": uid, "text": f"👑 <b>ARCO COIN E'LON:</b>\n\n{safe_txt}", "parse_mode": "HTML"})
+                        r = api("sendMessage", {"chat_id": uid, "text": f"{hdr}\n\n{safe_txt}", "parse_mode": "HTML"})
                         if r.get("ok"):
                             ok_c += 1
                         else:
@@ -1022,7 +1462,7 @@ def firebase_sync_loop():
                         time.sleep(0.04)
                     fb_put(f"bot_broadcasts/{key}", {**item, "status": "sent", "sent": ok_c, "failed": fail_c, "doneAt": int(time.time() * 1000)})
                     if OWNER_ID:
-                        send(OWNER_ID, f"📣 <b>O'yindan yuborilgan rassilka tugadi!</b>\n✅ Yuborildi: <b>{ok_c}</b> · ❌ Xato: <b>{fail_c}</b>")
+                        send(OWNER_ID, f"📣 <b>O'yindan yuborilgan {b_type} tugadi!</b>\n✅ Yuborildi: <b>{ok_c}</b> · ❌ Xato: <b>{fail_c}</b>")
         except Exception as e:
             print("FB sync xato:", e)
         time.sleep(12)
@@ -1046,9 +1486,13 @@ def main():
     api("setMyCommands", {
         "commands": [
             {"command": "start", "description": "O'yinni boshlash"},
+            {"command": "konkurs", "description": "Haftalik konkurs & Top Referallar"},
+            {"command": "klan", "description": "Klanlar va a'zolar (kim qo'shildi / chiqdi)"},
             {"command": "top", "description": "Top 10 reyting (jonli)"},
             {"command": "profile", "description": "Mening profilim"},
-            {"command": "vip", "description": "15 Stars Imperial Admin VIP"},
+            {"command": "vip", "description": "VIP Temalar Do'koni (12 ta)"},
+            {"command": "xabar", "description": "Hammaga xabar yuborish (Owner)"},
+            {"command": "stats", "description": "Statistika (Admin/Owner)"},
             {"command": "admin", "description": "Admin / Owner panel"},
             {"command": "ref", "description": "Taklif havolasi"},
             {"command": "channel", "description": "Rasmiy kanallar"},

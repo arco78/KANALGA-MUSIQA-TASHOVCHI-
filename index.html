@@ -866,14 +866,46 @@ input{user-select:text;-webkit-user-select:text}
         <div class="tx-log" id="ownTreasuryList"><div class="empty">Hozircha to‘lovlar yo‘q</div></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
-        <div class="sec-t" style="font-size:12.5px">📣 Chat & Botga xabar yuborish</div>
-        <input class="search" id="ownMsgInp" placeholder="O'yin chati / e'lon yoki bot xabari...">
+        <div class="sec-t" style="font-size:12.5px">📣 Chat, Bot &amp; ARCO Watch SMS</div>
+        <input class="search" id="ownMsgInp" placeholder="O'yin chati / e'lon / bot xabar / Watch SMS...">
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#ffe58a" onclick="sendOwnerAnnouncement()">💬 Chat + E'lon</button>
-          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="sendBotBroadcastFromGame()">🤖 Botga hammaga</button>
-          <button class="btn red" style="padding:6px 8px;font-size:10.5px" onclick="clearOwnerAnnouncement()">E'lonni o'chir</button>
+          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="sendBotBroadcastFromGame('xabar')">🤖 Bot + SMS</button>
+          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#7dd3fc;color:#bae6fd" onclick="sendGlobalWatchSms()">⌚ Faqat SMS</button>
+          <button class="btn red" style="padding:6px 8px;font-size:10.5px" onclick="clearOwnerAnnouncement()">O'chir</button>
         </div>
         <div class="sec-s" id="ownBcastStatus"></div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(52,211,153,.55)">
+        <div class="sec-t" style="font-size:12.5px;color:#6ee7b7">🎉 Haftalik Konkurs &amp; Referal SMS Nazorati</div>
+        <input class="search" id="ownContestTitle" placeholder="Konkurs nomi (masalan: Haftalik Ref Konkurs)">
+        <div style="display:flex;gap:6px">
+          <input class="search" id="ownContestPrize" placeholder="Mukofot (10M $ARCO)" style="flex:1.4">
+          <input class="search" id="ownContestDays" type="number" min="1" max="30" value="7" placeholder="Kun" style="flex:.6">
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="launchOwnerContest()">🎉 E'lon qilish</button>
+          <button class="btn red" style="padding:6px 10px;font-size:10.5px" onclick="endOwnerContest()">🏁 Yakunlash</button>
+        </div>
+        <div class="sec-s" id="ownContestStatus">Holat: yuklanmoqda...</div>
+        <div class="sec-t" style="font-size:11px;margin-top:2px">🔗 So'nggi Referal SMS Jurnali</div>
+        <div class="vip-list" id="ownRefSmsList" style="max-height:170px"><div class="empty">Hali referal SMS yo'q</div></div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(167,139,250,.55)">
+        <div class="sec-t" style="font-size:12.5px;color:#ddd6fe">⚡ Owner Ultimate — Global Event &amp; Promo</div>
+        <div class="sec-s" id="ownEventStatus">Hozirgi Event: x1</div>
+        <div style="display:flex;gap:5px">
+          <button class="btn" style="flex:1;padding:5px;font-size:10.5px" onclick="setGlobalEvent(1)">x1 Off</button>
+          <button class="btn em" style="flex:1;padding:5px;font-size:10.5px" onclick="setGlobalEvent(2)">x2</button>
+          <button class="btn em" style="flex:1;padding:5px;font-size:10.5px" onclick="setGlobalEvent(3)">x3</button>
+          <button class="btn" style="flex:1;padding:5px;font-size:10.5px;border-color:#facc15;color:#fef08a" onclick="setGlobalEvent(5)">x5 🔥</button>
+        </div>
+        <div style="display:flex;gap:5px;margin-top:4px">
+          <input class="search" id="ownPromoCode" placeholder="KOD (ARCO27)" style="flex:1.1">
+          <input class="search" id="ownPromoRew" type="number" min="1000" value="50000" placeholder="Summa" style="flex:1">
+          <input class="search" id="ownPromoLim" type="number" min="1" value="50" placeholder="Limit" style="flex:.7">
+        </div>
+        <button class="btn em" style="width:100%;padding:6px 8px;font-size:10.5px" onclick="createOwnerPromo()">🎁 Promo kod yaratish + SMS</button>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
         <div class="sec-t" style="font-size:12.5px">📢 Kanal qo'shish / o'chirish</div>
@@ -896,7 +928,7 @@ input{user-select:text;-webkit-user-select:text}
         <div class="vip-list" id="ownVipList"><div class="empty">Yuklanmoqda...</div></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">👑 Admin berish / olish (Faqat tartib nazorati)</div>
+        <div class="sec-t" style="font-size:12.5px">👑 Admin berish / olish (Kengaytirilgan, VIP yopiq)</div>
         <div style="display:flex;gap:6px">
           <input class="search" id="ownAdmUidInp" placeholder="Telegram ID..." style="flex:1">
           <button class="btn em" style="padding:6px 10px;font-size:11px" onclick="setAdminRole(($('ownAdmUidInp').value||'').trim(),true)">+ Admin</button>
@@ -904,16 +936,25 @@ input{user-select:text;-webkit-user-select:text}
         <div class="vip-list" id="ownAdmList"><div class="empty">Yuklanmoqda...</div></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">💰 Balansni boshqarish</div>
+        <div class="sec-t" style="font-size:12.5px">💰 O'yinchini To'liq Boshqarish</div>
         <div style="display:flex;gap:5px">
           <input class="search" id="ownBalUidInp" placeholder="ID" style="flex:1.1">
           <input class="search" id="ownBalAmtInp" type="number" placeholder="Summa" style="flex:1">
         </div>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
           <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('add')">+ Qo'sh</button>
           <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('sub')">- Ayir</button>
+          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#7dd3fc" onclick="adjustPlayerCoins('energy')">⚡ 100%</button>
+          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#facc15" onclick="adjustPlayerCoins('aura')">₳ Aura</button>
           <button class="btn red" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('zero')">0 ga</button>
         </div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(96,165,250,.45)">
+        <div class="sec-h">
+          <div class="sec-t" style="font-size:12.5px;color:#93c5fd">🛡️ Barcha Klanlar (Kim qo‘shildi / chiqdi)</div>
+          <button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">🔄</button>
+        </div>
+        <div class="vip-list" id="ownClansList" style="max-height:220px"><div class="empty">Yuklanmoqda...</div></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
         <div class="sec-t" style="font-size:12.5px">📦 Fasllar Test & Sozlamalar</div>
@@ -929,15 +970,37 @@ input{user-select:text;-webkit-user-select:text}
     <section class="view" id="v-admin">
       <div class="gcard" style="padding:11px">
         <div class="sec-h">
-          <div class="sec-t" id="admTitle">🛡️ Admin — Tartib Nazorati</div>
+          <div class="sec-t" id="admTitle">🛡️ Admin — Tartib &amp; Yordam Paneli</div>
           <button class="btn em" style="padding:5px 9px;font-size:10px" onclick="refreshAdminPanel()">Yangilash</button>
         </div>
-        <div class="sec-s" style="margin-top:4px">Adminlar faqat tartibni saqlaydi (VIP, tanga, kanal va rassilka faqat Owner’da).</div>
+        <div class="sec-s" style="margin-top:4px">Adminlar: Ban/Unban, Referal jurnali, ⚡ Energiya 100% va max 50,000 bonus (VIP/Stars va Rassilka faqat Owner’da).</div>
         <div class="adm-stats" style="margin-top:8px">
           <div class="adm-stat"><b id="admPlayersCnt">0</b><span>O'yinchilar</span></div>
           <div class="adm-stat"><b id="admAdminsCnt">0</b><span>Adminlar</span></div>
           <div class="adm-stat"><b id="admBansCnt">0</b><span>Bloklangan</span></div>
         </div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(74,222,128,.4)">
+        <div class="sec-t" style="font-size:12.5px;color:#86efac">🎁 Kichik Admin Yordam (VIP yopiq)</div>
+        <div style="display:flex;gap:6px">
+          <input class="search" id="admGiftUid" placeholder="O'yinchi ID" style="flex:1.2">
+          <input class="search" id="admGiftAmt" type="number" max="50000" min="100" value="10000" placeholder="Max 50K" style="flex:.8">
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adminSmallBonus('add')">🎁 +Bonus (≤50K)</button>
+          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#7dd3fc" onclick="adminSmallBonus('energy')">⚡ Energiya 100%</button>
+        </div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+        <div class="sec-t" style="font-size:12.5px">🔗 Oxirgi Referal SMS Jurnali (Konkurs)</div>
+        <div class="vip-list" id="admRefList" style="max-height:150px"><div class="empty">Yuklanmoqda...</div></div>
+      </div>
+      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(96,165,250,.35)">
+        <div class="sec-h">
+          <div class="sec-t" style="font-size:12.5px;color:#93c5fd">🛡️ Klan A'zolari (Kim qo‘shildi / chiqdi)</div>
+          <button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">🔄</button>
+        </div>
+        <div class="vip-list" id="admClansList" style="max-height:190px"><div class="empty">Yuklanmoqda...</div></div>
       </div>
       <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
         <div class="sec-t" style="font-size:12.5px">🚫 Qoidabuzarlarni boshqarish (Ban / Unban)</div>
@@ -1095,7 +1158,7 @@ function getGenTheme(idNum){
     enGlow:`hsla(${hue},90%,65%,.58)`,fx:st.fx
   };
 }
-let adminIds=new Set(),bannedIds=new Set(),extraChannels=[],curAnn=null,gameChat=[],admRowsCache=[];
+let adminIds=new Set(),bannedIds=new Set(),extraChannels=[],curAnn=null,gameChat=[],admRowsCache=[],globalEventMult=1,activeContest=null,refSmsCache=[],admBonusLastAt=0,clanDetail=null,clanListCache=[],clanLoading=false,lastClanEvKey='';
 const isAdminUser=id=>adminIds.has(String(id||''));
 const isStaff=()=>isOwner||isAdminUser(myId);
 const TURBO_MAX_CHARGES=3,TURBO_REFILL_MS=12*3600*1000;
@@ -1343,7 +1406,7 @@ function getLevelInfo(total){
   const title=lv===100?'Yuzinchi daraja 👑':lv<=10?`${RANK_WORDS_10[lv-1]} daraja`:lv<=25?'Bronza Elite':lv<=45?'Kumush Master':lv<=65?'Oltin Legend':lv<=85?'Zumrad Titan':lv<100?'ARCO Boss':'Yuzinchi daraja 👑';
   return {lv,p,title,nextAt:need};
 }
-const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapLevel+sk.tapBonus+getVipTapBonus()+getAuraTapBonus();return Date.now()<S.turboUntil?b*10:b;},getPPH=()=>{let h=S.hourBonus||0;for(const k in S.cards){const c=CARDS[parseInt(k.slice(2),10)];if(c)h+=c.pph*S.cards[k];}const sk=SKINS.find(x=>x.id===S.activeSkin);if(sk)h+=sk.hourBonus;return h+S.botLevel*450;},getRank=b=>{const li=getLevelInfo(Math.max(b||0,S.totalEarned||0));return {n:`LV ${li.lv}/100 · ${li.title}`,p:li.p,lv:li.lv,title:li.title};};
+const getTap=()=>{const sk=SKINS.find(x=>x.id===S.activeSkin)||SKINS[0],b=S.tapLevel+sk.tapBonus+getVipTapBonus()+getAuraTapBonus();return Math.floor(b*(Date.now()<S.turboUntil?10:1)*(globalEventMult>1?globalEventMult:1));},getPPH=()=>{let h=S.hourBonus||0;for(const k in S.cards){const c=CARDS[parseInt(k.slice(2),10)];if(c)h+=c.pph*S.cards[k];}const sk=SKINS.find(x=>x.id===S.activeSkin);if(sk)h+=sk.hourBonus;return h+S.botLevel*450;},getRank=b=>{const li=getLevelInfo(Math.max(b||0,S.totalEarned||0));return {n:`LV ${li.lv}/100 · ${li.title}`,p:li.p,lv:li.lv,title:li.title};};
 function initNotifs(){
   if(!Array.isArray(S.notifs)||!S.notifs.length){
     S.notifs=[
@@ -1899,7 +1962,7 @@ function renderProfile(){
       <div class="prof-row"><span>Karta (ARCO Bank)</span><b>${(S.bankCard||isOwner||isAdminUser(myId))?'✅ '+esc(isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0]).name)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (5K–1B)'}</b></div>
       <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v26 (ARCO Watch S11 Full Dizayn + Flow & Flux)</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v28 (Klan A'zolari Jonli + 12 OS Stil + Owner Full)</b></div>
     </div>
   `;
 }
@@ -2325,24 +2388,183 @@ function claimDeposit(id){
   logBankTx('ARCO Depozit foydasi olindi',d.reward,'in');
   toast(`💰 +${fmt(d.reward)} $ARCO depozit qaytdi!`);save();renderHubPane();renderTop();
 }
-function createOrJoinClan(){
-  const inp=$('clanNameInp');const nm=String(inp&&inp.value||'').trim().slice(0,22);
-  if(nm.length<3)return toast('Klan nomi kamida 3 harf bo‘lsin!');
-  const cid=nm.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,18)||'arco';
-  S.clan={id:cid,name:nm,treasury:(S.clan&&S.clan.treasury)||0,members:1,lastClaim:0};
-  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
-  if(base)fetch(`${base}/clans/${encodeURIComponent(cid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,updatedAt:Date.now()})}).catch(()=>{});
-  pushNotif('🛡️ KLAN',`Siz «${nm}» klaniga qo‘shildingiz!`,'sys');
-  toast(`🛡️ «${nm}» klani tayyor!`);save();renderHubPane();
+function myClanProfile(){
+  const lv=(typeof getLevelInfo==='function'?getLevelInfo(S.totalEarned||0).level:1)||1;
+  return {
+    id:String(myId),
+    name:String(tgUser.first_name?((tgUser.first_name+(tgUser.last_name?' '+tgUser.last_name:'')).trim()):(myName||'O\'yinchi')).slice(0,36),
+    username:tgUser.username?String(tgUser.username).replace(/^@/,''):'',
+    level:lv,
+    balance:Math.floor(safeNum(S.balance,0,1e15)),
+    status:'active',
+    lastSeen:Date.now(),
+  };
 }
-function donateClan(amt){
+function fmtClanUser(m){
+  const u=m&&m.username?('@'+String(m.username).replace(/^@/,'')):'';
+  const nm=String((m&&(m.name||m.nick))||'O\'yinchi');
+  return u?(nm&&nm.toLowerCase()!==u.toLowerCase()?`${nm} (${u})`:u):nm;
+}
+function normClanId(nm){
+  return String(nm||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,18)||'arco';
+}
+function renderOwnerClansLists(){
+  const rows=clanListCache.map(c=>{
+    const mArr=Object.values(c.members&&typeof c.members==='object'?c.members:{});
+    const act=mArr.filter(m=>m&&m.status!=='left');
+    const left=mArr.filter(m=>m&&m.status==='left');
+    const actNames=act.slice(0,8).map(m=>`${m.id===String(c.ownerId)?'👑':''}${esc(m.username?'@'+m.username:(m.name||m.id))}`).join(', ')||'—';
+    const leftNames=left.slice(0,5).map(m=>esc(m.username?'@'+m.username:(m.name||m.id))).join(', ');
+    return `<div class="vip-row" style="flex-direction:column;align-items:flex-start;gap:3px">
+      <div style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px">
+        <b style="font-size:11px">🛡️ ${esc(c.name||c.id)}</b>
+        <span style="font-size:9.5px;color:#86efac">✅ ${act.length} · 🚪 ${left.length} · ${fmtS(c.treasury||0)}</span>
+      </div>
+      <div class="sec-s" style="font-size:9.4px;line-height:1.35"><b>Qo‘shilganlar:</b> ${actNames}${act.length>8?` (+${act.length-8})`:''}</div>
+      ${left.length?`<div class="sec-s" style="font-size:9.2px;color:#fca5a5;line-height:1.3"><b>Chiqqanlar:</b> ${leftNames}${left.length>5?` (+${left.length-5})`:''}</div>`:''}
+    </div>`;
+  }).join('')||`<div class="empty">Hali klanlar yo‘q</div>`;
+  if($('ownClansList'))$('ownClansList').innerHTML=rows;
+  if($('admClansList'))$('admClansList').innerHTML=rows;
+}
+async function syncAllClans(silent=true){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base)return;
+  if(!silent)clanLoading=true;
+  if(!silent&&hubMode==='clan')renderHubPane();
+  try{
+    const r=await fetch(`${base}/clans.json`);
+    if(r&&r.ok){
+      const obj=await r.json();
+      clanListCache=obj&&typeof obj==='object'?Object.entries(obj).filter(([,v])=>v&&typeof v==='object').map(([id,v])=>({id,...v})).sort((a,b)=>{
+        const am=Object.values(a.members||{}).filter(m=>m&&m.status!=='left').length;
+        const bm=Object.values(b.members||{}).filter(m=>m&&m.status!=='left').length;
+        return bm-am||safeNum(b.treasury)-safeNum(a.treasury);
+      }):[];
+      if(S.clan&&S.clan.id){
+        const found=clanListCache.find(c=>c.id===S.clan.id)||null;
+        if(found){
+          clanDetail=found;
+          S.clan.name=found.name||S.clan.name;
+          S.clan.treasury=safeNum(found.treasury,S.clan.treasury||0,1e15);
+          const mObj=found.members&&typeof found.members==='object'?found.members:{};
+          const actCnt=Object.values(mObj).filter(m=>m&&m.status!=='left').length;
+          S.clan.members=Math.max(1,actCnt);
+          // Backfill pre-v28 member automatically so existing players appear!
+          if(!mObj[myId]){
+            const prof=myClanProfile();prof.joinedAt=Date.now();prof.donated=0;
+            fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/members/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)}).catch(()=>{});
+            mObj[myId]=prof;found.members=mObj;S.clan.members=Object.values(mObj).filter(m=>m&&m.status!=='left').length;
+          }
+          // Notify Watch SMS on unseen join/leave event in user's own clan
+          const evs=Object.entries(found.events&&typeof found.events==='object'?found.events:{}).map(([k,v])=>({key:k,...v})).sort((a,b)=>safeNum(b.at)-safeNum(a.at));
+          if(evs.length){
+            const newest=evs[0];
+            if(lastClanEvKey&&newest.key!==lastClanEvKey&&newest.userId!==String(myId)&&(newest.type==='join'||newest.type==='rejoin'||newest.type==='leave')){
+              const actTxt=newest.type==='leave'?'klanidan chiqdi':'klaniga qo‘shildi';
+              pushNotif(`🛡️ KLAN · ${found.name||S.clan.id}`,`${newest.nick||newest.name||newest.userId} ${actTxt}!`,'clan');
+            }
+            lastClanEvKey=newest.key;
+          }
+        }
+      }else{
+        clanDetail=null;
+      }
+      renderOwnerClansLists();
+      if(hubMode==='clan')renderHubPane();
+    }
+  }catch(e){}
+  clanLoading=false;
+  if(!silent&&hubMode==='clan')renderHubPane();
+}
+async function createOrJoinClan(forceId,forceName){
+  const inp=$('clanNameInp');
+  const nm=String(forceName||(inp&&inp.value)||'').trim().slice(0,22);
+  if(nm.length<3)return toast('Klan nomi kamida 3 harf bo‘lsin!');
+  const cid=forceId?String(forceId).slice(0,24):normClanId(nm);
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  const prevCid=S.clan&&S.clan.id&&S.clan.id!==cid?S.clan.id:'';
+  const prof=myClanProfile();
+  const nick=prof.username?'@'+prof.username:prof.name;
+  let evType='join';
+  if(base){
+    try{
+      if(prevCid){
+        await Promise.all([
+          fetch(`${base}/clans/${encodeURIComponent(prevCid)}/members/${encodeURIComponent(myId)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'left',leftAt:now,lastSeen:now})}),
+          fetch(`${base}/clans/${encodeURIComponent(prevCid)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.name,type:'leave',at:now})}),
+        ]).catch(()=>{});
+      }
+      const exR=await fetch(`${base}/clans/${encodeURIComponent(cid)}.json`).catch(()=>null);
+      const ex=exR&&exR.ok?await exR.json():null;
+      const exMem=ex&&ex.members&&ex.members[myId]?ex.members[myId]:null;
+      if(exMem&&exMem.status==='left')evType='rejoin';
+      const patchMeta={name:(ex&&ex.name)||nm,updatedAt:now};
+      if(!ex||!ex.ownerId){patchMeta.ownerId=String(myId);patchMeta.ownerNick=nick;patchMeta.createdAt=now;}
+      const memPayload={...prof,joinedAt:(exMem&&exMem.joinedAt)||now,donated:safeNum(exMem&&exMem.donated,0,1e15),status:'active'};
+      await Promise.all([
+        fetch(`${base}/clans/${encodeURIComponent(cid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(patchMeta)}),
+        fetch(`${base}/clans/${encodeURIComponent(cid)}/members/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(memPayload)}),
+        fetch(`${base}/clans/${encodeURIComponent(cid)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.name,type:evType,at:now})}),
+        fetch(`${base}/owner_ref_sms/c_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:`KLAN · ${nick} → «${patchMeta.name}»`,body:`${evType==='rejoin'?'🔄 QAYTA QO‘SHILDI':'✅ QO‘SHILDI'} | ${prof.name} (ID:${myId})`,inviterId:String((ex&&ex.ownerId)||myId),inviterNick:String((ex&&ex.ownerNick)||nick),inviteeId:String(myId),inviteeNick:nick,inviteeName:prof.name,status:'joined',at:now})}),
+      ]);
+      S.clan={id:cid,name:patchMeta.name,treasury:safeNum(ex&&ex.treasury,0,1e15),members:Object.values((ex&&ex.members)||{}).filter(m=>m&&m.status!=='left').length+(exMem&&exMem.status!=='left'?0:1),lastClaim:(S.clan&&S.clan.id===cid&&S.clan.lastClaim)||0};
+    }catch(e){
+      S.clan={id:cid,name:nm,treasury:(S.clan&&S.clan.treasury)||0,members:1,lastClaim:0};
+    }
+  }else{
+    S.clan={id:cid,name:nm,treasury:(S.clan&&S.clan.treasury)||0,members:1,lastClaim:0};
+  }
+  pushNotif('🛡️ KLAN',`Siz «${S.clan.name}» klaniga qo‘shildingiz!`,'sys');
+  toast(`🛡️ «${S.clan.name}» klaniga qo‘shildingiz!`);
+  save();renderHubPane();syncAllClans(true);
+}
+async function leaveClan(){
+  if(!S.clan)return;
+  const old=S.clan;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  const prof=myClanProfile(),nick=prof.username?'@'+prof.username:prof.name;
+  S.clan=null;clanDetail=null;save();
+  if(base){
+    try{
+      await Promise.all([
+        fetch(`${base}/clans/${encodeURIComponent(old.id)}/members/${encodeURIComponent(myId)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'left',leftAt:now,lastSeen:now})}),
+        fetch(`${base}/clans/${encodeURIComponent(old.id)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.name,type:'leave',at:now})}),
+        fetch(`${base}/owner_ref_sms/cl_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:`KLAN · ${nick} ← «${old.name}»`,body:`🚪 CHIQIB KETDI | ${prof.name} (ID:${myId})`,inviterId:String(myId),inviterNick:old.name,inviteeId:String(myId),inviteeNick:nick,inviteeName:prof.name,status:'already',at:now})}),
+      ]);
+    }catch(e){}
+  }
+  pushNotif('🚪 KLAN',`Siz «${old.name}» klanidan chiqdingiz.`,'sys');
+  toast(`🚪 «${old.name}» klanidan chiqdingiz`);
+  renderHubPane();syncAllClans(true);
+}
+async function donateClan(amt){
   if(!S.clan)return toast('Avval klan yarating yoki qo‘shiling!');
   if(S.balance<amt)return toast('Balans yetarli emas!');
-  S.balance-=amt;S.clan.treasury=(S.clan.treasury||0)+amt;
-  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
-  if(base)fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/treasury.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:String(S.clan.treasury)}).catch(()=>{});
+  S.balance-=amt;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  const prof=myClanProfile(),nick=prof.username?'@'+prof.username:prof.name;
+  let newTr=(S.clan.treasury||0)+amt;
+  if(base){
+    try{
+      const [trR,mR]=await Promise.all([
+        fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/treasury.json`).catch(()=>null),
+        fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/members/${encodeURIComponent(myId)}.json`).catch(()=>null),
+      ]);
+      const curTr=trR&&trR.ok?safeNum(await trR.json(),0,1e15):0;
+      const curM=mR&&mR.ok?await mR.json():null;
+      newTr=Math.max(S.clan.treasury||0,curTr)+amt;
+      const newDon=safeNum(curM&&curM.donated,0,1e15)+amt;
+      await Promise.all([
+        fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/treasury.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:String(newTr)}),
+        fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/members/${encodeURIComponent(myId)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({...prof,donated:newDon,status:'active'})}),
+        fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.name,type:'donate',amt,at:now})}),
+      ]);
+    }catch(e){}
+  }
+  S.clan.treasury=newTr;
   logBankTx(`Klan xazinasiga: ${S.clan.name}`,-amt,'out');
-  toast(`🛡️ Xazinaga +${fmt(amt)} $ARCO qo‘shildi!`);save();renderHubPane();renderTop();
+  toast(`🛡️ Xazinaga +${fmt(amt)} $ARCO qo‘shildi!`);save();renderHubPane();renderTop();syncAllClans(true);
 }
 function claimClanReward(){
   if(!S.clan)return;
@@ -2440,7 +2662,7 @@ function answerKino(qid,idx){
   S.kinoDone.push(qid);S.balance+=q.r;S.totalEarned+=q.r;
   toast(`🎬 To‘g‘ri! +${fmt(q.r)} $ARCO`);save();renderHubPane();renderTop();
 }
-function setHubMode(m){hubMode=m;renderHubPane();}
+function setHubMode(m){hubMode=m;renderHubPane();if(m==='clan')syncAllClans(false);}
 function renderHubPane(){
   const el=$('shopHubPane');if(!el)return;
   const tabs=[['loan','💳 Kredit'],['dep','🏦 Depozit'],['clan','🛡️ Klan'],['boss','👹 Boss'],['auc','🔨 Auksion'],['bp','🎖️ Pass'],['style','🎭 Stiker'],['kino','🎬 Kino'],['stat','📊 Stat']];
@@ -2461,11 +2683,71 @@ function renderHubPane(){
       ${deps||'<div class="sec-s">Faol depozitlar yo‘q.</div>'}
     </div>`;
   }else if(hubMode==='clan'){
+    const det=clanDetail&&S.clan&&clanDetail.id===S.clan.id?clanDetail:null;
+    const allM=Object.values(det&&det.members&&typeof det.members==='object'?det.members:{});
+    const actM=allM.filter(m=>m&&m.status!=='left').sort((a,b)=>(safeNum(b.donated)-safeNum(a.donated))||(safeNum(b.level)-safeNum(a.level)));
+    const leftM=allM.filter(m=>m&&m.status==='left').sort((a,b)=>safeNum(b.leftAt)-safeNum(a.leftAt));
+    const evs=Object.values(det&&det.events&&typeof det.events==='object'?det.events:{}).sort((a,b)=>safeNum(b.at)-safeNum(a.at)).slice(0,15);
+    const actHtml=actM.length?actM.map((m,i)=>{
+      const isLead=det&&String(m.id)===String(det.ownerId);
+      const isMe=String(m.id)===String(myId);
+      return `<div class="vip-row" style="padding:7px 8px;gap:8px">
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:800;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i+1}. ${isLead?'👑 ':''}${esc(fmtClanUser(m))}${isMe?' · <span style="color:#86efac">Siz</span>':''}</div>
+          <div class="sec-s" style="font-size:9.3px">🟢 Qo‘shildi: ${m.joinedAt?fmtDate(m.joinedAt):'—'} · Lv ${safeNum(m.level,1,100)} · ID: ${esc(m.id||'')}</div>
+        </div>
+        <div style="text-align:right;font-size:10px;font-weight:800;color:#ffe58a;white-space:nowrap">+${fmtS(m.donated||0)}<div class="sec-s" style="font-size:8.6px">xazinaga</div></div>
+      </div>`;
+    }).join(''):`<div class="empty">${clanLoading?'A’zolar yuklanmoqda...':'Hali a’zolar ro‘yxati yuklanmadi — 🔄 Yangilash bosing.'}</div>`;
+    const leftHtml=leftM.map(m=>`<div class="vip-row" style="padding:6px 8px;border-color:rgba(248,113,113,.35)">
+      <div style="min-width:0;flex:1">
+        <div style="font-weight:800;font-size:10.6px;color:#fca5a5">🚪 ${esc(fmtClanUser(m))}</div>
+        <div class="sec-s" style="font-size:9.2px">Chiqib ketgan: ${m.leftAt?fmtDate(m.leftAt):'—'} · ID: ${esc(m.id||'')}</div>
+      </div>
+      <span style="font-size:9px;color:#fca5a5;font-weight:700">CHIQDI</span>
+    </div>`).join('');
+    const evHtml=evs.map(e=>{
+      const ic=e.type==='leave'?'🚪':e.type==='donate'?'💰':e.type==='rejoin'?'🔄':'✅';
+      const txt=e.type==='leave'?'klanidan chiqdi':e.type==='donate'?`xazinaga +${fmtS(e.amt||0)} qo‘shdi`:e.type==='rejoin'?'qayta qo‘shildi':'klaniga qo‘shildi';
+      return `<div class="sec-s" style="font-size:9.8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)">${ic} <b>${esc(e.nick||e.name||e.userId)}</b> ${txt} <span style="opacity:.65">· ${fmtDate(e.at)}</span></div>`;
+    }).join('');
+    const browseHtml=clanListCache.filter(c=>!S.clan||c.id!==S.clan.id).slice(0,8).map(c=>{
+      const cnt=Object.values(c.members&&typeof c.members==='object'?c.members:{}).filter(m=>m&&m.status!=='left').length;
+      return `<div class="vip-row" style="padding:6px 8px">
+        <div style="min-width:0;flex:1"><b style="font-size:11px">🛡️ ${esc(c.name||c.id)}</b><div class="sec-s" style="font-size:9.2px">✅ ${cnt} ta a’zo · Xazina: ${fmtS(c.treasury||0)}</div></div>
+        <button class="btn em" style="padding:5px 9px;font-size:10px" data-cid="${esc(c.id)}" data-cname="${esc(c.name||c.id)}" onclick="createOrJoinClan(this.dataset.cid,this.dataset.cname)">Kirish</button>
+      </div>`;
+    }).join('');
     body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-      <div class="sec-t">🛡️ Klan / Jamoa tizimi</div>
-      ${S.clan?`<div class="hub-card"><b>🛡️ ${esc(S.clan.name)}</b><span>Umumiy xazina: <b>${fmt(S.clan.treasury||0)} $ARCO</b></span><div style="display:flex;gap:6px"><button class="btn" style="flex:1" onclick="donateClan(10000)">+10K</button><button class="btn" style="flex:1" onclick="donateClan(50000)">+50K</button><button class="btn em" style="flex:1" onclick="claimClanReward()">🎁 Haftalik</button></div></div>`:''}
+      <div class="sec-h"><div class="sec-t">🛡️ Klan / Jamoa tizimi</div><button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">🔄 Yangilash</button></div>
+      ${S.clan?`<div class="hub-card" style="gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+          <b style="font-size:13px">🛡️ ${esc(S.clan.name)}</b>
+          <span style="font-size:10px;color:#86efac;font-weight:800">✅ ${actM.length||S.clan.members||1} faol · 🚪 ${leftM.length} chiqqan</span>
+        </div>
+        <span>Umumiy xazina: <b>${fmt(S.clan.treasury||0)} $ARCO</b></span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn" style="flex:1;padding:6px 7px;font-size:10.5px" onclick="donateClan(10000)">+10K</button>
+          <button class="btn" style="flex:1;padding:6px 7px;font-size:10.5px" onclick="donateClan(50000)">+50K</button>
+          <button class="btn em" style="flex:1.2;padding:6px 7px;font-size:10.5px" onclick="claimClanReward()">🎁 Haftalik</button>
+          <button class="btn red" style="padding:6px 8px;font-size:10px" onclick="leaveClan()">🚪 Chiqish</button>
+        </div>
+      </div>
+      <div class="hub-card" style="gap:5px">
+        <div class="sec-t" style="font-size:11.5px;color:#86efac">👥 Qo‘shilganlar — Faol a’zolar (${actM.length})</div>
+        <div class="vip-list" style="max-height:200px">${actHtml}</div>
+      </div>
+      ${leftM.length?`<div class="hub-card" style="gap:5px;border-color:rgba(248,113,113,.35)">
+        <div class="sec-t" style="font-size:11.5px;color:#fca5a5">🚪 Chiqib ketganlar (${leftM.length})</div>
+        <div class="vip-list" style="max-height:140px">${leftHtml}</div>
+      </div>`:''}
+      ${evHtml?`<div class="hub-card" style="gap:3px">
+        <div class="sec-t" style="font-size:11.2px;color:#93c5fd">📩 Klan Tarixi (Kim qo‘shildi / chiqdi)</div>
+        <div style="max-height:130px;overflow:auto">${evHtml}</div>
+      </div>`:''}`:'<div class="sec-s">Hozircha klanga qo‘shilmagansiz — quyidagi ro‘yxatdan tanlang yoki yangi klan yarating!</div>'}
       <input class="search" id="clanNameInp" maxlength="22" placeholder="Klan nomi (yaratish / qo‘shilish)...">
       <button class="btn em" onclick="createOrJoinClan()">🛡️ Klan yaratish / kirish</button>
+      ${browseHtml?`<div class="hub-card" style="gap:5px"><div class="sec-t" style="font-size:11.2px">🌐 Barcha klanlar</div><div class="vip-list" style="max-height:160px">${browseHtml}</div></div>`:''}
     </div>`;
   }else if(hubMode==='boss'){
     const pct=Math.max(0,Math.min(100,(bossHpCur/bossHpMax)*100));
@@ -2510,19 +2792,36 @@ function renderHubPane(){
     </div>`;
   }else{
     const li=getLevelInfo(S.totalEarned);
-    body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-      <div class="sec-t">📊 ARCO Coin Statistika</div>
+    const auraPct=Math.min(100,Math.round(((S.ownedAuras||[]).length/150)*100));
+    const lvPct=Math.min(100,Math.round(li.p||0));
+    const enPct=Math.min(100,Math.round((S.energy/(S.maxEnergy||1))*100));
+    const bpPct=Math.min(100,Math.round(S.batPct||0));
+    const c=activeContest||{active:false,title:'Haftalik Referal Konkurs',prize:'10,000,000 $ARCO'};
+    body=`<div class="gcard" style="padding:12px;display:flex;flex-direction:column;gap:9px;border-color:rgba(74,222,128,.35)">
+      <div class="sec-h"><div class="sec-t" style="font-size:13.5px">📊 ARCO Coin Statistika</div>${globalEventMult>1?`<span style="padding:2px 8px;border-radius:99px;background:rgba(250,204,21,.22);border:1px solid #facc15;font-size:10px;font-weight:800;color:#fef08a">⚡ x${globalEventMult} EVENT</span>`:''}</div>
       <div class="stat-grid">
-        <div class="stat-box">Balans<b>${fmtS(S.balance)} $ARCO</b></div>
-        <div class="stat-box">AURA (₳)<b>${CURRENCY_SYM}${fmtAura(S.balance)}</b></div>
+        <div class="stat-box" style="background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(15,23,42,.65))">Balans<b>${fmtS(S.balance)} $ARCO</b></div>
+        <div class="stat-box" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(15,23,42,.65))">AURA (₳)<b>${CURRENCY_SYM}${fmtAura(S.balance)}</b></div>
         <div class="stat-box">Level<b>LV ${li.lv} / 100</b></div>
-        <div class="stat-box">Jami tap<b>${fmt(S.totalTaps)}</b></div>
-        <div class="stat-box">Auralar<b>${(S.ownedAuras||[]).length} / 150</b></div>
-        <div class="stat-box">Referallar<b>${S.ref1Count+S.ref2Count} ta</b></div>
-        <div class="stat-box">Boss zarari<b>${fmt(S.bossDmg||0)} HP</b></div>
-        <div class="stat-box">Klan xazinasi<b>${S.clan?fmtS(S.clan.treasury||0):'0'}</b></div>
+        <div class="stat-box">Referallar<b>${(S.ref1Count||0)+(S.ref2Count||0)} ta</b></div>
       </div>
-      <div class="sec-s" style="font-size:10px">Faol o‘yinchilar (oylik boshlang‘ich bosqich): <b>28+</b> · O‘zbekiston bo‘ylab o‘sish davom etmoqda!</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>🚀 Level rivoji (${li.lv}/100)</span><b>${lvPct}%</b></div>
+        <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${lvPct}%;background:linear-gradient(90deg,#34d399,#facc15);border-radius:99px"></div></div>
+        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>✨ Auralar (${(S.ownedAuras||[]).length}/150)</span><b>${auraPct}%</b></div>
+        <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${auraPct}%;background:linear-gradient(90deg,#818cf8,#f472b6);border-radius:99px"></div></div>
+        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>⚡ Quvvat ${enPct}% · 🔋 Batareya ${bpPct}%</span><b>${fmt(S.totalTaps)} tap</b></div>
+        <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${enPct}%;background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:99px"></div></div>
+      </div>
+      <div class="hub-card" style="background:linear-gradient(135deg,rgba(250,204,21,.14),rgba(16,185,129,.12));border-color:rgba(250,204,21,.4)">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>🎉 ${esc(c.title||'Haftalik Konkurs')}</b><span style="font-size:9.5px;font-weight:800;color:${c.active?'#4ade80':'#cbd5e1'}">${c.active?'🟢 FAOL':'⚪ TEZ ORADA'}</span></div>
+        <span class="sec-s">Mukofot: <b>${esc(c.prize||'10,000,000 $ARCO')}</b> · Botda <code>/konkurs</code></span>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:2px">
+        <input class="search" id="promoRedeemInp" placeholder="🎁 Promo kod kiriting..." style="flex:1">
+        <button class="btn em" style="padding:6px 11px;font-size:10.5px" onclick="redeemPromoCode()">Olish</button>
+      </div>
+      <div class="sec-s" style="font-size:10px">Boss zarari: <b>${fmt(S.bossDmg||0)} HP</b> · Klan: <b>${S.clan?fmtS(S.clan.treasury||0):'0'}</b></div>
     </div>`;
   }
   el.innerHTML=bar+body;
@@ -2733,7 +3032,7 @@ async function syncConfigAndStatus(){
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   if(!base)return;
   try{
-    const [ar,br,cr,anr,chr,rvr,rvtr,adjr]=await Promise.all([
+    const [ar,br,cr,anr,chr,rvr,rvtr,adjr,evr,ctr,gsr,rsr]=await Promise.all([
       fetch(`${base}/admins.json`).catch(()=>null),
       fetch(`${base}/banned.json`).catch(()=>null),
       fetch(`${base}/config/channels.json`).catch(()=>null),
@@ -2742,6 +3041,10 @@ async function syncConfigAndStatus(){
       hasRealTg?fetch(`${base}/revoked_vip/${encodeURIComponent(myId)}.json`).catch(()=>null):Promise.resolve(null),
       hasRealTg?fetch(`${base}/revoked_vip_themes/${encodeURIComponent(myId)}.json`).catch(()=>null):Promise.resolve(null),
       hasRealTg?fetch(`${base}/owner_adjustments/${encodeURIComponent(myId)}.json`).catch(()=>null):Promise.resolve(null),
+      fetch(`${base}/config/event.json`).catch(()=>null),
+      fetch(`${base}/config/contest.json`).catch(()=>null),
+      fetch(`${base}/global_sms.json`).catch(()=>null),
+      isStaff()?fetch(`${base}/owner_ref_sms.json`).catch(()=>null):Promise.resolve(null),
     ]);
     if(ar&&ar.ok){const ao=await ar.json();adminIds=new Set(ao&&typeof ao==='object'?Object.keys(ao).filter(k=>ao[k]):[]);}
     if(br&&br.ok){const bo=await br.json();bannedIds=new Set(bo&&typeof bo==='object'?Object.keys(bo).filter(k=>bo[k]):[]);}
@@ -2751,6 +3054,29 @@ async function syncConfigAndStatus(){
       renderDynamicChannels();
     }
     if(anr&&anr.ok){curAnn=await anr.json();renderAnnBanner();}
+    if(evr&&evr.ok){const ev=await evr.json();globalEventMult=ev&&typeof ev==='object'?Math.max(1,Math.min(10,safeNum(ev.mult,1,10))):1;if($('ownEventStatus'))$('ownEventStatus').textContent=`Hozirgi Event: x${globalEventMult}`;}
+    if(ctr&&ctr.ok){const ct=await ctr.json();if(ct&&typeof ct==='object'){activeContest=ct;if($('ownContestStatus'))$('ownContestStatus').textContent=ct.active?`🟢 FAOL: ${ct.title||'Konkurs'} · ${ct.prize||''}`:'⚪ Hozircha faol konkurs yo‘q';}}
+    if(gsr&&gsr.ok){
+      const gs=await gsr.json();
+      if(gs&&gs.id&&gs.title&&gs.id!==S.lastGlobalSmsId){
+        S.lastGlobalSmsId=gs.id;
+        pushNotif(String(gs.title),String(gs.body||''),String(gs.kind||'konkurs'));
+      }
+    }
+    if(rsr&&rsr.ok){
+      const rso=await rsr.json();
+      if(rso&&typeof rso==='object'){
+        refSmsCache=Object.entries(rso).filter(([,v])=>v&&v.title).map(([k,v])=>({key:k,...v})).sort((a,b)=>safeNum(b.at)-safeNum(a.at)).slice(0,25);
+        if(isOwner&&refSmsCache.length){
+          const newest=refSmsCache[0];
+          if(newest.key!==S.lastRefSmsKey){
+            S.lastRefSmsKey=newest.key;
+            pushNotif(String(newest.title),String(newest.body||''),'ref');
+          }
+        }
+        renderRefSmsLists();
+      }
+    }
     if(chr&&chr.ok){
       const cho=await chr.json();
       gameChat=cho&&typeof cho==='object'?Object.entries(cho).filter(([,v])=>v&&v.text).map(([key,v])=>({key,text:String(v.text),role:String(v.role||'OWNER'),at:safeNum(v.at)})).sort((a,b)=>b.at-a.at).slice(0,40):[];
@@ -2804,9 +3130,11 @@ async function syncConfigAndStatus(){
     if(adjr&&adjr.ok){
       const adj=await adjr.json();
       if(adj&&typeof adj==='object'&&adj.mode){
-        if(adj.mode==='add')S.balance+=safeNum(adj.amount);
+        if(adj.mode==='add'){S.balance+=safeNum(adj.amount);pushNotif('🎁 BONUS TUSHDI',`+${fmt(safeNum(adj.amount))} $ARCO qo‘shildi!`,'bonus');}
         else if(adj.mode==='sub')S.balance=Math.max(0,S.balance-safeNum(adj.amount));
         else if(adj.mode==='zero'){S.balance=0;S.totalEarned=0;}
+        else if(adj.mode==='energy'){S.energy=S.maxEnergy;S.batPct=100;pushNotif('⚡ ENERGIYA 100%','Energiya va batareya to‘ldirildi!','bonus');}
+        else if(adj.mode==='aura'){const addA=safeNum(adj.amount)*1000;S.balance+=addA;pushNotif('₳ AURA BONUS',`+${fmt(safeNum(adj.amount))} ₳ Aura qiymati qo‘shildi!`,'bonus');}
         save();renderTop();
         fetch(`${base}/owner_adjustments/${encodeURIComponent(myId)}.json`,{method:'DELETE'}).catch(()=>{});
         pushScore();
@@ -2815,6 +3143,7 @@ async function syncConfigAndStatus(){
     const bo=$('banOverlay');if(bo)bo.classList.toggle('open',!isOwner&&bannedIds.has(myId));
   }catch(e){}
   updateStaffUI();
+  if(S.clan&&S.clan.id||isStaff()||hubMode==='clan')syncAllClans(true);
 }
 async function fetchAdmins(){return syncConfigAndStatus();}
 function updateStaffUI(){
@@ -2891,17 +3220,139 @@ async function clearOwnerAnnouncement(){
     curAnn=null;renderAnnBanner();toast('E’lon o‘chirildi!');
   }catch(e){toast('Xatolik!');}
 }
-async function sendBotBroadcastFromGame(){
+function renderRefSmsLists(){
+  const html=refSmsCache.length?refSmsCache.map(r=>{
+    const ic=r.status==='joined'?'✅':r.status==='already'?'⚠️':'❌';
+    return `<div class="vip-row" style="flex-direction:column;align-items:flex-start;gap:2px"><div style="font-weight:800;font-size:10.5px">${ic} ${esc(r.inviterNick||r.inviterId)} → ${esc(r.inviteeNick||r.inviteeId)}</div><div class="sec-s" style="font-size:9.5px">${esc(r.body||'')}</div></div>`;
+  }).join(''):`<div class="empty">Hali referal SMS yo‘q</div>`;
+  if($('ownRefSmsList'))$('ownRefSmsList').innerHTML=html;
+  if($('admRefList'))$('admRefList').innerHTML=html;
+}
+async function sendBotBroadcastFromGame(bType='xabar'){
   if(!isOwner)return toast('Faqat Owner uchun!');
   const txt=($('ownMsgInp').value||'').trim();
   if(!txt)return toast('Botga yuborish uchun xabar yozing!');
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
   try{
-    const r=await fetch(`${base}/bot_broadcasts/b_${now}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,by:myId,status:'pending',at:now})});
+    const r=await fetch(`${base}/bot_broadcasts/b_${now}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,type:bType,by:myId,status:'pending',at:now})});
     if(!r.ok)throw new Error('HTTP '+r.status);
+    await fetch(`${base}/global_sms.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'gs_'+now,title:bType==='konkurs'?'🎉 ARCO KONKURS':'👑 ARCO E\'LON',body:txt,kind:bType,at:now})});
+    pushNotif(bType==='konkurs'?'🎉 ARCO KONKURS':'👑 ARCO E\'LON',txt,bType);
     $('ownMsgInp').value='';
-    if($('ownBcastStatus'))$('ownBcastStatus').textContent='⏳ Navbatga qo‘shildi — bot ~12s ichida hammaga yuboradi!';
-    toast('🤖 Bot rassilkaga navbatga qo‘shildi!');
+    if($('ownBcastStatus'))$('ownBcastStatus').textContent='✅ Navbatga qo‘shildi — Bot + ARCO Watch SMS ga ketdi!';
+    toast('🤖 Bot va ARCO Watch SMS ga yuborildi!');
+  }catch(e){toast('Xatolik!');}
+}
+async function sendGlobalWatchSms(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const txt=($('ownMsgInp').value||'').trim();
+  if(!txt)return toast('SMS matnini yozing!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    await fetch(`${base}/global_sms.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'gs_'+now,title:'⌚ ARCO WATCH SMS',body:txt,kind:'sms',at:now})});
+    pushNotif('⌚ ARCO WATCH SMS',txt,'sms');
+    $('ownMsgInp').value='';
+    toast('⌚ Hammaga ARCO Watch SMS yuborildi!');
+  }catch(e){toast('Xatolik!');}
+}
+async function launchOwnerContest(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const title=(($('ownContestTitle')&&$('ownContestTitle').value)||'').trim()||'Haftalik Referal Konkurs';
+  const prize=(($('ownContestPrize')&&$('ownContestPrize').value)||'').trim()||'10,000,000 $ARCO';
+  const days=Math.max(1,Math.min(30,Math.floor(safeNum($('ownContestDays')&&$('ownContestDays').value,7,30))));
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  const cObj={active:true,title,prize,startedAt:now,endAt:now+days*86400000};
+  try{
+    await Promise.all([
+      fetch(`${base}/config/contest.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cObj)}),
+      fetch(`${base}/global_sms.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'gs_'+now,title:`🎉 ${title}`,body:`Mukofot: ${prize} · ${days} kun! Do‘stlarni taklif qiling!`,kind:'konkurs',at:now})}),
+      fetch(`${base}/bot_broadcasts/b_${now}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:`${title}\n🎁 Mukofot: ${prize}\n⏳ Muddat: ${days} kun\nDo‘stlaringizni taklif qiling!`,type:'konkurs',by:myId,status:'pending',at:now})}),
+    ]);
+    activeContest=cObj;
+    if($('ownContestStatus'))$('ownContestStatus').textContent=`🟢 FAOL: ${title} · ${prize}`;
+    pushNotif(`🎉 ${title}`,`Mukofot: ${prize} · ${days} kun`,'konkurs');
+    toast('🎉 Konkurs e’lon qilindi (Bot + Watch SMS)!');
+  }catch(e){toast('Xatolik!');}
+}
+async function endOwnerContest(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  const cObj={...(activeContest||{}),active:false,endedAt:now};
+  try{
+    await Promise.all([
+      fetch(`${base}/config/contest.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cObj)}),
+      fetch(`${base}/global_sms.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'gs_'+now,title:'🏆 Konkurs yakunlandi!',body:`${cObj.title||'Konkurs'} yakunlandi — natijalarni /konkurs da ko‘ring!`,kind:'konkurs',at:now})}),
+    ]);
+    activeContest=cObj;
+    if($('ownContestStatus'))$('ownContestStatus').textContent='⚪ Konkurs yakunlandi';
+    toast('🏁 Konkurs yakunlandi!');
+  }catch(e){toast('Xatolik!');}
+}
+async function setGlobalEvent(mult){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const m=Math.max(1,Math.min(10,Number(mult)||1)),base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    await Promise.all([
+      fetch(`${base}/config/event.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({mult:m,at:now,by:myId})}),
+      fetch(`${base}/global_sms.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'gs_'+now,title:`⚡ EVENT x${m}`,body:m>1?`Barcha taplar x${m} ga oshirildi!`:'Oddiy rejim tiklandi.','kind':'event',at:now})}),
+    ]);
+    globalEventMult=m;
+    if($('ownEventStatus'))$('ownEventStatus').textContent=`Hozirgi Event: x${m}`;
+    pushNotif(`⚡ EVENT x${m}`,m>1?`Barcha taplar x${m}!`:'Oddiy rejim.','event');
+    toast(`⚡ Global Event: x${m}!`);
+  }catch(e){toast('Xatolik!');}
+}
+async function createOwnerPromo(){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const code=(($('ownPromoCode')&&$('ownPromoCode').value)||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+  const rew=Math.floor(safeNum($('ownPromoRew')&&$('ownPromoRew').value,0,1e9));
+  const lim=Math.max(1,Math.floor(safeNum($('ownPromoLim')&&$('ownPromoLim').value,50,10000)));
+  if(code.length<3||rew<=0)return toast('Kod (3+ belgi) va summa kiriting!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  try{
+    await Promise.all([
+      fetch(`${base}/config/promos/${encodeURIComponent(code)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,reward:rew,limit:lim,used:0,at:now})}),
+      fetch(`${base}/global_sms.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'gs_'+now,title:`🎁 Promo: ${code}`,body:`+${fmt(rew)} $ARCO (${lim} ta joy)`,kind:'promo',at:now})}),
+    ]);
+    if($('ownPromoCode'))$('ownPromoCode').value='';
+    pushNotif(`🎁 Promo: ${code}`,`+${fmt(rew)} $ARCO (${lim} ta joy)`,'promo');
+    toast(`🎁 Promo kod ${code} yaratildi!`);
+  }catch(e){toast('Xatolik!');}
+}
+async function redeemPromoCode(){
+  const code=(($('promoRedeemInp')&&$('promoRedeemInp').value)||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+  if(!code)return toast('Promo kod kiriting!');
+  if(!Array.isArray(S.usedPromos))S.usedPromos=[];
+  if(S.usedPromos.includes(code))return toast('Bu promo koddan foydalangansiz!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    const r=await fetch(`${base}/config/promos/${encodeURIComponent(code)}.json`);
+    const p=r.ok?await r.json():null;
+    if(!p||!p.reward)return toast('Promo kod topilmadi!');
+    const used=safeNum(p.used,0,1e7),lim=safeNum(p.limit,1,1e7);
+    if(used>=lim)return toast('Promo kod tugagan!');
+    await fetch(`${base}/config/promos/${encodeURIComponent(code)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,used:used+1})});
+    const rew=safeNum(p.reward,0,1e9);
+    S.balance+=rew;S.totalEarned+=rew;S.usedPromos.push(code);
+    save();renderTop();pushNotif('🎁 Promo kod faollashdi!',`+${fmt(rew)} $ARCO (${code})`,'promo');
+    if($('promoRedeemInp'))$('promoRedeemInp').value='';
+    toast(`🎁 +${fmt(rew)} $ARCO qo‘shildi!`);
+  }catch(e){toast('Xatolik!');}
+}
+async function adminSmallBonus(mode){
+  if(!isStaff())return toast('Ruxsat yo‘q!');
+  const uid=(($('admGiftUid')&&$('admGiftUid').value)||'').trim();
+  const amt=Math.floor(safeNum($('admGiftAmt')&&$('admGiftAmt').value,0,50000));
+  if(!/^[0-9]{3,25}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  if(!isOwner&&mode==='add'){
+    if(amt<=0||amt>50000)return toast('Admin max 50,000 bonus bera oladi!');
+    if(Date.now()-admBonusLastAt<600000)return toast('10 daqiqa kutish kerak!');
+    admBonusLastAt=Date.now();
+  }
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    await fetch(`${base}/owner_adjustments/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,amount:mode==='energy'?100:amt,by:myId,at:Date.now()})});
+    toast(mode==='energy'?`⚡ ID ${uid} energiyasi 100% ga to‘ldirildi!`:`🎁 ID ${uid} ga +${fmt(amt)} bonus yuborildi!`);
   }catch(e){toast('Xatolik!');}
 }
 async function adjustPlayerCoins(mode){
@@ -2909,19 +3360,21 @@ async function adjustPlayerCoins(mode){
   const uid=($('ownBalUidInp').value||'').trim();
   const amt=Math.floor(safeNum($('ownBalAmtInp').value,0,1e14));
   if(!/^[0-9]{3,25}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
-  if(mode!=='zero'&&amt<=0)return toast('Summa kiriting!');
+  if(mode!=='zero'&&mode!=='energy'&&amt<=0)return toast('Summa kiriting!');
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
   try{
-    const [csR,plR]=await Promise.all([fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`),fetch(`${base}/players/${encodeURIComponent(uid)}.json`)]);
-    const cs=csR.ok?await csR.json():null;
-    const pl=plR.ok?await plR.json():null;
-    const curBal=safeNum((cs&&cs.balance)||(pl&&pl.bal));
-    const newBal=mode==='zero'?0:mode==='add'?curBal+amt:Math.max(0,curBal-amt);
-    const ops=[fetch(`${base}/owner_adjustments/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,amount:amt,by:myId,at:now})})];
-    if(cs&&typeof cs==='object'){cs.balance=newBal;if(mode==='zero')cs.totalEarned=0;cs.updatedAt=now;ops.push(fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cs)}));}
-    if(pl&&typeof pl==='object'){pl.bal=newBal;pl.t=now;ops.push(fetch(`${base}/players/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)}));}
+    const ops=[fetch(`${base}/owner_adjustments/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,amount:mode==='energy'?100:amt,by:myId,at:now})})];
+    if(mode==='add'||mode==='sub'||mode==='zero'||mode==='aura'){
+      const [csR,plR]=await Promise.all([fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`),fetch(`${base}/players/${encodeURIComponent(uid)}.json`)]);
+      const cs=csR.ok?await csR.json():null;
+      const pl=plR.ok?await plR.json():null;
+      const curBal=safeNum((cs&&cs.balance)||(pl&&pl.bal));
+      const newBal=mode==='zero'?0:mode==='add'?curBal+amt:mode==='aura'?curBal+amt*1000:Math.max(0,curBal-amt);
+      if(cs&&typeof cs==='object'){cs.balance=newBal;if(mode==='zero')cs.totalEarned=0;cs.updatedAt=now;ops.push(fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cs)}));}
+      if(pl&&typeof pl==='object'){pl.bal=newBal;pl.t=now;ops.push(fetch(`${base}/players/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)}));}
+    }
     await Promise.all(ops);
-    toast(`💰 ID ${uid} balansi yangilandi: ${fmt(newBal)} $ARCO`);
+    toast(`✅ ID ${uid} yangilandi (${mode.toUpperCase()})!`);
     refreshOwnerPanel();syncLeaderboard(true);
   }catch(e){toast('Xatolik!');}
 }
@@ -3475,6 +3928,23 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #wos[data-wf="mono"] .wf-clock{font-family:ui-monospace,Menlo,"Courier New",monospace;font-weight:400;font-size:60px;letter-spacing:-3px}
 #wos[data-wf="mono"] .wf-clock .c{animation:osBlink 1s steps(2,start) infinite}
 #wos[data-wf="mono"] .wf-date{font-family:ui-monospace,Menlo,monospace;text-transform:lowercase}
+/* 4 New World OS Watch Faces (v27) */
+#wos[data-wf="os27"] .wf-clock{font-size:88px;font-weight:800;letter-spacing:-4px;background:linear-gradient(135deg,#fff 0%,var(--wa) 50%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 24px rgba(0,0,0,.65))}
+#wos[data-wf="os27"] .wf-date{padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);font-size:12px;letter-spacing:.08em}
+#wos[data-wf="matrix"] .wf-clock{font-family:ui-monospace,Menlo,monospace;font-size:74px;font-weight:700;letter-spacing:2px;color:#fff;-webkit-text-fill-color:#fff;border:1.5px dashed rgba(255,255,255,.38);padding:8px 18px;border-radius:18px;background:rgba(0,0,0,.45)}
+#wos[data-wf="matrix"] .wf-date{font-family:ui-monospace,monospace;text-transform:uppercase;color:#ef4444;letter-spacing:.2em;font-size:11px}
+#wos[data-wf="hyper"] .wf-clock{font-size:94px;font-weight:900;letter-spacing:-5px;background:linear-gradient(180deg,#fff 0%,#93c5fd 52%,#f472b6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 28px rgba(59,130,246,.45))}
+#wos[data-wf="oneui"] #wFace{justify-content:flex-start;padding-top:96px}
+#wos[data-wf="oneui"] .wf-clock{font-size:86px;font-weight:800;letter-spacing:-3px;background:linear-gradient(180deg,#fff,#e0e7ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#wos[data-wf="oneui"] .wf-comp{bottom:54px}
+/* Dynamic OS Skin Overrides */
+#wos[data-os="nothing3"] .wg-ap i{border-radius:20%!important;border:1px solid rgba(255,255,255,.38)}
+#wos[data-os="android17"] .wg-ap i{border-radius:30%!important}
+#wos[data-os="coloros17"] .wg-ap i{border-radius:28%!important}
+#wos[data-os="oneui9"] .wg-ap i{border-radius:38%!important}
+#wos[data-os="hyperos4"] .wg-ap i{border-radius:26%!important}
+#wos[data-os="nothing3"] #wCC{border:1px dashed rgba(255,255,255,.35)}
+#wos[data-os="ios27"] .wf-chip,#wos[data-os="ios27"] .ws-card{backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%)}
 
 /* ===== S11 LIVE FULL-SCREEN SVG FACES (FLOW & FLUX) ===== */
 #wfS11{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit}
@@ -3618,8 +4088,8 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 </style>
 
 <div id="osPill"></div><div id="osPillHit"></div><div id="osDim"></div>
-<div id="wos" data-s="boot" data-wf="s11flow" data-wframe="s11" aria-hidden="true">
-  <div class="w-top"><i></i><span><b>ARCO WATCH</b> · ARCO OS</span></div>
+<div id="wos" data-s="boot" data-wf="s11flow" data-wframe="s11" data-os="arco" aria-hidden="true">
+  <div class="w-top"><i></i><span><b>ARCO WATCH</b> · <span id="wOsLbl">ARCO OS 27</span></span></div>
   <div class="w-stage" id="wStage">
     <div class="w-strap t"></div><div class="w-strap b"></div>
     <div class="w-lug t"></div><div class="w-lug b"></div>
@@ -3661,6 +4131,7 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
     <div class="w-actions">
       <button id="wStackQuick" type="button">🗂️ Vidjet</button>
       <button id="wFaceQuick" type="button">🎨 Siferblat</button>
+      <button id="wOsQuick" type="button">🌐 OS Stil</button>
       <button id="wWallQuick" type="button">🖼️ Oboy</button>
       <button class="primary" id="wGameBtn" type="button">🎮 ARCO Coin</button>
     </div>
@@ -3685,6 +4156,7 @@ function swipeUp(el,cb,th){var y=null;el.addEventListener('touchstart',function(
 
 var LKS=[
  ['s11flow','S11 Flow'],['s11flux','S11 Flux'],
+ ['os27','ARCO OS 27'],['hyper','HyperOS 4'],['oneui','One UI 9'],['matrix','Nothing Matrix'],
  ['glass','ARCO Shisha 26'],['thin','Ingichka'],['stack','Ikki qavat'],['left','Chapga (Minimal)'],['neon','Neon kontur'],
  ['seg','Raqamli (LED)'],['serif','Serif'],['mini','Kichik'],['bigdate','Katta sana'],['arcade','Arcade'],
  ['rainbow','Kamalak'],['italic','Kursiv'],['twotone','Ikki rang'],['disc','Doira'],['pill','Kapsula'],
@@ -3692,6 +4164,20 @@ var LKS=[
  ['eclipse','Quyosh Tutilishi'],['goldsilk','Oltin Ipak'],['emwave','Zumrad Aurora'],['sapring','Sapphire Halqa'],['crimsonneb','Qizil Nebula'],['arcticfrost','Muz Shisha'],
  ['earth','Yer (Kosmos)'],['spartan','Spartan Qizil'],['glass17','Liquid Silver'],['caldark','Xattotlik Tun'],['calsilv','Xattotlik Kumush'],['monoglass','Mono Shisha']];
 var WFRAMES=[['s11','S11'],['square','Classic'],['ultra','Ultra'],['round','Galaxy ●'],['glass','Shisha']];
+var WOS_THEMES=[
+ {id:'arco',n:'ARCO OS 27',wa:'#f0cc6c',bg:'radial-gradient(ellipse 80% 55% at 50% 42%,#142334 0%,#09111a 48%,#03060a 100%)'},
+ {id:'ios27',n:'iOS 27 Glass',wa:'#ffffff',bg:'radial-gradient(ellipse 85% 60% at 50% 38%,#1e293b 0%,#0b1220 52%,#020617 100%)'},
+ {id:'coloros17',n:'ColorOS 17',wa:'#2dd4bf',bg:'radial-gradient(ellipse 85% 60% at 45% 40%,#0f3d47 0%,#071f26 52%,#020b0e 100%)'},
+ {id:'hyperos4',n:'HyperOS 4',wa:'#60a5fa',bg:'radial-gradient(ellipse 85% 60% at 55% 40%,#1e1b4b 0%,#0d102a 54%,#03040c 100%)'},
+ {id:'android17',n:'Android 17',wa:'#a7f3d0',bg:'radial-gradient(ellipse 85% 60% at 50% 42%,#132a22 0%,#0a1612 52%,#030705 100%)'},
+ {id:'oneui9',n:'One UI 9',wa:'#a5b4fc',bg:'radial-gradient(ellipse 85% 60% at 50% 38%,#231d47 0%,#0e0b22 52%,#04030c 100%)'},
+ {id:'harmony5',n:'HarmonyOS 5',wa:'#fbbf24',bg:'radial-gradient(ellipse 85% 60% at 50% 42%,#361812 0%,#170a08 52%,#050202 100%)'},
+ {id:'nothing3',n:'NothingOS 3',wa:'#ef4444',bg:'radial-gradient(circle at 50% 40%,#1c1c1e 0%,#09090b 60%,#000 100%)'},
+ {id:'oxygen17',n:'OxygenOS 17',wa:'#f43f5e',bg:'radial-gradient(ellipse 85% 60% at 50% 40%,#2d0d16 0%,#130509 54%,#040102 100%)'},
+ {id:'origin6',n:'OriginOS 6',wa:'#f9a8d4',bg:'radial-gradient(ellipse 85% 60% at 48% 38%,#2e1635 0%,#14091b 52%,#050207 100%)'},
+ {id:'magicos9',n:'MagicOS 9',wa:'#38bdf8',bg:'radial-gradient(ellipse 85% 60% at 52% 40%,#0b2e4d 0%,#061829 54%,#02080f 100%)'},
+ {id:'pixel17',n:'PixelOS 17',wa:'#fde68a',bg:'radial-gradient(ellipse 85% 60% at 50% 42%,#27251f 0%,#12110e 54%,#050504 100%)'}
+];
 /* Sculpted liquid-chrome geometric digits (0-9) for S11 Flow inside 110x150 cell */
 var FLOW_GL={
  '0':'<rect x="10" y="10" width="90" height="130" rx="45" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><ellipse cx="55" cy="75" rx="18" ry="30" fill="#000" opacity=".32"/>',
@@ -3830,7 +4316,13 @@ var WALLS=[
  {id:'g2',n:'Zumrad',c:'linear-gradient(160deg,#031a12,#0b6b45 55%,#d4af37)'},
  {id:'g3',n:'Quyosh',c:'linear-gradient(160deg,#2a0a3a,#c2410c 55%,#fde047)'},
  {id:'g4',n:'Tun',c:'linear-gradient(160deg,#000,#0a1330 60%,#1b2a5e)'},
- {id:'g5',n:'Okean',c:'linear-gradient(160deg,#021b33,#0369a1 55%,#67e8f9)'}];
+ {id:'g5',n:'Okean',c:'linear-gradient(160deg,#021b33,#0369a1 55%,#67e8f9)'},
+ {id:'g6',n:'ColorOS Aqua',c:'radial-gradient(circle at 25% 20%,#2dd4bf 0%,#0f766e 42%,#042f2e 82%,#000 100%)'},
+ {id:'g7',n:'Hyper Sunset',c:'radial-gradient(circle at 70% 25%,#f472b6 0%,#6366f1 40%,#0f172a 82%,#000 100%)'},
+ {id:'g8',n:'One UI Iris',c:'radial-gradient(circle at 30% 75%,#818cf8 0%,#312e81 48%,#09061a 90%)'},
+ {id:'g9',n:'Harmony Gold',c:'radial-gradient(circle at 50% 30%,#fbbf24 0%,#b45309 36%,#1c0d04 82%,#000 100%)'},
+ {id:'g10',n:'Nothing Dots',c:'radial-gradient(circle,#ef4444 0%,#18181b 22%,#09090b 68%,#000 100%)'},
+ {id:'g11',n:'Oxygen Frost',c:'linear-gradient(155deg,#881337 0%,#0f172a 55%,#020617 100%)'}];
 
 function winCalc(b){
   var cur='0',acc=null,op=null,fresh=true;
@@ -4111,15 +4603,29 @@ function pgFr(b){
   G('pfS').onclick=function(){var u='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('ARCO COIN: tanga yig‘ing!');try{window.Telegram.WebApp.openTelegramLink(u)}catch(e){}};
   wUpd();
 }
+function wApplyOs(id){
+  var t=WOS_THEMES.filter(function(x){return x.id===id})[0]||WOS_THEMES[0];
+  wos.setAttribute('data-os',t.id);lw('wos',t.id);
+  wos.style.setProperty('--wa',t.wa);wos.style.background=t.bg;
+  if(G('wOsLbl'))G('wOsLbl').textContent=t.n.toUpperCase();
+}
+function nextOsTheme(){
+  var cur=ls('wos','arco'),i=0;
+  WOS_THEMES.forEach(function(x,k){if(x.id===cur)i=k});
+  var nx=WOS_THEMES[(i+1)%WOS_THEMES.length];
+  wApplyOs(nx.id);wToast('🌐 '+nx.n);
+}
 function pgSet(b){
-  var wf=ls('wf','s11flow'),w=ls('wall','w_emwave'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11');
+  var wf=ls('wf','s11flow'),w=ls('wall','w_emwave'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11'),osId=ls('wos','arco');
   b.innerHTML='<div class="os-row"><div>Musiqa</div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="psM"></button></div>'+
    '<div class="os-row"><div>Til (8 ta)</div><button class="os-btn" id="psL"></button></div>'+
    '<div class="os-row"><div>Soat bilan boshlash</div><button class="os-sw'+(ls('auto','1')==='1'?' on':'')+'" id="psA"></button></div>'+
+   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">OS Mavzulari (12 ta)</div><div class="wa-list" id="psOs"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Korpus turi (5 tur)</div><div class="wa-list" id="psFr"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Aksent rangi</div><div class="wa-sw" id="psC"></div>'+
-   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Oboylar (12 HD + Gradient)</div><div class="wa-wgrid" id="psW"></div>'+
-   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Siferblat (34 ta)</div><div class="wa-list" id="psF"></div>';
+   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Oboylar (12 HD + 12 Gradient)</div><div class="wa-wgrid" id="psW"></div>'+
+   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Siferblat (38 ta)</div><div class="wa-list" id="psF"></div>';
+  WOS_THEMES.forEach(function(it){var x=document.createElement('button');x.textContent='🌐 '+it.n;x.className=it.id===osId?'on':'';x.onclick=function(){wApplyOs(it.id);Array.prototype.forEach.call(G('psOs').children,function(y){y.className=''});x.className='on'};G('psOs').appendChild(x)});
   G('psL').textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})();
   G('psM').onclick=function(){try{toggleMusic()}catch(e){}this.classList.toggle('on')};
   G('psL').onclick=function(){try{cycleLang()}catch(e){}this.textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})()};
@@ -4170,7 +4676,7 @@ function wCCRender(){
    {e:'🗂️',n:'Vidjet',on:0,f:function(){G('wCC').classList.remove('open');wSet('stack');wStackUpd()}},
    {e:'⌚',n:'Korpus',on:0,f:function(){var i=0,c=ls('wframe','s11');WFRAMES.forEach(function(x,k){if(x[0]===c)i=k});var nx=WFRAMES[(i+1)%WFRAMES.length];wFrame(nx[0]);wToast('⌚ '+nx[1])}},
    {e:'🎵',n:'Musiqa',on:mus,f:function(){try{toggleMusic()}catch(e){}wCCRender()}},
-   {e:'🌐',n:'Til',on:0,f:function(){try{cycleLang()}catch(e){}}},
+   {e:'🌐',n:'OS Stil',on:0,f:nextOsTheme},
    {e:'🎨',n:'Siferblat',on:0,f:nextFace},
    {e:'🖼️',n:'Oboy',on:0,f:nextWall},
    {e:'🔋',n:'Batareya',on:0,f:function(){G('wCC').classList.remove('open');wOpen(wById('bat'))}},
@@ -4180,8 +4686,9 @@ function wCCToggle(){if(wst==='boot')return;var c=G('wCC');if(!c.classList.conta
 function openWatch(skipBoot){
   document.body.classList.remove('os-game');
   if(!ls('v26_s11','')){lw('v26_s11','1');lw('wframe','s11');lw('wf','s11flow');}
+  wApplyOs(ls('wos','arco'));
   wFrame(ls('wframe','s11'));
-  wos.style.setProperty('--wa',ls('wacc',WACC[0]));wBg();wFace(ls('wf','s11flow'));wBuildStack();wBuildGrid();wScale();
+  wBg();wFace(ls('wf','s11flow'));wBuildStack();wBuildGrid();wScale();
   wos.classList.add('on');wos.setAttribute('aria-hidden','false');G('wCC').classList.remove('open');
   try{window.Telegram.WebApp.disableVerticalSwipes&&window.Telegram.WebApp.disableVerticalSwipes()}catch(e){}
   clearInterval(wTimer);wTimer=setInterval(function(){if(!wos.classList.contains('on'))return;wFaceUpd();wUpd()},500);
@@ -4202,6 +4709,7 @@ G('wBack').addEventListener('click',function(){hap();wSet('grid')});
 G('wGameBtn').addEventListener('click',function(){hap();wGameGo('mine')()});
 if(G('wStackQuick'))G('wStackQuick').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='stack')wSet('face');else{var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd();}});
 if(G('wFaceQuick'))G('wFaceQuick').addEventListener('click',function(){hap();nextFace()});
+if(G('wOsQuick'))G('wOsQuick').addEventListener('click',function(){hap();nextOsTheme()});
 if(G('wWallQuick'))G('wWallQuick').addEventListener('click',function(){hap();nextWall()});
 if(G('wfGrab'))G('wfGrab').addEventListener('click',function(){hap();var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd()});
 if(G('wfNotif'))G('wfNotif').addEventListener('click',function(){hap();wOpen(wById('notif'))});
