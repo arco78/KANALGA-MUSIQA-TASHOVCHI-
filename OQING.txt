@@ -1,32 +1,29 @@
-ARCO COIN — TO'LIQ PAKET (v24)
-==================================
+ARCO COIN — v26 (ARCO Watch S11 Full Dizayn + Jonli S11 Flow & S11 Flux)
+========================================================================
 
-YANGILIKLAR (v24):
-1. ARCO Watch · ARCO OS (yangi flagman dizayn):
-   - Brend to'liq ARCO WATCH · ARCO OS (boshqa brend nomi yo'q!).
-   - Kvadrat ARCO Watch korpusi: qirrali metall bezel, tishli raqamli toj (red-gold halqa),
-     yon tugma, korpusga uzluksiz ulangan kamar va quloqchalar, sapfir shisha yaltirashi.
-   - Ultra Edition: titan korpus, chap tomonda to'q sariq Action tugma, sport kamar.
-   - Dumaloq Galaxy Watch TO'G'RILANDI: aylanadigan gradusli bezel halqa, 2 va 4 soatdagi
-     egri yon tugmalar, kamar va quloqchalar tirqishsiz ulangan, dumaloq ekran ichida barcha
-     soat, SMS, vidjet, ilovalar va Control Center kesilmasdan joylashadi!
-   - Crystal Shisha Edition: shaffof kristall korpus.
-   - Pastda qulay 1-bosish boshqaruvi: ARCO Watch / Ultra / Galaxy / Shisha, Siferblat, Oboy.
-   - 6 ta yangi HD OLED oboy (Zumrad Aurora, Quyosh Tutilish, Oltin Ipak, Sapphire Halqa,
-     Qizil Nebula, Muz Shisha) — jami 12 ta HD oboy + 5 gradient + OLED qora + 32 ta siferblat!
-   - Sozlamalarda oboy miniatyura galereyasi va toza SMS bildirishnoma kapsulasi.
+1. NIMALAR QO‘SHILDI (v26)
+- Yangi asosiy korpus: **ARCO Watch S11 (Jet Black)** to‘liq dizayni:
+  * Yaltiroq qora obsidian korpus, yupqa rom, chiziqli qirrali yorug‘lik.
+  * Korpusga uzluksiz tutashgan keng mat qora sport tasma.
+  * Qora knurled Digital Crown va silliq botiq yon tugma.
+  * Korpus tanlash tugmalari (5 tur): S11, Classic, Ultra, Galaxy ●, Shisha.
+- 2 ta yangi JONLI SVG siferblat (haqiqiy vaqtni ko‘rsatadi, 34 ta siferblat):
+  * **S11 Flow** — qora OLED fonda kumush-shisha 3D suyuq to‘lqinli katta 2x2 raqamlar.
+  * **S11 Flux** — tepa qismi qora fonda oq, pastki qismi kulrang fonda qora bo‘lib ikkiga bo‘lingan yirik geometrik raqamlar (soniya bilan jonli chiziq suriladi).
+- Oldingi v22–v25 barcha funksiyalar to‘liq saqlangan:
+  * Tepaga-pastga suriladigan Smart Stack va jonli ARCO Coin vidjeti ($ARCO, ₳ AURA, Lv X/100, +tap, Quvvat/Batareya, ARCO Bank 9090 12, Boss 20:00, SMS, 22 ta ilova).
+  * Galaxy dumaloq soat rejimi, Control Center, BOSING tugmasi, 12 ta HD oboy, 8 ta to‘liq til, 10 ta Hub bo‘limi, Admin 1M karta, 150 ta Aura.
 
-2. Barcha v23 va v22 imkoniyatlari saqlangan:
-   - 10 ta Hub funksiyasi (Kredit, Klan, Depozit, Auksion, Boss 20:00, Stiker, Ramka, Unvon,
-     30-bosqichli Battle Pass, Kino) + Statistika.
-   - 8 ta to'liq tarjima qilingan til (UZ, RU, EN, KO, ES, DE, PT, TR).
-   - ARCO BANK / ARCO CARD (9090 12), 5K–1B kartalar (+10K bonus), Admin shaxsiy kartasi (+1M),
-     Chiroyli raqamlar (Kumush/Oltin/VIP), Galereyadan rasm, 150 ta Aura, Lv 1–100, Batareya.
-   - Owner: ID 6546431946 (@ra1kxim).
+2. FAYLLAR
+- index.html — tayyor Mini App (GitHub Pages root papkaga qo‘ying)
+- assets/    — 62 ta o‘yin va soat rasmlari (GitHub Pages root papkaga papkasi bilan qo‘ying)
+- bot.py     — Telegram bot (Render serverga qo‘ying, Manual Deploy qiling)
+- OQING.txt  — ushbu yo‘riqnoma
 
-O'RNATISH:
-1) GitHub Pages (https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/):
-   - index.html va assets/ papkasini (62 ta fayl) repository ROOT ga yuklang.
-2) Render (Bot):
-   - bot.py faylini yuklab, Render da Manual Deploy bosing.
-   - WEBAPP_VER = v24 ga yangilangan (kesh avtomatik tozalanadi).
+3. O‘RNATISH
+A) GitHub Pages (https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/):
+   - Repo root papkasidagi eski index.html va assets/ ni yangi index.html va assets/ (62 fayl) bilan almashtiring.
+   - Commit qiling.
+B) Render (bot.py):
+   - Eski bot.py ni yangisi bilan almashtiring (WEBAPP_VER = 26-...).
+   - Manual Deploy -> Deploy latest commit bosing.

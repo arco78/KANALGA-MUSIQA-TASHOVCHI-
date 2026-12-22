@@ -1899,7 +1899,7 @@ function renderProfile(){
       <div class="prof-row"><span>Karta (ARCO Bank)</span><b>${(S.bankCard||isOwner||isAdminUser(myId))?'✅ '+esc(isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0]).name)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (5K–1B)'}</b></div>
       <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v24 (ARCO Watch · ARCO OS + Galaxy Dumaloq + 6 Yangi Oboy)</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v26 (ARCO Watch S11 Full Dizayn + Flow & Flux)</b></div>
     </div>
   `;
 }
@@ -3160,7 +3160,7 @@ if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window
 body.os-game #osPill,body.os-game #osPillHit{display:block}
 #osDim{position:fixed;inset:0;z-index:9990;background:#000;opacity:0;pointer-events:none}
 
-/* ===== ARCO WATCH · ARCO OS v24 ===== */
+/* ===== ARCO WATCH · ARCO OS v26 (S11 Full Edition) ===== */
 #wos{--wa:#f0cc6c;--tx:#fff;--rbg:rgba(255,255,255,.13);--gbg:rgba(255,255,255,.12);--gbd:1px solid rgba(255,255,255,.18);--acc:var(--wa);--opc:#ff9f0a;--kbg:rgba(255,255,255,.18);--wr:22px;--ir:50%;--blur:16px;--cfont:ui-rounded,"SF Pro Rounded","SF Pro Display",-apple-system,system-ui,sans-serif;
  position:fixed;inset:0;z-index:100;color:#fff;font-family:var(--cfont);
  background:radial-gradient(ellipse 80% 55% at 50% 42%,#142334 0%,#09111a 48%,#03060a 100%);
@@ -3176,8 +3176,9 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 
 /* Bottom control dock (outside watch) */
 .w-bot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;z-index:25}
-.w-frames{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(15,23,42,.66);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
-.w-frames button{border:0;background:transparent;color:rgba(226,232,240,.78);border-radius:999px;padding:6px 12px;font:700 11px var(--cfont);cursor:pointer;transition:.2s;white-space:nowrap}
+.w-frames{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.45);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.w-frames::-webkit-scrollbar{display:none}
+.w-frames button{border:0;background:transparent;color:rgba(226,232,240,.78);border-radius:999px;padding:6px 10px;font:700 10.5px var(--cfont);cursor:pointer;transition:.2s;white-space:nowrap}
 .w-frames button.on{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28)}
 .w-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
 .w-actions button{border:1px solid rgba(255,255,255,.16);background:rgba(15,23,42,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f8fafc;border-radius:999px;padding:8px 14px;font:700 11.5px var(--cfont);cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:.15s}
@@ -3240,6 +3241,62 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
  box-shadow:-2px 2px 10px rgba(249,115,22,.45),inset 1px 0 2px rgba(255,237,213,.6);
  transition:all .25s ease}
 .w-crown:active,.w-side:active,.w-action:active{filter:brightness(.78);transform:scaleX(.92)}
+
+/* ===== ARCO S11 · JET BLACK FULL EDITION ===== */
+#wos[data-wframe="s11"] .w-case{
+ border-radius:80px;padding:9px;
+ background:
+  linear-gradient(180deg,#52565e 0%,#141518 7%,#020203 22%,#000000 50%,#020203 78%,#16181c 93%,#4a4e56 100%);
+ box-shadow:
+  0 38px 82px rgba(0,0,0,.86),
+  0 0 0 1px rgba(255,255,255,.22),
+  inset 0 2px 3px rgba(255,255,255,.78),
+  inset 0 -2px 3px rgba(255,255,255,.42),
+  inset 3px 0 6px rgba(255,255,255,.18),
+  inset -3px 0 6px rgba(255,255,255,.18),
+  inset 0 0 0 2.5px #000}
+#wos[data-wframe="s11"] .w-case:before{
+ inset:3px;border-radius:77px;border:1.5px solid rgba(255,255,255,.14);
+ background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 7%,rgba(255,255,255,0) 93%,rgba(255,255,255,.12) 100%)}
+#wos[data-wframe="s11"] .w-scr{
+ border-radius:72px;
+ box-shadow:inset 0 0 0 1.5px #000,inset 0 1px 10px rgba(255,255,255,.12)}
+#wos[data-wframe="s11"] .w-scr:after{
+ background:
+  radial-gradient(ellipse 92% 14% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 75%),
+  radial-gradient(ellipse 84% 11% at 50% 100%,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 75%),
+  linear-gradient(118deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 24%,transparent 80%,rgba(255,255,255,.04) 100%)}
+/* Seamless tapered matte fluoroelastomer band matching Jet Black S11 */
+#wos[data-wframe="s11"] .w-lug{
+ width:210px;height:28px;border:0;
+ background:linear-gradient(90deg,#16171a 0%,#35383e 18%,#454951 50%,#35383e 82%,#16171a 100%);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.65);
+ border-radius:16px 16px 34px 34px}
+#wos[data-wframe="s11"] .w-lug.t{top:-12px;border-radius:18px 18px 42px 42px}
+#wos[data-wframe="s11"] .w-lug.b{bottom:-12px;border-radius:42px 42px 18px 18px}
+#wos[data-wframe="s11"] .w-strap{
+ width:188px;height:124px;
+ background:
+  linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 80%,rgba(0,0,0,.5) 100%),
+  linear-gradient(90deg,#18191c 0%,#34373d 18%,#4b4f57 50%,#34373d 82%,#18191c 100%);
+ box-shadow:inset 1px 0 3px rgba(255,255,255,.07),inset -1px 0 3px rgba(0,0,0,.55),0 20px 42px rgba(0,0,0,.65)}
+#wos[data-wframe="s11"] .w-strap.t{top:-96px;border-radius:20px 20px 4px 4px}
+#wos[data-wframe="s11"] .w-strap.b{bottom:-96px;border-radius:4px 4px 20px 20px}
+#wos[data-wframe="s11"] .w-strap:after{display:none}
+/* Glossy Jet Black knurled Digital Crown positioned high on the side */
+#wos[data-wframe="s11"] .w-crown{
+ right:-15px;top:98px;width:19px;height:70px;border-radius:6px 10px 10px 6px;
+ background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.32) 0px,rgba(255,255,255,.32) 1.5px,rgba(0,0,0,.92) 1.5px,rgba(0,0,0,.92) 4px),
+  linear-gradient(90deg,#060607 0%,#3c4047 35%,#0b0c0e 72%,#000 100%);
+ box-shadow:4px 2px 12px rgba(0,0,0,.85),inset -2px 0 3px rgba(0,0,0,.6),inset 1px 0 2px rgba(255,255,255,.38)}
+#wos[data-wframe="s11"] .w-crown:after{
+ right:2px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,#52565e,#a1a7b3,#27292e);box-shadow:none;opacity:.85}
+/* Ultra-flush recessed Jet Black side button */
+#wos[data-wframe="s11"] .w-side{
+ right:-4px;top:210px;width:6px;height:68px;border-radius:2px 5px 5px 2px;
+ background:linear-gradient(90deg,#060607 0%,#3c4047 52%,#0a0b0d 100%);
+ box-shadow:2px 2px 8px rgba(0,0,0,.78),inset 0 1px 1px rgba(255,255,255,.28)}
 
 /* ===== ULTRA TITANIUM EDITION ===== */
 #wos[data-wframe="ultra"] .w-case{border-radius:64px;padding:13px;
@@ -3419,6 +3476,29 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #wos[data-wf="mono"] .wf-clock .c{animation:osBlink 1s steps(2,start) infinite}
 #wos[data-wf="mono"] .wf-date{font-family:ui-monospace,Menlo,monospace;text-transform:lowercase}
 
+/* ===== S11 LIVE FULL-SCREEN SVG FACES (FLOW & FLUX) ===== */
+#wfS11{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit}
+#wfS11 svg{width:100%;height:100%;display:block}
+#wos[data-wf="s11flow"] .w-bg,#wos[data-wf="s11flux"] .w-bg{opacity:0}
+#wos[data-wf="s11flow"] #wFace,#wos[data-wf="s11flux"] #wFace{padding:0;background:#000}
+#wos[data-wf="s11flow"] .wf-date,#wos[data-wf="s11flow"] .wf-clock,#wos[data-wf="s11flow"] #wfAn,
+#wos[data-wf="s11flux"] .wf-date,#wos[data-wf="s11flux"] .wf-clock,#wos[data-wf="s11flux"] #wfAn{display:none!important}
+#wos[data-wf="s11flow"] #wfS11,#wos[data-wf="s11flux"] #wfS11{display:block}
+#wos[data-wf="s11flow"] .wf-notif-pill,#wos[data-wf="s11flux"] .wf-notif-pill{
+ top:16px;padding:3px 10px;font-size:9.8px;background:rgba(10,12,16,.62);border-color:rgba(255,255,255,.22);color:#f8fafc}
+#wos[data-wf="s11flow"] .wf-comp,#wos[data-wf="s11flux"] .wf-comp{bottom:26px;gap:5px}
+#wos[data-wf="s11flow"] .wf-chip,#wos[data-wf="s11flux"] .wf-chip{
+ background:rgba(8,10,14,.56);border-color:rgba(255,255,255,.22);padding:4px 9px;font-size:10px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+#wos[data-wf="s11flow"] .wf-grab,#wos[data-wf="s11flux"] .wf-grab{bottom:8px}
+#wos[data-wframe="round"][data-wf="s11flow"] .wf-notif-pill,
+#wos[data-wframe="round"][data-wf="s11flux"] .wf-notif-pill{top:20px}
+#wos[data-wframe="round"][data-wf="s11flow"] .wf-comp,
+#wos[data-wframe="round"][data-wf="s11flux"] .wf-comp{bottom:42px}
+#wos[data-wframe="round"][data-wf="s11flow"] .wf-grab,
+#wos[data-wframe="round"][data-wf="s11flux"] .wf-grab{bottom:14px}
+@keyframes s11FlowWave{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4px,-6px) scale(1.04)}}
+#wfS11 .s11-sheen{transform-origin:168px 208px;animation:s11FlowWave 9s ease-in-out infinite}
+
 /* Honeycomb Bubble App Grid */
 #wGrid{z-index:12;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:54px 0 68px;-webkit-overflow-scrolling:touch;background:rgba(0,0,0,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #wGrid::-webkit-scrollbar{display:none}
@@ -3487,11 +3567,58 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 .wa-wt.on{border-color:var(--wa);box-shadow:0 0 10px rgba(240,204,108,.55)}
 .wa-wt span{width:100%;font:700 8px var(--cfont);color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));padding:6px 2px 3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wa-list button{display:block;width:100%;text-align:left;padding:8px 11px;margin-bottom:5px;border:0;border-radius:12px;background:var(--rbg);color:#fff;font:600 12.5px var(--cfont);cursor:pointer}.wa-list button.on{background:var(--wa);color:#1d1400}
+/* ===== Smart Stack (Tepaga-Pastga Vidjetlar) ===== */
+#wStack{z-index:13;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+ scroll-snap-type:y proximity;padding:42px 24px 64px;
+ background:linear-gradient(180deg,rgba(4,9,16,.76) 0%,rgba(6,13,22,.88) 45%,rgba(2,6,12,.94) 100%);
+ backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+ transform:translateY(104%);opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.22,.8,.22,1),opacity .28s}
+#wStack::-webkit-scrollbar{display:none}
+#wos[data-s="stack"] #wStack{transform:translateY(0);opacity:1;pointer-events:auto}
+#wos[data-s="stack"] #wFace{transform:translateY(-22%) scale(.84);opacity:.25;pointer-events:none}
+.ws-hdr{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;position:sticky;top:-14px;z-index:5;
+ background:linear-gradient(180deg,rgba(4,9,16,.92) 60%,transparent)}
+.ws-hdr b{font:800 11px var(--cfont);letter-spacing:.14em;color:rgba(240,204,108,.92)}
+.ws-hdr span{font:700 13px var(--cfont);color:#fff;font-variant-numeric:tabular-nums}
+.ws-card{scroll-snap-align:start;border-radius:24px;padding:12px 13px;margin-bottom:9px;
+ background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition:transform .14s}
+.ws-card:active{transform:scale(.97)}
+.ws-card.hero{background:linear-gradient(145deg,rgba(16,185,129,.28) 0%,rgba(15,23,42,.72) 56%,rgba(245,158,11,.24) 100%);border-color:rgba(250,204,21,.42)}
+.ws-card.bank{background:linear-gradient(135deg,#0f172a 0%,#134e4a 65%,#0c1f1a 100%);border-color:rgba(94,234,212,.38)}
+.ws-card.boss{background:linear-gradient(135deg,rgba(127,29,29,.55) 0%,rgba(15,23,42,.78) 100%);border-color:rgba(248,113,113,.38)}
+.ws-lbl{font:800 9.5px var(--cfont);letter-spacing:.12em;text-transform:uppercase;color:rgba(226,232,240,.75);display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.ws-big{font:900 22px var(--cfont);color:#fff;letter-spacing:-.5px;line-height:1.1}
+.ws-sub{font:600 10.5px var(--cfont);color:rgba(226,232,240,.82);margin-top:2px}
+.ws-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:8px}
+.ws-tap{flex:1;border:0;border-radius:999px;padding:8px 10px;font:800 11.5px var(--cfont);cursor:pointer;
+ background:linear-gradient(180deg,#fde68a,#d97706);color:#1f1200;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+.ws-tap:active{transform:scale(.94)}
+.ws-open{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 11px;font:700 10.5px var(--cfont);cursor:pointer;white-space:nowrap}
+.ws-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ws-bar-box{background:rgba(0,0,0,.3);border-radius:14px;padding:7px 9px;border:1px solid rgba(255,255,255,.08)}
+.ws-bar-t{display:flex;justify-content:space-between;font:700 10px var(--cfont);margin-bottom:4px}
+.ws-track{height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.ws-fill{height:100%;border-radius:6px;transition:width .35s}
+.ws-sms{font:600 10.5px var(--cfont);color:#f1f5f9;padding:5px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ws-sms:first-of-type{border-top:0;padding-top:2px}
+.ws-sms b{color:#fde047;display:block;font-size:10px}
+.ws-dock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.ws-dock button{border:0;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 4px;color:#fff;font:700 9.5px var(--cfont);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ws-dock button i{font-style:normal;font-size:18px}
+.ws-all-btn{width:100%;margin-top:4px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:10px 14px;font:800 11.5px var(--cfont);cursor:pointer}
+.ws-all-btn:active,.ws-dock button:active{transform:scale(.95)}
+/* Round Galaxy Watch safe-area rules for Smart Stack */
+#wos[data-wframe="round"] #wStack{padding:46px 34px 72px}
+#wos[data-wframe="round"] .ws-hdr{padding:0 12px 6px}
+#wos[data-wframe="round"] .ws-card{border-radius:22px;padding:10px 12px}
+#wos[data-wframe="round"] .ws-big{font-size:19px}
 #osBtn{font-size:15px;font-weight:900;color:#fde68a}
 </style>
 
 <div id="osPill"></div><div id="osPillHit"></div><div id="osDim"></div>
-<div id="wos" data-s="boot" data-wf="glass" data-wframe="square" aria-hidden="true">
+<div id="wos" data-s="boot" data-wf="s11flow" data-wframe="s11" aria-hidden="true">
   <div class="w-top"><i></i><span><b>ARCO WATCH</b> · ARCO OS</span></div>
   <div class="w-stage" id="wStage">
     <div class="w-strap t"></div><div class="w-strap b"></div>
@@ -3513,13 +3640,15 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
           <div class="wf-date" id="wfDate"></div>
           <div class="wf-clock" id="wfClock"></div>
           <div id="wfAn"></div>
+          <div id="wfS11"></div>
           <div class="wf-comp">
             <button class="wf-chip" id="wfB" type="button">🪙 0</button>
             <button class="wf-chip" id="wfE" type="button">⚡ 100%</button>
             <button class="wf-chip" id="wfBat" type="button">🔋 100%</button>
           </div>
-          <button class="wf-grab" id="wfGrab" type="button" aria-label="Ilovalar"><i></i></button>
+          <button class="wf-grab" id="wfGrab" type="button" aria-label="Vidjetlar"><i></i></button>
         </div>
+        <div class="w-l" id="wStack"></div>
         <div class="w-l" id="wGrid"></div>
         <div class="w-l" id="wApp"><div class="wa-h"><button id="wBack" type="button" aria-label="Orqaga">‹</button><h4 id="wAT"></h4></div><div class="wa-b" id="wAB"></div></div>
         <div class="w-time" id="wTime"></div>
@@ -3530,9 +3659,10 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
   <div class="w-bot">
     <div class="w-frames" id="wFrameBar"></div>
     <div class="w-actions">
+      <button id="wStackQuick" type="button">🗂️ Vidjet</button>
       <button id="wFaceQuick" type="button">🎨 Siferblat</button>
       <button id="wWallQuick" type="button">🖼️ Oboy</button>
-      <button class="primary" id="wGameBtn" type="button">🎮 To‘liq o‘yin</button>
+      <button class="primary" id="wGameBtn" type="button">🎮 ARCO Coin</button>
     </div>
   </div>
 </div>
@@ -3554,13 +3684,128 @@ function staff(){try{return !!isStaff()}catch(e){return false}}
 function swipeUp(el,cb,th){var y=null;el.addEventListener('touchstart',function(e){y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){if(y===null)return;var d=e.changedTouches[0].clientY-y;y=null;if(d<-(th||50))cb()},{passive:true})}
 
 var LKS=[
+ ['s11flow','S11 Flow'],['s11flux','S11 Flux'],
  ['glass','ARCO Shisha 26'],['thin','Ingichka'],['stack','Ikki qavat'],['left','Chapga (Minimal)'],['neon','Neon kontur'],
  ['seg','Raqamli (LED)'],['serif','Serif'],['mini','Kichik'],['bigdate','Katta sana'],['arcade','Arcade'],
  ['rainbow','Kamalak'],['italic','Kursiv'],['twotone','Ikki rang'],['disc','Doira'],['pill','Kapsula'],
  ['bottom','Pastda soat'],['right','O‘ngga'],['analog','Analog'],['card','Karta + balans'],['mono','Mono (kod)'],
  ['eclipse','Quyosh Tutilishi'],['goldsilk','Oltin Ipak'],['emwave','Zumrad Aurora'],['sapring','Sapphire Halqa'],['crimsonneb','Qizil Nebula'],['arcticfrost','Muz Shisha'],
  ['earth','Yer (Kosmos)'],['spartan','Spartan Qizil'],['glass17','Liquid Silver'],['caldark','Xattotlik Tun'],['calsilv','Xattotlik Kumush'],['monoglass','Mono Shisha']];
-var WFRAMES=[['square','ARCO Watch'],['ultra','Ultra'],['round','Galaxy ●'],['glass','Shisha']];
+var WFRAMES=[['s11','S11'],['square','Classic'],['ultra','Ultra'],['round','Galaxy ●'],['glass','Shisha']];
+/* Sculpted liquid-chrome geometric digits (0-9) for S11 Flow inside 110x150 cell */
+var FLOW_GL={
+ '0':'<rect x="10" y="10" width="90" height="130" rx="45" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><ellipse cx="55" cy="75" rx="18" ry="30" fill="#000" opacity=".32"/>',
+ '1':'<circle cx="24" cy="36" r="19" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="52" y="10" width="44" height="130" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/>',
+ '2':'<rect x="12" y="10" width="86" height="44" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="52" y="42" width="44" height="54" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="12" y="96" width="86" height="44" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/>',
+ '3':'<rect x="14" y="10" width="82" height="42" rx="21" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="26" y="54" width="70" height="42" rx="21" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="14" y="98" width="82" height="42" rx="21" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/>',
+ '4':'<rect x="12" y="10" width="40" height="78" rx="20" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="56" y="10" width="42" height="130" rx="21" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><circle cx="32" cy="116" r="18" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="1.8"/>',
+ '5':'<rect x="12" y="10" width="86" height="42" rx="21" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="12" y="50" width="44" height="48" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="12" y="96" width="86" height="44" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/>',
+ '6':'<rect x="12" y="10" width="44" height="130" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="14" y="64" width="84" height="76" rx="38" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><circle cx="56" cy="102" r="14" fill="#000" opacity=".36"/>',
+ '7':'<rect x="12" y="10" width="86" height="42" rx="21" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><rect x="44" y="42" width="44" height="98" rx="22" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><circle cx="26" cy="84" r="13" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="1.6"/>',
+ '8':'<rect x="14" y="10" width="82" height="62" rx="31" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><rect x="10" y="74" width="90" height="66" rx="33" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><circle cx="55" cy="41" r="12" fill="#000" opacity=".34"/><circle cx="55" cy="107" r="14" fill="#000" opacity=".34"/>',
+ '9':'<path d="M54 10H56A42 42 0 0 1 56 94H54A42 42 0 0 1 54 10Z" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/><circle cx="34" cy="122" r="20" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2"/><path d="M60 72H98V118A22 22 0 0 1 76 140H60Z" fill="url(#s11Glass)" stroke="url(#s11Rim)" stroke-width="2.2"/>'
+};
+function s11FlowSvg(n){
+  var h=p2(n.getHours()),m=p2(n.getMinutes());
+  var c=[[44,44,h[0]],[182,44,h[1]],[44,218,m[0]],[182,218,m[1]]];
+  var digits=c.map(function(d){return '<g transform="translate('+d[0]+' '+d[1]+')">'+(FLOW_GL[d[2]]||FLOW_GL['0'])+'</g>'}).join('');
+  return '<svg viewBox="0 0 336 416" preserveAspectRatio="xMidYMid slice">'+
+    '<defs>'+
+      '<radialGradient id="s11Bg1" cx="28%" cy="22%" r="60%"><stop offset="0%" stop-color="#c4c9d4" stop-opacity=".55"/><stop offset="48%" stop-color="#2c3037" stop-opacity=".35"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="s11Bg2" cx="76%" cy="74%" r="62%"><stop offset="0%" stop-color="#d4d8e0" stop-opacity=".48"/><stop offset="45%" stop-color="#1e2026" stop-opacity=".4"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="s11Wave" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e5e7eb" stop-opacity=".52"/><stop offset="35%" stop-color="#27292e" stop-opacity=".18"/><stop offset="68%" stop-color="#f3f4f6" stop-opacity=".45"/><stop offset="100%" stop-color="#09090b" stop-opacity=".05"/></linearGradient>'+
+      '<linearGradient id="s11Glass" x1="12%" y1="0%" x2="88%" y2="100%">'+
+        '<stop offset="0%" stop-color="#0f1114" stop-opacity=".95"/>'+
+        '<stop offset="22%" stop-color="#8b909a" stop-opacity=".86"/>'+
+        '<stop offset="44%" stop-color="#0d0e11" stop-opacity=".92"/>'+
+        '<stop offset="68%" stop-color="#cfd3dc" stop-opacity=".82"/>'+
+        '<stop offset="100%" stop-color="#090a0c" stop-opacity=".96"/>'+
+      '</linearGradient>'+
+      '<linearGradient id="s11Rim" x1="0%" y1="0%" x2="100%" y2="100%">'+
+        '<stop offset="0%" stop-color="rgba(255,255,255,.78)"/>'+
+        '<stop offset="42%" stop-color="rgba(255,255,255,.16)"/>'+
+        '<stop offset="76%" stop-color="rgba(255,255,255,.54)"/>'+
+        '<stop offset="100%" stop-color="rgba(255,255,255,.12)"/>'+
+      '</linearGradient>'+
+      '<filter id="s11Blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'+
+      '<filter id="s11Drop" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".8"/></filter>'+
+    '</defs>'+
+    '<rect width="336" height="416" fill="#000"/>'+
+    '<g class="s11-sheen">'+
+      '<rect width="336" height="416" fill="url(#s11Bg1)"/>'+
+      '<rect width="336" height="416" fill="url(#s11Bg2)"/>'+
+      '<path d="M-20,120 C70,40 160,210 260,125 C310,82 340,150 360,175 L360,255 C280,310 205,175 110,275 C55,335 15,280 -20,250 Z" fill="url(#s11Wave)" filter="url(#s11Blur)" opacity=".92"/>'+
+    '</g>'+
+    '<g filter="url(#s11Drop)">'+digits+'</g>'+
+    '<ellipse cx="168" cy="24" rx="126" ry="20" fill="#fff" opacity=".06"/>'+
+  '</svg>';
+}
+/* Bold architectural edge-to-edge geometric digits (0-9) for S11 Flux */
+function fluxDigitSvg(d,x,y,w,h,fill,bg){
+  var sw=Math.round(w*0.24),rx=Math.round(w*0.22);
+  if(d==='1'){
+    return '<path d="M'+(x+w*0.06)+' '+(y+h*0.22)+' L'+(x+w*0.64)+' '+y+' H'+(x+w*0.86)+' V'+(y+h)+' H'+(x+w*0.58)+' V'+(y+h*0.26)+' L'+(x+w*0.06)+' '+(y+h*0.44)+' Z" fill="'+fill+'"/>';
+  }
+  if(d==='0'){
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>'+
+           '<rect x="'+(x+sw)+'" y="'+(y+sw*0.92)+'" width="'+(w-sw*2)+'" height="'+(h-sw*1.84)+'" rx="'+Math.max(8,rx*0.42)+'" fill="'+bg+'"/>';
+  }
+  if(d==='2'){
+    return '<path d="M'+x+' '+(y+rx)+' A'+rx+' '+rx+' 0 0 1 '+(x+rx)+' '+y+' H'+(x+w-rx)+' A'+rx+' '+rx+' 0 0 1 '+(x+w)+' '+(y+rx)+' V'+(y+h*0.44)+' A'+rx+' '+rx+' 0 0 1 '+(x+w-rx)+' '+(y+h*0.58)+' H'+(x+sw)+' V'+(y+h-sw*0.88)+' H'+(x+w)+' V'+(y+h)+' H'+x+' V'+(y+h*0.56)+' A'+rx+' '+rx+' 0 0 1 '+(x+rx)+' '+(y+h*0.42)+' H'+(x+w-sw)+' V'+(y+sw*0.88)+' H'+x+' Z" fill="'+fill+'"/>';
+  }
+  if(d==='3'){
+    return '<path d="M'+x+' '+y+' H'+(x+w-rx)+' A'+rx+' '+rx+' 0 0 1 '+(x+w)+' '+(y+rx)+' V'+(y+h-rx)+' A'+rx+' '+rx+' 0 0 1 '+(x+w-rx)+' '+(y+h)+' H'+x+' V'+(y+h-sw*0.88)+' H'+(x+w-sw)+' V'+(y+h*0.58)+' H'+(x+w*0.26)+' V'+(y+h*0.42)+' H'+(x+w-sw)+' V'+(y+sw*0.88)+' H'+x+' Z" fill="'+fill+'"/>';
+  }
+  if(d==='4'){
+    return '<rect x="'+x+'" y="'+y+'" width="'+sw+'" height="'+(h*0.6)+'" rx="6" fill="'+fill+'"/>'+
+           '<rect x="'+x+'" y="'+(y+h*0.46)+'" width="'+w+'" height="'+(sw*0.92)+'" rx="6" fill="'+fill+'"/>'+
+           '<rect x="'+(x+w-sw)+'" y="'+y+'" width="'+sw+'" height="'+h+'" rx="6" fill="'+fill+'"/>';
+  }
+  if(d==='5'){
+    return '<path d="M'+x+' '+y+' H'+(x+w)+' V'+(y+sw*0.88)+' H'+(x+sw)+' V'+(y+h*0.40)+' H'+(x+w-rx)+' A'+rx+' '+rx+' 0 0 1 '+(x+w)+' '+(y+h*0.56)+' V'+(y+h-rx)+' A'+rx+' '+rx+' 0 0 1 '+(x+w-rx)+' '+(y+h)+' H'+x+' V'+(y+h-sw*0.88)+' H'+(x+w-sw)+' V'+(y+h*0.56)+' H'+x+' Z" fill="'+fill+'"/>';
+  }
+  if(d==='6'){
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>'+
+           '<rect x="'+(x+sw)+'" y="'+(y+sw*0.9)+'" width="'+(w-sw)+'" height="'+(h*0.30)+'" fill="'+bg+'"/>'+
+           '<rect x="'+(x+sw)+'" y="'+(y+h*0.56)+'" width="'+(w-sw*2)+'" height="'+(h*0.28)+'" rx="'+Math.max(6,rx*0.35)+'" fill="'+bg+'"/>';
+  }
+  if(d==='7'){
+    return '<path d="M'+x+' '+y+' H'+(x+w)+' V'+(y+sw*0.95)+' L'+(x+w*0.54)+' '+(y+h)+' H'+(x+w*0.24)+' L'+(x+w*0.68)+' '+(y+sw*0.95)+' H'+x+' Z" fill="'+fill+'"/>';
+  }
+  if(d==='8'){
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>'+
+           '<rect x="'+(x+sw)+'" y="'+(y+sw*0.85)+'" width="'+(w-sw*2)+'" height="'+(h*0.24)+'" rx="'+Math.max(6,rx*0.32)+'" fill="'+bg+'"/>'+
+           '<rect x="'+(x+sw)+'" y="'+(y+h*0.57)+'" width="'+(w-sw*2)+'" height="'+(h*0.27)+'" rx="'+Math.max(6,rx*0.32)+'" fill="'+bg+'"/>';
+  }
+  /* 9 */
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>'+
+         '<rect x="'+(x+sw)+'" y="'+(y+sw*0.9)+'" width="'+(w-sw*2)+'" height="'+(h*0.27)+'" rx="'+Math.max(6,rx*0.35)+'" fill="'+bg+'"/>'+
+         '<rect x="'+x+'" y="'+(y+h*0.58)+'" width="'+(w-sw)+'" height="'+(h*0.25)+'" fill="'+bg+'"/>';
+}
+function s11FluxSvg(n){
+  var h=p2(n.getHours()),m=p2(n.getMinutes()),s=n.getSeconds();
+  /* Always keep iconic dual-tone split clearly visible (42%..58% living sweep) */
+  var splitY=Math.round((0.50+Math.sin(s/60*Math.PI*2)*0.07)*416);
+  var topLayer=
+    fluxDigitSvg(h[0],20,30,118,168,'#ffffff','#000000')+
+    fluxDigitSvg(h[1],152,30,164,168,'#ffffff','#000000')+
+    fluxDigitSvg(m[0],20,214,118,172,'#ffffff','#000000')+
+    fluxDigitSvg(m[1],152,214,164,172,'#ffffff','#000000');
+  var botLayer=
+    fluxDigitSvg(h[0],20,30,118,168,'#000000','#343538')+
+    fluxDigitSvg(h[1],152,30,164,168,'#000000','#343538')+
+    fluxDigitSvg(m[0],20,214,118,172,'#000000','#343538')+
+    fluxDigitSvg(m[1],152,214,164,172,'#000000','#343538');
+  return '<svg viewBox="0 0 336 416" preserveAspectRatio="xMidYMid slice">'+
+    '<defs>'+
+      '<clipPath id="fxTop"><rect x="0" y="0" width="336" height="'+splitY+'"/></clipPath>'+
+      '<clipPath id="fxBot"><rect x="0" y="'+splitY+'" width="336" height="'+(416-splitY)+'"/></clipPath>'+
+    '</defs>'+
+    '<g clip-path="url(#fxTop)"><rect width="336" height="416" fill="#000000"/>'+topLayer+'</g>'+
+    '<g clip-path="url(#fxBot)"><rect width="336" height="416" fill="#343538"/>'+botLayer+'</g>'+
+    '<line x1="0" y1="'+splitY+'" x2="336" y2="'+splitY+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>'+
+  '</svg>';
+}
 function analogSvg(n){
   var hh=n.getHours()%12,mm=n.getMinutes(),ss=n.getSeconds(),tk='',nm='';
   for(var q=0;q<60;q++){var big=q%5===0,r1=big?37:40,r2=43,an=q*6*Math.PI/180;tk+='<line x1="'+(50+r1*Math.sin(an)).toFixed(2)+'" y1="'+(50-r1*Math.cos(an)).toFixed(2)+'" x2="'+(50+r2*Math.sin(an)).toFixed(2)+'" y2="'+(50-r2*Math.cos(an)).toFixed(2)+'" stroke="currentColor" stroke-opacity="'+(big?.92:.38)+'" stroke-width="'+(big?1.6:.7)+'" stroke-linecap="round"/>'}
@@ -3641,21 +3886,21 @@ function wBg(){
 }
 function wRenderFrameBar(){
   var bar=G('wFrameBar');if(!bar)return;
-  var cur=wos.getAttribute('data-wframe')||ls('wframe','square');
+  var cur=wos.getAttribute('data-wframe')||ls('wframe','s11');
   bar.innerHTML=WFRAMES.map(function(f){return '<button type="button" class="'+(f[0]===cur?'on':'')+'" data-fr="'+f[0]+'">'+f[1]+'</button>'}).join('');
   Array.prototype.forEach.call(bar.children,function(b){
     b.onclick=function(){hap();var fr=b.getAttribute('data-fr');wFrame(fr);wToast('⌚ '+WFRAMES.filter(function(x){return x[0]===fr})[0][1])};
   });
 }
 function wFrame(id){
-  if(!WFRAMES.some(function(x){return x[0]===id}))id='square';
+  if(!WFRAMES.some(function(x){return x[0]===id}))id='s11';
   wos.setAttribute('data-wframe',id);lw('wframe',id);
   wRenderFrameBar();
   wLast='';wFaceUpd();
 }
 var FACE_WALL={eclipse:'w_eclipse',goldsilk:'w_goldsilk',emwave:'w_emwave',sapring:'w_sapring',crimsonneb:'w_crimson',arcticfrost:'w_arctic',earth:'w_earth',spartan:'w_spartan',glass17:'w_glass17',caldark:'w_caldark',calsilv:'w_calsilv',monoglass:'w_monogl'};
 function wFace(id){
-  if(!LKS.some(function(x){return x[0]===id}))id='glass';
+  if(!LKS.some(function(x){return x[0]===id}))id='s11flow';
   wos.setAttribute('data-wf',id);lw('wf',id);
   if(FACE_WALL[id]){lw('wall',FACE_WALL[id]);wBg();}
   wLast='';wFaceUpd();
@@ -3665,6 +3910,101 @@ function shortSmsTitle(raw){
   if(!s)return 'ARCO SMS';
   var parts=s.split(/\s+/);
   return parts.slice(0,2).join(' ').slice(0,16);
+}
+function wBossCountdown(){
+  var n=new Date(),t=new Date(n);t.setHours(20,0,0,0);if(n>=t)t.setDate(t.getDate()+1);
+  var s=Math.max(0,Math.floor((t-n)/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60);
+  return p2(h)+':'+p2(m);
+}
+function wBuildStack(){
+  var el=G('wStack');if(!el)return;
+  el.innerHTML=
+    '<div class="ws-hdr"><b>ARCO OS · SMART STACK</b><span id="wsTime">--:--</span></div>'+
+    '<div class="ws-card hero" id="wsCoinCard">'+
+      '<div class="ws-lbl"><span>🪙 ARCO COIN</span><span id="wsLv">Lv 1</span></div>'+
+      '<div class="ws-big" id="wsBal">0 $ARCO</div>'+
+      '<div class="ws-sub" id="wsAura">0.00 ₳ AURA · +0/soat</div>'+
+      '<div class="ws-row">'+
+        '<button class="ws-tap" id="wsTapBtn" type="button">🪙 BOSISH (+1)</button>'+
+        '<button class="ws-open" id="wsPlayBtn" type="button">O‘yin ↗</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="ws-card" id="wsPowerCard">'+
+      '<div class="ws-lbl"><span>⚡ QUVVAT &amp; BATAREYA</span><span id="wsBatSt">FAOL</span></div>'+
+      '<div class="ws-bars">'+
+        '<div class="ws-bar-box"><div class="ws-bar-t"><span>⚡ Quvvat</span><b id="wsEnPct">100%</b></div><div class="ws-track"><div class="ws-fill" id="wsEnFill" style="width:100%;background:linear-gradient(90deg,#38bdf8,#4ade80)"></div></div></div>'+
+        '<div class="ws-bar-box"><div class="ws-bar-t"><span>🔋 Batareya</span><b id="wsBatPct">100%</b></div><div class="ws-track"><div class="ws-fill" id="wsBatFill" style="width:100%;background:linear-gradient(90deg,#4ade80,#facc15)"></div></div></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="ws-card bank" id="wsBankCard">'+
+      '<div class="ws-lbl"><span>💳 ARCO BANK</span><span id="wsCardTier">ARCO START</span></div>'+
+      '<div class="ws-big" id="wsCardNum" style="font-size:15px;font-family:ui-monospace,monospace;letter-spacing:.08em">9090 12•• •••• ••••</div>'+
+      '<div class="ws-sub" id="wsCardSub">ARCO Card · ₳ AURA hisob</div>'+
+    '</div>'+
+    '<div class="ws-card boss" id="wsBossCard">'+
+      '<div class="ws-lbl"><span>⚔️ BOSS JANGI (20:00)</span><span id="wsBossCd">00:00</span></div>'+
+      '<div class="ws-sub" id="wsDailySt">🎁 Kunlik bonus tekshirilmoqda…</div>'+
+    '</div>'+
+    '<div class="ws-card" id="wsSmsCard">'+
+      '<div class="ws-lbl"><span>🔔 SMS &amp; XABARNOMALAR</span><span id="wsSmsCnt">0</span></div>'+
+      '<div id="wsSmsList"></div>'+
+    '</div>'+
+    '<div class="ws-card" style="cursor:default">'+
+      '<div class="ws-lbl"><span>⚡ TEZKOR ILOVALAR</span><span>ARCO OS</span></div>'+
+      '<div class="ws-dock">'+
+        '<button type="button" id="wsD1"><i>🪙</i>Bos</button>'+
+        '<button type="button" id="wsD2"><i>🔋</i>Batareya</button>'+
+        '<button type="button" id="wsD3"><i>⚙️</i>Sozlama</button>'+
+      '</div>'+
+    '</div>'+
+    '<button class="ws-all-btn" id="wsAllApps" type="button">⊞ Barcha ilovalar (22)</button>';
+  G('wsTapBtn').addEventListener('pointerdown',function(e){
+    e.preventDefault();e.stopPropagation();hap();
+    try{G('coinBtn').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}))}catch(x){}
+    wStackUpd();wFaceUpd();
+  });
+  G('wsPlayBtn').onclick=function(e){e.stopPropagation();hap();wGameGo('mine')()};
+  G('wsCoinCard').onclick=function(){hap();wOpen(wById('tap'))};
+  G('wsPowerCard').onclick=function(){hap();wOpen(wById('bat'))};
+  G('wsBankCard').onclick=function(){hap();wGameGo('shop','bank')()};
+  G('wsBossCard').onclick=function(){hap();wGameGo('shop','hub')()};
+  G('wsSmsCard').onclick=function(){hap();wOpen(wById('notif'))};
+  G('wsD1').onclick=function(){hap();wOpen(wById('tap'))};
+  G('wsD2').onclick=function(){hap();wOpen(wById('bat'))};
+  G('wsD3').onclick=function(){hap();wOpen(wById('set'))};
+  G('wsAllApps').onclick=function(){hap();wSet('grid')};
+  wStackUpd();
+}
+function wStackUpd(){
+  if(!G('wsBal'))return;
+  var bal=num(function(){return S.balance},0),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1;
+  var ep=Math.max(0,Math.min(100,en/mx*100)),bp=Math.max(0,Math.min(100,num(function(){return S.batPct},100)));
+  var tap=num(function(){return getTap()},1),pph=num(function(){return getPPH()},0);
+  var lv=1;try{lv=getLevelInfo(S.totalEarned||0).lv}catch(e){}
+  var aura=(bal/1000).toFixed(bal/1000>=1000?0:2);
+  G('wsTime').textContent=tm(new Date());
+  G('wsLv').textContent='Lv '+lv+'/100';
+  G('wsBal').textContent=F(bal)+' $ARCO';
+  G('wsAura').textContent=aura+' ₳ AURA · +'+F(pph)+'/soat';
+  G('wsTapBtn').textContent='🪙 BOSISH (+'+F(tap)+')';
+  G('wsEnPct').textContent=Math.round(ep)+'%';
+  G('wsEnFill').style.width=ep.toFixed(1)+'%';
+  G('wsBatPct').textContent=bp.toFixed(bp<10?1:0)+'%';
+  G('wsBatFill').style.width=bp.toFixed(1)+'%';
+  G('wsBatFill').style.background=bp<20?'linear-gradient(90deg,#f87171,#dc2626)':bp<=50?'linear-gradient(90deg,#facc15,#d97706)':'linear-gradient(90deg,#4ade80,#22c55e)';
+  G('wsBatSt').textContent=bp<=0?'TO‘XTAGAN':'FAOL';
+  G('wsBatSt').style.color=bp<=0?'#f87171':'#86efac';
+  var numStr='9090 12•• •••• ••••';
+  try{var full=genCardNumber();if(full)numStr=full.slice(0,7)+'•• •••• '+full.slice(-4);}catch(e){}
+  G('wsCardNum').textContent=numStr;
+  var role=(function(){try{return isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(S.cardTier||'START').toUpperCase()}catch(e){return 'START'}})();
+  G('wsCardTier').textContent=role;
+  G('wsBossCd').textContent=wBossCountdown();
+  var left=num(function(){return 86400000-(Date.now()-S.lastDaily)},0);
+  G('wsDailySt').textContent=left<=0?'🎁 Kunlik bonus tayyor! Ochish uchun bosing.':'🎁 Keyingi bonus: '+Math.floor(left/3600000)+'s '+Math.floor(left%3600000/60000)+'d';
+  var arr=(typeof S!=='undefined'&&Array.isArray(S.notifs))?S.notifs:[];
+  G('wsSmsCnt').textContent=String(arr.length);
+  G('wsSmsList').innerHTML=arr.length?arr.slice(0,2).map(function(n){return '<div class="ws-sms"><b>'+esc2(shortSmsTitle(n.title))+'</b>'+esc2(String(n.body||'').slice(0,52))+'</div>'}).join(''):'<div class="ws-sms">Yangi xabar yo‘q</div>';
 }
 function wFaceUpd(){
   var n=new Date(),tt=tm(n),bal=num(function(){return S.balance},0),en=num(function(){return S.energy},0),mx=num(function(){return S.maxEnergy},1)||1,bp=num(function(){return S.batPct},100),bt='🪙 '+F(bal);
@@ -3677,8 +4017,14 @@ function wFaceUpd(){
     var arr=(typeof S!=='undefined'&&Array.isArray(S.notifs))?S.notifs:[],un=arr.filter(function(x){return !x.read}).length;
     G('wfNotif').textContent=arr.length?(un>0?'🔔 '+un+' · ':'🔔 ')+shortSmsTitle(arr[0].title):'🔔 ARCO SMS';
   }
-  if(wos.getAttribute('data-wf')==='analog')G('wfAn').innerHTML=analogSvg(n);
+  var wfCur=wos.getAttribute('data-wf');
+  if(wfCur==='analog')G('wfAn').innerHTML=analogSvg(n);
+  if(G('wfS11')){
+    if(wfCur==='s11flow'){var fk='fl|'+tt;if(G('wfS11').getAttribute('data-k')!==fk){G('wfS11').setAttribute('data-k',fk);G('wfS11').innerHTML=s11FlowSvg(n)}}
+    else if(wfCur==='s11flux'){var xk='fx|'+tt+'|'+n.getSeconds();if(G('wfS11').getAttribute('data-k')!==xk){G('wfS11').setAttribute('data-k',xk);G('wfS11').innerHTML=s11FluxSvg(n)}}
+  }
   if(wst==='grid'||wst==='app')G('wTime').textContent=tt;
+  if(wst==='stack')wStackUpd();
 }
 function pgNotif(b){
   var arr=(typeof S!=='undefined'&&Array.isArray(S.notifs))?S.notifs:[];
@@ -3729,7 +4075,7 @@ function wOpen(a){
   a.page(b);wSet('app');
 }
 function pgTap(b){
-  b.innerHTML='<button class="wp-coin" id="wpCoin" type="button" aria-label="Tanga"><img id="wpImg" alt=""></button><div class="wp-bal"><b id="wpBal">0</b><span id="wpTap"></span></div>';
+  b.innerHTML='<div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.4);font:800 10px var(--cfont);letter-spacing:.14em;color:#fef08a;z-index:5">🪙 BOSING</div><button class="wp-coin" id="wpCoin" type="button" aria-label="Tanga"><img id="wpImg" alt=""></button><div class="wp-bal"><b id="wpBal">0</b><span id="wpTap"></span></div>';
   var im=G('coinImg');G('wpImg').src=im?im.getAttribute('src'):'';
   G('wpCoin').addEventListener('pointerdown',function(e){
     e.preventDefault();hap();var before=num(function(){return S.balance},0);
@@ -3766,14 +4112,14 @@ function pgFr(b){
   wUpd();
 }
 function pgSet(b){
-  var wf=ls('wf','glass'),w=ls('wall','w_emwave'),ac=ls('wacc',WACC[0]),fr=ls('wframe','square');
+  var wf=ls('wf','s11flow'),w=ls('wall','w_emwave'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11');
   b.innerHTML='<div class="os-row"><div>Musiqa</div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="psM"></button></div>'+
    '<div class="os-row"><div>Til (8 ta)</div><button class="os-btn" id="psL"></button></div>'+
    '<div class="os-row"><div>Soat bilan boshlash</div><button class="os-sw'+(ls('auto','1')==='1'?' on':'')+'" id="psA"></button></div>'+
-   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Korpus turi (4 tur)</div><div class="wa-list" id="psFr"></div>'+
+   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Korpus turi (5 tur)</div><div class="wa-list" id="psFr"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Aksent rangi</div><div class="wa-sw" id="psC"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Oboylar (12 HD + Gradient)</div><div class="wa-wgrid" id="psW"></div>'+
-   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Siferblat (32 ta)</div><div class="wa-list" id="psF"></div>';
+   '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Siferblat (34 ta)</div><div class="wa-list" id="psF"></div>';
   G('psL').textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})();
   G('psM').onclick=function(){try{toggleMusic()}catch(e){}this.classList.toggle('on')};
   G('psL').onclick=function(){try{cycleLang()}catch(e){}this.textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})()};
@@ -3809,7 +4155,7 @@ function wUpd(){
   if(el=G('pfA')){el.textContent=num(function(){return S.ref1Count},0);G('pfB').textContent=num(function(){return S.ref2Count},0)}
 }
 function nextFace(){
-  var i=0,c=ls('wf','glass');LKS.forEach(function(x,k){if(x[0]===c)i=k});
+  var i=0,c=ls('wf','s11flow');LKS.forEach(function(x,k){if(x[0]===c)i=k});
   var nx=LKS[(i+1)%LKS.length];wFace(nx[0]);wToast('🎨 '+nx[1]);
 }
 function nextWall(){
@@ -3821,19 +4167,21 @@ function nextWall(){
 function wCCRender(){
   var t=G('wCCT');t.innerHTML='';var mus=num(function(){return S.musicOn?1:0},0);
   [{e:'🔔',n:'SMS',on:0,f:function(){G('wCC').classList.remove('open');wOpen(wById('notif'))}},
-   {e:'⌚',n:'Korpus',on:0,f:function(){var i=0,c=ls('wframe','square');WFRAMES.forEach(function(x,k){if(x[0]===c)i=k});var nx=WFRAMES[(i+1)%WFRAMES.length];wFrame(nx[0]);wToast('⌚ '+nx[1])}},
+   {e:'🗂️',n:'Vidjet',on:0,f:function(){G('wCC').classList.remove('open');wSet('stack');wStackUpd()}},
+   {e:'⌚',n:'Korpus',on:0,f:function(){var i=0,c=ls('wframe','s11');WFRAMES.forEach(function(x,k){if(x[0]===c)i=k});var nx=WFRAMES[(i+1)%WFRAMES.length];wFrame(nx[0]);wToast('⌚ '+nx[1])}},
    {e:'🎵',n:'Musiqa',on:mus,f:function(){try{toggleMusic()}catch(e){}wCCRender()}},
    {e:'🌐',n:'Til',on:0,f:function(){try{cycleLang()}catch(e){}}},
    {e:'🎨',n:'Siferblat',on:0,f:nextFace},
    {e:'🖼️',n:'Oboy',on:0,f:nextWall},
    {e:'🔋',n:'Batareya',on:0,f:function(){G('wCC').classList.remove('open');wOpen(wById('bat'))}},
-   {e:'🎮',n:'O‘yin',on:0,f:function(){wGameGo('mine')()}}].forEach(function(x){var b=document.createElement('button');b.className=x.on?'on':'';b.innerHTML='<i>'+x.e+'</i>'+x.n;b.onclick=function(){hap();x.f()};t.appendChild(b)});
+   {e:'🎮',n:'ARCO Coin',on:0,f:function(){wGameGo('mine')()}}].forEach(function(x){var b=document.createElement('button');b.className=x.on?'on':'';b.innerHTML='<i>'+x.e+'</i>'+x.n;b.onclick=function(){hap();x.f()};t.appendChild(b)});
 }
 function wCCToggle(){if(wst==='boot')return;var c=G('wCC');if(!c.classList.contains('open'))wCCRender();c.classList.toggle('open')}
 function openWatch(skipBoot){
   document.body.classList.remove('os-game');
-  wFrame(ls('wframe','square'));
-  wos.style.setProperty('--wa',ls('wacc',WACC[0]));wBg();wFace(ls('wf','glass'));wBuildGrid();wScale();
+  if(!ls('v26_s11','')){lw('v26_s11','1');lw('wframe','s11');lw('wf','s11flow');}
+  wFrame(ls('wframe','s11'));
+  wos.style.setProperty('--wa',ls('wacc',WACC[0]));wBg();wFace(ls('wf','s11flow'));wBuildStack();wBuildGrid();wScale();
   wos.classList.add('on');wos.setAttribute('aria-hidden','false');G('wCC').classList.remove('open');
   try{window.Telegram.WebApp.disableVerticalSwipes&&window.Telegram.WebApp.disableVerticalSwipes()}catch(e){}
   clearInterval(wTimer);wTimer=setInterval(function(){if(!wos.classList.contains('on'))return;wFaceUpd();wUpd()},500);
@@ -3847,14 +4195,15 @@ function closeWatch(toGame){
 }
 function wScale(){var s=Math.min(1.0,(innerWidth-42)/392,(innerHeight-230)/600);G('wStage').style.transform='scale('+Math.max(.46,s).toFixed(3)+')'}
 window.addEventListener('resize',wScale);
-G('wCrown').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='face')wSet('grid');else if(wst==='grid'||wst==='app')wSet('face')});
+G('wCrown').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='face')wSet('grid');else if(wst==='stack'||wst==='grid'||wst==='app')wSet('face')});
 G('wSide').addEventListener('click',function(){hap();wCCToggle()});
 if(G('wAction'))G('wAction').addEventListener('click',function(){hap();wOpen(wById('tap'))});
 G('wBack').addEventListener('click',function(){hap();wSet('grid')});
 G('wGameBtn').addEventListener('click',function(){hap();wGameGo('mine')()});
+if(G('wStackQuick'))G('wStackQuick').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='stack')wSet('face');else{var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd();}});
 if(G('wFaceQuick'))G('wFaceQuick').addEventListener('click',function(){hap();nextFace()});
 if(G('wWallQuick'))G('wWallQuick').addEventListener('click',function(){hap();nextWall()});
-if(G('wfGrab'))G('wfGrab').addEventListener('click',function(){hap();wSet('grid')});
+if(G('wfGrab'))G('wfGrab').addEventListener('click',function(){hap();var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd()});
 if(G('wfNotif'))G('wfNotif').addEventListener('click',function(){hap();wOpen(wById('notif'))});
 G('wfB').addEventListener('click',function(){hap();wOpen(wById('tap'))});
 G('wfE').addEventListener('click',function(){hap();wOpen(wById('en'))});
@@ -3867,8 +4216,10 @@ G('osPillHit').addEventListener('click',function(){hap();openWatch(true)});
   s.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
   s.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
     if(G('wCC').classList.contains('open')){if(dy<-40)G('wCC').classList.remove('open');return}
-    if(wst==='face'&&dy<-50&&Math.abs(dx)<70)wSet('grid');
-    else if(wst==='face'&&dy>60&&Math.abs(dx)<70){wCCToggle()}
+    if(wst==='face'&&dy<-48&&Math.abs(dx)<75){var st=G('wStack');if(st)st.scrollTop=0;wSet('stack');wStackUpd();}
+    else if(wst==='face'&&dy>55&&Math.abs(dx)<75){wCCToggle()}
+    else if(wst==='stack'&&dy>75&&G('wStack').scrollTop<=0&&Math.abs(dx)<70){wSet('face')}
+    else if(wst==='stack'&&dx>80&&Math.abs(dy)<70){wSet('face')}
     else if((wst==='grid'||wst==='app')&&dx>80&&Math.abs(dy)<70)wSet(wst==='app'?'grid':'face');
     else if(wst==='grid'&&dy>90&&G('wGrid').scrollTop<=0&&Math.abs(dx)<60)wCCToggle();
   },{passive:true});
