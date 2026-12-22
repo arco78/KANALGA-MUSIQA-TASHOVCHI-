@@ -8,7 +8,7 @@ TOKEN = os.environ.get("BOT_TOKEN", "")
 BASE_WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/").strip()
 if not BASE_WEBAPP_URL.endswith("/") and "?" not in BASE_WEBAPP_URL:
     BASE_WEBAPP_URL += "/"
-WEBAPP_VER = f"21-{int(time.time())}"
+WEBAPP_VER = f"23-{int(time.time())}"
 WEBAPP_URL = BASE_WEBAPP_URL if "?" in BASE_WEBAPP_URL else f"{BASE_WEBAPP_URL}?v={WEBAPP_VER}"
 
 OWNER_USERNAME = "ra1kxim"

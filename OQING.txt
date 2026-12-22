@@ -1,21 +1,36 @@
-ARCO COIN — v21 (HAMMASI BITTA ARXIVDA)
-=======================================
+ARCO COIN — TO'LIQ PAKET (v23)
+==================================
 
-JOYLASHTIRISH:
-1) GitHub Pages (o'yin):
-   - "index.html" faylini va "assets/" papkasini repository ROOT (asosiy) papkasiga yuklang.
-   - Link: https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/
+YANGILIKLAR (v23):
+1. 10 ta Yangi Hub Funksiyasi (Tema/Top -> 🎮 Hub bo'limi):
+   - ARCO Kredit: 10K / 50K / 200K / 1M $ARCO (+12%..+20% foiz), qaytarish va SMS eslatma.
+   - Klan / Jamoa: klan ochish/qo'shilish, umumiy xazina (+10K/+50K), haftalik bonus (Firebase /clans/).
+   - ARCO Depozit: 3 kun (+5%), 5 kun (+12%), 7 kun (+25%) omonat.
+   - ARCO Auksion: noyob karta raqamlari va Imperator Aura #150 (Owner xazinasiga).
+   - Chiroyli karta raqami tanlash (Bank bo'limi): Kumush (50K), Oltin (500K), VIP (5M).
+   - Kunlik Boss Jangi: har kuni soat 20:00 da taymer, jonli HP chiziq, crit zarbalar (Firebase /boss/).
+   - Stiker / Avatar do'koni: 8 ta stiker.
+   - Harakatlanuvchi profil ramkalari (6 ta) va maxsus unvonlar (6 ta).
+   - Oylik Battle Pass: 30 bosqichli Bepul + VIP (500K $ARCO -> Owner).
+   - ARCO Kino / Viktorina: 4 ta savol va mukofotlar.
+   - Statistika: real-vaqt ko'rsatkichlar (boshlang'ich 28+ oylik o'yinchi).
 
-2) Render (Telegram bot):
-   - "bot.py" faylini yuklab "Manual Deploy" bosing (WEBAPP_VER: v21).
+2. 8 Til To'liq Tarjima (aralash til yo'q!):
+   - UZ, RU, EN, KO, ES, DE, PT, TR
+   - Pastdagi menyu (Bosh, Kuchaytir, Topish, Do'stlar, Tema/Top, Ega, Admin), Batareya/Boost,
+     Shop 6 bo'limi va 1000% BOOST tugmasi tanlangan tilga darhol o'tadi.
 
-v21 YANGILIKLARI:
-- Virtual karta: ARCO BANK • ARCO CARD, dunyoda yo'q maxsus bosh kod — 9090 12XX XXXX XXXX.
-- Eski barcha karta bosh kodlari (8600 / 9860 / 5554) avtomatik ravishda 9090 12 ga yangilanadi.
-- Karta narxi: 100,000 $ARCO (Owner 6546431946 balansiga tushadi).
-- Yangi valyuta: AURA (belgisi: ₳, kurs: 1 ₳ = 1,000 $ARCO).
-- Galereyadan o'z rasmingizni kartaga qo'yish, almashtirish va o'chirish + 10 xil dizayn.
-- Emerald Monarch (VIP I, 20 Stars) rasmi tuzatilgan (barcha 48/48 rasm to'liq ishlaydi).
-- Barcha oldingi imkoniyatlar saqlangan: ARCO Treyd (300,000 $ARCO → Owner balansiga), P2P + 4 juftlikli Jonli Bozor, 100 ta jonli Aura, 24 ta bepul tema, 10 darajali Batareya, ARCO Watch OS, 12 soatlik 1000% Boost va referal sinxroni.
+3. Avvalgi v22 imkoniyatlari hammasi saqlangan:
+   - ARCO BANK / ARCO CARD (9090 12XX XXXX XXXX), 10 ta karta (5,000 -> 1,000,000,000 $ARCO) + 10K bonus.
+   - ARCO Admin shaxsiy kartasi (+1,000,000 $ARCO bir martalik) & ARCO Owner kartasi.
+   - Galereyadan karta orqa foniga rasm qo'yish & ₳ AURA valyuta (1 ₳ = 1,000 $ARCO).
+   - 150 ta Aura, Lv 1-100 daraja tizimi, 12 soatda tiklanadigan 3 ta Turbo, Batareya tizimi.
+   - ARCO Watch OS: 26 ta siferblat, 12 ta fon (6 ta sizning rasmlaringiz), 4 ta ramka, jonli SMS ticker.
+   - Owner: ID 6546431946 (@ra1kxim).
 
-Owner: @ra1kxim (ID: 6546431946)
+O'RNATISH:
+1) GitHub Pages (https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/):
+   - index.html faylini va assets/ papkasini (56 ta fayl) repository ROOT ga yuklang.
+2) Render (Bot):
+   - bot.py faylini yuklab, Render da Manual Deploy -> Deploy latest commit bosing.
+   - WEBAPP_VER = v23 ga yangilangan (kesh avtomatik tozalanadi).
