@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARCO Coin — Liquid Glass v5</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-highlight: rgba(255, 255, 255, 0.38);
+      --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.74);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #03131d;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.35) 0%, transparent 55%),
+        linear-gradient(160deg, #03131d 0%, #07202b 45%, #040914 100%);
+      background-attachment: fixed;
+      transition: background 0.6s ease;
+    }
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .flake {
+      position: absolute; top: -12px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translateY(105vh) translateX(24px); } }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(75px); opacity: 0.42;
+      z-index: 0; pointer-events: none; animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 260px; height: 260px; background: #10b981; top: -60px; left: -60px; }
+    .orb-2 { width: 280px; height: 280px; background: #38bdf8; bottom: 80px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 200px; height: 200px; background: #f59e0b; top: 40%; left: 30%; opacity: 0.2; animation-delay: -9s; }
+    @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, 25px) scale(1.12); } }
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight), inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+    .app { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 14px 14px 104px; min-height: 100vh; display: flex; flex-direction: column; gap: 12px; }
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: 22px; gap: 8px; }
+    .profile { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center;
+      font-weight: 800; font-size: 16px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(16, 185, 129, 0.55));
+      border: 1px solid rgba(255, 255, 255, 0.42);
+    }
+    .user-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-lvl { font-size: 11px; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 12px; color: #fff; font-size: 15px; cursor: pointer; display: grid; place-items: center; }
+    .icon-btn.active-music { border-color: rgba(56, 189, 248, 0.85); box-shadow: 0 0 16px rgba(56, 189, 248, 0.45); }
+    .theme-btn { padding: 8px 12px; border-radius: 14px; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .music-bar { padding: 10px 14px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+    .music-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .music-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-sub { font-size: 10px; color: var(--text-muted); }
+    .mini-btn { padding: 6px 10px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .balance-card { padding: 16px 18px; border-radius: 26px; text-align: center; }
+    .balance-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .balance-amount { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-pill { padding: 9px 8px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .stat-pill .val { font-size: 13px; font-weight: 800; }
+    .stat-pill .lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .tap-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 0; position: relative; }
+    .coin-btn {
+      width: 236px; height: 236px; border-radius: 50%; position: relative; display: grid; place-items: center; cursor: pointer;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), rgba(56, 189, 248, 0.16) 45%, rgba(16, 185, 129, 0.18) 100%);
+      backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), 0 0 42px rgba(56, 189, 248, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      transition: transform 0.08s ease;
+    }
+    .coin-btn:active { transform: scale(0.93); }
+    .coin-core {
+      width: 184px; height: 184px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.34); box-shadow: inset 0 2px 10px rgba(255,255,255,0.45);
+    }
+    .coin-logo { font-size: 40px; font-weight: 900; letter-spacing: 3px; background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .coin-sub { font-size: 12px; font-weight: 800; letter-spacing: 4px; color: rgba(255,255,255,0.78); margin-top: 4px; }
+    .float-plus { position: absolute; font-size: 26px; font-weight: 900; color: #fff; text-shadow: 0 2px 12px rgba(56, 189, 248, 0.95); pointer-events: none; animation: floatUp 0.85s ease-out forwards; z-index: 10; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-90px) scale(1.2); } }
+    .energy-card { padding: 12px 16px; border-radius: 20px; }
+    .energy-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .energy-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); }
+    .energy-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #38bdf8, #a78bfa); transition: width 0.2s ease; }
+    .dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 432px; padding: 8px; border-radius: 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; z-index: 20;
+    }
+    .dock-btn { padding: 10px 6px; border-radius: 16px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .dock-btn.active { color: #fff; background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); }
+    .dock-btn span.ico { font-size: 18px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(10px); z-index: 50; display: none; align-items: flex-end; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; max-height: 80vh; border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h3 { font-size: 16px; font-weight: 800; }
+    .close-btn { width: 32px; height: 32px; border-radius: 12px; color: #fff; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); cursor: pointer; font-weight: 800; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; overflow-y: auto; padding-right: 4px; }
+    .theme-item { padding: 12px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer; }
+    .theme-item .t-title { font-size: 12px; font-weight: 800; }
+    .theme-item .t-desc { font-size: 10px; opacity: 0.82; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="snow-layer" id="snow"></div>
+
+  <div class="app">
+    <header class="header liquid-glass">
+      <div class="profile">
+        <div class="avatar">A</div>
+        <div>
+          <div class="user-name" id="userName">ARCO Player</div>
+          <div class="user-lvl">Level 1 • Liquid Glass</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn liquid-glass" id="musicBtn" title="Last Christmas (tiq-tiq)">🎵</button>
+        <button class="icon-btn liquid-glass" id="soundToggle" title="Tap ovozi">🔊</button>
+        <button class="theme-btn liquid-glass" id="openThemes">🎨 Fon (20)</button>
+      </div>
+    </header>
+
+    <section class="music-bar liquid-glass">
+      <div class="music-meta">
+        <span>⏱️</span>
+        <div style="min-width:0;">
+          <div class="music-title">Last Christmas (Tick-Tock Remix)</div>
+          <div class="music-sub" id="musicStatus">O‘chirilgan — bosib yoqing</div>
+        </div>
+      </div>
+      <button class="mini-btn" id="toggleMusicBtn">▶️ Yoqish</button>
+    </section>
+
+    <section class="balance-card liquid-glass">
+      <div class="balance-label">ARCO Balance</div>
+      <div class="balance-amount" id="balance">0</div>
+      <div class="stats-row">
+        <div class="stat-pill"><div class="val" id="perTap">+5</div><div class="lbl">Per Tap</div></div>
+        <div class="stat-pill"><div class="val">0</div><div class="lbl">Soatiga</div></div>
+        <div class="stat-pill"><div class="val">Christmas</div><div class="lbl">Mavsum</div></div>
+      </div>
+    </section>
+
+    <main class="tap-stage" id="tapStage">
+      <div class="coin-btn" id="coinBtn" aria-label="ARCO Coin">
+        <div class="coin-core">
+          <div class="coin-logo">ARCO</div>
+          <div class="coin-sub">COIN</div>
+        </div>
+      </div>
+    </main>
+
+    <section class="energy-card liquid-glass">
+      <div class="energy-head">
+        <span>⚡️ Energiya</span>
+        <span id="energyText">1000 / 1000</span>
+      </div>
+      <div class="energy-track"><div class="energy-fill" id="energyFill"></div></div>
+    </section>
+  </div>
+
+  <nav class="dock liquid-glass">
+    <button class="dock-btn active"><span class="ico">🪙</span><span>Tap</span></button>
+    <button class="dock-btn" onclick="alert('Vazifalar bo'limi tez orada!')"><span class="ico">📋</span><span>Vazifalar</span></button>
+    <button class="dock-btn" onclick="alert('Do'stlar bo'limi tez orada!')"><span class="ico">👥</span><span>Do'stlar</span></button>
+    <button class="dock-btn" id="dockThemes"><span class="ico">❄️</span><span>Fonlar</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal liquid-glass">
+      <div class="modal-head">
+        <h3>20 ta Liquid Glass Fonlar</h3>
+        <button class="close-btn" id="closeThemes">✕</button>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready(); tg.expand();
+      const firstName = tg.initDataUnsafe?.user?.first_name;
+      if (firstName) document.getElementById('userName').textContent = firstName;
+    }
+
+    let soundEnabled = localStorage.getItem('arco_sound') !== 'off';
+    let audioCtx = null, musicTimer = null, musicPlaying = false, stepIndex = 0;
+
+    const soundToggle = document.getElementById('soundToggle');
+    const musicBtn = document.getElementById('musicBtn');
+    const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+    const musicStatus = document.getElementById('musicStatus');
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function updateSoundIcon() { soundToggle.textContent = soundEnabled ? '🔊' : '🔇'; }
+    updateSoundIcon();
+
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('arco_sound', soundEnabled ? 'on' : 'off');
+      updateSoundIcon();
+      if (soundEnabled) playTapSound();
+    });
+
+    function playTapSound() {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        [0, 0.035].forEach((offset, i) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(i === 0 ? 580 : 720, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(180, now + offset + 0.045);
+          gain.gain.setValueAtTime(0.24, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.05);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + offset); osc.stop(now + offset + 0.055);
+        });
+      } catch (e) {}
+    }
+
+    function playTickTock(isTick) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isTick ? 1850 : 1420, now);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.035);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.04);
+    }
+
+    const melody = [659.25, 659.25, 587.33, 0, 659.25, 659.25, 587.33, 0, 783.99, 783.99, 783.99, 659.25, 587.33, 587.33, 493.88, 0];
+    function playNote(freq, dur = 0.24) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    }
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        clearInterval(musicTimer); musicTimer = null; musicPlaying = false;
+        musicBtn.classList.remove('active-music'); toggleMusicBtn.textContent = '▶️ Yoqish';
+        musicStatus.textContent = 'O‘chirilgan — bosib yoqing';
+        return;
+      }
+      ensureAudio(); musicPlaying = true;
+      musicBtn.classList.add('active-music'); toggleMusicBtn.textContent = '⏸ To‘xtatish';
+      musicStatus.textContent = 'Chalyapti • tiq-tiq ritm bilan';
+      musicTimer = setInterval(() => {
+        playTickTock(stepIndex % 2 === 0);
+        playNote(melody[stepIndex % melody.length], 0.25);
+        stepIndex++;
+      }, 330);
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+    toggleMusicBtn.addEventListener('click', toggleMusic);
+
+    const STORAGE_VERSION = 'v5';
+    let balance = Number(localStorage.getItem('arco_balance') || 0);
+    const maxEnergy = 1000;
+    const perTap = 5;
+    const energyRegenPerSec = 2;
+    const energyCostPerTap = 1;
+
+    let energyState = (() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem('arco_energy_state') || 'null');
+        if (raw && raw.v === STORAGE_VERSION && typeof raw.energy === 'number' && typeof raw.updatedAt === 'number') {
+          const elapsedSec = Math.max(0, Math.floor((Date.now() - raw.updatedAt) / 1000));
+          const recovered = Math.min(maxEnergy, Math.max(0, raw.energy) + elapsedSec * energyRegenPerSec);
+          return { v: STORAGE_VERSION, energy: recovered, updatedAt: Date.now() };
+        }
+      } catch (e) {}
+      return { v: STORAGE_VERSION, energy: maxEnergy, updatedAt: Date.now() };
+    })();
+
+    let energy = energyState.energy;
+    let isPointerDown = false;
+    let lastTapTime = 0;
+
+    const balanceEl = document.getElementById('balance');
+    const energyText = document.getElementById('energyText');
+    const energyFill = document.getElementById('energyFill');
+    const coinBtn = document.getElementById('coinBtn');
+    const tapStage = document.getElementById('tapStage');
+
+    function saveState() {
+      localStorage.setItem('arco_balance', String(balance));
+      localStorage.setItem('arco_energy', String(energy));
+      localStorage.setItem('arco_energy_state', JSON.stringify({
+        v: STORAGE_VERSION,
+        energy: energy,
+        updatedAt: Date.now()
+      }));
+    }
+
+    function render() {
+      energy = Math.max(0, Math.min(maxEnergy, Math.round(energy)));
+      balanceEl.textContent = balance.toLocaleString('en-US');
+      energyText.textContent = `${energy} / ${maxEnergy}`;
+      energyFill.style.width = `${(energy / maxEnergy) * 100}%`;
+    }
+    saveState();
+    render();
+
+    function spawnPlus(clientX, clientY, amount) {
+      const plus = document.createElement('div');
+      plus.className = 'float-plus';
+      plus.textContent = `+${amount}`;
+      const rect = tapStage.getBoundingClientRect();
+      const x = typeof clientX === 'number' ? clientX - rect.left - 12 : rect.width / 2 - 12;
+      const y = typeof clientY === 'number' ? clientY - rect.top - 24 : rect.height / 2 - 24;
+      plus.style.left = `${x}px`;
+      plus.style.top = `${y}px`;
+      tapStage.appendChild(plus);
+      setTimeout(() => plus.remove(), 850);
+    }
+
+    function handleTap(clientX, clientY) {
+      const now = Date.now();
+      if (now - lastTapTime < 75) return;
+      lastTapTime = now;
+
+      if (energy < energyCostPerTap) return;
+      energy = Math.max(0, energy - energyCostPerTap);
+      balance += perTap;
+      saveState();
+      render();
+
+      playTapSound();
+      spawnPlus(clientX, clientY, perTap);
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+    }
+
+    coinBtn.addEventListener('pointerdown', (e) => {
+      isPointerDown = true;
+      coinBtn.setPointerCapture?.(e.pointerId);
+      handleTap(e.clientX, e.clientY);
+    });
+
+    coinBtn.addEventListener('pointerup', () => { isPointerDown = false; });
+    coinBtn.addEventListener('pointercancel', () => { isPointerDown = false; });
+    coinBtn.addEventListener('lostpointercapture', () => { isPointerDown = false; });
+
+    setInterval(() => {
+      if (energy < maxEnergy) {
+        energy = Math.min(maxEnergy, energy + energyRegenPerSec);
+        saveState();
+        render();
+      }
+    }, 1000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        try {
+          const raw = JSON.parse(localStorage.getItem('arco_energy_state') || 'null');
+          if (raw && typeof raw.energy === 'number' && typeof raw.updatedAt === 'number') {
+            const elapsedSec = Math.max(0, Math.floor((Date.now() - raw.updatedAt) / 1000));
+            energy = Math.min(maxEnergy, Math.max(0, raw.energy) + elapsedSec * energyRegenPerSec);
+            saveState();
+            render();
+          }
+        } catch (e) {}
+      } else {
+        saveState();
+      }
+    });
+
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 36; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      const size = Math.random() * 4 + 2;
+      f.style.width = `${size}px`; f.style.height = `${size}px`;
+      f.style.left = `${Math.random() * 100}vw`;
+      f.style.opacity = (Math.random() * 0.6 + 0.25).toFixed(2);
+      f.style.animationDuration = `${Math.random() * 8 + 7}s`;
+      f.style.animationDelay = `-${Math.random() * 10}s`;
+      snow.appendChild(f);
+    }
+
+    const themes = [
+      { name: "1. Emerald Christmas", desc: "Zumrad archa", bg: "linear-gradient(160deg, #022c22 0%, #065f46 50%, #021218 100%)" },
+      { name: "2. Crystal Frost", desc: "Muzli qishloq", bg: "linear-gradient(160deg, #082f49 0%, #0ea5e9 55%, #020617 100%)" },
+      { name: "3. Midnight Earth", desc: "Koinotdan Yer", bg: "linear-gradient(160deg, #020617 0%, #0f172a 45%, #1d4ed8 100%)" },
+      { name: "4. Aurora Night", desc: "Shimoliy yog'du", bg: "linear-gradient(160deg, #042f2e 0%, #10b981 40%, #6d28d9 100%)" },
+      { name: "5. Golden Palace", desc: "Oltin saroy", bg: "linear-gradient(160deg, #1c1917 0%, #78350f 55%, #d97706 100%)" },
+      { name: "6. Velvet Red", desc: "Qizil baxmal", bg: "linear-gradient(160deg, #1a0505 0%, #7f1d1d 55%, #09090b 100%)" },
+      { name: "7. Snowy Cabin", desc: "Issiq yog'och uy", bg: "linear-gradient(160deg, #27272a 0%, #92400e 50%, #0c0a09 100%)" },
+      { name: "8. Arctic Diamond", desc: "Muz g'ori", bg: "linear-gradient(160deg, #083344 0%, #22d3ee 55%, #0f172a 100%)" },
+      { name: "9. Cyber Earth", desc: "Raqamli Yer", bg: "linear-gradient(160deg, #020617 0%, #0284c7 50%, #4c1d95 100%)" },
+      { name: "10. Starry Sky", desc: "Yulduzli osmon", bg: "linear-gradient(160deg, #0f172a 0%, #1e3a8a 55%, #020617 100%)" },
+      { name: "11. Rose Gold", desc: "Pushti-oltin", bg: "linear-gradient(160deg, #3b0764 0%, #be185d 55%, #1c1917 100%)" },
+      { name: "12. Emerald Dew", desc: "Archa shoxlari", bg: "linear-gradient(160deg, #052e16 0%, #15803d 55%, #022c22 100%)" },
+      { name: "13. Moonlight Earth", desc: "Oy va Yer", bg: "linear-gradient(160deg, #09090b 0%, #334155 55%, #0f172a 100%)" },
+      { name: "14. Candy Cane", desc: "Bayramona neon", bg: "linear-gradient(160deg, #450a0a 0%, #dc2626 50%, #0f172a 100%)" },
+      { name: "15. Royal Blue Snow", desc: "Qirollik ko'ki", bg: "linear-gradient(160deg, #172554 0%, #2563eb 55%, #020617 100%)" },
+      { name: "16. Snow Globe", desc: "Shisha shar", bg: "linear-gradient(160deg, #0c4a6e 0%, #6366f1 55%, #020617 100%)" },
+      { name: "17. Solar Flare", desc: "Quyosh chiqishi", bg: "linear-gradient(160deg, #1e1b4b 0%, #ea580c 55%, #0c4a6e 100%)" },
+      { name: "18. Obsidian Luxe", desc: "Qora oyna", bg: "linear-gradient(160deg, #000000 0%, #18181b 55%, #27272a 100%)" },
+      { name: "19. Northern Pine", desc: "Aurora archa", bg: "linear-gradient(160deg, #064e3b 0%, #2dd4bf 45%, #7e22ce 100%)" },
+      { name: "20. Diamond White", desc: "Kristall qor", bg: "linear-gradient(160deg, #1e293b 0%, #64748b 50%, #0f172a 100%)" }
+    ];
+
+    const themeGrid = document.getElementById('themeGrid');
+    themes.forEach((t) => {
+      const el = document.createElement('div');
+      el.className = 'theme-item';
+      el.style.background = t.bg;
+      el.innerHTML = `<div class="t-title">${t.name}</div><div class="t-desc">${t.desc}</div>`;
+      el.onclick = () => {
+        document.body.style.backgroundImage = t.bg;
+        document.getElementById('modalBackdrop').classList.remove('open');
+      };
+      themeGrid.appendChild(el);
+    });
+
+    const backdrop = document.getElementById('modalBackdrop');
+    document.getElementById('openThemes').onclick = () => backdrop.classList.add('open');
+    document.getElementById('dockThemes').onclick = () => backdrop.classList.add('open');
+    document.getElementById('closeThemes').onclick = () => backdrop.classList.remove('open');
+    backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); };
+  </script>
+</body>
+</html>
