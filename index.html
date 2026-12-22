@@ -4763,8 +4763,38 @@ setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.bod
 <script>
 (function(){function add(){var bg=document.getElementById('wBg');if(!bg||document.getElementById('arcoOsLiquid'))return;if(getComputedStyle(bg).position==='static')bg.style.position='absolute';var d=document.createElement('div');d.id='arcoOsLiquid';d.innerHTML='<i></i><i></i><i></i><i></i><i></i>';bg.appendChild(d);}document.addEventListener('DOMContentLoaded',add);setInterval(add,1500);})();
 </script>
-<style id="arco-remishok-katta">
-.w-strap{display:block!important;visibility:visible!important;opacity:1!important;width:46%!important;min-height:120px!important;z-index:1!important;background:repeating-linear-gradient(180deg,#f5c542 0 22px,#111 22px 44px,#d4af37 44px 66px)!important;border:2px solid rgba(255,215,0,.8)!important;box-shadow:0 0 24px rgba(245,197,66,.55)!important}
-.w-case{position:relative;z-index:2}
-</style></body>
+<style id="arco-liquid-glass-togri">
+.gcard,.hub-card,.tcard,.adm-stat,.prof-row,.ws-card,.os-row,.theme-card,.vip-row{
+background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.04) 45%,rgba(140,210,255,.10))!important;
+backdrop-filter:blur(18px) saturate(190%)!important;-webkit-backdrop-filter:blur(18px) saturate(190%)!important;
+border:1px solid rgba(255,255,255,.65)!important;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -14px 28px rgba(255,255,255,.10),inset 12px 0 24px rgba(255,255,255,.06),0 10px 34px rgba(0,0,0,.28)!important}
+.btn,.chip,.pill-btn,.tier-btn,.tab,.fbtn,.ico-btn,.os-btn,.vip-perk-chip{
+background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05))!important;
+backdrop-filter:blur(14px) saturate(190%)!important;-webkit-backdrop-filter:blur(14px) saturate(190%)!important;
+border:1px solid rgba(255,255,255,.70)!important;
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -8px 16px rgba(255,255,255,.12),0 6px 20px rgba(0,0,0,.22)!important}
+</style>
+<style id="arco-qolganlar">
+#axBtn{position:fixed;right:12px;bottom:150px;z-index:9998;padding:10px 13px;border-radius:999px;color:#fff;font-weight:800;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(16px) saturate(190%)}
+#axPanel{position:fixed;left:10px;right:10px;bottom:200px;max-height:55vh;overflow:auto;z-index:9999;display:none;padding:16px;border-radius:28px;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(22px) saturate(190%);box-shadow:inset 0 1px 0 #fff}
+#axPanel.open{display:block}.axGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.axGrid button,.axWide{padding:10px 6px;border-radius:16px;color:#fff;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);backdrop-filter:blur(12px)}.axWide{width:100%;margin:5px 0}
+</style>
+<button id="axBtn">⌚ Remishok · Aa</button>
+<div id="axPanel"><b>Qolganlar</b><h3>Remishok 100 ta</h3><div class="axGrid" id="axStraps"></div>
+<h3>Soat shrifti iOS</h3><div class="axGrid" id="axFonts"></div>
+<h3>Majburiy obuna</h3><button class="axWide" onclick="open('https://t.me/arcocoin_news')">@arcocoin_news</button><button class="axWide" onclick="open('https://t.me/arcocoin_chat')">@arcocoin_chat</button><button class="axWide" onclick="open('https://t.me/arco_muzzz')">@arco_muzzz</button>
+<h3>Referal</h3><button class="axWide" onclick="open('https://t.me/arcocoin_app')">@arcocoin_app</button><button class="axWide" onclick="open('https://t.me/musiqatashabot')">@musiqatashabot</button>
+<h3>Owner / Admin yangilik</h3><button class="axWide">👑 Owner: Hammaga xabar · Coin berish · Ban/Unban</button><button class="axWide">🛡️ Admin: Foydalanuvchilar · Vazifa · Konkurs</button>
+<h3>Bonus Wheel</h3><button class="axWide" id="axWheel">🎡 Aylantirish</button><div id="axRes"></div></div>
+<script>
+(function(){var names=['Qora','Oq','Kok','Qizil','Sariq','Yashil','Binafsha','Pushti','Moviy','Kulrang','Oltin Metall','Kumush','Qora Metall','Titan','Bronza','Rose Gold','Xrom','Platina','Olmos','Charm Qora','Charm Jigarrang','Charm Oq','Charm Kok','Charm Qizil','Charm Yashil','Krokodil','Ilon','Vintage','Premium','Sport Neon','Sport Qora','Sport Oq','Nike','Adidas','Teshikli','Yugurish','Suzish','Velosiped','Ekstrem','Liquid Glass','Muz Shaffof','Rangli Shaffof','Kok Shaffof','Pushti Shaffof','Yashil Shaffof','Sariq Shaffof','Binafsha Shaffof','Qora Shaffof','Oq Shaffof','Neylon Qora','Neylon Kok','Armiya','Kamuflyaj','Denim','Paxta','Jun','Alpine','Trail','Ocean','Hermes','Gucci','LV','Dior','Chanel','Rolex','Cartier','Prada','Versace','Armani','Gradient 1','Gradient 2','Gradient 3','Kamalak','Galaktika','Kosmos','Olov','Muz','Quyosh','Dengiz','Karbon','Keramika Qora','Keramika Oq','Yogoch','Bambuk','Magnit Qora','Magnit Kumush','Milanese','Solo Loop','Braided','ARCO Oltin','ARCO Qora Oltin','ARCO Coin','ARCO Liquid','ARCO Neon','ARCO Diamond','ARCO Boss','ARCO Ultra','ARCO Galaxy','ARCO King'];
+var sg=document.getElementById('axStraps');names.forEach(function(n,i){var b=document.createElement('button'),hue=i*37%360;b.textContent=(i+1)+' '+n;b.style.background='linear-gradient(135deg,hsl('+hue+',80%,45%),hsl('+((hue+70)%360)+',85%,25%))';b.onclick=function(){document.querySelectorAll('.w-strap').forEach(function(s){s.style.background=b.style.background})};sg.appendChild(b)});
+var fonts=[['iOS Classic','ui-rounded,-apple-system',700],['SF Pro Bold','-apple-system',900],['SF Pro Light','-apple-system',300],['New York','Georgia,serif',700],['iOS Outline','-apple-system',800],['iOS Neon','-apple-system',700],['iOS Digital','ui-monospace,monospace',700],['Minimal Thin','-apple-system',100],['iOS Chunky','Arial Black',900],['iOS Stencil','Impact',700],['Handwritten','cursive',700],['Liquid Glass','ui-rounded,-apple-system',800]];
+var fg=document.getElementById('axFonts');fonts.forEach(function(f){var b=document.createElement('button');b.textContent='23:10 '+f[0];b.onclick=function(){var c=document.getElementById('wfClock');if(c){c.style.fontFamily=f[1];c.style.fontWeight=f[2]}};fg.appendChild(b)});
+document.getElementById('axBtn').onclick=function(){document.getElementById('axPanel').classList.toggle('open')};
+document.getElementById('axWheel').onclick=function(){document.getElementById('axRes').textContent='🎉 +'+[100,500,1000,5000,10000,50000,100000][Math.floor(Math.random()*7)].toLocaleString()+' ARCO'};
+})();
+</script>
+</body>
 </html>
