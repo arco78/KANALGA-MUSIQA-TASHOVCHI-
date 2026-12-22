@@ -344,13 +344,69 @@ def register(user, ref=None):
     name = " ".join(x for x in (user.get("first_name"), user.get("last_name")) if x)
     new = db.execute("SELECT 1 FROM users WHERE id=?", (uid,)).fetchone() is None
     if new:
-        if ref == uid or not db.execute("SELECT 1 FROM users WHERE id=?", (ref,)).fetchone():
+        if ref == uid:
             ref = None
         db.execute("INSERT INTO users VALUES(?,?,?,?,?,?)", (uid, user.get("username"), name, now, now, ref))
     else:
         db.execute("UPDATE users SET username=?, name=?, seen=? WHERE id=?", (user.get("username"), name, now, uid))
     db.commit()
     return new
+
+
+def fb_register_referral(uid, ref):
+    """Referalni Firebase'ga yozadi (bir marta). Mini App shu yerdan statistikani oladi."""
+    try:
+        uid, ref = str(uid), str(ref)
+        if uid == ref or fb_get(f"referrals/{uid}"):
+            return
+        up = fb_get(f"referrals/{ref}")                # sikl (A->B, B->A) bo'lmasin
+        if isinstance(up, dict) and str(up.get("by")) == uid:
+            return
+        fb_put(f"referrals/{uid}", {"by": ref, "at": int(time.time() * 1000), "src": "bot"})
+    except Exception as e:
+        print("Referal yozilmadi:", e)
+
+
+def ref_stats_loop():
+    """Firebase 'referrals' dan 1/2-daraja do'stlar soni va 10%/5% daromadni hisoblab, ref_stats/{uid} ga yozadi."""
+    first = True
+    last = {}
+    while True:
+        try:
+            if first:                                   # eski (sqlite) referallarni Firebase'ga ko'chirish
+                first = False
+                for uid, ref in db.execute("SELECT id, ref_by FROM users WHERE ref_by IS NOT NULL").fetchall():
+                    fb_register_referral(uid, ref)
+            refs = fb_get("referrals")
+            by = {}
+            if isinstance(refs, dict):
+                for k, v in refs.items():
+                    if isinstance(v, dict) and re.fullmatch(r"\d{1,20}", str(v.get("by") or "")) and re.fullmatch(r"\d{1,20}", str(k)):
+                        by[str(k)] = str(v["by"])
+            l1, l2 = {}, {}
+            for inv, r1 in by.items():
+                if r1 == inv:
+                    continue
+                l1.setdefault(r1, []).append(inv)
+                r2 = by.get(r1)
+                if r2 and r2 != inv and r2 != r1:
+                    l2.setdefault(r2, []).append(inv)
+            earned = {}
+            for inv in by:
+                v = fb_get(f"cloud_saves/{inv}/totalEarned")
+                earned[inv] = min(float(v), 1e15) if isinstance(v, (int, float)) and v > 0 else 0.0
+            for ref in set(l1) | set(l2):
+                st = {
+                    "c1": len(l1.get(ref, [])), "c2": len(l2.get(ref, [])),
+                    "e1": int(sum(earned.get(i, 0) for i in l1.get(ref, [])) * 0.10),
+                    "e2": int(sum(earned.get(i, 0) for i in l2.get(ref, [])) * 0.05),
+                }
+                if last.get(ref) != st:
+                    if fb_put(f"ref_stats/{ref}", {**st, "t": int(time.time() * 1000)}):
+                        last[ref] = st
+        except Exception as e:
+            print("Referal hisob xato:", e)
+        time.sleep(45)
 
 
 def is_banned(uid):
@@ -671,6 +727,8 @@ def handle(update):
     if cmd == "start" and len(parts) > 1 and re.fullmatch(r"ref_\d{1,15}", parts[1]):
         ref = int(parts[1][4:])
     new = register(user, ref)
+    if new and ref:
+        threading.Thread(target=fb_register_referral, args=(user["id"], ref), daemon=True).start()
     if not is_staff(user):
         missing = missing_channels(user["id"])
         if missing:
@@ -712,9 +770,15 @@ def handle(update):
     elif cmd == "help":
         send(chat, f"🆘 Savol yoki muammo bo'lsa, egasiga yozing: @{OWNER_USERNAME}\n🎮 O'ynash: «ARCO Coin o'ynash» tugmasi.")
     elif cmd == "ref":
-        one = count("SELECT COUNT(*) FROM users WHERE ref_by=?", user["id"])
-        two = count("SELECT COUNT(*) FROM users WHERE ref_by IN (SELECT id FROM users WHERE ref_by=?)", user["id"])
-        send(chat, f"👥 1-daraja do'stlar: <b>{one}</b>\n👥 2-daraja do'stlar: <b>{two}</b>\n🔗 https://t.me/{BOT_NAME}?start=ref_{user['id']}")
+        fs = fb_get(f"ref_stats/{user['id']}")
+        if isinstance(fs, dict):
+            one, two = int(fs.get("c1") or 0), int(fs.get("c2") or 0)
+            e1, e2 = int(fs.get("e1") or 0), int(fs.get("e2") or 0)
+        else:
+            one = count("SELECT COUNT(*) FROM users WHERE ref_by=?", user["id"])
+            two = count("SELECT COUNT(*) FROM users WHERE ref_by IN (SELECT id FROM users WHERE ref_by=?)", user["id"])
+            e1 = e2 = 0
+        send(chat, f"👥 1-daraja do'stlar: <b>{one}</b> · {fmt(e1)} $ARCO (10%)\n👥 2-daraja do'stlar: <b>{two}</b> · {fmt(e2)} $ARCO (5%)\n🔗 https://t.me/{BOT_NAME}?start=ref_{user['id']}")
     # ---------- Admin & Owner buyruqlari ----------
     elif cmd in ("admin", "panel") and is_staff(user):
         title = "👑 <b>OWNER & ADMIN PANEL</b>" if is_owner(user) else "🛡️ <b>ADMIN PANEL</b>"
@@ -993,6 +1057,7 @@ def main():
     })
     load_emoji()
     threading.Thread(target=firebase_sync_loop, daemon=True).start()
+    threading.Thread(target=ref_stats_loop, daemon=True).start()
     offset = 0
     while True:
         try:

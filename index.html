@@ -729,7 +729,7 @@ input{user-select:text;-webkit-user-select:text}
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
-const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_muzzz',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_1_NAME='@arco_muzzz',CHANNEL_2_NAME='@arcocoin_news',BOT_USER='arco_muzzz',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=1000000;
+const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_muzzz',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_1_NAME='@arco_muzzz',CHANNEL_2_NAME='@arcocoin_news',BOT_USER='arcocoin_app',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=1000000;
 const resolveTgUser=()=>{
   const clean=u=>{if(!u||typeof u!=='object'||!u.id)return null;const id=String(u.id).replace(/[^0-9]/g,'');if(!id)return null;return {id,username:u.username?String(u.username).replace(/^@/,''):'',first_name:u.first_name?String(u.first_name):'',photo_url:(u.photo_url&&/^https?:\/\//i.test(u.photo_url))?String(u.photo_url):''};};
   const fromInitStr=raw=>{try{if(!raw)return null;const p=new URLSearchParams(raw);const u=p.get('user');return u?clean(JSON.parse(u)):null;}catch(e){return null;}};
@@ -840,7 +840,7 @@ let adminIds=new Set(),bannedIds=new Set(),extraChannels=[],curAnn=null,gameChat
 const isAdminUser=id=>adminIds.has(String(id||''));
 const isStaff=()=>isOwner||isAdminUser(myId);
 const TURBO_MAX_CHARGES=3,TURBO_REFILL_MS=12*3600*1000;
-const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,turboRefillAt:0,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,vipOwned:{},vipClaimed:{},lastVipRevokeMap:{},starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,ref2Earned:0,lastTick:Date.now()});
+const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,hourBonus:0,turboCharges:3,turboRefillAt:0,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,vipOwned:{},vipClaimed:{},lastVipRevokeMap:{},starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,refPaid:0,ref2Earned:0,lastTick:Date.now()});
 const safeHttpsUrl=u=>{u=String(u||'').trim().replace(/\/+$/,'');return /^https:\/\/[a-z0-9.-]+/i.test(u)?u:'';};
 const safeNum=(v,min=0,max=1e15)=>{v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;};
 const loadBestLocalSave=()=>{
@@ -1437,6 +1437,44 @@ async function hydrateFromCloud(){
   })();
   return cloudHydratePromise;
 }
+async function registerReferral(){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base||!hasRealTg)return;
+  const sp=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'');
+  const m=/^ref_(\d{1,15})$/.exec(sp);
+  if(!m||m[1]===String(myId))return;
+  try{
+    const r=await fetch(`${base}/referrals/${encodeURIComponent(myId)}.json`);
+    const cur=r.ok?await r.json():null;
+    if(cur)return;
+    const up=await (await fetch(`${base}/referrals/${m[1]}.json`)).json().catch(()=>null);
+    if(up&&String(up.by)===String(myId))return;
+    await fetch(`${base}/referrals/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({by:m[1],at:Date.now(),src:'app'})});
+  }catch(e){}
+}
+async function syncReferrals(){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(!base||!hasRealTg)return;
+  try{
+    const [sr,pr]=await Promise.all([
+      fetch(`${base}/ref_stats/${encodeURIComponent(myId)}.json`).catch(()=>null),
+      fetch(`${base}/ref_paid/${encodeURIComponent(myId)}.json`).catch(()=>null)
+    ]);
+    const st=sr&&sr.ok?await sr.json().catch(()=>null):null;
+    const remotePaid=pr&&pr.ok?safeNum(await pr.json().catch(()=>0),0,1e15):0;
+    if(!st||typeof st!=='object')return;
+    S.ref1Count=safeNum(st.c1,0,1e9);S.ref2Count=safeNum(st.c2,0,1e9);
+    S.ref1Earned=safeNum(st.e1,0,1e15);S.ref2Earned=safeNum(st.e2,0,1e15);
+    const total=Math.floor(S.ref1Earned+S.ref2Earned),paid=Math.max(safeNum(S.refPaid,0,1e15),remotePaid);
+    if(total>paid){
+      const d=total-paid;
+      S.balance+=d;S.refPaid=total;
+      fetch(`${base}/ref_paid/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(total)}).catch(()=>{});
+      toast(`👥 Referal bonus: +${fmt(d)} $ARCO`);
+    }else S.refPaid=paid;
+    save();renderTop();
+  }catch(e){}
+}
 async function pushScore(){
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   if(!base||!hasRealTg)return;
@@ -1908,7 +1946,7 @@ document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=(fx==='sun'||fx==='crown')?-f.vy*.52:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0){const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
 setInterval(save,5000);
-if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(syncConfigAndStatus,30000);});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
+if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(syncConfigAndStatus,30000);registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
 updateStaffUI();renderDynamicChannels();
 $('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyLang();applyTheme(S.theme);renderThemes();renderTop();renderSpinWheel();
 if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window._seasonChangedToast;setTimeout(()=>toast(`${ns.emoji} ${ns.name} mavsumi boshlandi! Yangi fasl ochildi!`),700);}
