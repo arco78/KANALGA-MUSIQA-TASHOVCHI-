@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARCO Smart Watch — iOS 27 Liquid Glass v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px 14px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.3), transparent 50%),
+        linear-gradient(160deg, #040b14 0%, #091b2a 55%, #03060c 100%);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill.active {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .strap-top, .strap-bot {
+      width: 176px;
+      height: 76px;
+      margin: 0 auto;
+      border-radius: 26px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 24px rgba(0,0,0,0.45);
+    }
+    .strap-top { margin-bottom: -14px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+    .strap-bot { margin-top: -14px; border-top-left-radius: 8px; border-top-right-radius: 8px; }
+    .strap-top:hover, .strap-bot:hover { transform: scale(1.02); filter: brightness(1.08); }
+
+    .strap-silicone-dark { background: linear-gradient(180deg, #27303f, #11161f); }
+    .strap-ocean-blue { background: linear-gradient(180deg, #0ea5e9, #0369a1); }
+    .strap-alpine-green { background: linear-gradient(180deg, #10b981, #047857); }
+    .strap-sunset-orange { background: linear-gradient(180deg, #fb923c, #c2410c); }
+    .strap-milanese-silver {
+      background: repeating-linear-gradient(45deg, #cbd5e1 0px, #cbd5e1 3px, #64748b 3px, #64748b 6px);
+    }
+    .strap-carbon-weave {
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 4px, transparent 4px 8px),
+        linear-gradient(180deg, #1e293b, #090d16);
+    }
+    .strap-leather-tan { background: linear-gradient(180deg, #a16207, #451a03); }
+    .strap-royal-violet { background: linear-gradient(180deg, #8b5cf6, #4c1d95); }
+    .strap-rose-glass { background: linear-gradient(180deg, #fb7185, #9f1239); }
+    .strap-ice-clear {
+      background: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(125,211,252,0.14));
+      backdrop-filter: blur(12px);
+    }
+
+    .strap-gallery {
+      width: 100%;
+      max-width: 420px;
+      padding: 12px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(16px);
+    }
+    .strap-gallery-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .strap-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .strap-chip {
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 14px;
+      padding: 6px 4px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .strap-chip.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56,189,248,0.45);
+      background: rgba(56,189,248,0.18);
+    }
+    .strap-swatch {
+      width: 100%;
+      height: 18px;
+      border-radius: 8px;
+    }
+
+    .watch-strap {
+      position: relative;
+      width: 296px;
+      padding: 18px;
+      border-radius: 68px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .crown {
+      position: absolute;
+      right: -11px;
+      top: 98px;
+      width: 11px;
+      height: 54px;
+      border-radius: 0 8px 8px 0;
+      background: linear-gradient(180deg, #94a3b8, #334155, #64748b);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .side-btn {
+      position: absolute;
+      right: -8px;
+      top: 172px;
+      width: 8px;
+      height: 74px;
+      border-radius: 0 6px 6px 0;
+      background: linear-gradient(180deg, #64748b, #1e293b);
+    }
+
+    .watch-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.16;
+      border-radius: 52px;
+      overflow: hidden;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 25% 15%, rgba(56, 189, 248, 0.45), transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.35), transparent 55%),
+        linear-gradient(165deg, #071929 0%, #0d2738 55%, #050a12 100%);
+      border: 2px solid rgba(255,255,255,0.34);
+      box-shadow: inset 0 0 28px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.55), 0 0 36px rgba(56,189,248,0.18);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 390px;
+    }
+    .clock-calligraphy {
+      font-size: 76px;
+      line-height: 0.92;
+      font-weight: 900;
+      letter-spacing: -2px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow:
+        0 0 22px rgba(255,255,255,0.65),
+        0 12px 30px rgba(0,0,0,0.92);
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.45);
+    }
+    .clock-chrome {
+      font-size: 78px;
+      line-height: 0.92;
+      font-weight: 900;
+      letter-spacing: -3px;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 48%, #e2e8f0 52%, #475569 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.85));
+    }
+    .clock-mono-glow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 66px;
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #e0f2fe;
+      text-shadow: 0 0 22px rgba(56,189,248,0.85), 0 8px 22px rgba(0,0,0,0.85);
+    }
+    .clock-outline {
+      font-size: 76px;
+      line-height: 0.92;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: transparent;
+      -webkit-text-stroke: 2.2px #ffffff;
+      text-shadow: 0 0 24px rgba(56,189,248,0.55);
+    }
+    .wp-overlay {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.48;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wp-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.18), rgba(0,0,0,0.74));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .watch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+      z-index: 2;
+    }
+    .brand-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .clock-zone {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+    }
+
+    /* Style 1: iOS Liquid Glass Stretch */
+    .clock-liquid {
+      font-size: 76px;
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 42%, #a7f3d0 78%, rgba(255,255,255,0.42) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 28px rgba(56, 189, 248, 0.45));
+      transform: scaleY(1.14);
+    }
+
+    /* Style 2: iOS Thin Editorial */
+    .clock-editorial {
+      font-size: 72px;
+      line-height: 0.95;
+      font-weight: 200;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+    }
+
+    /* Style 3: iOS Glass Pill Split */
+    .clock-split {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .clock-split .part {
+      padding: 6px 18px;
+      border-radius: 22px;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.32);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+
+    /* Style 4: iOS Analog Glass */
+    .analog-dial {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.12), 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 999px;
+    }
+    .hand.hour { width: 4px; height: 36px; background: #fff; margin-left: -2px; }
+    .hand.min { width: 3px; height: 52px; background: #7dd3fc; margin-left: -1.5px; }
+    .hand.sec { width: 1.5px; height: 60px; background: #34d399; margin-left: -0.75px; }
+    .center-dot {
+      position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
+      margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff;
+    }
+
+    .date-line {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.4px;
+    }
+
+    .music-bar {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 2;
+    }
+    .music-info { min-width: 0; }
+    .music-title { font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-sub { font-size: 8.5px; color: rgba(255,255,255,0.72); }
+    .music-btn {
+      padding: 5px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(56,189,248,0.22);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .music-btn.playing {
+      background: rgba(16,185,129,0.35);
+      border-color: rgba(167,243,208,0.8);
+    }
+
+    .complications {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      z-index: 2;
+    }
+    .comp {
+      padding: 7px 6px;
+      border-radius: 16px;
+      text-align: center;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .comp .v { font-size: 11px; font-weight: 800; }
+    .comp .l { font-size: 9px; color: rgba(255,255,255,0.68); margin-top: 1px; }
+
+    .note {
+      max-width: 360px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" id="styleBar">
+    <button class="pill active" data-style="liquid">Liquid Glass</button>
+    <button class="pill" data-style="calligraphy">Calligraphy Bold</button>
+    <button class="pill" data-style="chrome">Chrome 3D</button>
+    <button class="pill" data-style="outline">Neon Outline</button>
+    <button class="pill" data-style="mono">Mono Glow</button>
+    <button class="pill" data-style="editorial">Thin Editorial</button>
+    <button class="pill" data-style="split">Glass Split</button>
+    <button class="pill" data-style="analog">Analog Glass</button>
+  </div>
+  <div class="controls-row">
+    <button class="pill active" id="wpToggle">🖼 Rasm: Yoqilgan</button>
+  </div>
+
+  <div class="strap-top strap-silicone-dark" id="strapTop" title="Remishokni almashtirish uchun bosing"></div>
+  <div class="watch-strap">
+    <div class="crown"></div>
+    <div class="side-btn"></div>
+    <div class="watch-screen">
+      <div class="wp-overlay" id="wpOverlay" style="background-image: url('wallpaper_calligraphy.jpg');"></div>
+      <div class="wp-vignette"></div>
+      <div class="watch-header">
+        <span class="brand-tag">ARCO WATCH</span>
+        <span id="secBadge">00s</span>
+      </div>
+
+      <div class="clock-zone" id="clockZone"></div>
+
+      <div class="music-bar">
+        <div class="music-info">
+          <div class="music-title">🎄 Last Christmas</div>
+          <div class="music-sub" id="watchMusicStatus">tiq-tiq • O‘chirilgan</div>
+        </div>
+        <button class="music-btn" id="watchMusicBtn">▶️ Yoqish</button>
+      </div>
+
+      <div class="complications">
+        <div class="comp"><div class="v">88%</div><div class="l">Batareya</div></div>
+        <div class="comp"><div class="v">🎄 22 Dec</div><div class="l">Mavsum</div></div>
+        <div class="comp"><div class="v">72 BPM</div><div class="l">Puls</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="strap-bot strap-silicone-dark" id="strapBot" title="Remishokni almashtirish uchun bosing"></div>
+
+  <div class="strap-gallery">
+    <div class="strap-gallery-title">
+      <span>⌚ Remishoklar (10 ta)</span>
+      <span id="strapActiveName">Silicone Dark</span>
+    </div>
+    <div class="strap-grid" id="strapGrid"></div>
+  </div>
+
+  <p class="note">
+    Eslatma: Apple’da oxirgi yirik iOS versiyasi <b>iOS 27</b> (Liquid Glass soat uslublari bilan). Yuqoridagi tugmalar orqali ARCO Smart Watch soat stilini almashtirishingiz mumkin.
+  </p>
+
+  <script>
+    let currentStyle = localStorage.getItem('arco_watch_clock_style') || 'liquid';
+    const clockZone = document.getElementById('clockZone');
+    const secBadge = document.getElementById('secBadge');
+    const pills = [...document.querySelectorAll('.pill')];
+
+    function setActivePill() {
+      pills.forEach(p => p.classList.toggle('active', p.dataset.style === currentStyle));
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        currentStyle = pill.dataset.style;
+        localStorage.setItem('arco_watch_clock_style', currentStyle);
+        // Last Christmas + tiq-tiq Web Audio synth on ARCO Smart Watch
+    let audioCtx = null, musicTimer = null, musicPlaying = false, stepIndex = 0;
+    const watchMusicBtn = document.getElementById('watchMusicBtn');
+    const watchMusicStatus = document.getElementById('watchMusicStatus');
+
+    const melody = [
+      659.25, 659.25, 587.33, 0,
+      659.25, 659.25, 587.33, 0,
+      783.99, 783.99, 783.99, 659.25,
+      587.33, 587.33, 493.88, 0
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTickTock(isTick) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isTick ? 1850 : 1420, now);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.035);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.04);
+    }
+
+    function playNote(freq, dur = 0.24) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    }
+
+    watchMusicBtn.addEventListener('click', () => {
+      if (musicPlaying) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+        musicPlaying = false;
+        watchMusicBtn.classList.remove('playing');
+        watchMusicBtn.textContent = '▶️ Yoqish';
+        watchMusicStatus.textContent = 'tiq-tiq • O‘chirilgan';
+        return;
+      }
+      ensureAudio();
+      musicPlaying = true;
+      watchMusicBtn.classList.add('playing');
+      watchMusicBtn.textContent = '⏸ To‘xta';
+      watchMusicStatus.textContent = 'tiq-tiq • Chalyapti';
+
+      musicTimer = setInterval(() => {
+        playTickTock(stepIndex % 2 === 0);
+        playNote(melody[stepIndex % melody.length], 0.25);
+        stepIndex++;
+      }, 330);
+    });
+
+    const wpOverlay = document.getElementById('wpOverlay');
+    const wpToggle = document.getElementById('wpToggle');
+    let wpEnabled = localStorage.getItem('arco_watch_wp') !== 'off';
+    function syncWp() {
+      wpOverlay.style.display = wpEnabled ? 'block' : 'none';
+      wpToggle.textContent = wpEnabled ? '🖼 Rasm: Yoqilgan' : '🖼 Rasm: O‘chirilgan';
+      wpToggle.classList.toggle('active', wpEnabled);
+    }
+    wpToggle.addEventListener('click', () => {
+      wpEnabled = !wpEnabled;
+      localStorage.setItem('arco_watch_wp', wpEnabled ? 'on' : 'off');
+      syncWp();
+    });
+    syncWp();
+
+    const STRAPS = [
+      { id: 'silicone-dark', name: 'Silicone Dark', cls: 'strap-silicone-dark' },
+      { id: 'ocean-blue', name: 'Ocean Blue', cls: 'strap-ocean-blue' },
+      { id: 'alpine-green', name: 'Alpine Green', cls: 'strap-alpine-green' },
+      { id: 'sunset-orange', name: 'Sunset Orange', cls: 'strap-sunset-orange' },
+      { id: 'milanese-silver', name: 'Milanese Silver', cls: 'strap-milanese-silver' },
+      { id: 'carbon-weave', name: 'Carbon Weave', cls: 'strap-carbon-weave' },
+      { id: 'leather-tan', name: 'Leather Tan', cls: 'strap-leather-tan' },
+      { id: 'royal-violet', name: 'Royal Violet', cls: 'strap-royal-violet' },
+      { id: 'rose-glass', name: 'Rose Glass', cls: 'strap-rose-glass' },
+      { id: 'ice-clear', name: 'Ice Glass', cls: 'strap-ice-clear' }
+    ];
+    let strapIdx = Math.max(0, STRAPS.findIndex(s => s.id === (localStorage.getItem('arco_watch_strap') || 'silicone-dark')));
+    const strapTop = document.getElementById('strapTop');
+    const strapBot = document.getElementById('strapBot');
+    const strapGrid = document.getElementById('strapGrid');
+    const strapActiveName = document.getElementById('strapActiveName');
+
+    function applyStrap() {
+      const st = STRAPS[strapIdx];
+      STRAPS.forEach(s => {
+        strapTop.classList.remove(s.cls);
+        strapBot.classList.remove(s.cls);
+      });
+      strapTop.classList.add(st.cls);
+      strapBot.classList.add(st.cls);
+      strapActiveName.textContent = st.name;
+      localStorage.setItem('arco_watch_strap', st.id);
+      [...strapGrid.children].forEach((el, i) => el.classList.toggle('active', i === strapIdx));
+    }
+
+    function nextStrap() {
+      strapIdx = (strapIdx + 1) % STRAPS.length;
+      applyStrap();
+    }
+
+    STRAPS.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'strap-chip';
+      btn.innerHTML = `<span class="strap-swatch ${s.cls}"></span><span>${s.name.split(' ')[0]}</span>`;
+      btn.addEventListener('click', () => { strapIdx = i; applyStrap(); });
+      strapGrid.appendChild(btn);
+    });
+    strapTop.addEventListener('click', nextStrap);
+    strapBot.addEventListener('click', nextStrap);
+    applyStrap();
+
+    setActivePill();
+        renderClock();
+      });
+    });
+
+    function renderClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      secBadge.textContent = `${ss}s`;
+
+      const dateStr = now.toLocaleDateString('uz-UZ', {
+        weekday: 'short', day: 'numeric', month: 'short'
+      });
+
+      if (currentStyle === 'liquid') {
+        clockZone.innerHTML = `
+          <div class="clock-liquid">${hh}:${mm}</div>
+          <div class="date-line">${dateStr} • iOS 27 Glass v2</div>
+        `;
+      } else if (currentStyle === 'calligraphy') {
+        clockZone.innerHTML = `
+          <div class="clock-calligraphy">${hh}:${mm}</div>
+          <div class="date-line">${dateStr} • Calligraphy Bold</div>
+        `;
+      } else if (currentStyle === 'chrome') {
+        clockZone.innerHTML = `
+          <div class="clock-chrome">${hh}:${mm}</div>
+          <div class="date-line">${dateStr} • Chrome 3D</div>
+        `;
+      } else if (currentStyle === 'outline') {
+        clockZone.innerHTML = `
+          <div class="clock-outline">${hh}:${mm}</div>
+          <div class="date-line">${dateStr} • Neon Outline</div>
+        `;
+      } else if (currentStyle === 'mono') {
+        clockZone.innerHTML = `
+          <div class="clock-mono-glow">${hh}:${mm}</div>
+          <div class="date-line">${dateStr} • Mono Glow</div>
+        `;
+      } else if (currentStyle === 'editorial') {
+        clockZone.innerHTML = `
+          <div class="clock-editorial">${hh}:${mm}</div>
+          <div class="date-line">${dateStr} • Editorial</div>
+        `;
+      } else if (currentStyle === 'split') {
+        clockZone.innerHTML = `
+          <div class="clock-split">
+            <div class="part">${hh}</div>
+            <div class="part">${mm}</div>
+          </div>
+          <div class="date-line">${dateStr} • Split Glass</div>
+        `;
+      } else {
+        const hDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+        const mDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
+        const sDeg = now.getSeconds() * 6;
+        clockZone.innerHTML = `
+          <div class="analog-dial">
+            <div class="hand hour" style="transform: rotate(${hDeg}deg)"></div>
+            <div class="hand min" style="transform: rotate(${mDeg}deg)"></div>
+            <div class="hand sec" style="transform: rotate(${sDeg}deg)"></div>
+            <div class="center-dot"></div>
+          </div>
+          <div class="date-line">${hh}:${mm} • ${dateStr}</div>
+        `;
+      }
+    }
+
+    setActivePill();
+    renderClock();
+    setInterval(renderClock, 1000);
+  </script>
+</body>
+</html>
