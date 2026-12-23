@@ -1,27 +1,14 @@
-ARCO COIN — ESKI EMERALD DIZAYN + HAMMA YANGILIKLAR (v35)
-=========================================================
+ARCO COIN — v37 (Eski Emerald dizayn + hamma yangiliklar)
 
-SIZNING ESKI SEVIMLI DIZAYNINGIZGA (arco_emerald.html) HECH NARSANI
-O'CHIRMASDAN HAMMASI QO'SHILDI:
-1. Barcha eski temalar, 1000 ta skin, VIP do'kon, auralar, ARCO Watch,
-   8 ta til, bank kartalar (9090 1277 7777 7777 ARCO Ruby / Diamond /
-   Start / CARD), klan, auksion, konkurs, g'ildirak, streak — 100% JOYIDA!
-2. Temalarga 2 ta BEPUL yangi shaffof tema qo'shildi:
-   - Liquid Glass 27 (yangi obsidian-kumush + shampan-oltin fon + tojli A coin)
-   - Liquid Silk (shaffof oyna ko'rinish)
-   (Ko'k qattiq fon yo'q — toza shaffof shisha!)
-3. Coinda 3D egilish (chapga/o'ngga/tepaga/pastga bossangiz o'sha tarafga
-   yotadi va prujinadek qaytadi).
-4. Barcha ekranlarda silliq scroll (pastda 118px bo'sh joy, oxirgi kartalar
-   menyu tagida qolib ketmaydi).
-5. XAVFSIZ FIREBASE BAZA (PATCH-only):
-   - SAVE_KEY har bir Telegram ID uchun alohida (coinlar aralashmaydi!).
-   - cloud_saves va players faqat PATCH bilan saqlanadi — eski VIP, karta,
-     coin va xotira hech qachon o'chmaydi!
-   - Username hamma joyda @ra1kxim (bitta 'x').
+Yangilanishlar (v37):
+1. Tanga orqasidagi oq kvadrat to'liq olib tashlandi:
+   - theme_admin_coin_v36.webp, theme_owner_coin_v36.webp, arco_coin_gold_v36.webp toza shaffof (RGBA) aylana qilib qayta kesildi.
+   - CSS clip-path: circle(48.8% at 50% 50%) va border-radius: 50% qo'shildi, preserve-3d/drop-shadow olib tashlandi.
+2. @musiqatashabot uchun 2 ta referal havola qo'shildi (Friends, Profil va Watch):
+   - 1-havola (Bot): https://t.me/musiqatashabot?start=ref_<ID>
+   - 2-havola (Mini App): https://t.me/musiqatashabot/app?startapp=ref_<ID>
+   - Har ikkalasida Nusxalash va Ulashish tugmalari bor.
+3. Eski barcha temalar, skinlar, VIP, Bank karta (9090 1277 7777 7777), @ra1kxim va Firebase PATCH sinxroni to'liq saqlangan.
 
-O'RNATISH:
-1. GitHub repoga ZIP ichidagi 'index.html' va 'assets/' papkasini yuklang.
-   (Yangi Liquid Glass rasmlari assets/ ichiga qo'shilgan!)
-2. Render'da 'bot.py' ni yangilang (agar v28 o'rnatilmagan bo'lsa).
-3. Telegramda Mini App'ni yopib qayta oching!
+GitHub Pages'ga yuklash (MUHIM!):
+- index.html faylini HAM, assets/ papkasini HAM birga yuklang (aks holda *_v36.webp yangi tangalar ochilmaydi!).
