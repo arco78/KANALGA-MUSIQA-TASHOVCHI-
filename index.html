@@ -416,7 +416,14 @@ input{user-select:text;-webkit-user-select:text}
 .tier-vip .aura-prev::before,.tier-celestial .aura-prev::before,.tier-divine .aura-prev::before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(rgba(253,224,71,.35) 0 5deg,transparent 5deg 30deg);animation:auraSpin 9s linear infinite}
 .aura-card.tier-celestial{border-color:#a5f3fc}
 .aura-card.tier-divine{border-color:#fde047;box-shadow:0 0 14px rgba(253,224,71,.45)}
-@media (prefers-reduced-motion:reduce){.aura-rays,.aura-wave,.aura-sparks b{animation:none!important}}
+/* zigzag chaqmoq */
+.aura-zig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none;fill:none;stroke:var(--c3);stroke-width:1.1;stroke-linejoin:miter;filter:drop-shadow(0 0 4px var(--c1)) drop-shadow(0 0 9px var(--c2))}
+.coin-aura-wrap.on .aura-zig{display:block;animation:auraSpin 7s linear infinite,auraZap .7s steps(2,end) infinite}
+.coin-aura-wrap.on .aura-zig.z2{stroke:var(--c1);animation:auraSpinRev 5s linear infinite,auraZap .45s steps(3,end) infinite}
+.coin-aura-wrap.tier-base .aura-zig.z2{display:none}
+.coin-aura-wrap.tier-celestial .aura-zig,.coin-aura-wrap.tier-divine .aura-zig{stroke-width:2}
+@keyframes auraZap{0%{opacity:1}50%{opacity:.45}100%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.aura-zig{animation:none!important}.aura-rays,.aura-wave,.aura-sparks b{animation:none!important}}
 
 .shop-tools-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex-shrink:0}
 .shop-tools-5 .chip{padding:6px 2px;font-size:9.6px;text-align:center;overflow:hidden;text-overflow:ellipsis}
@@ -550,6 +557,9 @@ body[data-theme="liquid_silk"] .coin-img{
   box-shadow:0 16px 34px rgba(0,0,0,.58)!important;
 }
 .coin-aura-wrap{background:transparent!important;}
+/* Owner tangasi: rasm ichidagi qora fonni kesib tashlash */
+.coin-img[src*="theme_owner_coin"]{clip-path:circle(38.6% at 50% 50%)!important;-webkit-clip-path:circle(38.6% at 50% 50%)!important;box-shadow:none!important;scale:1.15}
+.aura-prev-coin[src*="theme_owner_coin"]{clip-path:circle(38.6%);scale:1.15}
 
 /* === v38 GLOBAL iOS 27 LIQUID GLASS (100% ULTRA-TRANSPARENT) === */
 .bg-vignette{opacity:.38!important;}
@@ -1850,6 +1860,7 @@ setInterval(()=>{if(isAuraNight()!==auraWasNight){auraWasNight=!auraWasNight;ren
 function filteredAuras(){return AURAS.filter(a=>isAuraVisible(a)&&(auraCat==='ALL'||a.cat===auraCat)&&(!auraQ||a.name.toLowerCase().includes(auraQ)||a.cat.toLowerCase().includes(auraQ)||String(a.num)===auraQ));}
 function auraPage(d){const t=Math.max(1,Math.ceil(filteredAuras().length/PAGE_SIZE));auraPgNum=Math.min(t,Math.max(1,auraPgNum+d));renderAuras();}
 function randomAura(){const pool=AURAS.filter(isAuraVisible),r=pool[Math.floor(Math.random()*pool.length)];if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraCat='ALL';auraQ='';auraPgNum=Math.ceil((filteredAuras().indexOf(r)+1)/PAGE_SIZE);renderAuraChips();renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}buyOrEquipAura(r.id);}
+function auraZig(cls,n,r1,r2){const p=Array.from({length:n},(_,i)=>{const t=i/n*2*Math.PI,r=i%2?r1:r2;return (50+r*Math.cos(t)).toFixed(1)+','+(50+r*Math.sin(t)).toFixed(1);}).join(' ');return `<svg class="aura-zig ${cls}" viewBox="0 0 100 100"><polygon points="${p}"/></svg>`;}
 function applyCoinAura(){
   const wrap=$('coinAuraWrap'),glow=$('auraGlow'),ring=$('auraRing'),ring2=$('auraRing2'),orb=$('auraOrbit');
   if(!wrap)return;
@@ -1858,7 +1869,7 @@ function applyCoinAura(){
   wrap.className=`coin-aura-wrap on st-${a.style} ${auraTier(a)}`;
   if(!wrap.querySelector('.aura-rays')){
     wrap.insertAdjacentHTML('afterbegin','<div class="aura-rays"></div>');
-    wrap.insertAdjacentHTML('beforeend','<div class="aura-wave"></div><div class="aura-wave w2"></div><div class="aura-sparks">'+Array.from({length:16},(_,i)=>`<i style="--a:${i*22.5}deg;--d:${(i*7%16)/8}s"><b></b></i>`).join('')+'</div>');
+    wrap.insertAdjacentHTML('beforeend',auraZig('z1',36,46,39)+auraZig('z2',28,52,43)+'<div class="aura-wave"></div><div class="aura-wave w2"></div><div class="aura-sparks">'+Array.from({length:16},(_,i)=>`<i style="--a:${i*22.5}deg;--d:${(i*7%16)/8}s"><b></b></i>`).join('')+'</div>');
   }
   wrap.style.setProperty('--c1',a.c1);wrap.style.setProperty('--c2',a.c2);wrap.style.setProperty('--c3',a.c3);
   wrap.style.filter=`hue-rotate(${a.hueShift}deg)`;
