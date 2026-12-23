@@ -5101,7 +5101,37 @@ function phAudioBeep(f1,f2,dur){
 }
 function phGetLogs(){try{return JSON.parse(localStorage.getItem('arco_calls_'+(myId||'x'))||'[]')||[];}catch(e){return [];}}
 function phAddLog(rec){var arr=phGetLogs();arr.unshift(rec);if(arr.length>20)arr=arr.slice(0,20);try{localStorage.setItem('arco_calls_'+(myId||'x'),JSON.stringify(arr));}catch(e){}}
+/* ===== Ovoz (WebRTC) ===== */
+var phPc=null,phMic=null,phAud=null;
+function phAudioOut(){
+  if(!phAud){phAud=document.createElement('audio');phAud.autoplay=true;phAud.setAttribute('playsinline','');document.body.appendChild(phAud);}
+  return phAud;
+}
+function phVoiceStop(){
+  if(phPc){try{phPc.close()}catch(e){}phPc=null;}
+  if(phMic){phMic.getTracks().forEach(function(t){t.stop()});phMic=null;}
+  if(phAud)phAud.srcObject=null;
+}
+async function phVoiceStart(alive){
+  phVoiceStop();phAudioOut();
+  var mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  if(!alive()){mic.getTracks().forEach(function(t){t.stop()});return null;}
+  phMic=mic;
+  var pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});
+  phPc=pc;
+  mic.getTracks().forEach(function(t){t.enabled=!phMuted;pc.addTrack(t,mic);});
+  pc.ontrack=function(e){var a=phAudioOut();a.srcObject=e.streams[0];a.play().catch(function(){});};
+  pc.onconnectionstatechange=function(){if(pc.connectionState==='failed')wToast('⚠️ Ovoz ulanmadi. Wi-Fi bilan sinab ko‘ring.');};
+  return pc;
+}
+function phGather(pc){return new Promise(function(done){
+  if(pc.iceGatheringState==='complete')return done();
+  pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete')done();});
+  setTimeout(done,2500);
+});}
+function phSetMute(){if(phMic)phMic.getAudioTracks().forEach(function(t){t.enabled=!phMuted;});}
 function phStopCall(sendCancel){
+  phVoiceStop();
   if(phTimer){clearInterval(phTimer);phTimer=null;}
   if(phRingIv){clearInterval(phRingIv);phRingIv=null;}
   if(sendCancel&&phState&&phState.toId){
@@ -5124,26 +5154,112 @@ function startArcoCall(rawDigits,targetName,targetId){
   phMuted=false;phSpk=true;
   phState={digits:d,name:targetName||rec.ownerName||fmtSim(d),toId:String(targetId||rec.ownerId),status:'ring',sec:0,dir:'out'};
   var base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  var phSent=Promise.resolve();
   if(base){
-    fetch(base+'/calls.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[phState.toId]:{fromId:String(myId),fromName:myName,fromSim:fmtSim(S.simNum),toSim:fmtSim(d),status:'ring',at:Date.now()}})}).catch(function(){});
+    phSent=fetch(base+'/calls.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[phState.toId]:{fromId:String(myId),fromName:myName,fromSim:fmtSim(S.simNum),toSim:fmtSim(d),status:'ring',at:Date.now()}})}).catch(function(){});
   }
   phAudioBeep(425,480,0.42);
   phRingIv=setInterval(function(){if(phState&&phState.status==='ring')phAudioBeep(425,480,0.42);},1800);
-  setTimeout(function(){
-    if(phState&&phState.status==='ring'){
-      if(phRingIv){clearInterval(phRingIv);phRingIv=null;}
-      phState.status='conn';
-      phAudioBeep(660,880,0.18);
-      phTimer=setInterval(function(){
-        if(!phState)return;
-        phState.sec++;
-        if(G('phSec'))G('phSec').textContent=p2(Math.floor(phState.sec/60))+':'+p2(phState.sec%60);
-      },1000);
-      if(typeof wCur!=='undefined'&&wCur==='phone'&&G('wAB'))pgPhone(G('wAB'));
-    }
-  },3200);
+  phState.started=Date.now();
+  (async function(st){
+    var alive=function(){return phState===st;};
+    try{
+      var pc=await phVoiceStart(alive);if(!pc)return;
+      await pc.setLocalDescription(await pc.createOffer());await phGather(pc);await phSent;
+      if(alive())await fetch(base+'/calls/'+st.toId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({offer:pc.localDescription.sdp})});
+    }catch(e){if(alive()){wToast('🎙️ Mikrofonga ruxsat bering!');phStopCall(true);phRefresh();}}
+  })(phState);
   if(typeof wCur!=='undefined'&&wCur==='phone'&&G('wAB'))pgPhone(G('wAB'));
 }
+/* ===== Haqiqiy qo'ng'iroq: faqat narigi odam ko'targanda ulanadi ===== */
+var phIn=null,phInIv=null,phBusyPoll=false;
+function phBase(){return safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;}
+function phRefresh(){if(typeof wCur!=='undefined'&&wCur==='phone'&&G('wAB'))pgPhone(G('wAB'));}
+function phInClose(){
+  phVoiceStop();
+  if(phInIv){clearInterval(phInIv);phInIv=null;}
+  phIn=null;var o=document.getElementById('phInBox');if(o)o.remove();
+}
+function phInDraw(){
+  var o=document.getElementById('phInBox');
+  if(!o){o=document.createElement('div');o.id='phInBox';o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(3,10,16,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:24px;text-align:center';document.body.appendChild(o);}
+  var on=phIn.status==='conn',btn='border:0;border-radius:999px;padding:16px 26px;font-size:16px;font-weight:900;color:#fff;cursor:pointer;';
+  o.innerHTML='<div style="font-size:64px">📞</div><div style="font-size:24px;font-weight:900">'+esc2(phIn.fromName||'O‘yinchi')+'</div>'+
+    '<div style="font-family:ui-monospace,monospace;color:#7dd3fc">'+esc2(phIn.fromSim||'')+'</div>'+
+    '<div id="phInSt" style="color:#fde047;font-weight:800">'+(on?'00:00':'Sizga qo‘ng‘iroq qilyapti…')+'</div>'+
+    '<div style="display:flex;gap:24px;margin-top:24px">'+(on?'':'<button id="phInYes" style="'+btn+'background:#16a34a">✅ Ko‘tarish</button>')+
+    (on?'<button id="phInMu" style="'+btn+'background:#334155">'+(phMuted?'🔇':'🎙️')+'</button>':'')+
+    '<button id="phInNo" style="'+btn+'background:#dc2626">📵 '+(on?'Tugatish':'Rad etish')+'</button></div>';
+  var yes=document.getElementById('phInYes');
+  if(yes)yes.onclick=async function(){
+    var cur=phIn,alive=function(){return phIn===cur;},url=phBase()+'/calls/'+myId+'.json';
+    yes.disabled=true;phMuted=false;clearInterval(phInIv);
+    try{
+      var pc=await phVoiceStart(alive);if(!pc)return;
+      var offer=null;
+      for(var i=0;i<12&&!offer&&alive();i++){
+        var d=await (await fetch(url,{cache:'no-store'})).json();
+        offer=d&&d.offer;if(!offer)await new Promise(function(r){setTimeout(r,500)});
+      }
+      if(!alive())return;
+      if(!offer)throw new Error('offer');
+      await pc.setRemoteDescription({type:'offer',sdp:offer});
+      await pc.setLocalDescription(await pc.createAnswer());await phGather(pc);
+      if(!alive())return;
+      cur.status='conn';cur.sec=0;
+      await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'conn',answer:pc.localDescription.sdp})});
+      if(!alive())return;
+      phInIv=setInterval(function(){cur.sec++;var e=document.getElementById('phInSt');if(e)e.textContent=p2(Math.floor(cur.sec/60))+':'+p2(cur.sec%60);},1000);
+      phInDraw();
+    }catch(e){
+      if(alive()){wToast('🎙️ Ovoz ulanmadi. Mikrofon ruxsatini tekshiring.');var st=document.getElementById('phInSt');if(st)st.textContent='Mikrofon ruxsatini tekshiring';yes.disabled=false;phVoiceStop();}
+    }
+  };
+  var mu=document.getElementById('phInMu');
+  if(mu)mu.onclick=function(){phMuted=!phMuted;phSetMute();mu.textContent=phMuted?'🔇':'🎙️';};
+  document.getElementById('phInNo').onclick=function(){
+    phAddLog({digits:cleanSimDigits(phIn.fromSim),name:phIn.fromName,sec:phIn.sec||0,dir:'in',at:Date.now()});
+    fetch(phBase()+'/calls/'+myId+'.json',{method:'DELETE'}).catch(function(){});
+    phIn.done=true;var at=phIn.at;phInClose();phLastClosed=at;
+  };
+}
+var phLastClosed=0;
+async function phPoll(){
+  if(phBusyPoll)return;phBusyPoll=true;
+  try{
+    var base=phBase();
+    if(phState){ /* men qo'ng'iroq qilyapman */
+      var st=phState,r=await fetch(base+'/calls/'+st.toId+'.json',{cache:'no-store'});
+      if(r.ok){
+        var c=await r.json();
+        if(phState===st){
+          var mine=c&&String(c.fromId)===String(myId);
+          if(mine&&c.status==='conn'&&st.status==='ring'){
+            if(phPc&&c.answer)phPc.setRemoteDescription({type:'answer',sdp:c.answer}).catch(function(){});
+            st.status='conn';st.seen=true;clearInterval(phRingIv);phRingIv=null;phAudioBeep(660,880,0.18);
+            phTimer=setInterval(function(){if(!phState)return;phState.sec++;if(G('phSec'))G('phSec').textContent=p2(Math.floor(phState.sec/60))+':'+p2(phState.sec%60);},1000);
+            phRefresh();
+          }else if(mine){st.seen=true;
+            if(st.status==='ring'&&Date.now()-st.started>45000){wToast('Javob bermadi');phStopCall(true);phRefresh();}
+          }else if(st.seen||Date.now()-st.started>8000){wToast(st.status==='conn'?'Qo‘ng‘iroq tugadi':'Rad etildi');phStopCall(false);phRefresh();}
+        }
+      }
+    }else{ /* menga qo'ng'iroq bormi? */
+      var r2=await fetch(base+'/calls/'+myId+'.json',{cache:'no-store'});
+      if(r2.ok){
+        var d=await r2.json();
+        var live=d&&d.fromId&&(d.status==='conn'?!!(phIn&&phIn.status==='conn'&&phIn.at===d.at):Math.abs(Date.now()-d.at)<60000);
+        if(phIn&&(!live||phIn.at!==d.at)){phAddLog({digits:cleanSimDigits(phIn.fromSim),name:phIn.fromName,sec:phIn.sec||0,dir:'in',at:Date.now()});phInClose();}
+        if(!phIn&&live&&d.status==='ring'&&d.at!==phLastClosed){
+          phIn=Object.assign({},d);phInDraw();
+          phAudioBeep(440,480,0.6);phInIv=setInterval(function(){phAudioBeep(440,480,0.6);try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}},1500);
+        }
+      }
+    }
+  }catch(e){}finally{phBusyPoll=false;}
+}
+setInterval(phPoll,2000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)phPoll();});
 function pgPhone(b){
   if(!Object.keys(simRegistryCache||{}).length&&!simLoading){syncSimRegistry(true);}
   if(phState){
@@ -5161,7 +5277,7 @@ function pgPhone(b){
         '</div>'+
         '<div style="font-size:9px;opacity:.65;margin-top:4px">ARCO TEL · Shaxsiy raqamingiz: '+esc2(fmtSim(S.simNum))+'</div>'+
       '</div>';
-    G('phMute').onclick=function(){hap();phMuted=!phMuted;pgPhone(b);};
+    G('phMute').onclick=function(){hap();phMuted=!phMuted;phSetMute();pgPhone(b);};
     G('phSpk').onclick=function(){hap();phSpk=!phSpk;pgPhone(b);};
     G('phHang').onclick=function(){hap();phAudioBeep(300,220,0.22);phStopCall(true);pgPhone(b);};
     return;

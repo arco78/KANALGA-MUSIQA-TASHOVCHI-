@@ -1468,6 +1468,26 @@ def firebase_sync_loop():
         time.sleep(12)
 
 
+def call_notify_loop():
+    """eSIM qo'ng'iroq bo'lsa, o'yin yopiq bo'lsa ham odamga Telegram xabar boradi."""
+    done = {}
+    while True:
+        try:
+            calls = fb_get("calls")
+            for uid, c in (calls.items() if isinstance(calls, dict) else []):
+                if not (str(uid).isdigit() and isinstance(c, dict) and c.get("status") == "ring"):
+                    continue
+                at = c.get("at") or 0
+                if done.get(uid) == at or abs(time.time() * 1000 - at) > 60000:
+                    continue
+                done[uid] = at
+                esc = lambda v: str(v or "")[:40].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                send(int(uid), f"📞 <b>{esc(c.get('fromName'))}</b> sizga qo'ng'iroq qilyapti!\n{esc(c.get('fromSim'))}\n\nKo'tarish uchun o'yinni oching.", button=True)
+        except Exception as e:
+            print("Qo'ng'iroq xabari xato:", type(e).__name__, e)
+        time.sleep(3)
+
+
 def main():
     global BOT_NAME
     if not TOKEN:
@@ -1502,6 +1522,7 @@ def main():
     load_emoji()
     threading.Thread(target=firebase_sync_loop, daemon=True).start()
     threading.Thread(target=ref_stats_loop, daemon=True).start()
+    threading.Thread(target=call_notify_loop, daemon=True).start()
     offset = 0
     while True:
         try:
