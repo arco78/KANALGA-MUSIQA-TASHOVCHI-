@@ -1,19 +1,27 @@
-ARCO COIN — iOS 27 Prism Liquid Glass (v34 — 5 ta xato 100% tuzatildi)
-========================================================================
+ARCO COIN — ESKI EMERALD DIZAYN + HAMMA YANGILIKLAR (v35)
+=========================================================
 
-TUZATILGAN 5 TA MUAMMO:
-1. KO'K FON YO'QOLDI (BLUE_CSS=0, BLUE_INLINE=0):
-   Barcha panellar, kartalar, modallar, Bank karta va yon doiralar 100%
-   shaffof oq Liquid Glass.
-2. SILLIQ SCROLL (barcha ekranlar):
-   overflow-y: auto, height: 100dvh, -webkit-overflow-scrolling: touch,
-   touch-action: pan-y, pastda 148px bo'sh joy.
-3. HAR AKKNING COINI ALOHIDA (va @matrangfanat dan sizib chiqqan coinlar qaytarildi!):
-   - STORE_KEY per-UID: 'arco_ios27_uid_' + myId.
-   - Owner / Admin / Oddiy o'yinchi hamyonlari (wallets) 100% alohida.
-   - Firebase bazada @matrangfanat (8759828116) o'zining eski 289,373 coiniga
-     qaytarildi, sizib o'tgan 3,314,285,313 coin esa #1 @ra1kxim ga qaytarildi!
-4. ESKI XOTIRA XAVFSIZ SAQLANADI (PATCH-only Firebase sinxron).
-5. USERNAME TO'G'RI: Hamma joyda @ra1kxim (bitta 'x') va bank kartada RA1KXIM.
+SIZNING ESKI SEVIMLI DIZAYNINGIZGA (arco_emerald.html) HECH NARSANI
+O'CHIRMASDAN HAMMASI QO'SHILDI:
+1. Barcha eski temalar, 1000 ta skin, VIP do'kon, auralar, ARCO Watch,
+   8 ta til, bank kartalar (9090 1277 7777 7777 ARCO Ruby / Diamond /
+   Start / CARD), klan, auksion, konkurs, g'ildirak, streak — 100% JOYIDA!
+2. Temalarga 2 ta BEPUL yangi shaffof tema qo'shildi:
+   - Liquid Glass 27 (yangi obsidian-kumush + shampan-oltin fon + tojli A coin)
+   - Liquid Silk (shaffof oyna ko'rinish)
+   (Ko'k qattiq fon yo'q — toza shaffof shisha!)
+3. Coinda 3D egilish (chapga/o'ngga/tepaga/pastga bossangiz o'sha tarafga
+   yotadi va prujinadek qaytadi).
+4. Barcha ekranlarda silliq scroll (pastda 118px bo'sh joy, oxirgi kartalar
+   menyu tagida qolib ketmaydi).
+5. XAVFSIZ FIREBASE BAZA (PATCH-only):
+   - SAVE_KEY har bir Telegram ID uchun alohida (coinlar aralashmaydi!).
+   - cloud_saves va players faqat PATCH bilan saqlanadi — eski VIP, karta,
+     coin va xotira hech qachon o'chmaydi!
+   - Username hamma joyda @ra1kxim (bitta 'x').
 
-BARCHA 9 TA TEMA VA 4 TA DOIMIY COIN SKINI (Oltin, Olmos, Qora, Neon) SAQLANGAN.
+O'RNATISH:
+1. GitHub repoga ZIP ichidagi 'index.html' va 'assets/' papkasini yuklang.
+   (Yangi Liquid Glass rasmlari assets/ ichiga qo'shilgan!)
+2. Render'da 'bot.py' ni yangilang (agar v28 o'rnatilmagan bo'lsa).
+3. Telegramda Mini App'ni yopib qayta oching!
