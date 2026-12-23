@@ -1,14 +1,22 @@
-ARCO COIN — v37 (Eski Emerald dizayn + hamma yangiliklar)
+ARCO COIN — v38 (100% Liquid Glass + Auksion + ARCO Watch Temalar)
 
-Yangilanishlar (v37):
-1. Tanga orqasidagi oq kvadrat to'liq olib tashlandi:
-   - theme_admin_coin_v36.webp, theme_owner_coin_v36.webp, arco_coin_gold_v36.webp toza shaffof (RGBA) aylana qilib qayta kesildi.
-   - CSS clip-path: circle(48.8% at 50% 50%) va border-radius: 50% qo'shildi, preserve-3d/drop-shadow olib tashlandi.
-2. @musiqatashabot uchun 2 ta referal havola qo'shildi (Friends, Profil va Watch):
-   - 1-havola (Bot): https://t.me/musiqatashabot?start=ref_<ID>
-   - 2-havola (Mini App): https://t.me/musiqatashabot/app?startapp=ref_<ID>
-   - Har ikkalasida Nusxalash va Ulashish tugmalari bor.
-3. Eski barcha temalar, skinlar, VIP, Bank karta (9090 1277 7777 7777), @ra1kxim va Firebase PATCH sinxroni to'liq saqlangan.
+Yangilanishlar (v38):
+1. 100% shaffof iOS 27 Liquid Glass:
+   - Barcha kartalar, panellar, tugmalar, pastki menyu, modallar va Watch OS oynalari shaffof shisha (rgba 0.03-0.12 + blur + nozik oq chegara) qilib yangilandi.
+   - Orqa fon rasmi har bir shisha panel orqasidan toza ko'rinib turadi.
+   - Oltin rang faqat tanlangan tugma, asosiy action, progress bar va coinlarda.
+2. Auksion to'g'rilandi + karta himoyasi:
+   - "➕ Lot qo'yish" tugmasi qo'shildi (Owner @ra1kxim, Adminlar va bank kartasi bor o'yinchilar lot qo'ya oladi).
+   - Firebase PATCH orqali hamma uchun jonli sinxronlanadi, Owner yoki lot egasi o'chira oladi.
+   - Shaxsiy / maxfiy karta kodingiz hech qayoqqa yozilmaydi va avtomatik auksionga chiqmaydi!
+3. ARCO Watch (Smart Watch rejim) — yangi temalar va oboylar:
+   - 18 ta OS Tema (yangi: Liquid Prism 27, Aurora Silk, Obsidian Gold, Ruby Crystal, Sapphire Ice, Midnight Cosmos).
+   - 18 ta HD oboy (assets/watch_*.webp + .jpg) + 16 ta gradient + OLED Qora + 📸 Galereyadan rasm yuklash.
+   - 44 ta siferblat.
+4. Avvalgi barcha yutuqlar saqlangan:
+   - @musiqatashabot uchun 2 ta referal havola (start va startapp).
+   - Tanga orqasidagi oq kvadrat yo'qotilgan (*_v36.webp).
+   - @ra1kxim, barcha eski temalar, skinlar, VIP va o'yinchilar saqlangan.
 
 GitHub Pages'ga yuklash (MUHIM!):
-- index.html faylini HAM, assets/ papkasini HAM birga yuklang (aks holda *_v36.webp yangi tangalar ochilmaydi!).
+- index.html faylini HAM, assets/ papkasini HAM to'liq yuklang!
