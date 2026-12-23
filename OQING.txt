@@ -1,21 +1,36 @@
-ARCO COIN — iOS 27 LIQUID GLASS (v29)
-====================================
+ARCO COIN — iOS 27 Liquid Glass + 100% Tiklangan Real Baza (v31)
+================================================================
 
-1. GITHUB PAGES (O'yin Mini App — bitta index.html)
-- Ushbu arxivdagi index.html faylini to'g'ridan-to'g'ri GitHub Pages repo ildiziga yuklang (Commit).
-- Hammasi (HTML + CSS + JS + oltin A tanga + suyuq ko'k orqa fon) BITTA fayl ichida joylashgan!
-- Pinterest soat rasmlari butunlay olib tashlangan.
+XUSHXABAR: BARCHA 17 TA REAL O'YINCHI, COINLAR VA KARTALAR JOYIDA!
+----------------------------------------------------------------
+Eski ma'lumotlar hech qayoqqa yo'qolmagan edi — hammasi Firebase cloud_saves
+va players ichida 100% saqlangan!
 
-2. RENDER (Telegram Bot)
-- arco-hammasi.zip ichidagi bot.py ni Render ga almashtirib Manual Deploy qiling.
+TUZATILGAN XATOLAR:
+1. Owner (6546431946) players yozuvidagi eski sinovdan qolgan noto'g'ri
+   balance (5,247,358) va noto'g'ri karta (9090 1265 4643 1946) tozalandi.
+   Real balans: 3,312,928,468 $ARCO (jami: 6,291,011,613).
+   Real karta: 9090 1277 7777 7777 (ARCO Ruby).
+2. Liquid Glass endi barcha real cloud_saves ni o'qiydi va barcha 17 ta
+   o'yinchining real balansini + barcha 4 ta real bank kartasini ko'rsatadi:
+   - #1 @Ra1kxim: 3,312,928,468 | 9090 1277 7777 7777 (ARCO Ruby)
+   - #2 @Yusuf_ataxanov: 63,771,978 | 9090 1277 7777 7777 (ARCO Diamond)
+   - #3 @ffarxodovv: 1,323,188
+   - #4 @XANIFAATAXANOVA: 440,149 | 9090 1284 5131 7459 (ARCO Start)
+   - #6 @arcoxan: 120,098 | 9090 1225 4358 3452 (ARCO CARD)
+3. pushCloud() PUT o'rniga xavfsiz PATCH ga o'tkazildi:
+   eski VIP temalar, auralar, skinlar, batareya va bank kartalar HECH QACHON
+   o'chib ketmaydi!
+4. Balans pasayishidan himoya: localStorage eskirgan bo'lsa ham bazadagi
+   katta balansni pastga tushirib yubormaydi.
+5. Doimiy 4 ta coin skini: Oltin, Olmos, Qora, Neon.
 
-3. NIMALAR BOR:
-- 100% iOS 27 Liquid Glass shaffof dizayn (chiziq/grid/scanline yo'q)
-- Katta oltin-qizil tojli A tanga (3D egiluvchi tap + +504 + WebAudio ovozlar)
-- Suzuvchi shaffof pastki menyu (barmoq bilan surish + tiq ovozi)
-- 4 ta doimiy coin skin: Oltin, Olmos, Qora, Neon
-- Temalar + hammaga ochiq orqa fon tanlash va galereyadan o'z rasmini qo'yish
-- Role sinovi: Owner | Admin | Oddiy o'yinchi
-- ARCO Bank kartasi (9090 12...) + Firebase RTDB va localStorage saqlash
-- Konkurs random bot spinner ("Bot yubordi ✓") + Chat & News avtomatik e'lon
-- Omad g'ildiragi, Kunlik sandiq, Combo 5M, Mini o'yinlar, Klan (a'zolar ro'yxati), Yutuqlar, Streak, Airdrop
+FAYLLAR:
+- index.html  -> Telegram Mini App (GitHub Pages ga yuklang)
+- bot.py      -> Telegram Bot (Render / VPS)
+- OQING.txt   -> Qo'llanma
+
+O'RNATISH:
+1. GitHub repoga 'index.html' ni yuklab eski index.html o'rniga qo'ying.
+2. Telegramda Mini App'ni yopib qayta oching — hamma real coinlar va
+   kartalar darhol joyiga qaytadi!
