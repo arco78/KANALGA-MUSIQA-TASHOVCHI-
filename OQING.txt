@@ -1,24 +1,21 @@
-ARCO COIN — v28 (HAMMASI BITTA ARXIVDA)
-========================================
+ARCO COIN — iOS 27 LIQUID GLASS (v29)
+====================================
 
-1. GITHUB PAGES (O'yin Mini App)
-- Repo: arco78/KANALGA-MUSIQA-TASHOVCHI-
-- Ushbu arxivdagi index.html va assets/ (62 ta fayl) ni repo ildiziga yuklang (Commit).
-- Muhim: assets/aistudio/ papkasini yuklamang (bu arxivda yo'q).
+1. GITHUB PAGES (O'yin Mini App — bitta index.html)
+- Ushbu arxivdagi index.html faylini to'g'ridan-to'g'ri GitHub Pages repo ildiziga yuklang (Commit).
+- Hammasi (HTML + CSS + JS + oltin A tanga + suyuq ko'k orqa fon) BITTA fayl ichida joylashgan!
+- Pinterest soat rasmlari butunlay olib tashlangan.
 
 2. RENDER (Telegram Bot)
-- Ushbu arxivdagi bot.py ni Render dagi bot.py bilan almashtiring.
-- Commit / Manual Deploy qiling.
-- Yangi versiya: WEBAPP_VER = 28-...
+- arco-hammasi.zip ichidagi bot.py ni Render ga almashtirib Manual Deploy qiling.
 
-3. v28 YANGILIKLARI (KLAN A'ZOLARI JONLI)
-- Klan ichida (🛡️ Klan bo'limi):
-  * Qo'shilganlar (faol a'zolar): ism, @username, ID, daraja, qo'shilgan vaqt va xazinaga hissasi.
-  * Chiqib ketganlar (tark etganlar): kim va qachon chiqqani alohida ro'yxatda.
-  * Jonli Klan Tarixi (SMS): qo'shildi / qayta qo'shildi / chiqdi / xazina donati.
-  * Barcha klanlar ro'yxati (1 bosishda kirish) + "Chiqish" va "Yangilash" tugmalari.
-  * Eski klan a'zolari o'yinga kirishi bilan avtomatik ro'yxatga tushadi.
-  * Owner va Admin panelida "Barcha Klanlar" jonli kartasi + ARCO Watch SMS ga xabar.
-- Telegram Bot: yangi /klan (va /admin -> "🛡️ Klanlar" tugmasi) — qo'shilgan va chiqqan barcha a'zolar @username va ID bilan.
-- Shuningdek v27 dagi barcha yangiliklar saqlangan: Referal SMS nazorati, tuzatilgan /xabar, haftalik /konkurs,
-  12 talik VIP Do'kon (Stars to'lov), aqlli /givevip, Owner Ultimate, kengaytirilgan Admin, ARCO Watch 12 OS stil / 24 oboy / 38 siferblat.
+3. NIMALAR BOR:
+- 100% iOS 27 Liquid Glass shaffof dizayn (chiziq/grid/scanline yo'q)
+- Katta oltin-qizil tojli A tanga (3D egiluvchi tap + +504 + WebAudio ovozlar)
+- Suzuvchi shaffof pastki menyu (barmoq bilan surish + tiq ovozi)
+- 4 ta doimiy coin skin: Oltin, Olmos, Qora, Neon
+- Temalar + hammaga ochiq orqa fon tanlash va galereyadan o'z rasmini qo'yish
+- Role sinovi: Owner | Admin | Oddiy o'yinchi
+- ARCO Bank kartasi (9090 12...) + Firebase RTDB va localStorage saqlash
+- Konkurs random bot spinner ("Bot yubordi ✓") + Chat & News avtomatik e'lon
+- Omad g'ildiragi, Kunlik sandiq, Combo 5M, Mini o'yinlar, Klan (a'zolar ro'yxati), Yutuqlar, Streak, Airdrop
