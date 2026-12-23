@@ -1,14 +1,14 @@
 """ARCO COIN boti v3. Qo'shimcha kutubxona kerak emas (faqat Python 3.8+).
 Render: Start command -> python bot.py ; Environment -> BOT_TOKEN
 """
-import copy, csv, html, io, json, os, re, sqlite3, threading, time, urllib.error, urllib.request, uuid
+import copy, csv, hashlib, hmac, html, io, json, os, re, sqlite3, threading, time, urllib.error, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN = os.environ.get("BOT_TOKEN", "")
 BASE_WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/").strip()
 if not BASE_WEBAPP_URL.endswith("/") and "?" not in BASE_WEBAPP_URL:
     BASE_WEBAPP_URL += "/"
-WEBAPP_VER = f"28-{int(time.time())}"
+WEBAPP_VER = f"29-{int(time.time())}"
 WEBAPP_URL = BASE_WEBAPP_URL if "?" in BASE_WEBAPP_URL else f"{BASE_WEBAPP_URL}?v={WEBAPP_VER}"
 
 OWNER_USERNAME = "ra1kxim"
@@ -1348,6 +1348,23 @@ def handle(update):
         send(chat, "❌ Hammaga xabar yuborish faqat Owner uchun!")
 
 
+
+def verify_init_data(init_data, uid):
+    """Telegram WebApp initData HMAC tekshiruvi (v29)."""
+    try:
+        from urllib.parse import parse_qsl
+        pairs=dict(parse_qsl(init_data or "", keep_blank_values=True))
+        got=pairs.pop("hash","")
+        if not got or not TOKEN: return False
+        check="\n".join(f"{k}={pairs[k]}" for k in sorted(pairs))
+        secret=hmac.new(b"WebAppData", TOKEN.encode(), hashlib.sha256).digest()
+        calc=hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(calc, got): return False
+        user=json.loads(pairs.get("user") or "{}")
+        return str(user.get("id") or "")==str(uid)
+    except Exception:
+        return False
+
 # ---------- HTTP Server (Render health + Stars invoice API) ----------
 class Health(BaseHTTPRequestHandler):
     def _cors(self):
@@ -1386,6 +1403,8 @@ class Health(BaseHTTPRequestHandler):
                 theme_id = "admin_royal"
             if not re.fullmatch(r"\d{3,20}", uid):
                 raise ValueError("Invalid userId")
+            if not verify_init_data(str(body.get("initData") or ""), uid):
+                raise ValueError("initData tekshiruvi o'tmadi")
             inv = create_vip_invoice_link(int(uid), theme_id)
             if not inv:
                 raise RuntimeError("Invoice yaratilmadi")
