@@ -1,36 +1,19 @@
-ARCO COIN — iOS 27 Liquid Glass + 100% Tiklangan Real Baza (v31)
-================================================================
+ARCO COIN — iOS 27 Prism Liquid Glass (v34 — 5 ta xato 100% tuzatildi)
+========================================================================
 
-XUSHXABAR: BARCHA 17 TA REAL O'YINCHI, COINLAR VA KARTALAR JOYIDA!
-----------------------------------------------------------------
-Eski ma'lumotlar hech qayoqqa yo'qolmagan edi — hammasi Firebase cloud_saves
-va players ichida 100% saqlangan!
+TUZATILGAN 5 TA MUAMMO:
+1. KO'K FON YO'QOLDI (BLUE_CSS=0, BLUE_INLINE=0):
+   Barcha panellar, kartalar, modallar, Bank karta va yon doiralar 100%
+   shaffof oq Liquid Glass.
+2. SILLIQ SCROLL (barcha ekranlar):
+   overflow-y: auto, height: 100dvh, -webkit-overflow-scrolling: touch,
+   touch-action: pan-y, pastda 148px bo'sh joy.
+3. HAR AKKNING COINI ALOHIDA (va @matrangfanat dan sizib chiqqan coinlar qaytarildi!):
+   - STORE_KEY per-UID: 'arco_ios27_uid_' + myId.
+   - Owner / Admin / Oddiy o'yinchi hamyonlari (wallets) 100% alohida.
+   - Firebase bazada @matrangfanat (8759828116) o'zining eski 289,373 coiniga
+     qaytarildi, sizib o'tgan 3,314,285,313 coin esa #1 @ra1kxim ga qaytarildi!
+4. ESKI XOTIRA XAVFSIZ SAQLANADI (PATCH-only Firebase sinxron).
+5. USERNAME TO'G'RI: Hamma joyda @ra1kxim (bitta 'x') va bank kartada RA1KXIM.
 
-TUZATILGAN XATOLAR:
-1. Owner (6546431946) players yozuvidagi eski sinovdan qolgan noto'g'ri
-   balance (5,247,358) va noto'g'ri karta (9090 1265 4643 1946) tozalandi.
-   Real balans: 3,312,928,468 $ARCO (jami: 6,291,011,613).
-   Real karta: 9090 1277 7777 7777 (ARCO Ruby).
-2. Liquid Glass endi barcha real cloud_saves ni o'qiydi va barcha 17 ta
-   o'yinchining real balansini + barcha 4 ta real bank kartasini ko'rsatadi:
-   - #1 @Ra1kxim: 3,312,928,468 | 9090 1277 7777 7777 (ARCO Ruby)
-   - #2 @Yusuf_ataxanov: 63,771,978 | 9090 1277 7777 7777 (ARCO Diamond)
-   - #3 @ffarxodovv: 1,323,188
-   - #4 @XANIFAATAXANOVA: 440,149 | 9090 1284 5131 7459 (ARCO Start)
-   - #6 @arcoxan: 120,098 | 9090 1225 4358 3452 (ARCO CARD)
-3. pushCloud() PUT o'rniga xavfsiz PATCH ga o'tkazildi:
-   eski VIP temalar, auralar, skinlar, batareya va bank kartalar HECH QACHON
-   o'chib ketmaydi!
-4. Balans pasayishidan himoya: localStorage eskirgan bo'lsa ham bazadagi
-   katta balansni pastga tushirib yubormaydi.
-5. Doimiy 4 ta coin skini: Oltin, Olmos, Qora, Neon.
-
-FAYLLAR:
-- index.html  -> Telegram Mini App (GitHub Pages ga yuklang)
-- bot.py      -> Telegram Bot (Render / VPS)
-- OQING.txt   -> Qo'llanma
-
-O'RNATISH:
-1. GitHub repoga 'index.html' ni yuklab eski index.html o'rniga qo'ying.
-2. Telegramda Mini App'ni yopib qayta oching — hamma real coinlar va
-   kartalar darhol joyiga qaytadi!
+BARCHA 9 TA TEMA VA 4 TA DOIMIY COIN SKINI (Oltin, Olmos, Qora, Neon) SAQLANGAN.
