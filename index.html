@@ -394,6 +394,30 @@ input{user-select:text;-webkit-user-select:text}
 @keyframes auraPulse{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.1);opacity:1}}
 @keyframes auraWave{0%,100%{transform:scale(.92) rotate(0deg);opacity:.9}50%{transform:scale(1.12) rotate(180deg);opacity:.5}}
 @keyframes auraPrism{to{filter:blur(18px) hue-rotate(360deg)}}
+/* ===== 250 aura: nurlar, to'lqin, uchqunlar ===== */
+.aura-rays,.aura-wave,.aura-sparks{position:absolute;inset:4%;border-radius:50%;pointer-events:none;display:none}
+.coin-aura-wrap.on .aura-rays,.coin-aura-wrap.on .aura-wave,.coin-aura-wrap.on .aura-sparks{display:block}
+.aura-rays{background:repeating-conic-gradient(from 0deg,var(--c1) 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 42%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 42%,#000 52%,transparent 72%);opacity:.55;animation:auraSpin 12s linear infinite}
+.aura-wave{inset:16%;border:2px solid var(--c3);animation:auraRipple 2.4s ease-out infinite}
+.aura-wave.w2{border-color:var(--c2);animation-delay:1.2s}
+.aura-sparks i{position:absolute;inset:0;transform:rotate(var(--a))}
+.aura-sparks b{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--c3);box-shadow:0 0 8px 2px var(--c1);animation:auraSpark 2s var(--d) ease-out infinite both}
+.aura-sparks i:nth-child(n){will-change:auto}
+.aura-sparks{inset:0}
+.aura-sparks b{--r:120px}
+@keyframes auraRipple{from{transform:scale(.8);opacity:.9}to{transform:scale(1.35);opacity:0}}
+@keyframes auraSpark{0%{transform:translateY(-70px) scale(1.3);opacity:0}20%{opacity:1}100%{transform:translateY(calc(var(--r)*-1.35)) scale(.2);opacity:0}}
+.tier-base .aura-sparks i:nth-child(even),.tier-base .aura-wave.w2{display:none}
+.coin-aura-wrap.tier-vip .aura-rays{opacity:.8;animation-duration:8s}
+.coin-aura-wrap.tier-celestial .aura-rays,.coin-aura-wrap.tier-divine .aura-rays{opacity:1;inset:-6%;background:repeating-conic-gradient(from 0deg,var(--c1) 0 3deg,transparent 3deg 15deg,var(--c3) 15deg 17deg,transparent 17deg 30deg);animation-duration:6s}
+.coin-aura-wrap.tier-vip .aura-glow,.coin-aura-wrap.tier-celestial .aura-glow,.coin-aura-wrap.tier-divine .aura-glow{-webkit-mask:radial-gradient(circle,transparent 30%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 30%,#000 52%,transparent 72%)}
+.coin-aura-wrap.tier-divine .aura-sparks b{width:8px;height:8px;margin:-4px;--r:140px;animation-duration:1.5s}
+.coin-aura-wrap.tier-divine .aura-wave{border-width:4px;animation-duration:1.6s}
+.tier-vip .aura-prev::before,.tier-celestial .aura-prev::before,.tier-divine .aura-prev::before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(rgba(253,224,71,.35) 0 5deg,transparent 5deg 30deg);animation:auraSpin 9s linear infinite}
+.aura-card.tier-celestial{border-color:#a5f3fc}
+.aura-card.tier-divine{border-color:#fde047;box-shadow:0 0 14px rgba(253,224,71,.45)}
+@media (prefers-reduced-motion:reduce){.aura-rays,.aura-wave,.aura-sparks b{animation:none!important}}
+
 .shop-tools-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex-shrink:0}
 .shop-tools-5 .chip{padding:6px 2px;font-size:9.6px;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .theme-sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex-shrink:0}
@@ -947,13 +971,13 @@ body[data-theme="liquid_silk"] .coin-img{
       </div>
       <div id="shopThemesPane" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
         <div class="theme-sub-tabs">
-          <button class="boost-tab active" id="thTabAura" onclick="setThemeSubMode('auras')">✨ Auralar (150)</button>
+          <button class="boost-tab active" id="thTabAura" onclick="setThemeSubMode('auras')">✨ Auralar (250)</button>
           <button class="boost-tab" id="thTabTheme" onclick="setThemeSubMode('themes')">🎭 Temalar (24+VIP)</button>
         </div>
         <div id="themeAuraSubPane" style="display:flex;flex-direction:column;gap:9px;flex-shrink:0">
           <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:7px">
             <div class="sec-h">
-              <div class="sec-t">✨ Tanga Auralari (150 xil)</div>
+              <div class="sec-t">✨ Tanga Auralari (250 xil)</div>
               <button class="btn em" style="padding:5px 10px;font-size:10px" onclick="randomAura()">🎲 Tasodifiy</button>
             </div>
             <div class="sec-s" id="auraCurLbl">Tanga atrofida yorqin effektlar · 10 tasi bepul, qolganlari $ARCO!</div>
@@ -975,7 +999,7 @@ body[data-theme="liquid_silk"] .coin-img{
           <div class="theme-grid" id="seasonList"></div>
           <div class="gcard" style="padding:10px">
             <div class="sec-h"><div class="sec-t">🎨 Asosiy HD Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
-            <div class="sec-s" style="margin-top:4px">Kamaytirilgan sara to‘plam — asosiy o‘rniga 150 ta Aura qo‘shildi!</div>
+            <div class="sec-s" style="margin-top:4px">Kamaytirilgan sara to‘plam — asosiy o‘rniga 250 ta Aura qo‘shildi!</div>
           </div>
           <div class="theme-grid" id="themeList"></div>
           <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:8px">
@@ -1380,7 +1404,9 @@ const AURA_PALETTES={
   'Kamalak':['#f43f5e','#22d3ee','#facc15']
 };
 const AURA_STYLES=['pulse','fast','prism','wave','storm','crown'];
-const AURAS=Array.from({length:150},(_,idx)=>{
+const AURA_TOTAL=250,NIGHT_FROM=236;
+const NIGHT_NAMES=['Samoviy Toj','Yulduzlar Taxti','Osmon Qanoti','Oy Saltanati','Galaktika Yuragi','Supernova','Koinot Darvozasi','Ilohiy Nur','Ilohiy Olov','Abadiyat Halqasi','Farishta Toji','Quyosh Hukmdori','Cheksizlik','Yaratilish','ARCO Divine'];
+const AURAS=Array.from({length:AURA_TOTAL},(_,idx)=>{
   const n=idx+1,catObj=AURA_CATS[1+(idx%9)],cat=catObj.k,pal=AURA_PALETTES[cat];
   const shift=((idx*23)%70)-35;
   const st=AURA_STYLES[idx%AURA_STYLES.length];
@@ -1391,11 +1417,14 @@ const AURAS=Array.from({length:150},(_,idx)=>{
   else if(n<=105){cost=300000+(n-75)*55000;tapBonus=9+Math.floor((n-75)/5);rarity='EPIK';}
   else if(n<=130){cost=2000000+(n-105)*350000;tapBonus=16+Math.floor((n-105)/2);rarity='AFSONA';}
   else if(n<=145){cost=12000000+(n-130)*2500000;tapBonus=30+(n-130)*2;rarity='BOSS';}
-  else{cost=60000000+(n-145)*18000000;tapBonus=65+(n-145)*7;rarity='IMPERATOR';}
+  else if(n<=150){cost=60000000+(n-145)*18000000;tapBonus=65+(n-145)*7;rarity='IMPERATOR';}
+  else if(n<NIGHT_FROM){cost=160000000+(n-151)*8000000;tapBonus=101+(n-150);rarity='VIP';}
+  else if(n<=242){cost=1000000000+(n-236)*200000000;tapBonus=200+(n-236)*12;rarity='CELESTIAL';}
+  else{cost=2500000000+(n-243)*500000000;tapBonus=300+(n-243)*30;rarity='DIVINE';}
   const word=AURA_NAMES[Math.floor(idx/9)%AURA_NAMES.length];
   return {
     id:'aura_'+n,num:n,cat,emoji:catObj.e,rarity,style:st,cost,tapBonus,
-    name:`${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
+    name:n>=NIGHT_FROM?`${NIGHT_NAMES[n-NIGHT_FROM]} #${n}`:`${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
   };
 });
 const CARD_SKINS=[
@@ -1813,24 +1842,35 @@ function renderAuraChips(){
 }
 function setAuraCat(c){auraCat=c;auraPgNum=1;renderAuraChips();renderAuras();}
 function onAuraSearch(v){auraQ=String(v||'').trim().toLowerCase();auraPgNum=1;renderAuras();}
-function filteredAuras(){return AURAS.filter(a=>(auraCat==='ALL'||a.cat===auraCat)&&(!auraQ||a.name.toLowerCase().includes(auraQ)||a.cat.toLowerCase().includes(auraQ)||String(a.num)===auraQ));}
+const isAuraNight=()=>new Date(Date.now()+5*36e5).getUTCHours()<5;
+const isAuraVisible=a=>a.num<NIGHT_FROM||isAuraNight()||(S.ownedAuras||[]).includes(a.id);
+const auraTier=a=>a.num>=243?'tier-divine':a.num>=NIGHT_FROM?'tier-celestial':a.num>150?'tier-vip':'tier-base';
+let auraWasNight=isAuraNight();
+setInterval(()=>{if(isAuraNight()!==auraWasNight){auraWasNight=!auraWasNight;renderAuras();}},15000);
+function filteredAuras(){return AURAS.filter(a=>isAuraVisible(a)&&(auraCat==='ALL'||a.cat===auraCat)&&(!auraQ||a.name.toLowerCase().includes(auraQ)||a.cat.toLowerCase().includes(auraQ)||String(a.num)===auraQ));}
 function auraPage(d){const t=Math.max(1,Math.ceil(filteredAuras().length/PAGE_SIZE));auraPgNum=Math.min(t,Math.max(1,auraPgNum+d));renderAuras();}
-function randomAura(){const r=AURAS[Math.floor(Math.random()*AURAS.length)];if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraCat='ALL';auraQ='';auraPgNum=Math.ceil(r.num/PAGE_SIZE);renderAuraChips();renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}buyOrEquipAura(r.id);}
+function randomAura(){const pool=AURAS.filter(isAuraVisible),r=pool[Math.floor(Math.random()*pool.length)];if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraCat='ALL';auraQ='';auraPgNum=Math.ceil((filteredAuras().indexOf(r)+1)/PAGE_SIZE);renderAuraChips();renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}buyOrEquipAura(r.id);}
 function applyCoinAura(){
   const wrap=$('coinAuraWrap'),glow=$('auraGlow'),ring=$('auraRing'),ring2=$('auraRing2'),orb=$('auraOrbit');
   if(!wrap)return;
   const a=getAuraObj(S.activeAura);
   if(!a){wrap.className='coin-aura-wrap';return;}
-  wrap.className=`coin-aura-wrap on st-${a.style}`;
+  wrap.className=`coin-aura-wrap on st-${a.style} ${auraTier(a)}`;
+  if(!wrap.querySelector('.aura-rays')){
+    wrap.insertAdjacentHTML('afterbegin','<div class="aura-rays"></div>');
+    wrap.insertAdjacentHTML('beforeend','<div class="aura-wave"></div><div class="aura-wave w2"></div><div class="aura-sparks">'+Array.from({length:16},(_,i)=>`<i style="--a:${i*22.5}deg;--d:${(i*7%16)/8}s"><b></b></i>`).join('')+'</div>');
+  }
+  wrap.style.setProperty('--c1',a.c1);wrap.style.setProperty('--c2',a.c2);wrap.style.setProperty('--c3',a.c3);
   wrap.style.filter=`hue-rotate(${a.hueShift}deg)`;
   if(glow)glow.style.background=`radial-gradient(circle, ${a.c3} 0%, ${a.c1} 45%, ${a.c2} 72%, transparent 82%)`;
   if(ring){ring.style.borderColor=`${a.c1} transparent ${a.c2} transparent`;ring.style.boxShadow=`0 0 22px ${a.c1}, inset 0 0 18px ${a.c2}`;}
   if(ring2){ring2.style.borderColor=`${a.c3} ${a.c2} transparent ${a.c1}`;}
   if(orb){orb.style.color=a.c3;orb.querySelectorAll('i').forEach((d,i)=>{d.style.background=i%2?a.c1:a.c3;});}
-  if($('auraCurLbl'))$('auraCurLbl').textContent=`Faol aura: ${a.emoji} ${a.name} (+${a.tapBonus}/tap) · ${S.ownedAuras.length}/150 ochilgan`;
+  if($('auraCurLbl'))$('auraCurLbl').textContent=`Faol aura: ${a.emoji} ${a.name} (+${a.tapBonus}/tap) · ${S.ownedAuras.length}/${AURA_TOTAL} ochilgan`;
 }
 function buyOrEquipAura(id){
   const a=getAuraObj(id);if(!a)return;
+  if(!isAuraVisible(a)){renderAuras();return toast('🌙 Bu aura faqat 00:00–05:00 da ochiladi');}
   if(!Array.isArray(S.ownedAuras))S.ownedAuras=['aura_1'];
   if(!S.ownedAuras.includes(id)){
     if(a.cost>0&&S.balance<a.cost)return toast(`Yetarli emas! ${fmt(a.cost)} $ARCO kerak.`);
@@ -1852,9 +1892,9 @@ function renderAuras(){
   el.innerHTML=sl.length?sl.map(a=>{
     const own=Array.isArray(S.ownedAuras)&&S.ownedAuras.includes(a.id),act=S.activeAura===a.id;
     const btnTxt=act?'✓ FAOL':own?'QO‘LLASH':a.cost===0?'BEPUL':`${fmtS(a.cost)} $ARCO`;
-    return `<div class="aura-card ${act?'active':''}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.emoji}</span><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 55%,transparent 78%)"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 12px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
+    return `<div class="aura-card ${auraTier(a)} ${act?'active':''}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.emoji}</span><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 55%,transparent 78%)"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 12px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
   }).join(''):`<div class="empty" style="grid-column:span 2">Aura topilmadi</div>`;
-  if($('auraCurLbl')){const cur=getAuraObj(S.activeAura);$('auraCurLbl').textContent=cur?`Faol aura: ${cur.emoji} ${cur.name} (+${cur.tapBonus}/tap) · ${S.ownedAuras.length}/150 ochilgan`:`${S.ownedAuras.length}/150 ochilgan`;}
+  if($('auraCurLbl')){const cur=getAuraObj(S.activeAura);$('auraCurLbl').textContent=cur?`Faol aura: ${cur.emoji} ${cur.name} (+${cur.tapBonus}/tap) · ${S.ownedAuras.length}/${AURA_TOTAL} ochilgan`:`${S.ownedAuras.length}/${AURA_TOTAL} ochilgan`;}
 }
 function renderThemes(){
   renderAdminTheme();
@@ -2161,7 +2201,7 @@ function renderProfile(){
       <div class="prof-row"><span>Til / Musiqa</span><b>${esc(S.lang)} · ${S.musicOn?'🔊 ON':'🔇 OFF'}</b></div>
       <div class="prof-row"><span>Bulut sinxroni</span><b>${syncStatus}</b></div>
       <div class="prof-row"><span>Oxirgi saqlash</span><b>${fmtDate(S.lastTick)}</b></div>
-      <div class="prof-row"><span>Joriy aura</span><b>${(getAuraObj(S.activeAura)||{}).emoji||'✨'} ${esc((getAuraObj(S.activeAura)||{}).name||'Yo‘q')} (${(S.ownedAuras||[]).length}/150)</b></div>
+      <div class="prof-row"><span>Joriy aura</span><b>${(getAuraObj(S.activeAura)||{}).emoji||'✨'} ${esc((getAuraObj(S.activeAura)||{}).name||'Yo‘q')} (${(S.ownedAuras||[]).length}/${AURA_TOTAL})</b></div>
       <div class="prof-row"><span>Level / Daraja</span><b>LV ${getLevelInfo(S.totalEarned).lv}/100 · ${esc(getLevelInfo(S.totalEarned).title)}</b></div>
       <div class="prof-row"><span>Karta (ARCO Bank)</span><b>${(S.bankCard||isOwner||isAdminUser(myId))?'✅ '+esc(isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0]).name)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (5K–1B)'}</b></div>
       <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
@@ -3245,7 +3285,7 @@ function renderHubPane(){
     </div>`;
   }else{
     const li=getLevelInfo(S.totalEarned);
-    const auraPct=Math.min(100,Math.round(((S.ownedAuras||[]).length/150)*100));
+    const auraPct=Math.min(100,Math.round(((S.ownedAuras||[]).length/AURA_TOTAL)*100));
     const lvPct=Math.min(100,Math.round(li.p||0));
     const enPct=Math.min(100,Math.round((S.energy/(S.maxEnergy||1))*100));
     const bpPct=Math.min(100,Math.round(S.batPct||0));
@@ -3261,7 +3301,7 @@ function renderHubPane(){
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>🚀 Level rivoji (${li.lv}/100)</span><b>${lvPct}%</b></div>
         <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${lvPct}%;background:linear-gradient(90deg,#34d399,#facc15);border-radius:99px"></div></div>
-        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>✨ Auralar (${(S.ownedAuras||[]).length}/150)</span><b>${auraPct}%</b></div>
+        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>✨ Auralar (${(S.ownedAuras||[]).length}/${AURA_TOTAL})</span><b>${auraPct}%</b></div>
         <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${auraPct}%;background:linear-gradient(90deg,#818cf8,#f472b6);border-radius:99px"></div></div>
         <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>⚡ Quvvat ${enPct}% · 🔋 Batareya ${bpPct}%</span><b>${fmt(S.totalTaps)} tap</b></div>
         <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${enPct}%;background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:99px"></div></div>
