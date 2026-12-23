@@ -485,72 +485,34 @@ input{user-select:text;-webkit-user-select:text}
 .tx-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.1);font-size:10.5px}
 .tx-pos{color:#4ade80;font-weight:900}.tx-neg{color:#f87171;font-weight:900}
 </style>
-<style>/* DOCK KAPSULA v41 */
-.dock{position:relative!important;margin:0 10px 12px!important;padding:8px!important;border-radius:999px!important;gap:2px!important;
- background:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 38%,rgba(190,230,255,.28) 65%,rgba(255,255,255,.42))!important;
- backdrop-filter:blur(22px) saturate(150%) brightness(1.25)!important;-webkit-backdrop-filter:blur(22px) saturate(150%) brightness(1.25)!important;
- border:1.5px solid rgba(255,255,255,.95)!important;
- box-shadow:inset 0 2px 0 #fff,inset 0 -18px 30px rgba(255,255,255,.25),inset 18px 0 30px rgba(255,255,255,.18),inset -18px 0 30px rgba(255,255,255,.18),0 22px 48px rgba(0,0,0,.45),0 0 30px rgba(180,230,255,.35)!important;overflow:hidden}
-.dock::before{content:'';position:absolute;left:6%;right:6%;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
-.dock .tab{border-radius:999px!important;padding:8px 1px 6px!important;position:relative;z-index:1}
-.dock .tab.active{background:radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.95),rgba(255,236,180,.75) 45%,rgba(255,190,65,.65) 100%)!important;border:1.5px solid #fff8e0!important;border-radius:999px!important;box-shadow:inset 0 2px 0 #fff,inset 0 -10px 18px rgba(255,170,40,.45),0 0 30px rgba(255,205,90,.85)!important;color:#fff!important;text-shadow:0 1px 6px rgba(150,90,0,.6)}
-.dock .tab svg{filter:drop-shadow(0 2px 5px rgba(0,40,90,.45))}
-</style><style>/* CLEAR v39 + TOP v40 */
-#lbList{display:grid!important;grid-template-columns:1fr 1.18fr 1fr;gap:8px!important;align-items:end;padding-top:24px}
-#lbList>*:nth-child(-n+3){flex-direction:column!important;text-align:center;padding:20px 6px 12px!important;border-radius:24px!important;position:relative;overflow:visible}
-#lbList>*:nth-child(1){order:2;min-height:210px}#lbList>*:nth-child(2){order:1;min-height:182px}#lbList>*:nth-child(3){order:3;min-height:182px}
-#lbList>*:nth-child(n+4){order:4;grid-column:1/-1;border-radius:20px!important}
-#lbList>*:nth-child(-n+3)::before{content:'👑';position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:36px;z-index:2;filter:drop-shadow(0 4px 10px rgba(255,200,80,.85))}
-#lbList>*:nth-child(2)::before{filter:grayscale(.85) brightness(1.55);font-size:29px}
-#lbList>*:nth-child(3)::before{filter:sepia(.8) saturate(2) hue-rotate(-18deg);font-size:29px}
-#lbList>*:nth-child(-n+3) .row-l{flex-direction:column!important;align-items:center;gap:6px}
-#lbList>*:nth-child(-n+3) .row-l>div:first-child{display:none!important}
-#lbList>*:nth-child(-n+3) .row-ico{width:64px!important;height:64px!important;font-size:24px!important;border:2.5px solid #fff!important}
-#lbList>*:nth-child(2) .row-ico,#lbList>*:nth-child(3) .row-ico{width:54px!important;height:54px!important}
-#lbList>*:nth-child(-n+3) .row-t{font-size:12px;white-space:normal;word-break:break-all}
-#shopTopPane{border-radius:30px;padding:12px}
-.rank-badge{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;border:2px solid #fff;z-index:3}
-.lvbar{height:6px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;width:100%;margin-top:5px}.lvbar>i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635,#facc15)}
-.coin-img{border-radius:50%!important;background:transparent!important}
-.dock{border-radius:999px!important}
-</style><style>/* ULTRA 1B v43 */
-.gcard,.hub-card,.vip-row,.prof-item,.chip,.hub-chip,.sub-ch,.userbar,.stat,.tier,.ann-bar,.notif-ticker,.bat-stat-box,.energy-bar,#lbList>*,.modal-box,.tcard,.sub-card,#shopTopPane,.btn,.pill-btn,input,textarea,select{
- background:linear-gradient(115deg,rgba(255,255,255,.50),rgba(255,255,255,.12) 34%,rgba(190,230,255,.28) 60%,rgba(255,255,255,.42) 84%,rgba(255,240,200,.30))!important;
- backdrop-filter:blur(18px) saturate(160%) brightness(1.28)!important;-webkit-backdrop-filter:blur(18px) saturate(160%) brightness(1.28)!important;
- border:1.5px solid rgba(255,255,255,.98)!important;
- box-shadow:inset 0 2px 0 #fff,inset 0 -20px 34px rgba(255,255,255,.28),inset 20px 0 34px rgba(255,255,255,.18),inset -20px 0 34px rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.36),0 0 34px rgba(190,230,255,.42)!important}
-.btn,.pill-btn,.chip,.hub-chip,input,textarea,select{border-radius:999px!important}
-#lbList>*:nth-child(1){background:linear-gradient(150deg,rgba(255,238,190,.80),rgba(255,255,255,.32) 48%,rgba(255,195,75,.55))!important;box-shadow:inset 0 2px 0 #fff,0 0 48px rgba(255,210,100,.85)!important}
-#lbList>*:nth-child(2){background:linear-gradient(150deg,rgba(245,250,255,.62),rgba(255,255,255,.20) 52%,rgba(200,222,250,.40))!important}
-#lbList>*:nth-child(3){background:linear-gradient(150deg,rgba(255,220,190,.62),rgba(255,255,255,.20) 52%,rgba(225,155,90,.42))!important}
-.title-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.85);background:linear-gradient(120deg,rgba(255,255,255,.45),rgba(255,255,255,.12));backdrop-filter:blur(10px);margin:3px 0}
-#haftalikBtn{float:right}
-</style><style>/* BADGE ICHIDA v44 */
-#lbList>*:nth-child(-n+3){overflow:visible!important}
-#lbList>*:nth-child(-n+3) .row-ico{position:relative!important;overflow:visible!important}
-.rank-badge{width:38px!important;height:38px!important;font-size:19px!important;right:-13px!important;bottom:-9px!important;border:2.5px solid #fff!important;box-shadow:inset 0 2px 0 #fff,0 6px 16px rgba(0,0,0,.4),0 0 18px rgba(255,220,140,.75)!important}
-#lbList>*:nth-child(1) .rank-badge{width:44px!important;height:44px!important;font-size:22px!important;right:-16px!important}
-</style><style>/* RASMDAGIDEK QORA OLTIN v48 */
+<style>/* QORA OLTIN v48 MINE QORA SHISHA v49 TEMA+TOP TUZATISH v50 OWNER NEWS ADMIN CHAT v51 */
+.dock,#bottomDock{background:linear-gradient(120deg,rgba(10,16,34,.62),rgba(255,255,255,.08) 50%,rgba(10,16,34,.55))!important;border:1.5px solid rgba(255,235,190,.7)!important;border-radius:999px!important;backdrop-filter:blur(12px) saturate(180%)!important}
+.ann-bar,.sub-card,.sub-ch,.userbar,.stat,.tier,.gcard,.energy-bar{background:linear-gradient(120deg,rgba(8,16,36,.52),rgba(255,255,255,.06) 50%,rgba(10,20,45,.46))!important;border:1.5px solid rgba(255,255,255,.72)!important;border-radius:22px!important;backdrop-filter:blur(9px) saturate(170%) brightness(1.1)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.92),0 14px 36px rgba(0,0,0,.38)!important;color:#fff!important}
 #shopTopPane{position:relative!important;background:linear-gradient(160deg,rgba(10,18,38,.55),rgba(255,255,255,.05) 45%,rgba(20,30,60,.45))!important;border:1.5px solid rgba(255,235,190,.65)!important;border-radius:28px!important;padding:14px 12px!important}
 #shopTopPane .sec-h{justify-content:center!important;text-align:center}
-#shopTopPane .sec-t{font-size:26px!important;font-weight:900!important;background:linear-gradient(90deg,#fff,#ffe9a8 55%,#f5b942);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
-#shopTopPane .sec-h .btn:not(#haftalikBtn){display:none!important}
-#haftalikBtn{position:absolute!important;right:12px;top:74px;float:none!important;padding:5px 12px!important;font-size:12px!important;z-index:5}
-#lbList{margin-top:34px}
+#shopTopPane .sec-t{font-size:26px!important;font-weight:900!important;background:linear-gradient(90deg,#fff,#ffe9a8 55%,#f5b942);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 #lbList>*:nth-child(1){background:linear-gradient(160deg,rgba(255,220,130,.48),rgba(255,190,70,.18) 55%,rgba(120,70,0,.28))!important;border:2px solid rgba(255,225,150,.95)!important;box-shadow:inset 0 2px 0 #fff8e0,0 0 44px rgba(255,200,80,.75)!important}
-#lbList>*:nth-child(2){background:linear-gradient(160deg,rgba(230,240,255,.34),rgba(160,180,210,.12) 55%,rgba(40,55,85,.30))!important;border:2px solid rgba(235,245,255,.9)!important;box-shadow:inset 0 2px 0 #fff,0 0 30px rgba(200,225,255,.5)!important}
-#lbList>*:nth-child(3){background:linear-gradient(160deg,rgba(255,195,145,.38),rgba(205,127,50,.16) 55%,rgba(90,45,15,.30))!important;border:2px solid rgba(255,210,170,.92)!important;box-shadow:inset 0 2px 0 #ffe8d0,0 0 30px rgba(255,170,100,.55)!important}
+#lbList>*:nth-child(2){background:linear-gradient(160deg,rgba(230,240,255,.34),rgba(160,180,210,.12) 55%,rgba(40,55,85,.3))!important;border:2px solid rgba(235,245,255,.9)!important}
+#lbList>*:nth-child(3){background:linear-gradient(160deg,rgba(255,195,145,.38),rgba(205,127,50,.16) 55%,rgba(90,45,15,.3))!important;border:2px solid rgba(255,210,170,.92)!important}
 #lbList>*:nth-child(n+4){padding:8px 12px!important;border-radius:18px!important;background:linear-gradient(120deg,rgba(15,25,50,.42),rgba(255,255,255,.06) 55%,rgba(15,25,50,.36))!important}
-.title-chip{color:#fff!important}
-#lbList>*:nth-child(1) .title-chip{background:linear-gradient(120deg,#22c55e,#15803d)!important}
-#lbList>*:nth-child(2) .title-chip{background:linear-gradient(120deg,#3b82f6,#1d4ed8)!important}
-#lbList>*:nth-child(3) .title-chip{background:linear-gradient(120deg,#b45309,#92400e)!important}
-#lbList>*:nth-child(4) .title-chip{background:linear-gradient(120deg,#0ea5e9,#0369a1)!important}
-#lbList>*:nth-child(5) .title-chip,#lbList>*:nth-child(6) .title-chip{background:linear-gradient(120deg,#a855f7,#7e22ce)!important}
-#lbList>*:nth-child(8) .title-chip{background:linear-gradient(120deg,#ec4899,#be185d)!important}
-#myPlaceBar{background:linear-gradient(120deg,rgba(255,220,130,.38),rgba(20,28,55,.45) 55%,rgba(255,195,75,.28))!important;border:2px solid rgba(255,225,150,.95)!important;box-shadow:inset 0 2px 0 #fff8e0,0 0 34px rgba(255,200,80,.6)!important;border-radius:22px!important}
-.dock{background:linear-gradient(120deg,rgba(10,16,34,.62),rgba(255,255,255,.08) 50%,rgba(10,16,34,.55))!important;border:1.5px solid rgba(255,235,190,.7)!important}
-.hub-chip.active,.chip.active{background:linear-gradient(120deg,rgba(255,230,160,.75),rgba(255,190,65,.55))!important;border-color:#fff3cf!important;box-shadow:inset 0 2px 0 #fff,0 0 28px rgba(255,205,90,.8)!important}
+.row-ico{overflow:hidden!important;border-radius:50%!important}.row-ico img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.theme-pcoin{border-radius:50%!important;object-fit:cover!important;border:2px solid rgba(255,230,160,.85)}
+.hub-chip,.boost-tab{background:linear-gradient(120deg,rgba(8,16,36,.55),rgba(255,255,255,.07) 55%,rgba(8,16,36,.48))!important;border:1.5px solid rgba(255,255,255,.72)!important;color:#fff!important;border-radius:999px!important}
+.hub-chip.active{background:linear-gradient(120deg,rgba(255,230,160,.72),rgba(255,190,65,.5))!important}
+#arcoPanel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;padding:14px 12px 110px;background:linear-gradient(180deg,rgba(3,8,24,.72),rgba(5,12,34,.55));backdrop-filter:blur(14px) saturate(180%)}
+#arcoPanel.on{display:block}.ap-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ap-t{font-size:25px;font-weight:900;color:#fff}.ap-x{width:38px;height:38px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff}
+.ap-card{background:linear-gradient(125deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(120,190,255,.1) 75%,rgba(255,215,140,.1));border:1.5px solid rgba(255,255,255,.78);border-radius:26px;padding:14px;margin-bottom:12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 18px 44px rgba(0,0,0,.42);color:#fff}
+.ap-row{display:flex;align-items:center;gap:10px}.ap-name{font-size:20px;font-weight:900}.ap-sub{font-size:12.5px;opacity:.9;line-height:1.5}
+.ap-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:900;border:1.5px solid rgba(255,255,255,.75);background:linear-gradient(120deg,rgba(255,225,150,.6),rgba(190,130,30,.45));color:#fff}
+.ap-chip.g{background:linear-gradient(120deg,rgba(34,197,94,.55),rgba(10,60,35,.45))}.ap-chip.b{background:linear-gradient(120deg,rgba(59,130,246,.55),rgba(20,40,110,.45))}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ap-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.ap-mini{background:linear-gradient(125deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 55%,rgba(255,215,140,.09));border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:11px;color:#fff}
+.ap-num{font-size:18px;font-weight:900;color:#ffe9a8}.ap-sec{font-size:19px;font-weight:900;margin:16px 2px 10px;color:#fff}
+.ap-btn{border:1.5px solid rgba(255,240,200,.95);background:linear-gradient(120deg,rgba(255,225,150,.62),rgba(190,130,30,.45));color:#fff;font-weight:900;border-radius:999px;padding:9px 16px}
+.ap-bar{height:13px;border-radius:999px;background:rgba(5,15,35,.55);border:1px solid rgba(255,255,255,.65);overflow:hidden;margin:8px 0}.ap-fill{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635,#facc15)}
+.ap-inp{flex:1;padding:12px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:rgba(8,16,36,.55);color:#fff;outline:none}
+.ap-bars{display:flex;align-items:flex-end;gap:8px;height:96px}.ap-bars i{flex:1;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,rgba(160,225,255,.85),rgba(59,130,246,.35));border:1px solid #fff}
+.ap-bars i:nth-child(n+5){background:linear-gradient(180deg,rgba(255,240,190,.9),rgba(245,185,66,.4))}
 </style></head>
 <body>
 <div class="bg">
@@ -1167,7 +1129,6 @@ const THEMES=[
   {id:'frost',emoji:'🧊',name:'Muz & Qor',sub:'Minimalist shisha',bg:'./assets/theme_frost_bg.jpg',santa:'./assets/theme_frost_santa.jpg',coin:'./assets/theme_frost_coin.webp',hdr:'#162330',dark:'#0f1a24',glass:'rgba(34,56,74,.44)',glassHi:'rgba(58,92,118,.38)',line:'rgba(206,238,255,.38)',lineEm:'rgba(125,211,252,.4)',gold:'#c8ecff',goldLt:'#f2fbff',goldDk:'#4c8db8',glow:'#7dd3fc',enGrad:'linear-gradient(90deg,#38bdf8 0%,#a5f3fc 60%,#f0f9ff 100%)',enGlow:'rgba(125,211,252,.6)',fx:'snow'},
   {id:'holiday',emoji:'🎄',name:'Bayramona Qish',sub:'Yorqin archa chiroqlari',bg:'./assets/theme_holiday_bg.jpg',santa:'./assets/theme_holiday_santa.jpg',coin:'./assets/theme_holiday_coin.webp',hdr:'#081938',dark:'#06132b',glass:'rgba(14,42,84,.5)',glassHi:'rgba(28,72,130,.42)',line:'rgba(165,216,255,.38)',lineEm:'rgba(96,165,250,.4)',gold:'#fcd34d',goldLt:'#fef3c7',goldDk:'#b45309',glow:'#38bdf8',enGrad:'linear-gradient(90deg,#0284c7 0%,#38bdf8 55%,#bae6fd 100%)',enGlow:'rgba(56,189,248,.6)',fx:'snow'},
   {id:'aurora',emoji:'🌌',name:'Shimoliy Yog‘du',sub:'Yashil & binafsha osmon',bg:'./assets/theme_aurora_bg.jpg',santa:'./assets/theme_aurora_santa.jpg',coin:'./assets/theme_aurora_coin.webp',hdr:'#081824',dark:'#05121c',glass:'rgba(16,44,58,.48)',glassHi:'rgba(28,78,88,.4)',line:'rgba(134,239,172,.34)',lineEm:'rgba(94,234,212,.42)',gold:'#7cf5d0',goldLt:'#e6fff7',goldDk:'#0f766e',glow:'#2dd4bf',enGrad:'linear-gradient(90deg,#10b981 0%,#2dd4bf 45%,#a78bfa 100%)',enGlow:'rgba(45,212,191,.58)',fx:'snow'},
-{id:'liquid',emoji:'🫧',name:'Liquid Glass',sub:'Shisha & oltin',bg:'./assets/theme_liquid_bg.jpg',santa:'./assets/theme_liquid_santa.jpg',coin:'./assets/theme_liquid_coin.png',hdr:'#071426',dark:'#040b18',glass:'rgba(255,255,255,.35)',glassHi:'rgba(255,255,255,.5)',line:'rgba(255,255,255,.9)',lineEm:'rgba(255,215,130,.8)',gold:'#ffd778',goldLt:'#fff7dd',goldDk:'#b45309',glow:'#7dd3fc',enGrad:'linear-gradient(90deg,#38bdf8,#a5f3fc,#ffd778)',enGlow:'rgba(125,211,252,.65)',fx:'snow'},
   {id:'steampunk',emoji:'⚙️',name:'Bronza Mexanika',sub:'Steampunk shesternya',bg:'./assets/theme_steampunk_bg.jpg',santa:'./assets/theme_steampunk_santa.jpg',coin:'./assets/theme_steampunk_coin.webp',hdr:'#1f140a',dark:'#170f07',glass:'rgba(52,36,20,.56)',glassHi:'rgba(84,58,32,.46)',line:'rgba(217,168,108,.4)',lineEm:'rgba(217,155,78,.36)',gold:'#e5b56d',goldLt:'#ffecc7',goldDk:'#8a5a1e',glow:'#d97706',enGrad:'linear-gradient(90deg,#92400e 0%,#d97706 52%,#fde68a 100%)',enGlow:'rgba(217,119,6,.58)',fx:'sun'},
 ];
 const OWNER_THEME={id:'owner_supreme',vip:true,ownerTheme:true,paid:true,stars:220,coins:2500000000,pph:25000000,tapBonus:250,tierLabel:'OWNER SUPREME',emoji:'👑',name:'Owner Supreme',sub:'220 ⭐ · +2.5B · +25M/soat · +250/tap',bg:'./assets/theme_owner_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_owner_coin.webp',hdr:'#1d0707',dark:'#0d0404',glass:'rgba(42,12,14,.58)',glassHi:'rgba(76,22,22,.46)',line:'rgba(250,204,21,.68)',lineEm:'rgba(220,38,38,.52)',gold:'#facc15',goldLt:'#fef9c3',goldDk:'#a16207',glow:'#f59e0b',enGrad:'linear-gradient(90deg,#7f1d1d 0%,#dc2626 28%,#facc15 68%,#fef9c3 100%)',enGlow:'rgba(250,204,21,.78)',fx:'crown'};
@@ -4814,42 +4775,37 @@ setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.bod
 </script>
 <!-- ================= /ARCO Watch · ARCO OS ================= -->
 
-
-<script>/* RASMDAGIDEK v43 */
-function fmtShort(n){n=+String(n).replace(/[^\d.]/g,'')||0;if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return ''+Math.round(n)}
-setInterval(()=>{
- const pane=document.getElementById('shopTopPane');
- if(pane&&!document.getElementById('haftalikBtn')){const t=pane.querySelector('.sec-t');if(t){const b=document.createElement('button');b.id='haftalikBtn';b.className='btn';b.textContent='Haftalik ⌄';b.onclick=()=>toast('Haftalik reyting 🏆');t.parentElement.appendChild(b)}
-  pane.querySelectorAll('div').forEach(d=>{if(d.textContent.trim()==='Eng yaxshi ARCO Boss lar 👑')d.textContent='Eng yaxshi ARCO Boss lar — Har hafta yangilanadi 👑'})}
- const titles=['Kripto Qirol 👑','ARCO Lord','ARCO Elite','ARCO Master','ARCO Pro','ARCO Pro','ARCO Miner','ARCO Miner','ARCO Miner','ARCO Miner'];
- document.querySelectorAll('#lbList>*').forEach((row,i)=>{
-  const name=row.querySelector('.row-t');
-  if(name&&!row.querySelector('.title-chip')){const c=document.createElement('span');c.className='title-chip';c.textContent=titles[i]||'ARCO Miner';name.after(document.createElement('br'),c)}
-  const bal=row.querySelector('.sec-t');
-  if(bal&&bal.dataset.full!==bal.textContent&&!bal.dataset.v43){bal.dataset.v43=1;const raw=bal.textContent.replace('$ARCO','').trim();bal.title=raw+' $ARCO';bal.textContent='🪙 '+fmtShort(raw)+' $ARCO'}
- });
-},900);
-</script>
-<script>/* TAP MUSOBAQA v34 + 2-HAVOLA v35 + TOP DEKOR v40 */
-let tap30={n:0,t:0,timer:null,on:false};
-function tap30Best(){return +localStorage.getItem('arco_tap30_best')||0}
-function openTap30(){openModal(`<h3>⚡ 30 Soniya Tap</h3><p>Har tap = 500 $ARCO<br>🏆 Rekord: <b>${tap30Best()}</b></p><div style="text-align:center"><div id="tap30Time" style="font-size:28px;font-weight:900">30.0</div><div id="tap30Count" style="font-size:20px;font-weight:800">0 tap</div><button onclick="tap30Hit()" style="width:150px;height:150px;border-radius:50%;font-size:64px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(190,230,255,.45),rgba(255,230,160,.45));border:2px solid #fff">🫧</button><div style="margin-top:10px"><button class="btn em" onclick="startTap30()">▶ Boshlash</button> <button class="btn" onclick="closeModal()">Yopish</button></div></div>`)}
-function startTap30(){if(tap30.on)return;tap30={n:0,t:Date.now()+30000,timer:null,on:true};tap30.timer=setInterval(()=>{const l=Math.max(0,tap30.t-Date.now()),e=$('tap30Time');if(!e){clearInterval(tap30.timer);tap30.on=false;return}e.textContent=(l/1000).toFixed(1);if(l<=0)finishTap30()},100)}
-function tap30Hit(){if(tap30.on){tap30.n++;$('tap30Count').textContent=tap30.n+' tap'}}
-function finishTap30(){clearInterval(tap30.timer);tap30.on=false;const r=tap30.n*500,b=Math.max(tap30Best(),tap30.n);localStorage.setItem('arco_tap30_best',b);if(r>0){S.balance+=r;S.totalEarned=(S.totalEarned||0)+r;save();try{renderTop()}catch(e){}}if($('tap30Time'))$('tap30Time').textContent='Tugadi!';if($('tap30Count'))$('tap30Count').innerHTML=tap30.n+' tap<br>🎁 +'+fmt(r)+' $ARCO<br>🏆 '+b;toast('⚡ +'+fmt(r))}
-function copyRef2(){const l='https://t.me/'+BOT_USER+'?startapp=ref_'+myId;if(navigator.clipboard)navigator.clipboard.writeText(l);toast('2-havola nusxalandi ✅')}
-setInterval(()=>{
- const p=document.getElementById('shopHubPane');if(p&&!document.getElementById('tap30Card')){const d=document.createElement('div');d.id='tap30Card';d.className='gcard';d.style.padding='11px';d.innerHTML='<div class="sec-h"><div class="sec-t">⚡ 30 Soniya Tap</div><button class="btn em" onclick="openTap30()">Oynash</button></div><div class="sec-s">Har tap 500 $ARCO. Rekord: '+tap30Best()+'</div>';p.prepend(d)}
- const r=document.getElementById('refUrl');if(r&&!document.getElementById('refUrl2Card')&&typeof myId!=='undefined'&&myId){const link='https://t.me/'+BOT_USER+'?startapp=ref_'+myId;const d=document.createElement('div');d.id='refUrl2Card';d.className='gcard';d.style.cssText='padding:10px;margin-top:8px';d.innerHTML='<div style="font-weight:800">2-havola (to‘g‘ri o‘yinga)</div><div style="font-size:11px;word-break:break-all;margin:4px 0">'+link+'</div><button class="btn em" onclick="copyRef2()">Havola nusxalash</button>';const c=r.closest('.gcard');c?c.after(d):r.after(d)}
- const pane=document.getElementById('shopTopPane'),title=pane&&pane.querySelector('.sec-t');
- if(title&&!title.dataset.v40){title.dataset.v40=1;title.innerHTML='🏆 Top O‘yinchilar';const s=document.getElementById('lbHint');if(s&&!s.dataset.v40){s.dataset.v40=1;s.insertAdjacentHTML('beforebegin','<div style="font-size:12px">Eng yaxshi ARCO Boss lar — Har hafta yangilanadi 👑</div>')}}
- const rows=[...document.querySelectorAll('#lbList>*')];
- rows.forEach((row,i)=>{if(row.dataset.v40===String(i))return;row.dataset.v40=String(i);const ico=row.querySelector('.row-ico');
-  if(i<3&&ico&&!ico.querySelector('.rank-badge')){ico.style.position='relative';ico.style.overflow='visible';const b=document.createElement('div');b.className='rank-badge';b.textContent=i+1;b.style.background=i===0?'linear-gradient(145deg,#ffe9a8,#f59e0b)':i===1?'linear-gradient(145deg,#f1f5f9,#94a3b8)':'linear-gradient(145deg,#fed7aa,#c2703d)';ico.appendChild(b)}
-  const sub=row.querySelector('.row-s');if(sub&&!row.querySelector('.lvbar')){const taps=parseInt((sub.textContent||'').replace(/\D/g,''))||0,lv=Math.min(100,Math.max(1,Math.round(Math.log10(taps+10)*22)));sub.insertAdjacentHTML('afterend','<div style="font-size:10px">LV '+lv+'/100 • ARCO Boss</div><div class="lvbar"><i style="width:'+lv+'%"></i></div>')}
-  const bal=row.querySelector('.sec-t');if(bal&&!bal.textContent.includes('$ARCO'))bal.textContent+=' $ARCO'});
- const me=document.querySelector('#lbList>.me'),list=document.getElementById('lbList');
- if(me&&list&&!document.getElementById('myPlaceBar')){const d=document.createElement('div');d.id='myPlaceBar';d.className='gcard';d.style.cssText='padding:10px;display:flex;justify-content:space-between;align-items:center';d.innerHTML='<div><div style="font-size:11px">Sizning o‘rningiz</div><b>'+(me.querySelector('.row-t')?.textContent||'')+'</b></div><div style="text-align:right"><div style="font-size:24px;font-weight:900;color:#ffd778">#'+(rows.indexOf(me)+1)+'</div><div style="font-size:11px">'+(me.querySelector('.sec-t')?.textContent||'')+'</div></div>';list.after(d)}
-},900);
-</script></body>
+<script>/* OWNER NEWS ADMIN CHAT v51 */
+(function(){var P=document.createElement('div');P.id='arcoPanel';document.body.appendChild(P);
+function head(t){return '<div class="ap-h"><div class="ap-t">'+t+'</div><button class="ap-x" onclick="closeArcoPanel()">✕</button></div>'}
+function row(ic,t,s,c){return '<div class="ap-card" style="padding:11px 13px;margin-bottom:9px"><div class="ap-row"><div style="font-size:25px">'+ic+'</div><div style="flex:1"><b>'+t+'</b><div class="ap-sub">'+s+'</div></div>'+(c||'')+'</div></div>'}
+var V={
+owner:function(){return head('👑 Owner')+'<div class="ap-card"><div class="ap-row"><div style="font-size:52px">👑</div><div style="flex:1"><span class="ap-chip">👑 OWNER</span> <span class="ap-name">@Ra1kxim</span><div style="margin:5px 0"><span class="ap-chip b">👑 Kripto Qirol</span></div><div class="ap-sub">👑 ARCO Boss 👑</div></div><div style="font-size:52px">👑</div></div><div class="ap-sub" style="margin-top:10px"><b>LV 91/100 · ARCO Boss</b><span style="float:right">91%</span></div><div class="ap-bar"><div class="ap-fill" style="width:91%"></div></div><div class="ap-grid3"><div class="ap-mini"><div class="ap-sub">Per tap</div><div class="ap-num">+504 / tap</div></div><div class="ap-mini"><div class="ap-sub">Per hour</div><div class="ap-num">+40.0M</div></div><div class="ap-mini"><div class="ap-sub">Played time</div><div class="ap-num">3s 30d</div></div></div></div>'
++'<div class="ap-card"><div class="ap-row"><div style="font-size:44px">🪙</div><div style="flex:1"><div class="ap-name">Owner <span style="color:#ffd76a">Supreme</span></div><div class="ap-sub">👑 ARCO · Owner Supreme 👑</div></div><span class="ap-chip">1000% BOOST</span></div></div>'
++'<div class="ap-sec">👑 Owner Privileges</div>'+row('👑','Supreme Tap Power','Eng yuqori tap bonus','<span class="ap-chip g">ACTIVE</span>')+row('⚡','Boost x1000%','Butun daromadga 10x kuch','<span class="ap-chip g">ACTIVE</span>')+row('🛡️','VIP Owner Badge','Profilda maxsus nishon','<span class="ap-chip">ON</span>')
++'<div class="ap-sec">👑 Owner Panel Yangilik</div><div class="ap-grid3"><div class="ap-mini">📢<br><b>Hammaga xabar</b></div><div class="ap-mini">🪙<br><b>Coin berish</b></div><div class="ap-mini">🚫<br><b>Ban/Unban</b></div></div><div class="ap-grid" style="margin-top:9px"><div class="ap-mini" onclick="openArcoPanel(\'admin\')">📊<br><b>Statistika jonli</b><div class="ap-sub">● LIVE</div></div><div class="ap-mini">🔔<br><b>Majburiy obuna sozlash</b></div></div>'},
+news:function(){return head('📰 ARCO COIN NEWS')+'<div class="ap-card"><div class="ap-row"><div style="font-size:44px">🪙</div><div style="flex:1"><div class="ap-name">ARCO COIN NEWS ✔️</div><div class="ap-sub" style="color:#7dd3fc">@arcocoin_news</div><div class="ap-sub">● Rasmiy kanal</div></div><button class="ap-btn">🔔 Kuzatish</button></div></div>'
++'<div class="ap-card"><span class="ap-chip">📌 PIN QILINDI</span><div class="ap-name" style="margin:9px 0 5px">ARCO COIN 2-Bosqich Konkursi yakunlandi! 👑</div><div class="ap-sub">G\'oliblar ro\'yxati e\'lon qilindi. Mukofotlar 24 soat ichida $ARCO hisobingizga yuboriladi.</div><div style="margin-top:10px"><span class="ap-chip">KONKURS</span> <span class="ap-chip b">G\'OLIBLAR</span></div></div>'
++row('📢','YANGILIK · Yangi "Themes/Top" bo\'limi ochildi!','Eng boy o\'yinchilar reytingini kuzatib boring, TOP-100 ga kiring.','<span class="ap-chip b">REYTING</span>')
++row('🚀','YANGILANISH · Tezlik +45%','Tap tezligi va Per hour kuchaytirildi, 10-KUNLIK missiyalar qo\'shildi.','<span class="ap-chip g">YANGI</span>')
++row('🛡️','XAVFSIZLIK · Firibgarlardan ehtiyot bo\'ling!','Rasmiy kanal faqat @arcocoin_news.','<span class="ap-chip b">XAVFSIZLIK</span>')},
+admin:function(){return head('🛡️ Admin Panel')+'<div class="ap-sub" style="margin-bottom:12px">Boshqaruv markazi · <span class="ap-chip">👑 OWNER</span> @Ra1kxim · LV 91</div>'
++'<div class="ap-card"><b>📊 Umumiy Statistika</b> <span class="ap-chip g" style="float:right">Jonli ●</span><div class="ap-grid" style="margin-top:11px"><div class="ap-mini"><div class="ap-sub">Jami Foydalanuvchilar</div><div class="ap-num">1,284,736</div></div><div class="ap-mini"><div class="ap-sub">Jami $ARCO</div><div class="ap-num">982.6B</div></div><div class="ap-mini"><div class="ap-sub">Bugun Aktiv</div><div class="ap-num">84,392</div></div><div class="ap-mini"><div class="ap-sub">Onlayn</div><div class="ap-num">12,847 ●</div></div></div><div class="ap-bars" style="margin-top:12px"><i style="height:22%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:60%"></i><i style="height:76%"></i><i style="height:88%"></i><i style="height:100%"></i></div></div>'
++'<div class="ap-sec">⚙️ Boshqaruv</div><div class="ap-grid3">'+[['🪙','Coin Berish'],['⚡','Boost Berish'],['📢','Xabar Yuborish'],['🎁','Airdrop'],['👥','Foydalanuvchilar'],['🛡️','Bloklash']].map(function(x){return '<div class="ap-mini" style="text-align:center"><div style="font-size:28px">'+x[0]+'</div><b>'+x[1]+'</b></div>'}).join('')+'</div>'
++'<div class="ap-sec">🎛️ Tizim Sozlamalari</div>'+row('🪙','Per Tap Qiymati','Hozir: +504 / tap','<span class="ap-chip b">O\'zgartirish ›</span>')+row('🕐','Har Soatlik Daromad','Hozir: +40.0M','<span class="ap-chip b">O\'zgartirish ›</span>')+row('⚡','Energiya Limit','Hozir: 12,500','<span class="ap-chip b">O\'zgartirish ›</span>')+row('％','Referral Bonusi','Hozir: 2x BONUS','<span class="ap-chip g">ON ●</span>')
++'<div class="ap-card">'+row('⚠️','Xavfsiz Rejim','Botni vaqtincha to\'xtatish','<span class="ap-chip">Faollashtirish</span>')+'</div>'},
+chat:function(){return head('💬 @arcocoin_chat')+'<div class="ap-card"><div class="ap-row"><div style="font-size:44px">🪙</div><div style="flex:1"><div class="ap-name">@arcocoin_chat ✔️</div><div class="ap-sub">ARCO Coin Community · ● onlayn</div></div><button class="ap-btn">Qo\'shilgan ✓</button></div></div>'
++'<div class="ap-card" style="padding:10px 13px"><div class="ap-sub">📌 Pinlangan xabar</div><b>🏆 2-KONKURS boshlandi! → @arcocoin_news</b></div><div id="apMsgs">'
++row('🪙','ARCO Coin ✔️ <span class="ap-chip">ADMIN</span>','Assalomu alaykum, ARCO oilasi! 👑 2-chi KONKURS boshlandi, eng ko\'p taklif qilgan 100 nafar 10M $ARCO gacha yutadi!<br>❤️ 1.2K · 🔥 842')
++row('👑','Jasur_007','Men bugun 40.0M per hour ga chiqdim! 💪 Keyingi maqsad LV 92 🚀<br>❤️ 24 · 🔥 12')
++row('👤','@Ra1kxim <span class="ap-chip">👑 OWNER</span> <span class="ap-chip g">Kripto Qirol</span>','Savolingiz bo\'lsa shu yerda yozing, birgalikda ARCO ni TOP ga olib chiqamiz! 👑<br>❤️ 318 · 🔥 201 · 👑 97')
++row('👧','Madina_K','Yangi boshladim, tap orqali qanday qilib tez $ARCO yig\'ish mumkin? 🙏<br>❤️ 8')
++row('👤','Sardor_Tashkent','2-KONKURSda qatnashaman, do\'stlarimni ham taklif qildim! 🔗<br>🔥 15')
++'</div><div class="ap-row"><input class="ap-inp" id="apChatInp" placeholder="Xabar yozing..."><button class="ap-btn" onclick="apSend()">➤</button></div>'}};
+window.openArcoPanel=function(t){P.innerHTML=V[t]();P.classList.add('on');P.scrollTop=0};
+window.closeArcoPanel=function(){P.classList.remove('on')};
+window.apSend=function(){var i=document.getElementById('apChatInp');if(!i||!i.value.trim())return;var d=document.createElement('div');d.className='ap-card';d.innerHTML='<b>@Ra1kxim</b> <span class="ap-chip">👑 OWNER</span><div class="ap-sub"></div>';d.querySelector('.ap-sub').textContent=i.value;document.getElementById('apMsgs').appendChild(d);i.value='';P.scrollTop=P.scrollHeight};
+document.addEventListener('click',function(e){var d=e.target.closest('#bottomDock>*,.dock>*');if(d){if(/Owner/.test(d.textContent)){e.preventDefault();e.stopPropagation();openArcoPanel('owner');return}if(/Admin/.test(d.textContent)){e.preventDefault();e.stopPropagation();openArcoPanel('admin');return}}
+var a=e.target.closest('.ann-bar');if(a){openArcoPanel(/KONKURS/i.test(a.textContent)?'chat':'news')}},true);
+})();</script></body>
 </html>
