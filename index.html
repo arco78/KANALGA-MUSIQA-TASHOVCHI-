@@ -678,6 +678,27 @@ body[data-theme="liquid_silk"] .coin-img{
 .ph-end-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(254,202,202,.7);background:linear-gradient(145deg,#ef4444,#b91c1c);color:#fff;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(239,68,68,.42);}
 .ph-stage{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px;}
 .ph-ava{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(145deg,rgba(56,189,248,.35),rgba(16,185,129,.25));border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(74,222,128,.12);}
+
+/* ===== Telefon: iOS 27 uslubidagi shisha ===== */
+.ph-tabs{gap:2px;padding:3px;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 45%,rgba(255,255,255,.16));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3)}
+.ph-tabs button{border:0;background:transparent;border-radius:999px;padding:7px 2px}
+.ph-tabs button.on{background:rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 2px 8px rgba(0,0,0,.25)}
+.ph-disp{background:none;border:0;font:300 19px var(--cfont);letter-spacing:.04em}
+.ph-pad{gap:4px 14px;max-width:180px;justify-items:center;margin-bottom:4px}
+.ph-pad+div .ph-call-btn{width:40px;height:40px}
+.ph-pad button{width:40px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-weight:500;font-size:20px;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 45%,rgba(255,255,255,.16));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3)}
+.ph-pad button::after{font-size:6.5px;font-weight:800;letter-spacing:.14em;margin-top:2px;opacity:.8}
+.ph-pad button[data-pk="2"]::after{content:"ABC"}.ph-pad button[data-pk="3"]::after{content:"DEF"}.ph-pad button[data-pk="4"]::after{content:"GHI"}.ph-pad button[data-pk="5"]::after{content:"JKL"}.ph-pad button[data-pk="6"]::after{content:"MNO"}.ph-pad button[data-pk="7"]::after{content:"PQRS"}.ph-pad button[data-pk="8"]::after{content:"TUV"}.ph-pad button[data-pk="9"]::after{content:"WXYZ"}
+.ph-stage{gap:5px;padding-top:6px}
+.ph-ava{width:78px;height:78px;font-size:34px;font-weight:600;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 45%,rgba(255,255,255,.16));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3);animation:phHalo 2s ease-in-out infinite}
+@keyframes phHalo{0%,100%{outline:0 solid rgba(255,255,255,.18)}50%{outline:10px solid rgba(255,255,255,.07)}}
+.ph-stage .os-btn,.ph-call-btn,.ph-end-btn{background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 45%,rgba(255,255,255,.16));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3)}
+.ph-call-btn{background:linear-gradient(160deg,#6ee7a0,#22c55e 45%,#16a34a)}
+.ph-end-btn{width:54px;height:54px;background:linear-gradient(160deg,#ff8a80,#ff3b30 45%,#d92d20)}
+#phInBox{background:radial-gradient(120% 70% at 20% 0%,#3b4f8f 0%,transparent 60%),radial-gradient(100% 70% at 100% 100%,#1f7a6d 0%,transparent 60%),#0a0f1f!important}
+#phInBox>div:first-child{width:112px;height:112px;display:grid;place-items:center;border-radius:50%;font-size:48px!important;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 45%,rgba(255,255,255,.16));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3);animation:phHalo 2s ease-in-out infinite}
+#phInBox button{border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 8px 22px rgba(0,0,0,.35)!important;background-image:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,0) 50%)!important}
+#phBar{border:1px solid rgba(255,255,255,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%)!important}
 .wal-card{border-radius:16px;padding:11px 12px;margin-bottom:8px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.36);}
 .wal-card.bank{background:linear-gradient(145deg,rgba(250,204,21,.22),rgba(15,23,42,.58) 60%,rgba(245,158,11,.18));}
 .wal-card.sim{background:linear-gradient(145deg,rgba(56,189,248,.24),rgba(15,23,42,.56) 60%,rgba(16,185,129,.16));}
@@ -5120,7 +5141,7 @@ async function phVoiceStart(alive){
   var pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});
   phPc=pc;
   mic.getTracks().forEach(function(t){t.enabled=!phMuted;pc.addTrack(t,mic);});
-  pc.ontrack=function(e){var a=phAudioOut();a.srcObject=e.streams[0];a.play().catch(function(){});};
+  pc.ontrack=function(e){var a=phAudioOut();a.srcObject=e.streams[0];phSetSpk();a.play().catch(function(){});};
   pc.onconnectionstatechange=function(){if(pc.connectionState==='failed')wToast('⚠️ Ovoz ulanmadi. Wi-Fi bilan sinab ko‘ring.');};
   return pc;
 }
@@ -5129,6 +5150,7 @@ function phGather(pc){return new Promise(function(done){
   pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete')done();});
   setTimeout(done,2500);
 });}
+function phSetSpk(){if(phAud)phAud.volume=phSpk?1:0.15;}
 function phSetMute(){if(phMic)phMic.getAudioTracks().forEach(function(t){t.enabled=!phMuted;});}
 function phStopCall(sendCancel){
   phVoiceStop();
@@ -5150,6 +5172,7 @@ function startArcoCall(rawDigits,targetName,targetId){
   var rec=simRegistryCache&&simRegistryCache[d];
   if(!rec){wToast('❌ Bu raqamda ARCO eSIM yo‘q!');phAudioBeep(220,180,0.3);return;}
   if(String(rec.ownerId)===String(myId)){wToast('O‘zingizga qo‘ng‘iroq qila olmaysiz!');return;}
+  if(phIn){wToast('Avval hozirgi qo‘ng‘iroqni tugating');return;}
   phStopCall(false);
   phMuted=false;phSpk=true;
   phState={digits:d,name:targetName||rec.ownerName||fmtSim(d),toId:String(targetId||rec.ownerId),status:'ring',sec:0,dir:'out'};
@@ -5188,12 +5211,16 @@ function phInDraw(){
     '<div style="font-family:ui-monospace,monospace;color:#7dd3fc">'+esc2(phIn.fromSim||'')+'</div>'+
     '<div id="phInSt" style="color:#fde047;font-weight:800">'+(on?'00:00':'Sizga qo‘ng‘iroq qilyapti…')+'</div>'+
     '<div style="display:flex;gap:24px;margin-top:24px">'+(on?'':'<button id="phInYes" style="'+btn+'background:#16a34a">✅ Ko‘tarish</button>')+
-    (on?'<button id="phInMu" style="'+btn+'background:#334155">'+(phMuted?'🔇':'🎙️')+'</button>':'')+
-    '<button id="phInNo" style="'+btn+'background:#dc2626">📵 '+(on?'Tugatish':'Rad etish')+'</button></div>';
+    (on?'<button id="phInMu" style="'+btn+'background:#334155">'+(phMuted?'🔇':'🎙️')+'</button><button id="phInSp" style="'+btn+'background:#334155">'+(phSpk?'🔊':'🔈')+'</button>':'')+
+    '<button id="phInNo" style="'+btn+'background:#dc2626">📵 '+(on?'Tugatish':'Rad etish')+'</button></div>'+(on?'<button id="phInMin" style="'+btn+'background:#166534;font-size:13px;padding:10px 18px">⬇️ O‘yinga qaytish</button>':'');
+  var sp=document.getElementById('phInSp');
+  if(sp)sp.onclick=function(){phSpk=!phSpk;phSetSpk();sp.textContent=phSpk?'🔊':'🔈';};
+  var mn=document.getElementById('phInMin');
+  if(mn)mn.onclick=function(){o.remove();phBar();};
   var yes=document.getElementById('phInYes');
   if(yes)yes.onclick=async function(){
     var cur=phIn,alive=function(){return phIn===cur;},url=phBase()+'/calls/'+myId+'.json';
-    yes.disabled=true;phMuted=false;clearInterval(phInIv);
+    yes.disabled=true;phMuted=false;phSpk=true;clearInterval(phInIv);
     try{
       var pc=await phVoiceStart(alive);if(!pc)return;
       var offer=null;
@@ -5259,6 +5286,26 @@ async function phPoll(){
   }catch(e){}finally{phBusyPoll=false;}
 }
 setInterval(phPoll,2000);
+function phBar(){
+  var out=!!phState,inc=!!(phIn&&phIn.status==='conn'&&!document.getElementById('phInBox'));
+  var onPhone=wos.classList.contains('on')&&wst==='app'&&wCur==='phone';
+  var el=document.getElementById('phBar'),show=inc||(out&&!onPhone);
+  try{var tg=window.Telegram.WebApp,busy=!!(phState||phIn);if(busy)tg.enableClosingConfirmation();else tg.disableClosingConfirmation();}catch(e){}
+  if(!show){if(el)el.remove();return;}
+  if(!el){
+    el=document.createElement('button');el.id='phBar';el.type='button';
+    el.style.cssText='position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:2147482000;border:0;border-radius:999px;padding:11px 14px;background:#22c55e;color:#03240f;font-size:13px;font-weight:900;box-shadow:0 6px 20px rgba(34,197,94,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer';
+    el.onclick=function(){
+      if(phState){if(!wos.classList.contains('on'))openWatch(true);wOpen(wById('phone'));}
+      else if(phIn)phInDraw();
+      phBar();
+    };
+    document.body.appendChild(el);
+  }
+  var c=phState||phIn,sec=c.sec||0,t=c.status==='conn'?p2(Math.floor(sec/60))+':'+p2(sec%60):'chaqirilmoqda…';
+  el.textContent='🎙️ '+(phState?c.name:c.fromName||'O‘yinchi')+' · '+t+' · qaytish';
+}
+setInterval(phBar,500);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)phPoll();});
 function pgPhone(b){
   if(!Object.keys(simRegistryCache||{}).length&&!simLoading){syncSimRegistry(true);}
@@ -5278,7 +5325,7 @@ function pgPhone(b){
         '<div style="font-size:9px;opacity:.65;margin-top:4px">ARCO TEL · Shaxsiy raqamingiz: '+esc2(fmtSim(S.simNum))+'</div>'+
       '</div>';
     G('phMute').onclick=function(){hap();phMuted=!phMuted;phSetMute();pgPhone(b);};
-    G('phSpk').onclick=function(){hap();phSpk=!phSpk;pgPhone(b);};
+    G('phSpk').onclick=function(){hap();phSpk=!phSpk;phSetSpk();pgPhone(b);};
     G('phHang').onclick=function(){hap();phAudioBeep(300,220,0.22);phStopCall(true);pgPhone(b);};
     return;
   }
@@ -5581,17 +5628,16 @@ function openWatch(skipBoot){
 }
 function openOS(skip){openWatch(skip)}
 function closeWatch(toGame){
-  if(typeof phStopCall==='function'&&phState)phStopCall(true);
   G('wCC').classList.remove('open');G('wAB').innerHTML='';stopSW();wCur=null;
   wos.classList.remove('on');wos.setAttribute('aria-hidden','true');clearInterval(wTimer);
   if(toGame)document.body.classList.add('os-game');
 }
 function wScale(){var s=Math.min(1.0,(innerWidth-42)/392,(innerHeight-230)/600);G('wStage').style.transform='scale('+Math.max(.46,s).toFixed(3)+')'}
 window.addEventListener('resize',wScale);
-G('wCrown').addEventListener('click',function(){hap();if(typeof phStopCall==='function'&&phState)phStopCall(true);G('wCC').classList.remove('open');if(wst==='face')wSet('grid');else if(wst==='stack'||wst==='grid'||wst==='app')wSet('face')});
+G('wCrown').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='face')wSet('grid');else if(wst==='stack'||wst==='grid'||wst==='app')wSet('face')});
 G('wSide').addEventListener('click',function(){hap();wCCToggle()});
 if(G('wAction'))G('wAction').addEventListener('click',function(){hap();wOpen(wById('tap'))});
-G('wBack').addEventListener('click',function(){hap();if(typeof phStopCall==='function'&&phState)phStopCall(true);wSet('grid')});
+G('wBack').addEventListener('click',function(){hap();wSet('grid')});
 G('wGameBtn').addEventListener('click',function(){hap();wGameGo('mine')()});
 if(G('wStackQuick'))G('wStackQuick').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='stack')wSet('face');else{var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd();}});
 if(G('wFaceQuick'))G('wFaceQuick').addEventListener('click',function(){hap();nextFace()});
