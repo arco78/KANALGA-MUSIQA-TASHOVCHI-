@@ -606,6 +606,48 @@ body[data-theme="liquid_silk"] .coin-img{
 }
 .auc-note{padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(254,240,138,.36);font-size:10.5px;line-height:1.45;color:#fef3c7;}
 .auc-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:9.5px;color:rgba(255,255,255,.72);}
+.esim-card{
+  position:relative;border-radius:18px;padding:13px 14px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 55%,rgba(56,189,248,.14));
+  backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.42);
+}
+.esim-chip{width:32px;height:22px;border-radius:6px;background:linear-gradient(135deg,#fde68a,#d97706 52%,#fef3c7);border:1px solid rgba(255,255,255,.55);display:inline-block;}
+.esim-num{font-family:ui-monospace,Menlo,monospace;font-size:clamp(16px,4.8vw,20px);font-weight:900;letter-spacing:.08em;color:#fff;margin:8px 0 4px;text-shadow:0 2px 8px rgba(0,0,0,.45);}
+.esim-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);margin-bottom:6px;}
+.esim-row b{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#fff;letter-spacing:.04em;}
+.esim-tier{font-size:9px;font-weight:800;color:#fde68a;}
+.esim-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px;}
+.esim-bars i{display:block;width:3px;border-radius:2px;background:#4ade80;}
+
+/* === v40 WATCH GRID POLISH + PHONE & WALLET === */
+#wGrid{padding:68px 0 78px!important;}
+#wos[data-wframe="round"] #wGrid{padding:64px 20px 76px!important;}
+#wTime{
+  z-index:26!important;
+  padding:2px 9px!important;
+  border-radius:999px!important;
+  background:rgba(0,0,0,.48)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+}
+.ph-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px;}
+.ph-tabs button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);border-radius:10px;padding:5px 2px;font:700 9.5px var(--cfont);cursor:pointer;}
+.ph-tabs button.on{background:rgba(74,222,128,.28);border-color:rgba(134,239,172,.68);color:#fff;}
+.ph-disp{text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:900;letter-spacing:.08em;color:#fff;padding:7px 4px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);}
+.ph-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:196px;margin:0 auto 8px;}
+.ph-pad button{height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.05));color:#fff;font:800 16px var(--cfont);cursor:pointer;}
+.ph-pad button:active{transform:scale(.9);background:rgba(255,255,255,.26);}
+.ph-call-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(187,247,208,.7);background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(34,197,94,.42);}
+.ph-end-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(254,202,202,.7);background:linear-gradient(145deg,#ef4444,#b91c1c);color:#fff;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(239,68,68,.42);}
+.ph-stage{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px;}
+.ph-ava{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(145deg,rgba(56,189,248,.35),rgba(16,185,129,.25));border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(74,222,128,.12);}
+.wal-card{border-radius:16px;padding:11px 12px;margin-bottom:8px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.36);}
+.wal-card.bank{background:linear-gradient(145deg,rgba(250,204,21,.22),rgba(15,23,42,.58) 60%,rgba(245,158,11,.18));}
+.wal-card.sim{background:linear-gradient(145deg,rgba(56,189,248,.24),rgba(15,23,42,.56) 60%,rgba(16,185,129,.16));}
+.wal-num{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#fff;margin:6px 0 3px;word-break:break-all;}
 </style>
 </head>
 <body>
@@ -1426,10 +1468,20 @@ const TITLES=[
   {id:'king',n:'Kripto Qirol',cost:3000000}
 ];
 const AUCTIONS=[
+  {id:'auc_sim_880',name:'Virtual eSIM +111 880 080',start:1000000,step:100000,kind:'sim',val:'880080',ownerName:'ARCO TEL'},
+  {id:'auc_sim_194',name:'Virtual eSIM +111 194 949',start:2500000,step:250000,kind:'sim',val:'194949',ownerName:'ARCO TEL'},
   {id:'auc_888',name:'Kolleksiya Karta 9090 1288 8888 8888',start:100000,step:25000,kind:'card',val:'9090 1288 8888 8888',ownerName:'ARCO BANK'},
-  {id:'auc_999',name:'Kolleksiya Karta 9090 1299 9999 9999',start:250000,step:50000,kind:'card',val:'9090 1299 9999 9999',ownerName:'ARCO BANK'},
   {id:'auc_aura',name:'Afsonaviy Imperator Aura #150',start:500000,step:100000,kind:'aura',val:'aura_150',ownerName:'ARCO BANK'}
 ];
+const SIM_MIN_PRICE=111111,SIM_MAX_PRICE=10000000;
+const SIM_CATALOG=[
+  '777777','999999','880080','194949','100100',
+  '880088','123321','555000','707707','123456',
+  '444888','250500','300077','102030','504070',
+  '619204','384512','920417','731648','415263'
+];
+let simRegistryCache={};
+let simLoading=false;
 let customAuctionsCache=[];
 let auctionBidsCache={};
 let auctionLoading=false;
@@ -1441,7 +1493,7 @@ const KINO_QUIZ=[
 ];
 const BATTLE_PASS_VIP_COST=500000;
 const fmtAura=v=>{const x=Number(v||0)/CURRENCY_RATE;return x>=1e6?(x/1e6).toFixed(2)+'M':x>=1e3?(x/1e3).toFixed(2)+'K':x.toFixed(2);};
-const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,batPct:100,batLv:1,hourBonus:0,turboCharges:3,turboRefillAt:0,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],activeAura:'aura_1',ownedAuras:['aura_1','aura_2','aura_3','aura_4','aura_5','aura_6','aura_7','aura_8','aura_9','aura_10'],bankCard:null,cardTier:'starter',cardWelcomeClaimed:false,adminCardBonusClaimed:false,customCardNum:'',ownedVanity:[],cardSkin:'obsidian',cardPhoto:'',tradeUnlocked:false,bankLog:[],notifs:[],tradeHold:{},claimedTxIds:[],loan:null,deposits:[],clan:null,bossDmg:0,bossDay:'',bossClaimedDay:'',auctions:{},ownedStickers:['s_crown'],activeSticker:'s_crown',ownedFrames:[''],activeFrame:'',ownedTitles:[''],activeTitle:'',bpVip:false,bpFreeClaimed:[],bpVipClaimed:[],kinoDone:[],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,vipOwned:{},vipClaimed:{},lastVipRevokeMap:{},starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,refPaid:0,ref2Earned:0,lastTick:Date.now()});
+const defaultState=()=>({balance:0,totalEarned:0,totalTaps:0,playTime:0,energy:1500,maxEnergy:1500,tapLevel:1,enLevel:1,botLevel:0,batPct:100,batLv:1,hourBonus:0,turboCharges:3,turboRefillAt:0,fullCharges:3,turboUntil:0,activeSkin:'skin_0',ownedSkins:['skin_0'],activeAura:'aura_1',ownedAuras:['aura_1','aura_2','aura_3','aura_4','aura_5','aura_6','aura_7','aura_8','aura_9','aura_10'],bankCard:null,cardTier:'starter',cardWelcomeClaimed:false,adminCardBonusClaimed:false,customCardNum:'',ownedVanity:[],cardSkin:'obsidian',cardPhoto:'',tradeUnlocked:false,bankLog:[],notifs:[],tradeHold:{},claimedTxIds:[],simNum:'',simTier:'',ownedSims:[],loan:null,deposits:[],clan:null,bossDmg:0,bossDay:'',bossClaimedDay:'',auctions:{},ownedStickers:['s_crown'],activeSticker:'s_crown',ownedFrames:[''],activeFrame:'',ownedTitles:[''],activeTitle:'',bpVip:false,bpFreeClaimed:[],bpVipClaimed:[],kinoDone:[],theme:'season_'+getRealSeason(),autoSeason:true,lastSeason:getRealSeason(),adminOwned:false,adminPackClaimed:false,vipOwned:{},vipClaimed:{},lastVipRevokeMap:{},starsApiUrl:'',cards:{},tasks:{},subDone:false,sub1Done:false,sub2Done:false,extraSubs:{},lastRevokeAt:0,dismissedAnn:0,claimedTiers:[],streak:0,lastDaily:0,lastSpin:0,lang:'UZ',musicOn:true,fbUrl:DEFAULT_FB_URL,ref1Count:0,ref2Count:0,ref1Earned:0,refPaid:0,ref2Earned:0,lastTick:Date.now()});
 const safeHttpsUrl=u=>{u=String(u||'').trim().replace(/\/+$/,'');return /^https:\/\/[a-z0-9.-]+/i.test(u)?u:'';};
 const safeNum=(v,min=0,max=1e15)=>{v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;};
 const loadBestLocalSave=()=>{
@@ -2158,9 +2210,82 @@ function buyShopItem(id){
 }
 function genCardNumber(uid){
   if(S&&S.customCardNum&&/^9090 12\d{2} \d{4} \d{4}$/.test(S.customCardNum))return S.customCardNum;
+  if(String(uid||myId)===OWNER_ID)return '9090 1212 1212 1212';
   let h=0;const s=String(uid||'0');for(let i=0;i<s.length;i++)h=((h*31)+s.charCodeAt(i))>>>0;
   const p2=String(10+(h%90)),g2=String(1000+(((h*7)+13)%9000)),g3=String(1000+(((h*13)+97)%9000));
   return `${CARD_BIN}${p2} ${g2} ${g3}`;
+}
+function cleanSimDigits(raw){return String(raw||'').replace(/\D/g,'').replace(/^111/,'').slice(0,6);}
+function fmtSim(raw){const d=String(raw||'').replace(/\D/g,'').replace(/^111/,'').slice(0,6);return d.length===6?`+111 ${d.slice(0,3)} ${d.slice(3,6)}`:(d?`+111 ${d}`:'SIM olinmagan');}
+function priceSimNumber(raw){
+  const d=cleanSimDigits(raw);
+  if(d.length!==6)return {tier:'Noto‘g‘ri',price:0,col:'#94a3b8'};
+  if(/^(\d)\1{5}$/.test(d)||/^(\d\d)\1\1$/.test(d)||/^\d(\d\d)\1\d$/.test(d)||d==='880080'||d==='194949'||d==='100100'){
+    return {tier:'👑 Afsonaviy',price:SIM_MAX_PRICE,col:'#fde047'};
+  }
+  const rev=d.split('').reverse().join('');
+  if(d.slice(0,3)===d.slice(3,6)||d===rev||/^(\d)\1\1(\d)\2\2$/.test(d)||d.startsWith('000')||d.endsWith('000')){
+    return {tier:'💎 VIP Platina',price:5000000,col:'#67e8f9'};
+  }
+  if(d==='123456'||d==='654321'||d==='012345'||d==='987654'||/(\d)\1{3}/.test(d)||/^(\d)\1(\d)\2(\d)\3$/.test(d)){
+    return {tier:'🔥 Platina',price:2500000,col:'#c4b5fd'};
+  }
+  if(/(\d)\1{2}/.test(d)||d.endsWith('777')||d.endsWith('888')||d.endsWith('999')||/(\d\d)\1/.test(d)){
+    return {tier:'🥇 Oltin',price:1000000,col:'#fbbf24'};
+  }
+  if(d.endsWith('00')||d.endsWith('77')||d.endsWith('88')||d.endsWith('99')||d.endsWith('55')||d.endsWith('11')||d[0]===d[5]){
+    return {tier:'🥈 Kumush',price:350000,col:'#e2e8f0'};
+  }
+  return {tier:'📶 Standart',price:SIM_MIN_PRICE,col:'#86efac'};
+}
+async function syncSimRegistry(silent=true){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;if(!base)return;
+  if(!silent)simLoading=true;
+  if(!silent&&hubMode==='sim')renderHubPane();
+  try{
+    const r=await fetch(`${base}/sim_numbers.json`);
+    if(r&&r.ok){
+      const obj=await r.json();
+      simRegistryCache=obj&&typeof obj==='object'?obj:{};
+    }
+  }catch(e){}
+  simLoading=false;
+  if(hubMode==='sim')renderHubPane();
+  if(typeof wCur!=='undefined'&&wCur==='sim'&&typeof G==='function'&&G('wAB'))pgSim(G('wAB'));
+}
+async function buySimNumber(raw){
+  const d=cleanSimDigits(raw);
+  if(d.length!==6)return toast('6 xonali raqam kiriting! (masalan: 880 080)');
+  const taken=simRegistryCache&&simRegistryCache[d];
+  if(taken&&String(taken.ownerId)!==String(myId))return toast(`❌ ${fmtSim(d)} raqami allaqachon band!`);
+  if((S.ownedSims||[]).includes(d)){
+    S.simNum=d;S.simTier=priceSimNumber(d).tier;
+    toast(`✅ Faol eSIM: ${fmtSim(d)}`);save();renderTop();if(hubMode==='sim')renderHubPane();if(typeof wStackUpd==='function')wStackUpd();return;
+  }
+  const info=priceSimNumber(d);
+  if(S.balance<info.price)return toast(`Yetarli emas! ${fmtSim(d)} narxi: ${fmt(info.price)} $ARCO`);
+  S.balance-=info.price;
+  if(!Array.isArray(S.ownedSims))S.ownedSims=[];
+  S.ownedSims.push(d);
+  S.simNum=d;S.simTier=info.tier;
+  const rec={num:d,display:fmtSim(d),tier:info.tier,price:info.price,ownerId:String(myId),ownerName:myName,at:Date.now()};
+  simRegistryCache[d]=rec;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(base){
+    try{await fetch(`${base}/sim_numbers.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[d]:rec})});}catch(e){}
+  }
+  pushOwnerTreasury('sim_'+d,info.price);
+  logBankTx(`eSIM ${fmtSim(d)}`,-info.price,'out');
+  pushNotif('📶 ARCO TEL eSIM',`${fmtSim(d)} (${info.tier}) faollashtirildi!`,'sys');
+  toast(`🎉 Tabriklaymiz! eSIM faol: ${fmtSim(d)}`);
+  save();renderTop();if(hubMode==='sim')renderHubPane();if(typeof wStackUpd==='function')wStackUpd();
+}
+function openSimOrderTg(raw){
+  const d=cleanSimDigits(raw);
+  const txt=d.length===6?`Salom! Menga ARCO Watch virtual eSIM raqami kerak: ${fmtSim(d)}`:`Salom! Menga ARCO Watch virtual eSIM (+111) raqami kerak.`;
+  const u=`https://t.me/${OWNER_USER}?text=${encodeURIComponent(txt)}`;
+  if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}
+  location.href=u;
 }
 function logBankTx(title,amount,type){
   if(!Array.isArray(S.bankLog))S.bankLog=[];
@@ -2203,7 +2328,10 @@ function renderOwnerTreasury(){
   const total=ownerTreasuryCache.reduce((a,b)=>a+safeNum(b.amount,0,1e12),0);
   const cnt=ownerTreasuryCache.length;
   sum.textContent=`Jami tushum: ${fmt(total)} $ARCO · ${cnt} ta to‘lov`;
-  el.innerHTML=cnt?ownerTreasuryCache.slice(0,15).map(t=>`<div class="tx-row"><div><b>${t.type==='trade_unlock'?'🔓 Treyd (300K)':'💳 Karta (100K)'}</b><div class="sec-s" style="font-size:9px">${esc(t.name||'Player')} · ${fmtDate(t.at)}</div></div><span class="tx-pos">+${fmtS(t.amount)}</span></div>`).join(''):`<div class="empty">Hozircha to‘lovlar yo‘q</div>`;
+  el.innerHTML=cnt?ownerTreasuryCache.slice(0,18).map(t=>{
+    const lbl=t.type==='trade_unlock'?'🔓 Treyd (300K)':String(t.type||'').startsWith('sim_')?`📶 eSIM (+111 ${String(t.type).slice(4)})`:String(t.type||'').startsWith('auction_')?'🔨 Auksion to‘lovi':'💳 Karta';
+    return `<div class="tx-row"><div><b>${esc(lbl)}</b><div class="sec-s" style="font-size:9px">${esc(t.name||'Player')} · ${fmtDate(t.at)}</div></div><span class="tx-pos">+${fmtS(t.amount)}</span></div>`;
+  }).join(''):`<div class="empty">Hozircha to‘lovlar yo‘q</div>`;
 }
 async function syncIncomingTransfers(){
   if(!hasRealTg)return;
@@ -2780,11 +2908,12 @@ function openCreateAuctionModal(){
     <div class="auc-note" style="margin-bottom:8px;text-align:left">⚠️ <b>Himoya:</b> O‘zingizning shaxsiy / maxfiy karta kodingizni auksionga yozmang! Faqat sotuvga chiqariladigan kolleksiya nomi yoki maskali raqam kiriting.</div>
     <div style="display:flex;flex-direction:column;gap:7px;text-align:left">
       <select class="search" id="aucKindInp">
+        <option value="sim">📶 Virtual eSIM (+111 XXX XXX)</option>
         <option value="card">💳 Kolleksiya karta (maskali / nom)</option>
         <option value="aura">✨ Noyob aura / dizayn</option>
         <option value="vip">👑 Maxsus buyum / unvon</option>
       </select>
-      <input class="search" id="aucNameInp" maxlength="48" placeholder="Lot nomi (masalan: VIP Karta **** 8899)">
+      <input class="search" id="aucNameInp" maxlength="48" placeholder="Lot nomi (masalan: eSIM +111 880 080)">
       <input class="search" id="aucStartInp" type="number" min="1000" value="100000" placeholder="Boshlang‘ich narx ($ARCO)">
       <input class="search" id="aucStepInp" type="number" min="1000" value="25000" placeholder="Stavka qadami ($ARCO)">
       <select class="search" id="aucDurInp">
@@ -2808,12 +2937,13 @@ async function submitCreateAuction(){
   if(name.length<3)return toast('Lot nomini kamida 3 ta harf bilan yozing!');
   const compact=name.replace(/\s+/g,'');
   const ownCardCompact=String(S.customCardNum||(S.bankCard&&S.bankCard.num)||'').replace(/\s+/g,'');
-  if(ownCardCompact.length>=12&&compact.includes(ownCardCompact)){
+  if((ownCardCompact.length>=12&&compact.includes(ownCardCompact))||compact.includes('9090121212121212')){
     return toast('🔒 Shaxsiy kartangizni himoya qilish uchun uni auksionga qo‘yish bloklangan!');
   }
   const id='lot_'+Date.now()+'_'+Math.floor(Math.random()*900+100);
+  const simVal=kind==='sim'?cleanSimDigits(name):'';
   const lot={
-    id,name,kind,val:kind==='card'?'':name,start,step,
+    id,name,kind,val:kind==='sim'?simVal:(kind==='card'?'':name),start,step,
     ownerId:String(myId),
     ownerName:myName,
     ownerRole:isOwner?'OWNER':isAdminUser(myId)?'ADMIN':'PLAYER',
@@ -2864,6 +2994,7 @@ function placeAuctionBid(id){
   const bidObj={bid:cur,by:myName,id:myId,at:Date.now()};
   auctionBidsCache[id]=bidObj;
   if(a.kind==='card'&&a.val&&/^9090 12\d{2} \d{4} \d{4}$/.test(a.val)){if(!Array.isArray(S.ownedVanity))S.ownedVanity=[];S.customCardNum=a.val;}
+  else if(a.kind==='sim'&&a.val&&/^\d{6}$/.test(a.val)){if(!Array.isArray(S.ownedSims))S.ownedSims=[];if(!S.ownedSims.includes(a.val))S.ownedSims.push(a.val);S.simNum=a.val;S.simTier=priceSimNumber(a.val).tier;}
   else if(a.kind==='aura'&&a.val&&/^aura_/.test(a.val)){if(!Array.isArray(S.ownedAuras))S.ownedAuras=[];if(!S.ownedAuras.includes(a.val))S.ownedAuras.push(a.val);}
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   if(base)fetch(`${base}/auctions.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[id]:bidObj})}).catch(()=>{});
@@ -2926,13 +3057,50 @@ function answerKino(qid,idx){
   S.kinoDone.push(qid);S.balance+=q.r;S.totalEarned+=q.r;
   toast(`🎬 To‘g‘ri! +${fmt(q.r)} $ARCO`);save();renderHubPane();renderTop();
 }
-function setHubMode(m){hubMode=m;renderHubPane();if(m==='clan')syncAllClans(false);if(m==='auc')syncAuctions(false);}
+function setHubMode(m){hubMode=m;renderHubPane();if(m==='clan')syncAllClans(false);if(m==='auc')syncAuctions(false);if(m==='sim')syncSimRegistry(false);}
 function renderHubPane(){
   const el=$('shopHubPane');if(!el)return;
-  const tabs=[['loan','💳 Kredit'],['dep','🏦 Depozit'],['clan','🛡️ Klan'],['boss','👹 Boss'],['auc','🔨 Auksion'],['bp','🎖️ Pass'],['style','🎭 Stiker'],['kino','🎬 Kino'],['stat','📊 Stat']];
+  const tabs=[['sim','📶 eSIM'],['auc','🔨 Auksion'],['loan','💳 Kredit'],['dep','🏦 Depozit'],['clan','🛡️ Klan'],['boss','👹 Boss'],['bp','🎖️ Pass'],['style','🎭 Stiker'],['kino','🎬 Kino'],['stat','📊 Stat']];
   const bar=`<div class="hub-chips">${tabs.map(t=>`<button class="hub-chip ${hubMode===t[0]?'active':''}" onclick="setHubMode('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
   let body='';
-  if(hubMode==='loan'){
+  if(hubMode==='sim'){
+    const mySim=S.simNum?fmtSim(S.simNum):'SIM olinmagan';
+    const catRows=SIM_CATALOG.map(d=>{
+      const info=priceSimNumber(d);
+      const taken=simRegistryCache&&simRegistryCache[d];
+      const mine=(S.ownedSims||[]).includes(d)||S.simNum===d;
+      const busy=taken&&String(taken.ownerId)!==String(myId);
+      return `<div class="esim-row">
+        <div>
+          <b>${fmtSim(d)}</b>
+          <div class="esim-tier" style="color:${info.col}">${info.tier}${busy?' · BAND':mine?' · SIZNIKI':''}</div>
+        </div>
+        <button class="btn ${mine?'done':busy?'':'em'}" style="padding:5px 9px;font-size:10px" ${busy?'disabled':''} onclick="buySimNumber('${d}')">${mine?(S.simNum===d?'✓ Faol':'Tanlash'):busy?'Band':fmtS(info.price)}</button>
+      </div>`;
+    }).join('');
+    body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+      <div class="esim-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:7px"><span class="esim-chip"></span><span style="font-size:10.5px;font-weight:900;letter-spacing:.1em">ARCO TEL · eSIM</span></div>
+          <span class="esim-bars"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span>
+        </div>
+        <div class="esim-num">${esc(mySim)}</div>
+        <div class="auc-meta"><span>${esc(S.simTier||'Kod: +111 (6 xonali)')}</span><span>${esc(myName)}</span></div>
+      </div>
+      <div class="auc-note">Narxlar <b>111,111</b> dan <b>10,000,000 $ARCO</b> gacha (chiroyli raqamga qarab). Barcha tushumlar <b>Owner (@ra1kxim)</b> ga tushadi!</div>
+      <div style="display:flex;gap:6px">
+        <input class="search" id="customSimInp" maxlength="8" inputmode="numeric" placeholder="Istalgan 6 raqam (880080)">
+        <button class="btn em" style="padding:6px 10px;font-size:10.5px;white-space:nowrap" onclick="buySimNumber($('customSimInp').value)">Olish</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn" style="flex:1;padding:6px 8px;font-size:10px" onclick="openSimOrderTg($('customSimInp')&&$('customSimInp').value)">✉️ @ra1kxim ga yozish</button>
+        <button class="btn em" style="flex:1;padding:6px 8px;font-size:10px" onclick="setHubMode('auc');openCreateAuctionModal()">🔨 Auksionga qo‘yish</button>
+      </div>
+      <div class="sec-t" style="font-size:11.5px;margin-top:2px">📶 Mavjud virtual raqamlar (+111)</div>
+      ${simLoading?'<div class="sec-s">Yuklanmoqda...</div>':''}
+      <div>${catRows}</div>
+    </div>`;
+  }else if(hubMode==='loan'){
     body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
       <div class="sec-t">💳 ARCO Kredit (Qarz bo‘limi)</div>
       ${S.loan&&S.loan.due>0?`<div class="hub-card"><b>Faol qarz: ${fmt(S.loan.due)} $ARCO</b><span class="sec-s">Asl summa: ${fmt(S.loan.amt)} · Foiz: +${Math.round(S.loan.rate*100)}%</span><button class="btn em" onclick="repayLoan()">✅ Qarzni yopish (${fmt(S.loan.due)})</button></div>`:`<div class="hub-grid">${LOAN_PLANS.map(p=>`<button class="tier-btn" onclick="takeLoan('${p.id}')"><b>${fmtS(p.amt)} $ARCO</b><span>+${Math.round(p.interest*100)}% · ${p.hours} soat</span></button>`).join('')}</div>`}
@@ -4741,6 +4909,11 @@ function wBuildStack(){
       '<div class="ws-big" id="wsCardNum" style="font-size:15px;font-family:ui-monospace,monospace;letter-spacing:.08em">9090 12•• •••• ••••</div>'+
       '<div class="ws-sub" id="wsCardSub">ARCO Card · ₳ AURA hisob</div>'+
     '</div>'+
+    '<div class="ws-card" id="wsSimCard" style="background:linear-gradient(145deg,rgba(56,189,248,.16),rgba(255,255,255,.04))">'+
+      '<div class="ws-lbl"><span>📶 ARCO TEL · eSIM</span><span id="wsSimSt">+111</span></div>'+
+      '<div class="ws-big" id="wsSimNum" style="font-size:16px;font-family:ui-monospace,monospace;letter-spacing:.08em">SIM olinmagan</div>'+
+      '<div class="ws-sub" id="wsSimSub">111,111 dan 10M gacha · Bosib oching</div>'+
+    '</div>'+
     '<div class="ws-card boss" id="wsBossCard">'+
       '<div class="ws-lbl"><span>⚔️ BOSS JANGI (20:00)</span><span id="wsBossCd">00:00</span></div>'+
       '<div class="ws-sub" id="wsDailySt">🎁 Kunlik bonus tekshirilmoqda…</div>'+
@@ -4757,7 +4930,7 @@ function wBuildStack(){
         '<button type="button" id="wsD3"><i>⚙️</i>Sozlama</button>'+
       '</div>'+
     '</div>'+
-    '<button class="ws-all-btn" id="wsAllApps" type="button">⊞ Barcha ilovalar (22)</button>';
+    '<button class="ws-all-btn" id="wsAllApps" type="button">⊞ Barcha ilovalar (25)</button>';
   G('wsTapBtn').addEventListener('pointerdown',function(e){
     e.preventDefault();e.stopPropagation();hap();
     try{G('coinBtn').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}))}catch(x){}
@@ -4767,6 +4940,7 @@ function wBuildStack(){
   G('wsCoinCard').onclick=function(){hap();wOpen(wById('tap'))};
   G('wsPowerCard').onclick=function(){hap();wOpen(wById('bat'))};
   G('wsBankCard').onclick=function(){hap();wGameGo('shop','bank')()};
+  if(G('wsSimCard'))G('wsSimCard').onclick=function(){hap();wOpen(wById('sim'))};
   G('wsBossCard').onclick=function(){hap();wGameGo('shop','hub')()};
   G('wsSmsCard').onclick=function(){hap();wOpen(wById('notif'))};
   G('wsD1').onclick=function(){hap();wOpen(wById('tap'))};
@@ -4799,6 +4973,11 @@ function wStackUpd(){
   G('wsCardNum').textContent=numStr;
   var role=(function(){try{return isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(S.cardTier||'START').toUpperCase()}catch(e){return 'START'}})();
   G('wsCardTier').textContent=role;
+  if(G('wsSimNum')){
+    G('wsSimNum').textContent=(S&&S.simNum)?fmtSim(S.simNum):'SIM olinmagan';
+    if(G('wsSimSt'))G('wsSimSt').textContent=(S&&S.simNum)?'FAOL':'+111';
+    if(G('wsSimSub'))G('wsSimSub').textContent=(S&&S.simNum)?(S.simTier||'ARCO TEL eSIM'):'111,111 dan 10M gacha · Bosib oching';
+  }
   G('wsBossCd').textContent=wBossCountdown();
   var left=num(function(){return 86400000-(Date.now()-S.lastDaily)},0);
   G('wsDailySt').textContent=left<=0?'🎁 Kunlik bonus tayyor! Ochish uchun bosing.':'🎁 Keyingi bonus: '+Math.floor(left/3600000)+'s '+Math.floor(left%3600000/60000)+'d';
@@ -4831,8 +5010,204 @@ function pgNotif(b){
   b.innerHTML=arr.length?arr.slice(0,15).map(function(n){return '<div class="os-row" style="flex-direction:column;align-items:flex-start;gap:3px"><b style="font-size:11.5px;color:#fde047">'+esc2(n.title)+'</b><span style="font-size:10.5px;opacity:.9">'+esc2(n.body)+'</span></div>';}).join(''):'<div class="os-row">Xabarnoma yo‘q</div>';
 }
 function wGameGo(view,mode){return function(){closeWatch(true);try{go(view)}catch(e){}if(mode==='bat'){try{setBoostMode('bat')}catch(e){}}else if(mode){try{setShopMode(mode)}catch(e){}}}}
+function pgSim(b){
+  if(!Object.keys(simRegistryCache||{}).length&&!simLoading){syncSimRegistry(true);}
+  var mySim=(S&&S.simNum)?fmtSim(S.simNum):'SIM olinmagan';
+  var rows=SIM_CATALOG.slice(0,12).map(function(d){
+    var inf=priceSimNumber(d),taken=simRegistryCache&&simRegistryCache[d];
+    var mine=(S&&Array.isArray(S.ownedSims)&&S.ownedSims.indexOf(d)>=0)||(S&&S.simNum===d);
+    var busy=taken&&String(taken.ownerId)!==String(myId);
+    return '<div class="os-row" style="padding:7px 9px;gap:6px"><div><b style="font-size:11px;font-family:ui-monospace,monospace">'+esc2(fmtSim(d))+'</b><div style="font-size:8.5px;color:'+inf.col+'">'+inf.tier+(busy?' · BAND':'')+'</div></div><button class="os-btn'+(mine||busy?'':' g')+'" style="padding:4px 8px;font-size:10px" '+(busy?'disabled':'')+' data-sim="'+d+'">'+(mine?(S.simNum===d?'✓ Faol':'Tanla'):busy?'Band':F(inf.price))+'</button></div>';
+  }).join('');
+  b.innerHTML=
+    '<div class="esim-card" style="padding:10px;margin-bottom:8px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span class="esim-chip" style="width:24px;height:16px"></span><span style="font-size:9px;font-weight:900">ARCO TEL</span></div>'+
+      '<div class="esim-num" style="font-size:15px">'+esc2(mySim)+'</div>'+
+      '<div style="font-size:9px;opacity:.8">Kod: +111 (6 xonali) · '+esc2((S&&S.simTier)||'111,111–10M')+'</div>'+
+    '</div>'+
+    '<div style="display:flex;gap:5px;margin-bottom:6px"><input id="wSimInp" maxlength="8" inputmode="numeric" placeholder="6 raqam (880080)" style="flex:1;min-width:0;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.1);color:#fff;font-size:11px"><button class="os-btn g" id="wSimBuy" style="padding:6px 9px;font-size:10.5px">Olish</button></div>'+
+    '<div style="display:flex;gap:5px;margin-bottom:8px"><button class="os-btn" id="wSimTg" style="flex:1;padding:5px;font-size:9.5px">✉️ @ra1kxim</button><button class="os-btn" id="wSimAuc" style="flex:1;padding:5px;font-size:9.5px">🔨 Auksion</button></div>'+
+    rows;
+  G('wSimBuy').onclick=function(){hap();buySimNumber(G('wSimInp').value);};
+  G('wSimTg').onclick=function(){hap();openSimOrderTg(G('wSimInp').value);};
+  G('wSimAuc').onclick=function(){hap();closeWatch(true);try{go('shop');setShopMode('hub');setHubMode('auc');}catch(e){}};
+  Array.prototype.forEach.call(b.querySelectorAll('[data-sim]'),function(bt){
+    bt.onclick=function(){hap();buySimNumber(bt.getAttribute('data-sim'));};
+  });
+}
+var phTab='contacts',phDial='',phState=null,phTimer=null,phRingIv=null,phMuted=false,phSpk=true,walReveal=false;
+function phAudioBeep(f1,f2,dur){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    var ac=new AC(),o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';o.frequency.value=f1||440;
+    g.gain.setValueAtTime(0.06,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+(dur||0.38));
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||0.38));
+    if(f2){var o2=ac.createOscillator();o2.type='sine';o2.frequency.value=f2;o2.connect(g);o2.start();o2.stop(ac.currentTime+(dur||0.38));}
+    setTimeout(function(){try{ac.close()}catch(e){}},600);
+  }catch(e){}
+}
+function phGetLogs(){try{return JSON.parse(localStorage.getItem('arco_calls_'+(myId||'x'))||'[]')||[];}catch(e){return [];}}
+function phAddLog(rec){var arr=phGetLogs();arr.unshift(rec);if(arr.length>20)arr=arr.slice(0,20);try{localStorage.setItem('arco_calls_'+(myId||'x'),JSON.stringify(arr));}catch(e){}}
+function phStopCall(sendCancel){
+  if(phTimer){clearInterval(phTimer);phTimer=null;}
+  if(phRingIv){clearInterval(phRingIv);phRingIv=null;}
+  if(sendCancel&&phState&&phState.toId){
+    var base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+    if(base)fetch(base+'/calls.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[phState.toId]:null})}).catch(function(){});
+  }
+  if(phState&&phState.digits){
+    phAddLog({digits:phState.digits,name:phState.name||'ARCO',sec:phState.sec||0,dir:phState.dir||'out',at:Date.now()});
+  }
+  phState=null;
+}
+function startArcoCall(rawDigits,targetName,targetId){
+  if(!S||!S.simNum){wToast('⚠️ Avval eSIM (+111) oling!');return;}
+  var d=cleanSimDigits(rawDigits);
+  if(d.length!==6){wToast('6 xonali raqam kiriting!');return;}
+  var rec=simRegistryCache&&simRegistryCache[d];
+  if(!rec){wToast('❌ Bu raqamda ARCO eSIM yo‘q!');phAudioBeep(220,180,0.3);return;}
+  if(String(rec.ownerId)===String(myId)){wToast('O‘zingizga qo‘ng‘iroq qila olmaysiz!');return;}
+  phStopCall(false);
+  phMuted=false;phSpk=true;
+  phState={digits:d,name:targetName||rec.ownerName||fmtSim(d),toId:String(targetId||rec.ownerId),status:'ring',sec:0,dir:'out'};
+  var base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(base){
+    fetch(base+'/calls.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[phState.toId]:{fromId:String(myId),fromName:myName,fromSim:fmtSim(S.simNum),toSim:fmtSim(d),status:'ring',at:Date.now()}})}).catch(function(){});
+  }
+  phAudioBeep(425,480,0.42);
+  phRingIv=setInterval(function(){if(phState&&phState.status==='ring')phAudioBeep(425,480,0.42);},1800);
+  setTimeout(function(){
+    if(phState&&phState.status==='ring'){
+      if(phRingIv){clearInterval(phRingIv);phRingIv=null;}
+      phState.status='conn';
+      phAudioBeep(660,880,0.18);
+      phTimer=setInterval(function(){
+        if(!phState)return;
+        phState.sec++;
+        if(G('phSec'))G('phSec').textContent=p2(Math.floor(phState.sec/60))+':'+p2(phState.sec%60);
+      },1000);
+      if(typeof wCur!=='undefined'&&wCur==='phone'&&G('wAB'))pgPhone(G('wAB'));
+    }
+  },3200);
+  if(typeof wCur!=='undefined'&&wCur==='phone'&&G('wAB'))pgPhone(G('wAB'));
+}
+function pgPhone(b){
+  if(!Object.keys(simRegistryCache||{}).length&&!simLoading){syncSimRegistry(true);}
+  if(phState){
+    var mm=p2(Math.floor((phState.sec||0)/60))+':'+p2((phState.sec||0)%60);
+    b.innerHTML=
+      '<div class="ph-stage">'+
+        '<div class="ph-ava">'+esc2((phState.name||'A').replace(/^@/,'').slice(0,1).toUpperCase())+'</div>'+
+        '<div style="font-weight:900;font-size:13.5px;color:#fff">'+esc2(phState.name)+'</div>'+
+        '<div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#7dd3fc">'+esc2(fmtSim(phState.digits))+'</div>'+
+        '<div id="phSec" style="font-size:12px;color:'+(phState.status==='conn'?'#4ade80':'#fde047')+';font-weight:800">'+(phState.status==='conn'?mm:'Chaqirilmoqda…')+'</div>'+
+        '<div style="display:flex;gap:12px;margin-top:10px;align-items:center">'+
+          '<button class="os-btn" id="phMute" style="border-radius:50%;width:40px;height:40px;padding:0;font-size:16px">'+(phMuted?'🔇':'🎙️')+'</button>'+
+          '<button class="ph-end-btn" id="phHang">📵</button>'+
+          '<button class="os-btn" id="phSpk" style="border-radius:50%;width:40px;height:40px;padding:0;font-size:16px">'+(phSpk?'🔊':'🔈')+'</button>'+
+        '</div>'+
+        '<div style="font-size:9px;opacity:.65;margin-top:4px">ARCO TEL · Shaxsiy raqamingiz: '+esc2(fmtSim(S.simNum))+'</div>'+
+      '</div>';
+    G('phMute').onclick=function(){hap();phMuted=!phMuted;pgPhone(b);};
+    G('phSpk').onclick=function(){hap();phSpk=!phSpk;pgPhone(b);};
+    G('phHang').onclick=function(){hap();phAudioBeep(300,220,0.22);phStopCall(true);pgPhone(b);};
+    return;
+  }
+  if(!S||!S.simNum){
+    b.innerHTML=
+      '<div class="ph-stage" style="padding-top:16px">'+
+        '<div style="font-size:38px">📵</div>'+
+        '<div style="font-weight:900;font-size:12.5px">Virtual eSIM kerak</div>'+
+        '<div style="font-size:10.5px;opacity:.8;line-height:1.4">Faqat <b>+111</b> virtual telefon raqami bor o‘yinchilargina qo‘ng‘iroq qila oladi.</div>'+
+        '<button class="os-btn g" id="phGetSim" style="width:100%;margin-top:8px">📶 eSIM olish (111,111 dan)</button>'+
+      '</div>';
+    G('phGetSim').onclick=function(){hap();wOpen(wById('sim'));};
+    return;
+  }
+  var tabs='<div class="ph-tabs">'+
+    '<button id="ptCon" class="'+(phTab==='contacts'?'on':'')+'">👥 Kontakt</button>'+
+    '<button id="ptPad" class="'+(phTab==='pad'?'on':'')+'">⌨️ Terish</button>'+
+    '<button id="ptLog" class="'+(phTab==='log'?'on':'')+'">🕒 Tarix</button>'+
+  '</div>';
+  var body='';
+  if(phTab==='contacts'){
+    var entries=Object.values(simRegistryCache||{}).filter(function(r){return r&&r.num&&String(r.ownerId)!==String(myId);});
+    body='<div style="font-size:9px;opacity:.7;margin-bottom:6px;text-align:center">Siz: <b style="color:#7dd3fc">'+esc2(fmtSim(S.simNum))+'</b> · Faqat eSIM borlar</div>'+
+      (entries.length?entries.map(function(r){
+        return '<div class="os-row" style="padding:7px 9px;gap:6px"><div style="min-width:0"><b style="font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc2(r.ownerName||'O‘yinchi')+'</b><div style="font-size:9.5px;font-family:ui-monospace,monospace;color:#7dd3fc">'+esc2(fmtSim(r.num))+'</div></div><button class="ph-call-btn" style="width:32px;height:32px;font-size:14px;flex-shrink:0" data-call="'+esc2(r.num)+'">📞</button></div>';
+      }).join(''):'<div class="os-row" style="font-size:10px;opacity:.8;justify-content:center;text-align:center">Hozircha boshqa eSIM egalari yo‘q. Raqam terish yoki @ra1kxim bilan bog‘laning.</div>');
+  }else if(phTab==='pad'){
+    var showD='+111 '+(phDial.length>3?phDial.slice(0,3)+' '+phDial.slice(3):phDial);
+    var keys=['1','2','3','4','5','6','7','8','9','↺','0','⌫'];
+    var exists=phDial.length===6&&simRegistryCache&&simRegistryCache[phDial];
+    body='<div class="ph-disp">'+esc2(showD)+'</div>'+
+      '<div style="text-align:center;font-size:9px;margin-bottom:6px;color:'+(phDial.length<6?'rgba(255,255,255,.65)':exists?'#4ade80':'#fca5a5')+'">'+(phDial.length<6?'6 raqam kiriting':exists?('✅ '+(exists.ownerName||'ARCO eSIM')):'❌ Bu raqamda eSIM yo‘q')+'</div>'+
+      '<div class="ph-pad">'+keys.map(function(k){return '<button type="button" data-pk="'+k+'">'+k+'</button>';}).join('')+'</div>'+
+      '<div style="text-align:center"><button class="ph-call-btn" id="phDialGo" type="button">📞</button></div>';
+  }else{
+    var logs=phGetLogs();
+    body=logs.length?logs.map(function(l){
+      var d=p2(Math.floor((l.sec||0)/60))+':'+p2((l.sec||0)%60);
+      return '<div class="os-row" style="padding:7px 9px;gap:6px"><div><b style="font-size:11px">'+esc2(l.name||'ARCO')+'</b><div style="font-size:9px;opacity:.75">'+esc2(fmtSim(l.digits))+' · '+d+'</div></div><button class="ph-call-btn" style="width:30px;height:30px;font-size:13px" data-call="'+esc2(l.digits)+'">📞</button></div>';
+    }).join(''):'<div class="os-row" style="justify-content:center;font-size:10.5px;opacity:.75">Qo‘ng‘iroqlar tarixi bo‘sh</div>';
+  }
+  b.innerHTML=tabs+body;
+  G('ptCon').onclick=function(){hap();phTab='contacts';pgPhone(b);};
+  G('ptPad').onclick=function(){hap();phTab='pad';pgPhone(b);};
+  G('ptLog').onclick=function(){hap();phTab='log';pgPhone(b);};
+  Array.prototype.forEach.call(b.querySelectorAll('[data-call]'),function(bt){
+    bt.onclick=function(){hap();startArcoCall(bt.getAttribute('data-call'));};
+  });
+  Array.prototype.forEach.call(b.querySelectorAll('[data-pk]'),function(bt){
+    bt.onclick=function(){
+      var k=bt.getAttribute('data-pk');hap();phAudioBeep(520,0,0.05);
+      if(k==='⌫')phDial=phDial.slice(0,-1);
+      else if(k==='↺')phDial='';
+      else if(phDial.length<6)phDial+=k;
+      pgPhone(b);
+    };
+  });
+  if(G('phDialGo'))G('phDialGo').onclick=function(){hap();startArcoCall(phDial);};
+}
+function pgWallet(b){
+  var full='9090 12•• •••• ••••';
+  try{var gf=genCardNumber(myId);if(gf)full=walReveal?gf:(gf.slice(0,7)+'•• •••• '+gf.slice(-4));}catch(e){}
+  var bal=num(function(){return S.balance},0);
+  var aura=typeof fmtAura==='function'?fmtAura(bal):'0.00';
+  var tier=(function(){try{return isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(S.cardTier||'START').toUpperCase()}catch(e){return 'START'}})();
+  var mySim=(S&&S.simNum)?fmtSim(S.simNum):'SIM olinmagan';
+  b.innerHTML=
+    '<div style="font-size:10px;font-weight:800;opacity:.75;margin:0 2px 6px;letter-spacing:.08em">ARCO WALLET · KARTALAR</div>'+
+    '<div class="wal-card bank" id="wlBank">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10px;font-weight:900;letter-spacing:.08em">🏦 ARCO BANK</span><span style="font-size:8.5px;color:#fde047;font-weight:900">'+esc2(tier)+'</span></div>'+
+      '<div class="wal-num">'+esc2(full)+'</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:8px;opacity:.7">Balans</div><div style="font-size:12px;font-weight:900;color:#fef08a">'+F(bal)+' $ARCO</div></div><div style="font-size:9px;opacity:.85">'+esc2(aura)+' ₳</div></div>'+
+    '</div>'+
+    '<div class="wal-card sim" id="wlSim">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10px;font-weight:900;letter-spacing:.08em">📶 ARCO TEL · eSIM</span><span style="font-size:8.5px;color:#7dd3fc;font-weight:900">'+(S&&S.simNum?'FAOL':'+111')+'</span></div>'+
+      '<div class="wal-num">'+esc2(mySim)+'</div>'+
+      '<div style="font-size:9px;opacity:.82">'+esc2((S&&S.simTier)||'111,111 dan 10M gacha')+'</div>'+
+    '</div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px">'+
+      '<button class="os-btn g" id="wlGoBank" style="padding:7px 4px;font-size:10px">💳 Bank / P2P</button>'+
+      '<button class="os-btn" id="wlGoSim" style="padding:7px 4px;font-size:10px">📶 eSIM</button>'+
+      '<button class="os-btn" id="wlGoPh" style="padding:7px 4px;font-size:10px">📞 Telefon</button>'+
+      '<button class="os-btn" id="wlGoAuc" style="padding:7px 4px;font-size:10px">🔨 Auksion</button>'+
+    '</div>';
+  G('wlBank').onclick=function(){hap();walReveal=!walReveal;pgWallet(b);};
+  G('wlSim').onclick=function(){hap();wOpen(wById('sim'));};
+  G('wlGoBank').onclick=function(){hap();wGameGo('shop','bank')();};
+  G('wlGoSim').onclick=function(){hap();wOpen(wById('sim'));};
+  G('wlGoPh').onclick=function(){hap();wOpen(wById('phone'));};
+  G('wlGoAuc').onclick=function(){hap();closeWatch(true);try{go('shop');setShopMode('hub');setHubMode('auc');}catch(e){}};
+}
 var WAPPS=[
- {id:'notif',n:'SMS',e:'🔔',c:'linear-gradient(145deg,#fde047,#b45309)',page:pgNotif},
+ {id:'phone',n:'Telefon',e:'📞',c:'linear-gradient(145deg,#4ade80,#15803d)',page:pgPhone},
+ {id:'wallet',n:'Wallet',e:'💳',c:'linear-gradient(145deg,#fde047,#b45309)',page:pgWallet},
+ {id:'sim',n:'eSIM',e:'📶',c:'linear-gradient(145deg,#38bdf8,#0284c7)',page:pgSim},
+ {id:'notif',n:'SMS',e:'🔔',c:'linear-gradient(145deg,#facc15,#a16207)',page:pgNotif},
  {id:'tap',n:'Bos',e:'🪙',c:'linear-gradient(145deg,#fde68a,#d97706)',page:pgTap,full:1},
  {id:'bat',n:'Batareya',e:'🔋',c:'linear-gradient(145deg,#4ade80,#15803d)',page:pgBat},
  {id:'en',n:'Quvvat',e:'⚡',c:'linear-gradient(145deg,#6ee7b7,#059669)',page:pgEn,full:1},
@@ -5039,16 +5414,17 @@ function openWatch(skipBoot){
 }
 function openOS(skip){openWatch(skip)}
 function closeWatch(toGame){
+  if(typeof phStopCall==='function'&&phState)phStopCall(true);
   G('wCC').classList.remove('open');G('wAB').innerHTML='';stopSW();wCur=null;
   wos.classList.remove('on');wos.setAttribute('aria-hidden','true');clearInterval(wTimer);
   if(toGame)document.body.classList.add('os-game');
 }
 function wScale(){var s=Math.min(1.0,(innerWidth-42)/392,(innerHeight-230)/600);G('wStage').style.transform='scale('+Math.max(.46,s).toFixed(3)+')'}
 window.addEventListener('resize',wScale);
-G('wCrown').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='face')wSet('grid');else if(wst==='stack'||wst==='grid'||wst==='app')wSet('face')});
+G('wCrown').addEventListener('click',function(){hap();if(typeof phStopCall==='function'&&phState)phStopCall(true);G('wCC').classList.remove('open');if(wst==='face')wSet('grid');else if(wst==='stack'||wst==='grid'||wst==='app')wSet('face')});
 G('wSide').addEventListener('click',function(){hap();wCCToggle()});
 if(G('wAction'))G('wAction').addEventListener('click',function(){hap();wOpen(wById('tap'))});
-G('wBack').addEventListener('click',function(){hap();wSet('grid')});
+G('wBack').addEventListener('click',function(){hap();if(typeof phStopCall==='function'&&phState)phStopCall(true);wSet('grid')});
 G('wGameBtn').addEventListener('click',function(){hap();wGameGo('mine')()});
 if(G('wStackQuick'))G('wStackQuick').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='stack')wSet('face');else{var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd();}});
 if(G('wFaceQuick'))G('wFaceQuick').addEventListener('click',function(){hap();nextFace()});
