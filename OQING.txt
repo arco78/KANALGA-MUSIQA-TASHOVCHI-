@@ -1,15 +1,27 @@
-ARCO COIN — v40 (ARCO Watch: Telefon + Wallet + eSIM + Liquid Glass)
+====================================================
+ARCO COIN BOT — MEGA ALL-IN-ONE TO'PLAM (v41)
+====================================================
 
-Yangilanishlar (v40):
-1. 📞 Telefon ilovasi (ARCO Watch ichida):
-   - Faqat +111 virtual eSIM raqami bor o'yinchilar qo'ng'iroq qila oladi va faqat eSIM egalariga qo'ng'iroq tushadi!
-   - Kontaktlar (Firebase /sim_numbers.json dan), Raqam terish (Dialpad), Tarix, WebAudio gudok ovozi, ovoz o'chirish/dinamik va /calls.json orqali jonli signal.
-2. 💳 Wallet ilovasi (ARCO Watch ichida):
-   - ARCO Bank kartasi (ko'rish/yashirish, balans va ₳ AURA) + ARCO TEL virtual eSIM kartasi bir joyda.
-   - Tezkor o'tish: Bank/P2P, eSIM, Telefon, Auksion.
-3. ARCO Watch ilovalar menyusi tuzatildi:
-   - Yuqori qator kesilmasligi uchun padding kengaytirildi, soat (16:28) shaffof shisha kapsulada.
-4. Avvalgi barcha yangilanishlar saqlangan: Liquid Glass, +111 eSIM (111,111-10M), Auksion, 6 ta yangi Watch HD oboy, 18 ta OS tema, 44 ta siferblat, @musiqatashabot 2 ta referal havola, Owner @ra1kxim va 9090 1212 1212 1212 kartasi.
+BU ARXIV ICHIDA BOTGA TEGISHLI HAMMA NARSA BOR:
+  1. index.html                   — Asosiy Telegram Mini App (v41)
+  2. bot.py                       — Python Telegram Bot (@musiqatashabot)
+  3. liquid_glass_variant.html    — Qo'shimcha Liquid Glass nusxasi
+  4. assets/ (77 ta fayl)         — Barcha HD fonlar, tangalar, ramkalar, 18 soat oboylari
+  5. christmas-bg.jpg             — Qo'shimcha qishki fon
+  6. ARCO_BOT_ROADMAP.jpg         — Vizual sxema (nimalar bor + yana nima qo'shish kerak)
+  7. ARCO_BOT_TOLIQ_HUJJAT.md     — To'liq o'zbekcha qo'llanma va reja
+  8. env.example                  — Render/VPS sozlamalar namunasi
+  9. requirements.txt             — Kutubxona talablari (0 ta tashqi paket)
+ 10. Procfile                     — Render/Railway ishga tushirish fayli
+ 11. docs/FIREBASE_STRUCTURE.json — Firebase RTDB baza tuzilmasi
 
-GitHub Pages'ga yuklash (MUHIM!):
-- index.html faylini HAM, assets/ papkasini HAM to'liq yuklang!
+ISHGA TUSHIRISH:
+  A) MINI APP (GitHub Pages):
+     index.html + assets/ papkasini GitHub reposiga yuklang.
+  B) TELEGRAM BOT (Render / VPS / Railway):
+     bot.py + Procfile + requirements.txt ni yuklang,
+     Environment ga env.example dagi o'zgaruvchilarni kiriting:
+     BOT_TOKEN, WEBAPP_URL, OWNER_ID, FB_URL.
+     Start command: python bot.py
+  C) EGASI:
+     @ra1kxim (ID: 6546431946) · Shaxsiy karta: 9090 1212 1212 1212

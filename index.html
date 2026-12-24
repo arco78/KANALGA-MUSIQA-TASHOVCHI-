@@ -394,37 +394,6 @@ input{user-select:text;-webkit-user-select:text}
 @keyframes auraPulse{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.1);opacity:1}}
 @keyframes auraWave{0%,100%{transform:scale(.92) rotate(0deg);opacity:.9}50%{transform:scale(1.12) rotate(180deg);opacity:.5}}
 @keyframes auraPrism{to{filter:blur(18px) hue-rotate(360deg)}}
-/* ===== 250 aura: nurlar, to'lqin, uchqunlar ===== */
-.aura-rays,.aura-wave,.aura-sparks{position:absolute;inset:4%;border-radius:50%;pointer-events:none;display:none}
-.coin-aura-wrap.on .aura-rays,.coin-aura-wrap.on .aura-wave,.coin-aura-wrap.on .aura-sparks{display:block}
-.aura-rays{background:repeating-conic-gradient(from 0deg,var(--c1) 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 42%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 42%,#000 52%,transparent 72%);opacity:.55;animation:auraSpin 12s linear infinite}
-.aura-wave{inset:16%;border:2px solid var(--c3);animation:auraRipple 2.4s ease-out infinite}
-.aura-wave.w2{border-color:var(--c2);animation-delay:1.2s}
-.aura-sparks i{position:absolute;inset:0;transform:rotate(var(--a))}
-.aura-sparks b{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--c3);box-shadow:0 0 8px 2px var(--c1);animation:auraSpark 2s var(--d) ease-out infinite both}
-.aura-sparks i:nth-child(n){will-change:auto}
-.aura-sparks{inset:0}
-.aura-sparks b{--r:120px}
-@keyframes auraRipple{from{transform:scale(.8);opacity:.9}to{transform:scale(1.35);opacity:0}}
-@keyframes auraSpark{0%{transform:translateY(-70px) scale(1.3);opacity:0}20%{opacity:1}100%{transform:translateY(calc(var(--r)*-1.35)) scale(.2);opacity:0}}
-.tier-base .aura-sparks i:nth-child(even),.tier-base .aura-wave.w2{display:none}
-.coin-aura-wrap.tier-vip .aura-rays{opacity:.8;animation-duration:8s}
-.coin-aura-wrap.tier-celestial .aura-rays,.coin-aura-wrap.tier-divine .aura-rays{opacity:1;inset:-6%;background:repeating-conic-gradient(from 0deg,var(--c1) 0 3deg,transparent 3deg 15deg,var(--c3) 15deg 17deg,transparent 17deg 30deg);animation-duration:6s}
-.coin-aura-wrap.tier-vip .aura-glow,.coin-aura-wrap.tier-celestial .aura-glow,.coin-aura-wrap.tier-divine .aura-glow{-webkit-mask:radial-gradient(circle,transparent 30%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 30%,#000 52%,transparent 72%)}
-.coin-aura-wrap.tier-divine .aura-sparks b{width:8px;height:8px;margin:-4px;--r:140px;animation-duration:1.5s}
-.coin-aura-wrap.tier-divine .aura-wave{border-width:4px;animation-duration:1.6s}
-.tier-vip .aura-prev::before,.tier-celestial .aura-prev::before,.tier-divine .aura-prev::before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(rgba(253,224,71,.35) 0 5deg,transparent 5deg 30deg);animation:auraSpin 9s linear infinite}
-.aura-card.tier-celestial{border-color:#a5f3fc}
-.aura-card.tier-divine{border-color:#fde047;box-shadow:0 0 14px rgba(253,224,71,.45)}
-/* zigzag chaqmoq */
-.aura-zig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none;fill:none;stroke:var(--c3);stroke-width:1.1;stroke-linejoin:miter;filter:drop-shadow(0 0 4px var(--c1)) drop-shadow(0 0 9px var(--c2))}
-.coin-aura-wrap.on .aura-zig{display:block;animation:auraSpin 7s linear infinite,auraZap .7s steps(2,end) infinite}
-.coin-aura-wrap.on .aura-zig.z2{stroke:var(--c1);animation:auraSpinRev 5s linear infinite,auraZap .45s steps(3,end) infinite}
-.coin-aura-wrap.tier-base .aura-zig.z2{display:none}
-.coin-aura-wrap.tier-celestial .aura-zig,.coin-aura-wrap.tier-divine .aura-zig{stroke-width:2}
-@keyframes auraZap{0%{opacity:1}50%{opacity:.45}100%{opacity:.9}}
-@media (prefers-reduced-motion:reduce){.aura-zig{animation:none!important}.aura-rays,.aura-wave,.aura-sparks b{animation:none!important}}
-
 .shop-tools-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex-shrink:0}
 .shop-tools-5 .chip{padding:6px 2px;font-size:9.6px;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .theme-sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex-shrink:0}
@@ -557,9 +526,6 @@ body[data-theme="liquid_silk"] .coin-img{
   box-shadow:0 16px 34px rgba(0,0,0,.58)!important;
 }
 .coin-aura-wrap{background:transparent!important;}
-/* Owner tangasi: rasm ichidagi qora fonni kesib tashlash */
-.coin-img[src*="theme_owner_coin"]{clip-path:circle(38.6% at 50% 50%)!important;-webkit-clip-path:circle(38.6% at 50% 50%)!important;box-shadow:none!important;scale:1.15}
-.aura-prev-coin[src*="theme_owner_coin"]{clip-path:circle(38.6%);scale:1.15}
 
 /* === v38 GLOBAL iOS 27 LIQUID GLASS (100% ULTRA-TRANSPARENT) === */
 .bg-vignette{opacity:.38!important;}
@@ -682,6 +648,72 @@ body[data-theme="liquid_silk"] .coin-img{
 .wal-card.bank{background:linear-gradient(145deg,rgba(250,204,21,.22),rgba(15,23,42,.58) 60%,rgba(245,158,11,.18));}
 .wal-card.sim{background:linear-gradient(145deg,rgba(56,189,248,.24),rgba(15,23,42,.56) 60%,rgba(16,185,129,.16));}
 .wal-num{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#fff;margin:6px 0 3px;word-break:break-all;}
+
+/* === v41: 250 ULTRA-ANIMATED VIP AURAS + CELESTIAL NIGHT WINDOW + CLEAN COIN === */
+.coin-img{background:transparent!important;border-radius:50%!important;clip-path:none!important}
+.coin-aura-wrap{inset:-28%!important;overflow:visible!important;background:transparent!important}
+.aura-rays{inset:-6%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,var(--ac1,#34d399) 18deg,transparent 40deg,var(--ac2,#facc15) 68deg,transparent 94deg,var(--ac3,#fff) 128deg,transparent 160deg,var(--ac1,#34d399) 202deg,transparent 230deg,var(--ac2,#facc15) 268deg,transparent 304deg,var(--ac3,#fff) 338deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 34%,#000 50%,#000 66%,transparent 98%);mask:radial-gradient(circle,transparent 34%,#000 50%,#000 66%,transparent 98%);filter:blur(5px);mix-blend-mode:screen}
+.aura-glow{inset:10%!important;filter:blur(20px)!important;mix-blend-mode:screen}
+.aura-ring{inset:12%!important;border-width:3px!important;filter:drop-shadow(0 0 8px var(--ac1,#34d399))}
+.aura-ring2{inset:6%!important;border-width:2px!important}
+.aura-orbit{inset:1%!important}
+.aura-orbit i{width:9px!important;height:9px!important;box-shadow:0 0 12px currentColor,0 0 24px currentColor!important}
+.aura-orbit i:nth-child(5){top:15%;left:15%;margin:0;width:6px;height:6px}
+.aura-orbit i:nth-child(6){top:auto;bottom:15%;left:auto;right:15%;margin:0;width:7px;height:7px}
+.coin-aura-wrap.on .aura-rays{opacity:.68;animation:auraSpin 10s linear infinite}
+.coin-aura-wrap.on .aura-glow{opacity:.82;animation:auraPulse 2.4s ease-in-out infinite}
+.coin-aura-wrap.on .aura-ring{opacity:.96;animation:auraSpin 4.8s linear infinite}
+.coin-aura-wrap.on .aura-ring2{opacity:.82;animation:auraSpinRev 7.5s linear infinite}
+.coin-aura-wrap.on .aura-orbit{opacity:1;animation:auraSpin 4.2s linear infinite}
+/* Distinct animated aura styles */
+.coin-aura-wrap.st-fast .aura-rays{opacity:.82;animation:auraSpin 4.2s linear infinite}
+.coin-aura-wrap.st-fast .aura-ring{animation-duration:2.1s}
+.coin-aura-wrap.st-fast .aura-ring2{animation-duration:3.2s}
+.coin-aura-wrap.st-fast .aura-orbit{animation-duration:1.8s}
+.coin-aura-wrap.st-prism .aura-rays{opacity:.88;animation:auraSpin 6s linear infinite,auraHue 4.5s linear infinite}
+.coin-aura-wrap.st-prism .aura-glow{animation:auraPrism 3.6s linear infinite,auraPulse 2.2s ease-in-out infinite}
+.coin-aura-wrap.st-wave .aura-ring{animation:auraWave 2s ease-in-out infinite}
+.coin-aura-wrap.st-wave .aura-rays{opacity:.76;animation:auraBreath 2.6s ease-in-out infinite}
+.coin-aura-wrap.st-storm .aura-ring2{animation:auraSpinRev 2.2s linear infinite,auraFlicker 1.1s steps(2,end) infinite}
+.coin-aura-wrap.st-storm .aura-rays{opacity:.9;animation:auraSpin 3.4s linear infinite,auraFlicker 1.4s ease-in-out infinite}
+.coin-aura-wrap.st-crown .aura-ring{border-style:double!important;border-width:5px!important;animation-duration:5.4s}
+.coin-aura-wrap.st-crown .aura-rays{opacity:.85;animation:auraSpin 8s linear infinite,auraPulse 2.6s ease-in-out infinite}
+.coin-aura-wrap.st-vortex .aura-rays{opacity:.92;animation:auraSpinRev 3.2s linear infinite;filter:blur(3px)}
+.coin-aura-wrap.st-vortex .aura-ring{border-style:dashed!important;animation-duration:2.4s}
+.coin-aura-wrap.st-vortex .aura-ring2{border-style:solid!important;animation-duration:1.9s}
+.coin-aura-wrap.st-aurora .aura-rays{opacity:.92;animation:auraSpin 9s linear infinite,auraHue 6s linear infinite;filter:blur(7px)}
+.coin-aura-wrap.st-aurora .aura-glow{opacity:.92;animation:auraHue 6s linear infinite,auraPulse 3s ease-in-out infinite}
+.coin-aura-wrap.st-phoenix .aura-rays{opacity:.95;animation:auraSpin 5s linear infinite,auraPulse 1.6s ease-in-out infinite}
+.coin-aura-wrap.st-phoenix .aura-ring{border-width:4px!important;animation:auraWave 1.5s ease-in-out infinite}
+/* Celestial & Divine — Night Exclusive Top 15 */
+.coin-aura-wrap.st-celestial .aura-rays,.coin-aura-wrap.st-divine .aura-rays{opacity:1;filter:blur(3px);animation:auraSpin 4.5s linear infinite,auraHue 5s linear infinite}
+.coin-aura-wrap.st-celestial .aura-glow,.coin-aura-wrap.st-divine .aura-glow{opacity:1;filter:blur(22px)!important;animation:auraPulse 1.9s ease-in-out infinite,auraHue 5s linear infinite}
+.coin-aura-wrap.st-celestial .aura-ring{border-style:double!important;border-width:5px!important;animation:auraSpin 3.4s linear infinite}
+.coin-aura-wrap.st-celestial .aura-ring2{inset:2%!important;border-style:dashed!important;border-width:3px!important;animation:auraSpinRev 4.6s linear infinite}
+.coin-aura-wrap.st-divine .aura-ring{border-style:double!important;border-width:6px!important;animation:auraSpin 2.8s linear infinite,auraPulse 2s ease-in-out infinite}
+.coin-aura-wrap.st-divine .aura-ring2{inset:0%!important;border-style:solid!important;border-width:2.5px!important;animation:auraSpinRev 3.8s linear infinite}
+.coin-aura-wrap.st-celestial .aura-orbit,.coin-aura-wrap.st-divine .aura-orbit{animation-duration:2.6s}
+@keyframes auraHue{to{filter:blur(4px) hue-rotate(360deg)}}
+@keyframes auraBreath{0%,100%{transform:scale(.9) rotate(0deg);opacity:.58}50%{transform:scale(1.14) rotate(90deg);opacity:.96}}
+@keyframes auraFlicker{0%,100%{opacity:.96}45%{opacity:.52}55%{opacity:1}80%{opacity:.68}}
+/* Liquid Glass VIP Aura Cards */
+.aura-night-banner{padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(76,29,149,.30),rgba(15,23,42,.38),rgba(217,119,6,.18));border:1px solid rgba(250,204,21,.42);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);display:flex;align-items:center;gap:9px;font-size:10.5px;line-height:1.35;color:#f8fafc;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.aura-night-banner.open{background:linear-gradient(135deg,rgba(126,34,206,.38),rgba(234,179,8,.28),rgba(14,165,233,.28));border-color:rgba(253,224,71,.78);box-shadow:0 0 24px rgba(234,179,8,.28),inset 0 1px 0 rgba(255,255,255,.38)}
+.aura-night-ico{font-size:22px;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(250,204,21,.6))}
+.aura-night-cd{font-family:ui-monospace,Menlo,monospace;font-weight:900;color:#fde047;letter-spacing:.04em}
+.aura-card{padding:8px;border-radius:16px;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.22)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:0 10px 26px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.26);transition:transform .14s ease,border-color .2s ease}
+.aura-card:active{transform:scale(.97)}
+.aura-card.active{border-color:#fde047!important;box-shadow:0 0 20px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.aura-card.tier-mythic{border-color:rgba(244,114,182,.58)!important;box-shadow:0 0 18px rgba(236,72,153,.24),inset 0 1px 0 rgba(255,255,255,.32)!important}
+.aura-card.tier-celestial{border-color:rgba(167,139,250,.75)!important;background:linear-gradient(155deg,rgba(88,28,135,.28),rgba(15,23,42,.22))!important;box-shadow:0 0 22px rgba(139,92,246,.36),inset 0 1px 0 rgba(255,255,255,.38)!important}
+.aura-card.tier-divine{border-color:rgba(253,224,71,.88)!important;background:linear-gradient(155deg,rgba(161,98,7,.30),rgba(88,28,135,.26))!important;box-shadow:0 0 26px rgba(250,204,21,.44),inset 0 1px 0 rgba(255,255,255,.46)!important}
+.aura-prev{position:relative;height:102px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.08),rgba(2,6,23,.52))!important;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.aura-prev-rays{position:absolute;width:118px;height:118px;border-radius:50%;opacity:.72;animation:auraSpin 6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 24%,#000 44%,transparent 92%);mask:radial-gradient(circle,transparent 24%,#000 44%,transparent 92%);mix-blend-mode:screen}
+.aura-prev-ring2{position:absolute;width:92px;height:92px;border-radius:50%;opacity:.78;animation:auraSpinRev 5.6s linear infinite}
+.aura-prev-coin{width:50px!important;height:50px!important;border-radius:50%;background:transparent!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))!important}
+.aura-badge.cel{background:linear-gradient(135deg,#7e22ce,#db2777)!important;color:#fff!important;border-color:rgba(253,224,71,.7)!important}
+.aura-badge.div{background:linear-gradient(135deg,#b45309,#facc15)!important;color:#111!important;border-color:#fef9c3!important}
+.aura-night-lock-box{grid-column:span 2;padding:18px 14px;text-align:center;border-radius:18px;background:linear-gradient(145deg,rgba(76,29,149,.32),rgba(15,23,42,.42));border:1px solid rgba(250,204,21,.48);backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;gap:6px;color:#f8fafc}
 </style>
 </head>
 <body>
@@ -795,9 +827,10 @@ body[data-theme="liquid_silk"] .coin-img{
         <div class="coin-hit" id="coinBtn">
           <div class="coin-aura-wrap" id="coinAuraWrap">
             <div class="aura-layer aura-glow" id="auraGlow"></div>
+            <div class="aura-layer aura-rays" id="auraRays"></div>
             <div class="aura-layer aura-ring" id="auraRing"></div>
             <div class="aura-layer aura-ring2" id="auraRing2"></div>
-            <div class="aura-layer aura-orbit" id="auraOrbit"><i></i><i></i><i></i><i></i></div>
+            <div class="aura-layer aura-orbit" id="auraOrbit"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
           <img class="coin-img" id="coinImg" src="./assets/emerald_coin.png" alt="ARCO Coin">
           <div class="coin-tint" id="coinTint"></div>
@@ -987,15 +1020,16 @@ body[data-theme="liquid_silk"] .coin-img{
         <div id="themeAuraSubPane" style="display:flex;flex-direction:column;gap:9px;flex-shrink:0">
           <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:7px">
             <div class="sec-h">
-              <div class="sec-t">✨ Tanga Auralari (250 xil)</div>
+              <div class="sec-t">✨ Tanga Auralari (250 xil · VIP)</div>
               <button class="btn em" style="padding:5px 10px;font-size:10px" onclick="randomAura()">🎲 Tasodifiy</button>
             </div>
-            <div class="sec-s" id="auraCurLbl">Tanga atrofida yorqin effektlar · 10 tasi bepul, qolganlari $ARCO!</div>
+            <div class="sec-s" id="auraCurLbl">235 ta VIP aura doim ochiq · 15 ta Celestial/Divine faqat 00:00–05:00 da!</div>
+            <div id="auraNightBanner"></div>
             <input class="search" id="auraSearch" placeholder="Aura nomi bo‘yicha qidirish..." oninput="onAuraSearch(this.value)">
             <div class="chips" id="auraCatChips"></div>
           </div>
           <div class="aura-grid" id="auraList"></div>
-          <div class="pager"><button class="btn" onclick="auraPage(-1)">◀</button><span class="sec-s" id="auraPg">1 / 13</span><button class="btn" onclick="auraPage(1)">▶</button></div>
+          <div class="pager"><button class="btn" onclick="auraPage(-1)">◀</button><span class="sec-s" id="auraPg">1 / 20</span><button class="btn" onclick="auraPage(1)">▶</button></div>
         </div>
         <div id="themeListSubPane" style="display:none;flex-direction:column;gap:10px;flex-shrink:0">
           <div id="adminThemeBox" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0"></div>
@@ -1009,7 +1043,7 @@ body[data-theme="liquid_silk"] .coin-img{
           <div class="theme-grid" id="seasonList"></div>
           <div class="gcard" style="padding:10px">
             <div class="sec-h"><div class="sec-t">🎨 Asosiy HD Temalar (9 xil)</div><div class="sec-s" id="themeCurLbl">Zumrad Qishki</div></div>
-            <div class="sec-s" style="margin-top:4px">Kamaytirilgan sara to‘plam — asosiy o‘rniga 250 ta Aura qo‘shildi!</div>
+            <div class="sec-s" style="margin-top:4px">Kamaytirilgan sara to‘plam — asosiy o‘rniga 250 ta VIP animatsiyali Aura qo‘shildi!</div>
           </div>
           <div class="theme-grid" id="themeList"></div>
           <div class="gcard" style="padding:10px;display:flex;flex-direction:column;gap:8px">
@@ -1306,8 +1340,8 @@ const SEASON_THEMES=[
   {id:'season_winter',season:'winter',emoji:'❄️',name:'Qish Fasli',sub:'Dekabr – Fevral · Qor & yulduz',bg:'./assets/season_winter_bg.jpg',santa:'./assets/season_winter_santa.jpg',coin:'./assets/season_winter_coin.webp',hdr:'#061836',dark:'#041126',glass:'rgba(10,32,68,.54)',glassHi:'rgba(20,54,108,.44)',line:'rgba(165,216,255,.42)',lineEm:'rgba(125,211,252,.44)',gold:'#7dd3fc',goldLt:'#f0f9ff',goldDk:'#0369a1',glow:'#38bdf8',enGrad:'linear-gradient(90deg,#0284c7 0%,#38bdf8 55%,#e0f2fe 100%)',enGlow:'rgba(56,189,248,.62)',fx:'snow'},
 ];
 const THEMES=[
-  {id:'liquid_glass',emoji:'💎',name:'Liquid Glass 27',sub:'iOS 27 Prism Shaffof Shisha',bg:'./assets/arco_prism_bg.webp',santa:'./assets/emerald_santa.jpg',coin:'./assets/arco_coin_gold_v36.webp',hdr:'rgba(255,255,255,.07)',dark:'#0b0e14',glass:'rgba(255,255,255,.06)',glassHi:'rgba(255,255,255,.10)',line:'rgba(255,255,255,.26)',lineEm:'rgba(255,232,158,.46)',gold:'#f3cc65',goldLt:'#fff3c4',goldDk:'#a97a22',glow:'#ffe28a',enGrad:'linear-gradient(90deg,#e09f24 0%,#f5ce58 50%,#fff0b8 100%)'},
-  {id:'liquid_silk',emoji:'🫧',name:'Liquid Silk',sub:'Shaffof iOS 27 Oyna',bg:'./assets/arco_liquid_bg.webp',santa:'./assets/emerald_santa.jpg',coin:'./assets/arco_coin_gold_v36.webp',hdr:'rgba(255,255,255,.07)',dark:'#0d1320',glass:'rgba(255,255,255,.06)',glassHi:'rgba(255,255,255,.10)',line:'rgba(255,255,255,.26)',lineEm:'rgba(255,232,158,.44)',gold:'#f3cc65',goldLt:'#fff3c4',goldDk:'#a97a22',glow:'#7dd3fc',enGrad:'linear-gradient(90deg,#e09f24 0%,#f5ce58 50%,#fff0b8 100%)'},
+  {id:'liquid_glass',emoji:'💎',name:'Liquid Glass 27',sub:'iOS 27 Prism Shaffof Shisha',bg:'./assets/arco_prism_bg.webp',santa:'./assets/emerald_santa.jpg',coin:'./assets/arco_coin_gold_v41.webp',hdr:'rgba(255,255,255,.07)',dark:'#0b0e14',glass:'rgba(255,255,255,.06)',glassHi:'rgba(255,255,255,.10)',line:'rgba(255,255,255,.26)',lineEm:'rgba(255,232,158,.46)',gold:'#f3cc65',goldLt:'#fff3c4',goldDk:'#a97a22',glow:'#ffe28a',enGrad:'linear-gradient(90deg,#e09f24 0%,#f5ce58 50%,#fff0b8 100%)'},
+  {id:'liquid_silk',emoji:'🫧',name:'Liquid Silk',sub:'Shaffof iOS 27 Oyna',bg:'./assets/arco_liquid_bg.webp',santa:'./assets/emerald_santa.jpg',coin:'./assets/arco_coin_gold_v41.webp',hdr:'rgba(255,255,255,.07)',dark:'#0d1320',glass:'rgba(255,255,255,.06)',glassHi:'rgba(255,255,255,.10)',line:'rgba(255,255,255,.26)',lineEm:'rgba(255,232,158,.44)',gold:'#f3cc65',goldLt:'#fff3c4',goldDk:'#a97a22',glow:'#7dd3fc',enGrad:'linear-gradient(90deg,#e09f24 0%,#f5ce58 50%,#fff0b8 100%)'},
   {id:'emerald',emoji:'❄️',name:'Zumrad Qishki',sub:'Asosiy yashil o‘rmon',bg:'./assets/emerald_bg.jpg',santa:'./assets/emerald_santa.jpg',coin:'./assets/emerald_coin.png',hdr:'#062118',dark:'#051812',glass:'rgba(14,48,36,.44)',glassHi:'rgba(28,82,62,.38)',line:'rgba(218,196,120,.28)',lineEm:'rgba(92,235,172,.3)',gold:'#f0cc6c',goldLt:'#fff1b8',goldDk:'#a97a22',glow:'#36e39d',enGrad:'linear-gradient(90deg,#1ea870 0%,#52e3a4 48%,#ebd37c 88%,#fff3c2 100%)',enGlow:'rgba(82,227,164,.55)',fx:'snow'},
   {id:'gold',emoji:'👑',name:'Qora & Oltin',sub:'Art-deco hashamatli',bg:'./assets/theme_gold_bg.jpg',santa:'./assets/theme_gold_santa.jpg',coin:'./assets/theme_gold_coin.webp',hdr:'#0e0c07',dark:'#0a0905',glass:'rgba(32,26,14,.58)',glassHi:'rgba(58,46,22,.46)',line:'rgba(240,204,108,.4)',lineEm:'rgba(245,208,97,.36)',gold:'#f5cf6b',goldLt:'#fff5c7',goldDk:'#9c6f16',glow:'#f5cf6b',enGrad:'linear-gradient(90deg,#a8781b 0%,#e5be58 55%,#fff1b8 100%)',enGlow:'rgba(245,207,107,.58)',fx:'sun'},
   {id:'amethyst',emoji:'💎',name:'Binafsha Kristal',sub:'Sehirli ametist',bg:'./assets/theme_amethyst_bg.jpg',santa:'./assets/theme_amethyst_santa.jpg',coin:'./assets/theme_amethyst_coin.webp',hdr:'#140826',dark:'#10061f',glass:'rgba(40,18,68,.52)',glassHi:'rgba(72,34,116,.44)',line:'rgba(202,152,255,.36)',lineEm:'rgba(192,132,252,.42)',gold:'#e4beff',goldLt:'#f7ecff',goldDk:'#8844c4',glow:'#c084fc',enGrad:'linear-gradient(90deg,#6d28d9 0%,#a855f7 52%,#f0abfc 100%)',enGlow:'rgba(192,132,252,.6)',fx:'snow'},
@@ -1318,7 +1352,7 @@ const THEMES=[
   {id:'aurora',emoji:'🌌',name:'Shimoliy Yog‘du',sub:'Yashil & binafsha osmon',bg:'./assets/theme_aurora_bg.jpg',santa:'./assets/theme_aurora_santa.jpg',coin:'./assets/theme_aurora_coin.webp',hdr:'#081824',dark:'#05121c',glass:'rgba(16,44,58,.48)',glassHi:'rgba(28,78,88,.4)',line:'rgba(134,239,172,.34)',lineEm:'rgba(94,234,212,.42)',gold:'#7cf5d0',goldLt:'#e6fff7',goldDk:'#0f766e',glow:'#2dd4bf',enGrad:'linear-gradient(90deg,#10b981 0%,#2dd4bf 45%,#a78bfa 100%)',enGlow:'rgba(45,212,191,.58)',fx:'snow'},
   {id:'steampunk',emoji:'⚙️',name:'Bronza Mexanika',sub:'Steampunk shesternya',bg:'./assets/theme_steampunk_bg.jpg',santa:'./assets/theme_steampunk_santa.jpg',coin:'./assets/theme_steampunk_coin.webp',hdr:'#1f140a',dark:'#170f07',glass:'rgba(52,36,20,.56)',glassHi:'rgba(84,58,32,.46)',line:'rgba(217,168,108,.4)',lineEm:'rgba(217,155,78,.36)',gold:'#e5b56d',goldLt:'#ffecc7',goldDk:'#8a5a1e',glow:'#d97706',enGrad:'linear-gradient(90deg,#92400e 0%,#d97706 52%,#fde68a 100%)',enGlow:'rgba(217,119,6,.58)',fx:'sun'},
 ];
-const OWNER_THEME={id:'owner_supreme',vip:true,ownerTheme:true,paid:true,stars:220,coins:2500000000,pph:25000000,tapBonus:250,tierLabel:'OWNER SUPREME',emoji:'👑',name:'Owner Supreme',sub:'220 ⭐ · +2.5B · +25M/soat · +250/tap',bg:'./assets/theme_owner_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_owner_coin_v36.webp',hdr:'#1d0707',dark:'#0d0404',glass:'rgba(42,12,14,.58)',glassHi:'rgba(76,22,22,.46)',line:'rgba(250,204,21,.68)',lineEm:'rgba(220,38,38,.52)',gold:'#facc15',goldLt:'#fef9c3',goldDk:'#a16207',glow:'#f59e0b',enGrad:'linear-gradient(90deg,#7f1d1d 0%,#dc2626 28%,#facc15 68%,#fef9c3 100%)',enGlow:'rgba(250,204,21,.78)',fx:'crown'};
+const OWNER_THEME={id:'owner_supreme',vip:true,ownerTheme:true,paid:true,stars:220,coins:2500000000,pph:25000000,tapBonus:250,tierLabel:'OWNER SUPREME',emoji:'👑',name:'Owner Supreme',sub:'220 ⭐ · +2.5B · +25M/soat · +250/tap',bg:'./assets/theme_owner_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_owner_coin_v41.webp',hdr:'#1d0707',dark:'#0d0404',glass:'rgba(42,12,14,.58)',glassHi:'rgba(76,22,22,.46)',line:'rgba(250,204,21,.68)',lineEm:'rgba(220,38,38,.52)',gold:'#facc15',goldLt:'#fef9c3',goldDk:'#a16207',glow:'#f59e0b',enGrad:'linear-gradient(90deg,#7f1d1d 0%,#dc2626 28%,#facc15 68%,#fef9c3 100%)',enGlow:'rgba(250,204,21,.78)',fx:'crown'};
 const ADMIN_THEME={id:'admin_royal',adminOnly:true,vip:true,paid:true,stars:ADMIN_STARS_PRICE,coins:ADMIN_BONUS_COINS,pph:ADMIN_BONUS_PPH,tapBonus:10,tierLabel:'VIP PACK',emoji:'👑',name:'Imperial Admin',sub:`${ADMIN_STARS_PRICE} ⭐ · +100M · +1M/soat · +10/tap`,bg:'./assets/theme_admin_bg.jpg',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/theme_admin_coin_v36.webp',hdr:'#120b05',dark:'#090603',glass:'rgba(28,16,12,.62)',glassHi:'rgba(56,28,20,.5)',line:'rgba(245,208,97,.56)',lineEm:'rgba(225,29,72,.44)',gold:'#f5cf6b',goldLt:'#fff4c4',goldDk:'#9c6f16',glow:'#fbbf24',enGrad:'linear-gradient(90deg,#991b1b 0%,#e11d48 28%,#f5cf6b 68%,#fff6c8 100%)',enGlow:'rgba(245,207,107,.72)',fx:'crown'};
 const VIP_THEMES=[
   {id:'vip_emerald',vip:true,paid:true,stars:20,coins:150000000,pph:1500000,tapBonus:15,tierLabel:'VIP I',emoji:'💚',name:'Emerald Monarch',sub:'20 ⭐ · +150M · +1.5M/soat · +15/tap',bg:'./assets/emerald_bg.jpg',santa:'./assets/emerald_santa.jpg',coin:'./assets/emerald_coin.png',hueShift:6,sat:122,bri:102,hdr:'#041f16',dark:'#02130e',glass:'rgba(8,42,30,.55)',glassHi:'rgba(16,74,52,.45)',line:'rgba(52,211,153,.55)',lineEm:'rgba(250,204,21,.44)',gold:'#34d399',goldLt:'#d1fae5',goldDk:'#047857',glow:'#10b981',enGrad:'linear-gradient(90deg,#065f46 0%,#10b981 55%,#fde68a 100%)',enGlow:'rgba(16,185,129,.7)',fx:'crown'},
@@ -1399,9 +1433,13 @@ const AURA_CATS=[
   {k:'Elektr',n:'Elektr',e:'⚡'},
   {k:'Tabiat',n:'Tabiat',e:'🌿'},
   {k:'Qorong‘u',n:'Qorong‘u',e:'🖤'},
-  {k:'Kamalak',n:'Kamalak',e:'🌈'}
+  {k:'Kamalak',n:'Kamalak',e:'🌈'},
+  {k:'Celestial',n:'Celestial',e:'🌠'},
+  {k:'Divine',n:'Divine',e:'🕊️'}
 ];
-const AURA_NAMES=['Nuri','Halqasi','Toji','Shulasi','Girdobi','Yulduzi','To‘lqini','Olov','Qalqoni','Impulsi'];
+const AURA_NAMES=['Nuri','Halqasi','Toji','Shulasi','Girdobi','Yulduzi','To‘lqini','Olov','Qalqoni','Impulsi','Nurlanishi','Sinfoniyasi','Vorteksi','Koronasi','Kometasi'];
+const AURA_CEL_NAMES=['Astral','Seraph','Nebula','Eclipse','Solstice','Nova','Quasar','Aether'];
+const AURA_DIV_NAMES=['Elysium','Radiant','Empyrean','Sovereign','Immortal','Genesis','Omega'];
 const AURA_PALETTES={
   'Olov':['#ff5722','#ff9800','#fff176'],
   'Muz':['#38bdf8','#7dd3fc','#e0f2fe'],
@@ -1410,33 +1448,89 @@ const AURA_PALETTES={
   'Oltin':['#facc15','#f59e0b','#fef9c3'],
   'Elektr':['#60a5fa','#facc15','#ffffff'],
   'Tabiat':['#10b981','#34d399','#a7f3d0'],
-  'Qorong‘u':['#6366f1','#ef4444','#1e293b'],
-  'Kamalak':['#f43f5e','#22d3ee','#facc15']
+  'Qorong‘u':['#6366f1','#ef4444','#a855f7'],
+  'Kamalak':['#f43f5e','#22d3ee','#facc15'],
+  'Celestial':['#a78bfa','#38bdf8','#f472b6'],
+  'Divine':['#fde047','#ffffff','#c084fc']
 };
 const AURA_STYLES=['pulse','fast','prism','wave','storm','crown'];
-const AURA_TOTAL=250,NIGHT_FROM=236;
-const NIGHT_NAMES=['Samoviy Toj','Yulduzlar Taxti','Osmon Qanoti','Oy Saltanati','Galaktika Yuragi','Supernova','Koinot Darvozasi','Ilohiy Nur','Ilohiy Olov','Abadiyat Halqasi','Farishta Toji','Quyosh Hukmdori','Cheksizlik','Yaratilish','ARCO Divine'];
-const AURAS=Array.from({length:AURA_TOTAL},(_,idx)=>{
-  const n=idx+1,catObj=AURA_CATS[1+(idx%9)],cat=catObj.k,pal=AURA_PALETTES[cat];
-  const shift=((idx*23)%70)-35;
-  const st=AURA_STYLES[idx%AURA_STYLES.length];
-  let cost=0,tapBonus=0,rarity='BEPUL';
-  if(n<=10){cost=0;tapBonus=0;rarity='BEPUL';}
-  else if(n<=40){cost=5000+(n-10)*1250;tapBonus=1+Math.floor((n-10)/10);rarity='ODDIY';}
-  else if(n<=75){cost=50000+(n-40)*6500;tapBonus=4+Math.floor((n-40)/8);rarity='NOYOB';}
-  else if(n<=105){cost=300000+(n-75)*55000;tapBonus=9+Math.floor((n-75)/5);rarity='EPIK';}
-  else if(n<=130){cost=2000000+(n-105)*350000;tapBonus=16+Math.floor((n-105)/2);rarity='AFSONA';}
-  else if(n<=145){cost=12000000+(n-130)*2500000;tapBonus=30+(n-130)*2;rarity='BOSS';}
-  else if(n<=150){cost=60000000+(n-145)*18000000;tapBonus=65+(n-145)*7;rarity='IMPERATOR';}
-  else if(n<NIGHT_FROM){cost=160000000+(n-151)*8000000;tapBonus=101+(n-150);rarity='VIP';}
-  else if(n<=242){cost=1000000000+(n-236)*200000000;tapBonus=200+(n-236)*12;rarity='CELESTIAL';}
-  else{cost=2500000000+(n-243)*500000000;tapBonus=300+(n-243)*30;rarity='DIVINE';}
-  const word=AURA_NAMES[Math.floor(idx/9)%AURA_NAMES.length];
+const AURA_VIP_STYLES=['prism','crown','vortex','aurora','phoenix','storm','fast','wave'];
+const AURAS=Array.from({length:250},(_,idx)=>{
+  const n=idx+1;
+  // Preserve 1..150 exact IDs/bonuses/categories so existing owners never lose anything
+  if(n<=150){
+    const catObj=AURA_CATS[1+(idx%9)],cat=catObj.k,pal=AURA_PALETTES[cat];
+    const shift=((idx*23)%70)-35;
+    const st=AURA_STYLES[idx%AURA_STYLES.length];
+    let cost=0,tapBonus=0,rarity='BEPUL';
+    if(n<=10){cost=0;tapBonus=0;rarity='BEPUL';}
+    else if(n<=40){cost=5000+(n-10)*1250;tapBonus=1+Math.floor((n-10)/10);rarity='ODDIY';}
+    else if(n<=75){cost=50000+(n-40)*6500;tapBonus=4+Math.floor((n-40)/8);rarity='NOYOB';}
+    else if(n<=105){cost=300000+(n-75)*55000;tapBonus=9+Math.floor((n-75)/5);rarity='EPIK';}
+    else if(n<=130){cost=2000000+(n-105)*350000;tapBonus=16+Math.floor((n-105)/2);rarity='AFSONA';}
+    else if(n<=145){cost=12000000+(n-130)*2500000;tapBonus=30+(n-130)*2;rarity='BOSS';}
+    else{cost=60000000+(n-145)*18000000;tapBonus=65+(n-145)*7;rarity='IMPERATOR';}
+    const word=AURA_NAMES[Math.floor(idx/9)%AURA_NAMES.length];
+    return {
+      id:'aura_'+n,num:n,cat,emoji:catObj.e,rarity,style:st,cost,tapBonus,nightOnly:false,
+      name:`${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
+    };
+  }
+  // 151..235: Always-visible ultra-VIP animated auras (85 new VIP auras)
+  if(n<=235){
+    const catObj=AURA_CATS[1+((idx)%9)],cat=catObj.k,pal=AURA_PALETTES[cat];
+    const shift=((idx*29)%120)-60;
+    const st=AURA_VIP_STYLES[idx%AURA_VIP_STYLES.length];
+    let cost=0,tapBonus=0,rarity='VIP PRO';
+    if(n<=190){cost=8500000+(n-150)*850000;tapBonus=24+Math.floor((n-150)*0.9);rarity='VIP PRO';}
+    else if(n<=220){cost=45000000+(n-190)*2200000;tapBonus=60+(n-190)*2;rarity='ULTRA VIP';}
+    else{cost=115000000+(n-220)*6500000;tapBonus=125+(n-220)*5;rarity='MYTHIC';}
+    const word=AURA_NAMES[(Math.floor(idx/9)+3)%AURA_NAMES.length];
+    return {
+      id:'aura_'+n,num:n,cat,emoji:catObj.e,rarity,style:st,cost,tapBonus,nightOnly:false,
+      name:`VIP ${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
+    };
+  }
+  // 236..250: EXACTLY 15 most expensive Celestial & Divine auras — ONLY visible/buyable 00:00–05:00!
+  const k=n-236; // 0..14
+  const isDivine=k>=8; // 8 Celestial (236..243) + 7 Divine (244..250) = 15 total
+  const cat=isDivine?'Divine':'Celestial';
+  const emoji=isDivine?'🕊️':'🌠';
+  const pal=AURA_PALETTES[cat];
+  const shift=isDivine?((k-8)*24-48):((k*32)-80);
+  const cost=isDivine?(800000000+(k-8)*280000000):(260000000+k*55000000);
+  const tapBonus=isDivine?(320+(k-8)*45):(210+k*14);
+  const word=isDivine?AURA_DIV_NAMES[(k-8)%AURA_DIV_NAMES.length]:AURA_CEL_NAMES[k%AURA_CEL_NAMES.length];
   return {
-    id:'aura_'+n,num:n,cat,emoji:catObj.e,rarity,style:st,cost,tapBonus,
-    name:n>=NIGHT_FROM?`${NIGHT_NAMES[n-NIGHT_FROM]} #${n}`:`${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
+    id:'aura_'+n,num:n,cat,emoji,rarity:isDivine?'DIVINE':'CELESTIAL',style:isDivine?'divine':'celestial',
+    cost,tapBonus,nightOnly:true,
+    name:`${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
   };
 });
+function isCelestialWindowOpen(nowObj){
+  const h=(nowObj||new Date()).getHours();
+  return h>=0&&h<5;
+}
+function celestialWindowInfo(){
+  const now=new Date(),open=isCelestialWindowOpen(now);
+  const target=new Date(now.getTime());
+  if(open){target.setHours(5,0,0,0);}
+  else{target.setDate(target.getDate()+1);target.setHours(0,0,0,0);}
+  const sec=Math.max(0,Math.floor((target.getTime()-now.getTime())/1000));
+  const hh=String(Math.floor(sec/3600)).padStart(2,'0');
+  const mm=String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  const ss=String(sec%60).padStart(2,'0');
+  return {open,countdown:`${hh}:${mm}:${ss}`,sec};
+}
+function renderAuraNightBanner(){
+  const el=$('auraNightBanner');if(!el)return;
+  const info=celestialWindowInfo();
+  if(info.open){
+    el.innerHTML=`<div class="aura-night-banner open"><div class="aura-night-ico">🌠</div><div><b>CELESTIAL &amp; DIVINE OCHIQ! (00:00–05:00)</b><br><span style="opacity:.9">15 ta eng qimmat afsonaviy aura hozir sotuvda · Yopilishiga: <span class="aura-night-cd">${info.countdown}</span></span></div></div>`;
+  }else{
+    el.innerHTML=`<div class="aura-night-banner"><div class="aura-night-ico">🌙</div><div><b>15 ta Celestial &amp; Divine aura (00:00–05:00)</b><br><span style="opacity:.86">Qolgan 235 ta VIP aura doim ochiq · Ochilishiga: <span class="aura-night-cd">${info.countdown}</span></span></div></div>`;
+  }
+}
 const CARD_SKINS=[
   {id:'obsidian',n:'Obs',tier:'CLASSIC',bg:'linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#334155 100%)',accent:'#fde047'},
   {id:'emerald',n:'Zum',tier:'EMERALD',bg:'linear-gradient(135deg,#052e16 0%,#047857 52%,#d4af37 100%)',accent:'#fef08a'},
@@ -1852,38 +1946,46 @@ function renderAuraChips(){
 }
 function setAuraCat(c){auraCat=c;auraPgNum=1;renderAuraChips();renderAuras();}
 function onAuraSearch(v){auraQ=String(v||'').trim().toLowerCase();auraPgNum=1;renderAuras();}
-const isAuraNight=()=>new Date(Date.now()+5*36e5).getUTCHours()<5;
-const isAuraVisible=a=>a.num<NIGHT_FROM||isAuraNight()||(S.ownedAuras||[]).includes(a.id);
-const auraTier=a=>a.num>=243?'tier-divine':a.num>=NIGHT_FROM?'tier-celestial':a.num>150?'tier-vip':'tier-base';
-let auraWasNight=isAuraNight();
-setInterval(()=>{if(isAuraNight()!==auraWasNight){auraWasNight=!auraWasNight;renderAuras();}},15000);
-function filteredAuras(){return AURAS.filter(a=>isAuraVisible(a)&&(auraCat==='ALL'||a.cat===auraCat)&&(!auraQ||a.name.toLowerCase().includes(auraQ)||a.cat.toLowerCase().includes(auraQ)||String(a.num)===auraQ));}
+function filteredAuras(){
+  const nightOpen=isCelestialWindowOpen();
+  return AURAS.filter(a=>{
+    if(a.nightOnly&&!nightOpen)return false;
+    return (auraCat==='ALL'||a.cat===auraCat)&&(!auraQ||a.name.toLowerCase().includes(auraQ)||a.cat.toLowerCase().includes(auraQ)||a.rarity.toLowerCase().includes(auraQ)||String(a.num)===auraQ);
+  });
+}
 function auraPage(d){const t=Math.max(1,Math.ceil(filteredAuras().length/PAGE_SIZE));auraPgNum=Math.min(t,Math.max(1,auraPgNum+d));renderAuras();}
-function randomAura(){const pool=AURAS.filter(isAuraVisible),r=pool[Math.floor(Math.random()*pool.length)];if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraCat='ALL';auraQ='';auraPgNum=Math.ceil((filteredAuras().indexOf(r)+1)/PAGE_SIZE);renderAuraChips();renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}buyOrEquipAura(r.id);}
-function auraZig(cls,n,r1,r2){const p=Array.from({length:n},(_,i)=>{const t=i/n*2*Math.PI,r=i%2?r1:r2;return (50+r*Math.cos(t)).toFixed(1)+','+(50+r*Math.sin(t)).toFixed(1);}).join(' ');return `<svg class="aura-zig ${cls}" viewBox="0 0 100 100"><polygon points="${p}"/></svg>`;}
+function randomAura(){
+  const pool=filteredAuras();if(!pool.length)return toast('🌙 Celestial/Divine auralar faqat 00:00–05:00 oralig‘ida ochiladi!');
+  const r=pool[Math.floor(Math.random()*pool.length)];
+  const idx=pool.indexOf(r);
+  if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraPgNum=Math.floor(idx/PAGE_SIZE)+1;renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}
+  buyOrEquipAura(r.id);
+}
 function applyCoinAura(){
-  const wrap=$('coinAuraWrap'),glow=$('auraGlow'),ring=$('auraRing'),ring2=$('auraRing2'),orb=$('auraOrbit');
+  const wrap=$('coinAuraWrap'),glow=$('auraGlow'),rays=$('auraRays'),ring=$('auraRing'),ring2=$('auraRing2'),orb=$('auraOrbit');
   if(!wrap)return;
   const a=getAuraObj(S.activeAura);
   if(!a){wrap.className='coin-aura-wrap';return;}
-  wrap.className=`coin-aura-wrap on st-${a.style} ${auraTier(a)}`;
-  if(!wrap.querySelector('.aura-rays')){
-    wrap.insertAdjacentHTML('afterbegin','<div class="aura-rays"></div>');
-    wrap.insertAdjacentHTML('beforeend',auraZig('z1',36,46,39)+auraZig('z2',28,52,43)+'<div class="aura-wave"></div><div class="aura-wave w2"></div><div class="aura-sparks">'+Array.from({length:16},(_,i)=>`<i style="--a:${i*22.5}deg;--d:${(i*7%16)/8}s"><b></b></i>`).join('')+'</div>');
-  }
-  wrap.style.setProperty('--c1',a.c1);wrap.style.setProperty('--c2',a.c2);wrap.style.setProperty('--c3',a.c3);
+  wrap.className=`coin-aura-wrap on st-${a.style}`;
+  wrap.style.setProperty('--ac1',a.c1);
+  wrap.style.setProperty('--ac2',a.c2);
+  wrap.style.setProperty('--ac3',a.c3);
   wrap.style.filter=`hue-rotate(${a.hueShift}deg)`;
-  if(glow)glow.style.background=`radial-gradient(circle, ${a.c3} 0%, ${a.c1} 45%, ${a.c2} 72%, transparent 82%)`;
-  if(ring){ring.style.borderColor=`${a.c1} transparent ${a.c2} transparent`;ring.style.boxShadow=`0 0 22px ${a.c1}, inset 0 0 18px ${a.c2}`;}
-  if(ring2){ring2.style.borderColor=`${a.c3} ${a.c2} transparent ${a.c1}`;}
-  if(orb){orb.style.color=a.c3;orb.querySelectorAll('i').forEach((d,i)=>{d.style.background=i%2?a.c1:a.c3;});}
-  if($('auraCurLbl'))$('auraCurLbl').textContent=`Faol aura: ${a.emoji} ${a.name} (+${a.tapBonus}/tap) · ${S.ownedAuras.length}/${AURA_TOTAL} ochilgan`;
+  if(glow)glow.style.background=`radial-gradient(circle, ${a.c3} 0%, ${a.c1} 42%, ${a.c2} 68%, transparent 80%)`;
+  if(rays)rays.style.background=`conic-gradient(from 0deg,transparent 0deg,${a.c1} 16deg,transparent 38deg,${a.c2} 66deg,transparent 92deg,${a.c3} 124deg,transparent 158deg,${a.c1} 198deg,transparent 228deg,${a.c2} 266deg,transparent 300deg,${a.c3} 336deg,transparent 360deg)`;
+  if(ring){ring.style.borderColor=`${a.c1} transparent ${a.c2} transparent`;ring.style.boxShadow=`0 0 26px ${a.c1}, inset 0 0 18px ${a.c2}`;}
+  if(ring2){ring2.style.borderColor=`${a.c3} ${a.c2} transparent ${a.c1}`;ring2.style.boxShadow=`0 0 18px ${a.c2}`;}
+  if(orb){orb.style.color=a.c3;orb.querySelectorAll('i').forEach((d,i)=>{d.style.background=i%3===0?a.c3:i%3===1?a.c1:a.c2;});}
+  if($('auraCurLbl'))$('auraCurLbl').textContent=`Faol aura: ${a.emoji} ${a.name} (+${a.tapBonus}/tap) · ${S.ownedAuras.length}/250 ochilgan`;
 }
 function buyOrEquipAura(id){
   const a=getAuraObj(id);if(!a)return;
-  if(!isAuraVisible(a)){renderAuras();return toast('🌙 Bu aura faqat 00:00–05:00 da ochiladi');}
   if(!Array.isArray(S.ownedAuras))S.ownedAuras=['aura_1'];
   if(!S.ownedAuras.includes(id)){
+    if(a.nightOnly&&!isCelestialWindowOpen()){
+      const info=celestialWindowInfo();
+      return toast(`🌙 ${a.name} faqat 00:00–05:00 da ochiladi! (${info.countdown} qoldi)`);
+    }
     if(a.cost>0&&S.balance<a.cost)return toast(`Yetarli emas! ${fmt(a.cost)} $ARCO kerak.`);
     if(a.cost>0)S.balance-=a.cost;
     S.ownedAuras.push(id);
@@ -1894,7 +1996,14 @@ function buyOrEquipAura(id){
   S.activeAura=id;applyCoinAura();renderAuras();renderTop();save();
 }
 function renderAuras(){
+  renderAuraNightBanner();
   const el=$('auraList');if(!el)return;
+  const info=celestialWindowInfo();
+  if(!info.open&&(auraCat==='Celestial'||auraCat==='Divine')){
+    if($('auraPg'))$('auraPg').textContent='0 / 0';
+    el.innerHTML=`<div class="aura-night-lock-box"><div style="font-size:32px">🌙</div><div style="font-size:13px;font-weight:900">15 ta Celestial &amp; Divine Aura yopiq</div><div class="sec-s">Faqat tungi <b>00:00 – 05:00</b> oralig‘ida ko‘rinadi va ochiladi!</div><div class="aura-night-cd" style="font-size:18px;margin-top:2px">⏳ ${info.countdown}</div><button class="btn em" style="margin-top:6px;padding:6px 14px;font-size:11px" onclick="setAuraCat('ALL')">✨ 235 ta VIP aurani ko‘rish</button></div>`;
+    return;
+  }
   const list=filteredAuras(),maxP=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   if(auraPgNum>maxP)auraPgNum=maxP;
   if($('auraPg'))$('auraPg').textContent=`${auraPgNum} / ${maxP}`;
@@ -1903,9 +2012,11 @@ function renderAuras(){
   el.innerHTML=sl.length?sl.map(a=>{
     const own=Array.isArray(S.ownedAuras)&&S.ownedAuras.includes(a.id),act=S.activeAura===a.id;
     const btnTxt=act?'✓ FAOL':own?'QO‘LLASH':a.cost===0?'BEPUL':`${fmtS(a.cost)} $ARCO`;
-    return `<div class="aura-card ${auraTier(a)} ${act?'active':''}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.emoji}</span><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 55%,transparent 78%)"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 12px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
+    const tierCls=a.rarity==='DIVINE'?'tier-divine':a.rarity==='CELESTIAL'?'tier-celestial':(a.rarity==='MYTHIC'||a.rarity==='ULTRA VIP')?'tier-mythic':'';
+    const bdgCls=a.rarity==='DIVINE'?'div':a.rarity==='CELESTIAL'?'cel':'';
+    return `<div class="aura-card ${act?'active':''} ${tierCls}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge ${bdgCls}">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.nightOnly?'🌙 ':''}${a.emoji}</span><div class="aura-prev-rays" style="background:conic-gradient(from 0deg,transparent 0deg,${a.c1} 22deg,transparent 52deg,${a.c2} 95deg,transparent 128deg,${a.c3} 175deg,transparent 215deg,${a.c1} 260deg,transparent 305deg,${a.c2} 335deg,transparent 360deg)"></div><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 50%,transparent 78%)"></div><div class="aura-prev-ring2" style="border:2px dashed ${a.c3}"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 14px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}${a.nightOnly?' · 00–05':''}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
   }).join(''):`<div class="empty" style="grid-column:span 2">Aura topilmadi</div>`;
-  if($('auraCurLbl')){const cur=getAuraObj(S.activeAura);$('auraCurLbl').textContent=cur?`Faol aura: ${cur.emoji} ${cur.name} (+${cur.tapBonus}/tap) · ${S.ownedAuras.length}/${AURA_TOTAL} ochilgan`:`${S.ownedAuras.length}/${AURA_TOTAL} ochilgan`;}
+  if($('auraCurLbl')){const cur=getAuraObj(S.activeAura);$('auraCurLbl').textContent=cur?`Faol aura: ${cur.emoji} ${cur.name} (+${cur.tapBonus}/tap) · ${S.ownedAuras.length}/250 ochilgan`:`${S.ownedAuras.length}/250 ochilgan`;}
 }
 function renderThemes(){
   renderAdminTheme();
@@ -2212,12 +2323,12 @@ function renderProfile(){
       <div class="prof-row"><span>Til / Musiqa</span><b>${esc(S.lang)} · ${S.musicOn?'🔊 ON':'🔇 OFF'}</b></div>
       <div class="prof-row"><span>Bulut sinxroni</span><b>${syncStatus}</b></div>
       <div class="prof-row"><span>Oxirgi saqlash</span><b>${fmtDate(S.lastTick)}</b></div>
-      <div class="prof-row"><span>Joriy aura</span><b>${(getAuraObj(S.activeAura)||{}).emoji||'✨'} ${esc((getAuraObj(S.activeAura)||{}).name||'Yo‘q')} (${(S.ownedAuras||[]).length}/${AURA_TOTAL})</b></div>
+      <div class="prof-row"><span>Joriy aura</span><b>${(getAuraObj(S.activeAura)||{}).emoji||'✨'} ${esc((getAuraObj(S.activeAura)||{}).name||'Yo‘q')} (${(S.ownedAuras||[]).length}/250)</b></div>
       <div class="prof-row"><span>Level / Daraja</span><b>LV ${getLevelInfo(S.totalEarned).lv}/100 · ${esc(getLevelInfo(S.totalEarned).title)}</b></div>
       <div class="prof-row"><span>Karta (ARCO Bank)</span><b>${(S.bankCard||isOwner||isAdminUser(myId))?'✅ '+esc(isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0]).name)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (5K–1B)'}</b></div>
       <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v28 (Klan A'zolari Jonli + 12 OS Stil + Owner Full)</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v41 (250 Animatsiyali Aura + Celestial 00–05 + Wallet/Phone/eSIM)</b></div>
     </div>
   `;
 }
@@ -3296,7 +3407,7 @@ function renderHubPane(){
     </div>`;
   }else{
     const li=getLevelInfo(S.totalEarned);
-    const auraPct=Math.min(100,Math.round(((S.ownedAuras||[]).length/AURA_TOTAL)*100));
+    const auraPct=Math.min(100,Math.round(((S.ownedAuras||[]).length/250)*100));
     const lvPct=Math.min(100,Math.round(li.p||0));
     const enPct=Math.min(100,Math.round((S.energy/(S.maxEnergy||1))*100));
     const bpPct=Math.min(100,Math.round(S.batPct||0));
@@ -3312,7 +3423,7 @@ function renderHubPane(){
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>🚀 Level rivoji (${li.lv}/100)</span><b>${lvPct}%</b></div>
         <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${lvPct}%;background:linear-gradient(90deg,#34d399,#facc15);border-radius:99px"></div></div>
-        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>✨ Auralar (${(S.ownedAuras||[]).length}/${AURA_TOTAL})</span><b>${auraPct}%</b></div>
+        <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>✨ Auralar (${(S.ownedAuras||[]).length}/250)</span><b>${auraPct}%</b></div>
         <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${auraPct}%;background:linear-gradient(90deg,#818cf8,#f472b6);border-radius:99px"></div></div>
         <div style="font-size:10.5px;display:flex;justify-content:space-between"><span>⚡ Quvvat ${enPct}% · 🔋 Batareya ${bpPct}%</span><b>${fmt(S.totalTaps)} tap</b></div>
         <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${enPct}%;background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:99px"></div></div>
@@ -4082,7 +4193,7 @@ function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx
 function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:75},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,vy:.35+Math.random()*.8,vx:-.3+Math.random()*.6,a:.3+Math.random()*.55,s:i%9===0,rt:Math.random()*6.28,c:i%3}));const draw=()=>{ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){f.y+=(fx==='sun'||fx==='crown')?-f.vy*.52:f.vy;f.x+=f.vx+Math.sin(f.y*.018)*(fx==='leaves'?.42:.2);f.rt+=fx==='leaves'?.02:.01;if(f.y>H+10){f.y=-8;f.x=Math.random()*W;}if(f.y<-12){f.y=H+8;f.x=Math.random()*W;}if(f.x<-10)f.x=W+8;if(f.x>W+10)f.x=-8;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
-setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();},1000);
+setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();if($('v-themes')&&$('v-themes').classList.contains('active')&&$('themeAuraSubPane')&&$('themeAuraSubPane').style.display!=='none'&&$('auraNightBanner'))renderAuraNightBanner();},1000);
 setInterval(save,5000);
 setInterval(()=>{tickMarketPrices();if($('shopBankPane')&&$('shopBankPane').style.display!=='none'&&bankSubMode==='market')renderBankPane();},2500);
 if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);},30000);registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}

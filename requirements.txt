@@ -1,2 +1,3 @@
-aiogram>=3.4.0
-aiohttp>=3.9.0
+# ARCO Coin Bot faqat Python 3.8+ standart kutubxonalaridan foydalanadi.
+# Qo'shimcha pip install kerak emas!
+# Start command: python bot.py
