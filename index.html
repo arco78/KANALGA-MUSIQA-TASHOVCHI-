@@ -6,7 +6,28 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>ARCO Coin — Zumrad Qishki Mavsum</title>
+<title>ARCO Coin — ArCoin Skachat (Android, iOS, PC va Mac)</title>
+<meta name="description" content="ArCoin skachat: ARCO Coin ilovasini Android (APK), iOS (iPhone/iPad), Windows, macOS va Linux kompyuterlarga o'rnating. AirPods audio va offlayn Top Reyting!">
+<meta name="keywords" content="arcoin skachat, arco coin apk, arco coin ios, arco coin windows, arco coin mac, arco coin noutbuk, airpods arco coin">
+<meta name="theme-color" content="#051812">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARCO Coin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ARCO Coin — ArCoin Skachat (Android, iOS, PC va Mac)">
+<meta property="og:description" content="Android, iOS, Windows, macOS va Linux uchun ARCO Coin — AirPods Bluetooth boshqaruvi va offlayn Top Reyting.">
+<meta property="og:site_name" content="ARCO Coin">
+<meta property="og:image" content="./pwa-512x512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARCO Coin — ArCoin Skachat (Multi-OS)">
+<meta name="twitter:description" content="Android, iOS, PC, Mac, Linux uchun o'rnating va AirPods bilan tinglang.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ARCO Coin","alternateName":["ArCoin","ARCO Coin APK","ArCoin Skachat"],"applicationCategory":"GameApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux, Web","inLanguage":"uz","description":"ARCO Coin — Android, iOS, Windows, macOS va Linux uchun o'yin, ARCO Watch S11, AirPods audio boshqaruvi va offlayn Top Reyting.","downloadUrl":"https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,6 +38,35 @@
   --txt:#fffdf6;--sub:rgba(232,248,240,.82);
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
+/* === v46: OFFLINE TOP REYTING GATE & PWA INSTALL === */
+.offline-top-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;margin-bottom:8px;border-radius:16px;background:linear-gradient(145deg,rgba(217,119,6,.34),rgba(15,23,42,.62));border:1px solid rgba(251,191,36,.65);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);font-size:10.5px;line-height:1.3;color:#fef3c7;box-shadow:0 8px 22px rgba(0,0,0,.38);flex-shrink:0}
+.offline-top-bar b{color:#fde68a;display:block;font-size:11px}
+body.offline-only-top .offline-top-bar{display:flex}
+body.offline-only-top #bottomDock .tab:not([data-v="mine"]):not([data-v="shop"]),
+body.offline-only-top #v-shop .shop-tools-6 button:not(#stTop):not(#stProfile),
+body.offline-only-top #pwaHdrBtn,
+body.offline-only-top #ownerBtn,
+body.offline-only-top #osBtn,
+body.offline-only-top #osPill,
+body.offline-only-top #osPillHit{display:none!important}
+body.offline-only-top #bottomDock{grid-template-columns:1fr 1fr!important}
+body.offline-only-top #v-shop .shop-tools-6{grid-template-columns:1fr 1fr!important}
+body.offline-only-top .view:not(#v-mine):not(#v-shop){display:none!important}
+body.offline-only-top #shopThemesPane,
+body.offline-only-top #shopBankPane,
+body.offline-only-top #shopHubPane,
+body.offline-only-top #shopMarketPane{display:none!important}
+.apk-btn{border:1px solid rgba(110,231,183,.58)!important;background:linear-gradient(155deg,rgba(16,185,129,.34),rgba(5,150,105,.22))!important;color:#ecfdf5!important}
+/* === v48: LOGIN / PAROL GATE === */
+#authGate{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(52,211,153,.24),transparent 62%),linear-gradient(180deg,rgba(4,16,12,.96),rgba(3,8,14,.98));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#authGate.on{display:flex}
+.auth-card{width:100%;max-width:390px;padding:22px 18px;border-radius:26px;background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.32);box-shadow:0 24px 60px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.46);display:flex;flex-direction:column;gap:10px;text-align:center}
+.auth-logo{width:76px;height:76px;border-radius:22px;margin:0 auto;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 24px rgba(54,227,157,.3)}
+.auth-card h2{margin:0;font-family:"Outfit",sans-serif;font-size:22px;font-weight:900;color:#fff}
+.auth-sub{margin:0;font-size:11.8px;line-height:1.45;color:rgba(232,248,240,.86)}
+.auth-inp{width:100%;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.26);background:rgba(0,0,0,.34);color:#fff;font-size:14px;font-weight:600;outline:none;user-select:text;-webkit-user-select:text}
+.auth-inp:focus{border-color:#fde047;box-shadow:0 0 0 3px rgba(250,204,21,.22)}
+.auth-err{font-size:11.2px;font-weight:700;color:#fca5a5;min-height:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;padding:0;width:100%;height:100%;background:var(--em-dark);color:var(--txt);font-family:ui-rounded,"SF Pro Rounded","Plus Jakarta Sans","Outfit",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;overflow:hidden}
 input,button{font-family:inherit}
@@ -65,17 +115,23 @@ input{user-select:text;-webkit-user-select:text}
 .pill-btn.gold{border-color:rgba(240,204,108,.78);background:linear-gradient(180deg,rgba(132,102,42,.82),rgba(68,50,18,.9));color:var(--gold-lt)}
 .pill-btn.done{border-color:rgba(92,235,172,.78);background:rgba(16,86,58,.75);color:#a7f3d0}
 /* User Bar */
-.userbar{padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
-.ub-l{display:flex;align-items:center;gap:10px;min-width:0}
+.userbar{padding:8px 11px;display:flex;flex-direction:column;align-items:stretch;gap:6px;flex-shrink:0}
+.ub-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ub-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.ub-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .ava-wrap{position:relative;width:40px;height:40px;flex-shrink:0}
 .ava{width:40px;height:40px;border-radius:50%;border:1.8px solid rgba(240,204,108,.78);background:linear-gradient(145deg,#1d5f47,#09241b);display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--gold-lt);overflow:hidden;box-shadow:0 0 12px rgba(240,204,108,.3)}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .online-dot{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#34d399;border:2px solid #08241a;box-shadow:0 0 8px #34d399}
-.uname{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.umeta{font-size:11px;color:var(--sub);margin-top:1px;font-variant-numeric:tabular-nums}
-.ub-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:120px}
-.rank{font-size:11px;font-weight:800;letter-spacing:.35px;color:var(--gold-lt);white-space:nowrap}
-.rbar{width:118px;height:8px;border-radius:999px;background:rgba(4,20,14,.68);border:1px solid rgba(180,235,205,.3);overflow:hidden;padding:1px}
+.uname{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.uname-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ub-title{font-size:8.5px;font-weight:900;color:#fef3c7;background:linear-gradient(135deg,rgba(16,185,129,.34),rgba(245,158,11,.28));border:1px solid rgba(250,204,21,.5);border-radius:999px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.ub-title:empty{display:none}
+.ub-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.umeta{font-size:10px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub-r{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-width:0}
+.rank{font-size:10px;font-weight:800;letter-spacing:.2px;color:var(--gold-lt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.rbar{width:100%;height:7px;border-radius:999px;background:rgba(4,20,14,.68);border:1px solid rgba(180,235,205,.32);overflow:hidden;padding:1px}
 .rfill{height:100%;width:4%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#6ee7b7,#f0cc6c);transition:width .25s;box-shadow:0 0 8px rgba(240,204,108,.55)}
 /* 3 Stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0}
@@ -84,12 +140,12 @@ input{user-select:text;-webkit-user-select:text}
 .st-v{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mini-coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#d9a441 62%,#805415);color:#422806;font-size:10px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 6px rgba(240,204,108,.45)}
 /* Hero Balance + 1000% BOOST Pill */
-.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 0;flex-shrink:0}
-.hero-l{display:flex;flex-direction:column;gap:2px;min-width:0}
-.bal-row{display:flex;align-items:center;gap:8px}
-.big-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4c2,#e2b14b 58%,#7d5316);color:#442905;font-size:19px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(240,204,108,.5)}
-.bal{font-family:ui-rounded,"SF Pro Rounded","Outfit","Plus Jakarta Sans",-apple-system,sans-serif;font-size:38px;font-weight:800;line-height:1;letter-spacing:-.8px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fffbe0 15%,#edd180 65%,#b98d39 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 12px rgba(0,0,0,.75))}
-.skin-sub{font-size:11px;color:var(--sub);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 2px;flex-shrink:0}
+.hero-l{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.bal-row{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:nowrap}
+.big-coin{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4c2,#e2b14b 58%,#7d5316);color:#442905;font-size:18px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(240,204,108,.55),0 2px 8px rgba(0,0,0,.6)}
+.bal{font-family:ui-rounded,"SF Pro Rounded","Outfit","Plus Jakarta Sans",-apple-system,sans-serif;font-size:clamp(22px,6.8vw,35px);font-weight:800;line-height:1.05;letter-spacing:-.8px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fffdf0 12%,#f5d784 62%,#c99636 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.95)) drop-shadow(0 0 12px rgba(0,0,0,.88));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.skin-sub{display:inline-flex;align-self:flex-start;max-width:100%;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);padding:2px 8px;border-radius:999px;background:rgba(4,10,18,.44);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:0 1px 4px rgba(0,0,0,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .boost-pill{padding:7px 13px;border-radius:999px;background:linear-gradient(180deg,#f0cc6c,#b8862b);color:#1f1303;font-size:11.5px;font-weight:900;border:1px solid #fff0b8;cursor:pointer;white-space:nowrap;box-shadow:0 0 18px rgba(240,204,108,.45),inset 0 1px 0 rgba(255,255,255,.6)}
 .boost-pill.on{animation:pulseGold .9s infinite}
 /* CENTER COIN STAGE — sits right on the emerald pedestal with ZERO empty gap! */
@@ -462,12 +518,58 @@ input{user-select:text;-webkit-user-select:text}
 .stk-btn.active{border-color:#fde047;box-shadow:0 0 10px rgba(250,204,21,.5)}
 @keyframes frSpin{to{filter:hue-rotate(360deg)}}
 @keyframes frPulse{0%,100%{box-shadow:0 0 0 2px #fde047,0 0 12px rgba(250,204,21,.7)}50%{box-shadow:0 0 0 3px #f97316,0 0 20px rgba(249,115,22,.9)}}
-.ava-wrap.fr-gold .ava{box-shadow:0 0 0 2.5px #facc15,0 0 14px rgba(250,204,21,.8)}
-.ava-wrap.fr-emerald .ava{box-shadow:0 0 0 2.5px #10b981,0 0 14px rgba(16,185,129,.85);animation:frPulse 2s infinite}
-.ava-wrap.fr-neon .ava{box-shadow:0 0 0 2.5px #22d3ee,0 0 16px rgba(232,121,249,.8)}
-.ava-wrap.fr-rainbow .ava{box-shadow:0 0 0 3px #f43f5e,0 0 16px rgba(34,211,238,.8);animation:frSpin 4s linear infinite}
-.ava-wrap.fr-cosmos .ava{box-shadow:0 0 0 2.5px #818cf8,0 0 16px rgba(192,132,252,.85)}
-.ava-wrap.fr-imp .ava{box-shadow:0 0 0 3px #fde047,0 0 18px rgba(239,68,68,.9);animation:frPulse 1.5s infinite}
+@keyframes frBreath{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.25)}}
+@keyframes frRuby{0%,100%{box-shadow:0 0 0 2.5px #fb7185,0 0 14px rgba(244,63,94,.75)}50%{box-shadow:0 0 0 3.5px #be123c,0 0 22px rgba(251,113,133,.95)}}
+@keyframes frSaph{0%,100%{box-shadow:0 0 0 2.5px #38bdf8,0 0 14px rgba(14,165,233,.78)}50%{box-shadow:0 0 0 3.5px #1d4ed8,0 0 22px rgba(96,165,250,.95)}}
+@keyframes frAurora{0%{box-shadow:0 0 0 3px #34d399,0 0 16px #38bdf8}33%{box-shadow:0 0 0 3px #a78bfa,0 0 18px #34d399}66%{box-shadow:0 0 0 3px #38bdf8,0 0 18px #f472b6}100%{box-shadow:0 0 0 3px #34d399,0 0 16px #38bdf8}}
+@keyframes frPlasma{0%,100%{box-shadow:0 0 0 3px #e879f9,0 0 16px rgba(192,38,211,.85)}50%{box-shadow:0 0 0 3.5px #22d3ee,0 0 24px rgba(232,121,249,.95)}}
+@keyframes frFrost{0%,100%{box-shadow:0 0 0 2.5px #e0f2fe,0 0 14px rgba(125,211,252,.78)}50%{box-shadow:0 0 0 3.5px #7dd3fc,0 0 24px rgba(224,242,254,.98)}}
+@keyframes frSolar{0%,100%{box-shadow:0 0 0 3px #fbbf24,0 0 16px rgba(245,158,11,.88)}50%{box-shadow:0 0 0 4px #ef4444,0 0 26px rgba(251,191,36,.98)}}
+@keyframes frSakura{0%,100%{box-shadow:0 0 0 2.5px #fbcfe8,0 0 14px rgba(244,114,182,.75)}50%{box-shadow:0 0 0 3.5px #f472b6,0 0 22px rgba(251,207,232,.95)}}
+@keyframes frObsidian{0%,100%{box-shadow:0 0 0 2.5px #94a3b8,0 0 12px rgba(15,23,42,.95),inset 0 0 8px rgba(255,255,255,.35)}50%{box-shadow:0 0 0 3px #e2e8f0,0 0 18px rgba(148,163,184,.72)}}
+@keyframes frVolt{0%,100%{box-shadow:0 0 0 2.5px #bef264,0 0 14px rgba(132,204,22,.82)}50%{box-shadow:0 0 0 3.5px #22d3ee,0 0 22px rgba(190,242,100,.98)}}
+@keyframes frPhoenix{0%,100%{box-shadow:0 0 0 3px #fb923c,0 0 18px rgba(234,88,12,.9)}50%{box-shadow:0 0 0 4px #fef08a,0 0 28px rgba(239,68,68,.98)}}
+@keyframes frLunar{0%,100%{box-shadow:0 0 0 2.5px #f1f5f9,0 0 14px rgba(203,213,225,.75)}50%{box-shadow:0 0 0 3px #c7d2fe,0 0 22px rgba(248,250,252,.92)}}
+@keyframes frJade{0%,100%{box-shadow:0 0 0 2.5px #6ee7b7,0 0 14px rgba(5,150,105,.82)}50%{box-shadow:0 0 0 3.5px #2dd4bf,0 0 22px rgba(110,231,183,.96)}}
+@keyframes frAmethyst{0%,100%{box-shadow:0 0 0 2.5px #c084fc,0 0 15px rgba(147,51,234,.84)}50%{box-shadow:0 0 0 3.5px #f0abfc,0 0 24px rgba(168,85,247,.96)}}
+@keyframes frInferno{0%,100%{box-shadow:0 0 0 3px #ef4444,0 0 18px rgba(220,38,38,.92)}50%{box-shadow:0 0 0 4px #fde047,0 0 28px rgba(249,115,22,.98)}}
+@keyframes frGlacier{0%,100%{box-shadow:0 0 0 2.5px #67e8f9,0 0 15px rgba(6,182,212,.8)}50%{box-shadow:0 0 0 3.5px #f0f9ff,0 0 24px rgba(103,232,249,.95)}}
+@keyframes frDiamond{0%,100%{box-shadow:0 0 0 3px #fff,0 0 18px rgba(186,230,253,.95)}50%{box-shadow:0 0 0 3.5px #bae6fd,0 0 28px rgba(255,255,255,1)}}
+@keyframes frTitan{0%,100%{box-shadow:0 0 0 3px #cbd5e1,0 0 16px rgba(56,189,248,.65)}50%{box-shadow:0 0 0 4px #fde68a,0 0 24px rgba(245,158,11,.85)}}
+@keyframes frCelestial{0%{box-shadow:0 0 0 3px #fde68a,0 0 20px #818cf8}33%{box-shadow:0 0 0 3.5px #bae6fd,0 0 24px #f0abfc}66%{box-shadow:0 0 0 3.5px #f9a8d4,0 0 24px #6ee7b7}100%{box-shadow:0 0 0 3px #fde68a,0 0 20px #818cf8}}
+@keyframes frOmega{0%{box-shadow:0 0 0 3.5px #fef08a,0 0 22px #f43f5e;filter:hue-rotate(0deg)}50%{box-shadow:0 0 0 4px #67e8f9,0 0 30px #a855f7;filter:hue-rotate(180deg)}100%{box-shadow:0 0 0 3.5px #fef08a,0 0 22px #f43f5e;filter:hue-rotate(360deg)}}
+.ava-wrap.fr-gold .ava,.fr-prev.fr-gold{box-shadow:0 0 0 2.5px #facc15,0 0 14px rgba(250,204,21,.8)}
+.ava-wrap.fr-emerald .ava,.fr-prev.fr-emerald{box-shadow:0 0 0 2.5px #10b981,0 0 14px rgba(16,185,129,.85);animation:frPulse 2s infinite}
+.ava-wrap.fr-neon .ava,.fr-prev.fr-neon{box-shadow:0 0 0 2.5px #22d3ee,0 0 16px rgba(232,121,249,.8);animation:frPlasma 2.4s infinite}
+.ava-wrap.fr-rainbow .ava,.fr-prev.fr-rainbow{box-shadow:0 0 0 3px #f43f5e,0 0 16px rgba(34,211,238,.8);animation:frSpin 4s linear infinite}
+.ava-wrap.fr-cosmos .ava,.fr-prev.fr-cosmos{box-shadow:0 0 0 2.5px #818cf8,0 0 16px rgba(192,132,252,.85);animation:frAmethyst 2.6s infinite}
+.ava-wrap.fr-imp .ava,.fr-prev.fr-imp{box-shadow:0 0 0 3px #fde047,0 0 18px rgba(239,68,68,.9);animation:frPulse 1.5s infinite}
+.ava-wrap.fr-ruby .ava,.fr-prev.fr-ruby{animation:frRuby 2s ease-in-out infinite}
+.ava-wrap.fr-sapphire .ava,.fr-prev.fr-sapphire{animation:frSaph 2.2s ease-in-out infinite}
+.ava-wrap.fr-aurora .ava,.fr-prev.fr-aurora{animation:frAurora 3.6s ease-in-out infinite}
+.ava-wrap.fr-plasma .ava,.fr-prev.fr-plasma{animation:frPlasma 2s ease-in-out infinite}
+.ava-wrap.fr-frost .ava,.fr-prev.fr-frost{animation:frFrost 2.4s ease-in-out infinite}
+.ava-wrap.fr-solar .ava,.fr-prev.fr-solar{animation:frSolar 1.9s ease-in-out infinite}
+.ava-wrap.fr-sakura .ava,.fr-prev.fr-sakura{animation:frSakura 2.5s ease-in-out infinite}
+.ava-wrap.fr-obsidian .ava,.fr-prev.fr-obsidian{animation:frObsidian 2.6s ease-in-out infinite}
+.ava-wrap.fr-prism .ava,.fr-prev.fr-prism{box-shadow:0 0 0 3px #38bdf8,0 0 18px rgba(244,114,182,.85);animation:frSpin 2.8s linear infinite}
+.ava-wrap.fr-volt .ava,.fr-prev.fr-volt{animation:frVolt 1.6s ease-in-out infinite}
+.ava-wrap.fr-phoenix .ava,.fr-prev.fr-phoenix{animation:frPhoenix 1.7s ease-in-out infinite}
+.ava-wrap.fr-lunar .ava,.fr-prev.fr-lunar{animation:frLunar 2.8s ease-in-out infinite}
+.ava-wrap.fr-jade .ava,.fr-prev.fr-jade{animation:frJade 2.2s ease-in-out infinite}
+.ava-wrap.fr-amethyst .ava,.fr-prev.fr-amethyst{animation:frAmethyst 2.3s ease-in-out infinite}
+.ava-wrap.fr-inferno .ava,.fr-prev.fr-inferno{animation:frInferno 1.4s ease-in-out infinite}
+.ava-wrap.fr-glacier .ava,.fr-prev.fr-glacier{animation:frGlacier 2.3s ease-in-out infinite}
+.ava-wrap.fr-vortex .ava,.fr-prev.fr-vortex{box-shadow:0 0 0 3px #a855f7,0 0 18px #22d3ee;animation:frSpin 2.2s linear infinite}
+.ava-wrap.fr-diamond .ava,.fr-prev.fr-diamond{animation:frDiamond 1.8s ease-in-out infinite}
+.ava-wrap.fr-titan .ava,.fr-prev.fr-titan{animation:frTitan 2.1s ease-in-out infinite}
+.ava-wrap.fr-celestial .ava,.fr-prev.fr-celestial{animation:frCelestial 3.2s ease-in-out infinite}
+.ava-wrap.fr-omega .ava,.fr-prev.fr-omega{animation:frOmega 2.6s linear infinite}
+.fr-row{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-prev{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(15,23,42,.92));border:1px solid rgba(255,255,255,.28)}
+.style-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.style-cnt{font-size:9px;font-weight:800;color:#fef08a;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.36);border-radius:999px;padding:2px 8px}
+.style-scroll{max-height:230px;overflow-y:auto;padding:2px;scrollbar-width:thin}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .stat-box{padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:9.8px}
 .stat-box b{display:block;font-size:13px;color:#fef08a;margin-top:2px}
@@ -764,6 +866,9 @@ body.vip-anim-omega .vip-bg-fx{background:conic-gradient(from 0deg,rgba(250,204,
       </svg>
     </div>
     <div class="hdr-r">
+      <button class="ico-btn apk-btn" id="pwaHdrBtn" onclick="openInstallModal()" title="Ilova / APK o‘rnatish" aria-label="Ilova / APK o‘rnatish">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+      </button>
       <a class="ico-btn" href="https://t.me/ra1kxim" onclick="return openSupport(event)" title="Support">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#7ce8ff" stroke="#e6fbff" stroke-width="1"/></svg>
       </a>
@@ -785,6 +890,10 @@ body.vip-anim-omega .vip-bg-fx{background:conic-gradient(from 0deg,rgba(250,204,
   </header>
 
   <main class="views">
+    <div class="offline-top-bar" id="offlineTopBar">
+      <div><b>📡 Offlayn rejim</b>Faqat Coin, Top va Profil ochiq. Qolgan barcha bo‘limlar internet yoqilgach ochiladi.</div>
+      <button class="btn em" style="padding:6px 10px;font-size:10px;flex-shrink:0" onclick="recheckOnlineNow()">Tekshirish</button>
+    </div>
     <section class="view active" id="v-mine">
       <div class="notif-ticker" id="notifTicker" onclick="openNotifModal()">
         <span>🔔</span>
@@ -829,9 +938,15 @@ body.vip-anim-omega .vip-bg-fx{background:conic-gradient(from 0deg,rgba(250,204,
       </div>
 
       <div class="gcard userbar">
-        <div class="ub-l">
-          <div class="ava-wrap"><div class="ava" id="userAva">A</div><span class="online-dot"></span></div>
-          <div style="min-width:0"><div class="uname" id="userName">@player</div><div class="umeta" id="userMeta">0s · 0 tap</div></div>
+        <div class="ub-top">
+          <div class="ub-l">
+            <div class="ava-wrap"><div class="ava" id="userAva">A</div><span class="online-dot"></span></div>
+            <div class="ub-info">
+              <div class="uname" id="userName">@player</div>
+              <div class="ub-meta-row"><span class="umeta" id="userMeta">0s · 0 tap</span></div>
+            </div>
+          </div>
+          <span class="ub-title" id="userTitle"></span>
         </div>
         <div class="ub-r"><div class="rank" id="rankName">QOR BRONZA ❄️</div><div class="rbar"><div class="rfill" id="rankFill"></div></div></div>
       </div>
@@ -1160,6 +1275,16 @@ body.vip-anim-omega .vip-bg-fx{background:conic-gradient(from 0deg,rgba(250,204,
           </div>
           <input class="search" id="ownMaintMsg" placeholder="Texnik tanaffus xabari (masalan: Yangilanish ketyapti...)">
           <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="saveMaintenanceMsg()">Xabarni saqlash</button>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(56,189,248,.5)">
+          <div class="sec-t" style="font-size:12.5px;color:#7dd3fc">🔄 Ilova Versiyasi &amp; Obnovleniya</div>
+          <div style="display:flex;gap:6px">
+            <input class="search" id="ownVerNum" type="number" min="48" value="48" placeholder="Versiya (49)" style="flex:.6">
+            <input class="search" id="ownVerUrl" value="https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html" placeholder="Sayt / APK havola" style="flex:1.4">
+          </div>
+          <input class="search" id="ownVerNotes" placeholder="Nimalar yangilandi (masalan: Yangi temalar va xatolar tuzatildi)">
+          <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="publishAppUpdate()">🚀 Hamma foydalanuvchilarga Obnovleniya yuborish</button>
+          <div class="sec-s" id="ownVerStatus">Joriy build: v48</div>
         </div>
         <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
           <div class="sec-t" style="font-size:12.5px">Chat, Bot &amp; ARCO Watch SMS</div>
@@ -1502,10 +1627,18 @@ const resolveTgUser=()=>{
   }catch(e){}
   return {};
 };
-const tgUser=resolveTgUser(),hasRealTg=!!tgUser.id,myId=hasRealTg?String(tgUser.id):'local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})()),myName=tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player'),myPhoto=(tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:'';
-const isOwner=(hasRealTg&&String(tgUser.id)===OWNER_ID)||(String(tgUser.username||'').toLowerCase()===OWNER_USER);
+const APP_VERSION=48;
+const APP_UPDATE_URL='https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html';
+const AUTH_SESSION_KEY='arco_auth_session_v1';
+const loadArcoAuthSession=()=>{try{const raw=localStorage.getItem(AUTH_SESSION_KEY);if(!raw)return null;const s=JSON.parse(raw);return(s&&s.uid)?s:null;}catch(e){return null;}};
+const tgUser=resolveTgUser(),hasRealTg=!!tgUser.id,authSession=!hasRealTg?loadArcoAuthSession():null;
+const isAuthedCloud=hasRealTg||!!(authSession&&authSession.uid);
+const myId=hasRealTg?String(tgUser.id):(authSession?String(authSession.uid):('local_'+(localStorage.getItem('arco_uid')||(()=>{const id=Math.random().toString(36).slice(2,9);localStorage.setItem('arco_uid',id);return id})())));
+const myName=hasRealTg?(tgUser.username?'@'+tgUser.username:(tgUser.first_name||'@player')):(authSession&&authSession.name?authSession.name:'@player');
+const myPhoto=hasRealTg?((tgUser.photo_url&&/^https?:\/\//i.test(tgUser.photo_url))?tgUser.photo_url:''):(authSession&&authSession.photo&&/^https?:\/\//i.test(authSession.photo)?authSession.photo:'');
+const isOwner=(isAuthedCloud&&String(myId)===OWNER_ID)||(hasRealTg&&String(tgUser.username||'').toLowerCase()===OWNER_USER);
 const SAVE_KEY='arco_emerald_v7_'+myId;
-let cloudReady=!hasRealTg,cloudBestBal=0,cloudBestTaps=0,cloudHydrating=false;
+let cloudReady=!isAuthedCloud,cloudBestBal=0,cloudBestTaps=0,cloudHydrating=false;
 const LANG_ORDER=['UZ','RU','EN','KO','ES','DE','PT','TR'];
 const LANG_NAMES={UZ:'O‘zbekcha',RU:'Русский',EN:'English',KO:'한국어 (Koreyscha)',ES:'Español (Ispancha)',DE:'Deutsch (Nemischa)',PT:'Português (Portugalcha)',TR:'Türkçe (Turkcha)'};
 const I18N={
@@ -1787,9 +1920,46 @@ const LOAN_PLANS=[
   {id:'l4',amt:1000000,interest:0.20,hours:96,label:'1,000,000 $ARCO (+20%)'}
 ];
 const STICKERS=[
-  {id:'s_crown',e:'👑',n:'Toj',cost:0},{id:'s_fire',e:'🔥',n:'Olov',cost:15000},{id:'s_gem',e:'💎',n:'Olmos',cost:50000},
-  {id:'s_rocket',e:'🚀',n:'Raketa',cost:100000},{id:'s_lion',e:'🦁',n:'Sher',cost:200000},{id:'s_dragon',e:'🐉',n:'Ajdaho',cost:500000},
-  {id:'s_bolt',e:'⚡',n:'Chaqmoq',cost:750000},{id:'s_eagle',e:'🦅',n:'Burgut',cost:1200000}
+  {id:'s_crown',e:'👑',n:'Toj',cost:0},
+  {id:'s_fire',e:'🔥',n:'Olov',cost:15000},
+  {id:'s_gem',e:'💎',n:'Olmos',cost:50000},
+  {id:'s_rocket',e:'🚀',n:'Raketa',cost:100000},
+  {id:'s_lion',e:'🦁',n:'Sher',cost:200000},
+  {id:'s_dragon',e:'🐉',n:'Ajdaho',cost:500000},
+  {id:'s_bolt',e:'⚡',n:'Chaqmoq',cost:750000},
+  {id:'s_eagle',e:'🦅',n:'Burgut',cost:1200000},
+  {id:'s_star',e:'⭐',n:'Yulduz',cost:20000},
+  {id:'s_wolf',e:'🐺',n:'Bo‘ri',cost:80000},
+  {id:'s_tiger',e:'🐯',n:'Yo‘lbars',cost:140000},
+  {id:'s_panther',e:'🐆',n:'Qoplon',cost:260000},
+  {id:'s_bear',e:'🐻',n:'Ayiq',cost:180000},
+  {id:'s_shark',e:'🦈',n:'Akula',cost:350000},
+  {id:'s_scorpion',e:'🦂',n:'Chayon',cost:420000},
+  {id:'s_cobra',e:'🐍',n:'Kobra',cost:480000},
+  {id:'s_phoenix',e:'🐦‍🔥',n:'Fenix',cost:950000},
+  {id:'s_unicorn',e:'🦄',n:'Yakkashox',cost:1500000},
+  {id:'s_alien',e:'👽',n:'Kosmik',cost:2000000},
+  {id:'s_robot',e:'🤖',n:'Kiberbot',cost:2500000},
+  {id:'s_ninja',e:'🥷',n:'Ninja',cost:3200000},
+  {id:'s_samurai',e:'⚔️',n:'Samuray',cost:4000000},
+  {id:'s_shield',e:'🛡️',n:'Qalqon',cost:120000},
+  {id:'s_trophy',e:'🏆',n:'Kubok',cost:600000},
+  {id:'s_medal',e:'🥇',n:'Oltin',cost:300000},
+  {id:'s_comet',e:'☄️',n:'Kometa',cost:5500000},
+  {id:'s_moon',e:'🌙',n:'Hilol',cost:650000},
+  {id:'s_sun',e:'☀️',n:'Quyosh',cost:1800000},
+  {id:'s_saturn',e:'🪐',n:'Saturn',cost:7500000},
+  {id:'s_galaxy',e:'🌌',n:'Galaktika',cost:12000000},
+  {id:'s_snowflake',e:'❄️',n:'Muz',cost:45000},
+  {id:'s_trident',e:'🔱',n:'Trident',cost:18000000},
+  {id:'s_money',e:'💸',n:'Millio',cost:25000000},
+  {id:'s_watch',e:'⌚',n:'ARCO S11',cost:35000000},
+  {id:'s_crystal',e:'🔮',n:'Kristal',cost:50000000},
+  {id:'s_infinity',e:'♾️',n:'Cheksiz',cost:85000000},
+  {id:'s_ghost',e:'👻',n:'Arvoh',cost:120000000},
+  {id:'s_skull',e:'💀',n:'Afsona',cost:180000000},
+  {id:'s_wings',e:'🪽',n:'Farishta',cost:280000000},
+  {id:'s_aura',e:'🌟',n:'Imperator',cost:500000000}
 ];
 const AVA_FRAMES=[
   {id:'',n:'Yo‘q',cost:0,cls:''},
@@ -1798,7 +1968,28 @@ const AVA_FRAMES=[
   {id:'neon',n:'Neon Halqa',cost:150000,cls:'fr-neon'},
   {id:'rainbow',n:'Kamalak',cost:400000,cls:'fr-rainbow'},
   {id:'cosmos',n:'Kosmos',cost:900000,cls:'fr-cosmos'},
-  {id:'imp',n:'Imperator',cost:2500000,cls:'fr-imp'}
+  {id:'imp',n:'Imperator',cost:2500000,cls:'fr-imp'},
+  {id:'ruby',n:'Yoqut Alanga',cost:500000,cls:'fr-ruby'},
+  {id:'sapphire',n:'Sapfir Nur',cost:650000,cls:'fr-sapphire'},
+  {id:'aurora',n:'Aurora To‘lqin',cost:1200000,cls:'fr-aurora'},
+  {id:'plasma',n:'Plazma Halqa',cost:1600000,cls:'fr-plasma'},
+  {id:'frost',n:'Muz Shisha',cost:1900000,cls:'fr-frost'},
+  {id:'solar',n:'Quyosh Toji',cost:3500000,cls:'fr-solar'},
+  {id:'sakura',n:'Sakura Nuri',cost:4200000,cls:'fr-sakura'},
+  {id:'obsidian',n:'Obsidian Qora',cost:5000000,cls:'fr-obsidian'},
+  {id:'prism',n:'Prizma 27',cost:7500000,cls:'fr-prism'},
+  {id:'volt',n:'Volt Chaqmoq',cost:9500000,cls:'fr-volt'},
+  {id:'phoenix',n:'Fenix Qanot',cost:14000000,cls:'fr-phoenix'},
+  {id:'lunar',n:'Oy Kumushi',cost:18000000,cls:'fr-lunar'},
+  {id:'jade',n:'Nefrit Zumrad',cost:24000000,cls:'fr-jade'},
+  {id:'amethyst',n:'Ametist Binafsha',cost:32000000,cls:'fr-amethyst'},
+  {id:'inferno',n:'Jahannam Olovi',cost:48000000,cls:'fr-inferno'},
+  {id:'glacier',n:'Arktika Muz',cost:65000000,cls:'fr-glacier'},
+  {id:'vortex',n:'Girdob Spiral',cost:95000000,cls:'fr-vortex'},
+  {id:'diamond',n:'Olmos Chiroq',cost:140000000,cls:'fr-diamond'},
+  {id:'titan',n:'Titan Zirhi',cost:220000000,cls:'fr-titan'},
+  {id:'celestial',n:'Samoviy Taxt',cost:380000000,cls:'fr-celestial'},
+  {id:'omega',n:'Omega Ilohiy',cost:650000000,cls:'fr-omega'}
 ];
 const TITLES=[
   {id:'',n:'Unvon yo‘q',cost:0},
@@ -1806,7 +1997,37 @@ const TITLES=[
   {id:'hunter',n:'Boss Ovchisi',cost:150000},
   {id:'millioner',n:'ARCO Millioner',cost:500000},
   {id:'leader',n:'Klan Sardori',cost:1000000},
-  {id:'king',n:'Kripto Qirol',cost:3000000}
+  {id:'king',n:'Kripto Qirol',cost:3000000},
+  {id:'rookie',n:'Yangi Yulduz',cost:25000},
+  {id:'miner',n:'Oltin Konchi',cost:80000},
+  {id:'sniper',n:'Tezkor Tapper',cost:120000},
+  {id:'banker',n:'ARCO Bankir',cost:250000},
+  {id:'shark',n:'Bozor Akulasi',cost:400000},
+  {id:'investor',n:'VIP Investor',cost:750000},
+  {id:'wolf',n:'Birja Bo‘risi',cost:1250000},
+  {id:'captain',n:'Flot Kapitani',cost:1800000},
+  {id:'baron',n:'Zumrad Baron',cost:2400000},
+  {id:'knight',n:'Tungi Ritsar',cost:4000000},
+  {id:'shadow',n:'Kiber Soya',cost:5500000},
+  {id:'prince',n:'Kripto Shahzoda',cost:7500000},
+  {id:'tycoon',n:'Magnat',cost:10000000},
+  {id:'billioner',n:'ARCO Milliarder',cost:15000000},
+  {id:'sultan',n:'ARCO Sultoni',cost:22000000},
+  {id:'khan',n:'Raqamli Xon',cost:30000000},
+  {id:'general',n:'Elita General',cost:42000000},
+  {id:'titan',n:'Oltin Titan',cost:60000000},
+  {id:'dragon',n:'Ajdaho Egasi',cost:85000000},
+  {id:'phoenix',n:'Fenix Afsonasi',cost:115000000},
+  {id:'oracle',n:'Kiber Orakul',cost:150000000},
+  {id:'sovereign',n:'Hukmdor',cost:200000000},
+  {id:'emperor',n:'ARCO Imperatori',cost:280000000},
+  {id:'overlord',n:'Soya Lordi',cost:360000000},
+  {id:'astral',n:'Astral Qirol',cost:480000000},
+  {id:'galaxy',n:'Galaktika Xoni',cost:600000000},
+  {id:'immortal',n:'O‘lmas Afsona',cost:720000000},
+  {id:'celestial',n:'Samoviy Taxt',cost:850000000},
+  {id:'omega',n:'Omega Usta',cost:950000000},
+  {id:'supreme',n:'Mutlaq Lider',cost:1000000000}
 ];
 const AUCTIONS=[
   {id:'auc_sim_880',name:'Virtual eSIM +111 880 080',start:1000000,step:100000,kind:'sim',val:'880080',ownerName:'ARCO TEL'},
@@ -2320,7 +2541,7 @@ function upgradeBattery(){
   renderBatteryPane();renderTop();save();
 }
 if($('batBtn'))$('batBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();tapBattery(e);});
-function renderTop(){checkTurboRefill(false);const pph=getPPH(),batPct=safeNum(S.batPct,0,100),batOn=batPct>0,tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance),li=I18N[S.lang]||I18N.UZ;const un=$('userName');if(un){const bdg=isOwner?`<span class="owner-badge">OWNER</span>`:isAdminUser(myId)?`<span class="admin-badge">ADMIN</span>`:'';const stkObj=STICKERS.find(s=>s.id===S.activeSticker),stkHtml=stkObj?`${stkObj.e} `:'';const ttlObj=TITLES.find(t=>t.id===S.activeTitle&&t.id),ttlHtml=ttlObj?` <span class="shop-tag" style="font-size:8px;padding:1px 5px">${esc(ttlObj.n)}</span>`:'';un.innerHTML=`<span class="uname-wrap">${bdg}<span class="uname-txt">${stkHtml}${esc(myName)}</span>${ttlHtml}</span>`;}$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;const sh=$('statHour');if(sh){if(pph>0&&!batOn){sh.textContent='0 (Quvvat 0%)';sh.classList.add('stat-paused');}else{sh.textContent=`+${fmtS(pph)}`;sh.classList.remove('stat-paused');}}$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const mbc=$('mineBatChip');if(mbc){mbc.textContent=batPct<=0?'🪫 0% TO‘XTADI':`🔋 ${batPct.toFixed(batPct<10?1:0)}%`;mbc.className='bat-pill-chip'+(batPct<=0?' dead':batPct<20?' crit':batPct<=50?' low':'');}const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent=S.turboCharges>0?(li.boostPill||'1000% BOOST'):`⏳ ${fmtTime(Math.ceil(getTurboRefillLeft()/1000))}`;}const b1=$('verifyBtn1'),b2=$('verifyBtn2');if(b1&&S.sub1Done){b1.textContent='✓ OLINGAN';b1.className='pill-btn done';}if(b2&&S.sub2Done){b2.textContent='✓ OLINGAN';b2.className='pill-btn done';}if(S.sub1Done&&S.sub2Done&&$('tChan')){$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}const tRem=getTurboRefillLeft();$('boostLeft').textContent=tRem>0?`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES} · ⏳ ${fmtTime(Math.ceil(tRem/1000))}`:`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES}`;if($('bTurboSub'))$('bTurboSub').textContent=tRem>0?`20s · 10x coin · tiklanish: ${fmtTime(Math.ceil(tRem/1000))}`:`20s · 10x coin · har 12 soatda 3 ta`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr${batOn?'':' · ⏸ Quvvat 0%'}`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className=cd?'fbtn blue':'fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;if($('refAppUrl'))$('refAppUrl').textContent=`https://t.me/${BOT_USER}/app?startapp=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;updateSpinUI();if($('v-boost')&&$('v-boost').classList.contains('active')&&boostMode==='bat')renderBatteryPane();if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}
+function renderTop(){checkTurboRefill(false);const pph=getPPH(),batPct=safeNum(S.batPct,0,100),batOn=batPct>0,tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance),li=I18N[S.lang]||I18N.UZ;const un=$('userName'),ut=$('userTitle');if(un){const bdg=isOwner?`<span class="owner-badge">OWNER</span>`:isAdminUser(myId)?`<span class="admin-badge">ADMIN</span>`:'';const stkObj=STICKERS.find(s=>s.id===S.activeSticker),stkHtml=stkObj?`${stkObj.e} `:'';const ttlObj=TITLES.find(t=>t.id===S.activeTitle&&t.id);un.innerHTML=`<span class="uname-wrap">${bdg}<span class="uname-txt">${stkHtml}${esc(myName)}</span></span>`;if(ut)ut.textContent=ttlObj?ttlObj.n:'';}$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;const sh=$('statHour');if(sh){if(pph>0&&!batOn){sh.textContent='0 (Quvvat 0%)';sh.classList.add('stat-paused');}else{sh.textContent=`+${fmtS(pph)}`;sh.classList.remove('stat-paused');}}$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const mbc=$('mineBatChip');if(mbc){mbc.textContent=batPct<=0?'🪫 0% TO‘XTADI':`🔋 ${batPct.toFixed(batPct<10?1:0)}%`;mbc.className='bat-pill-chip'+(batPct<=0?' dead':batPct<20?' crit':batPct<=50?' low':'');}const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent=S.turboCharges>0?(li.boostPill||'1000% BOOST'):`⏳ ${fmtTime(Math.ceil(getTurboRefillLeft()/1000))}`;}const b1=$('verifyBtn1'),b2=$('verifyBtn2');if(b1&&S.sub1Done){b1.textContent='✓ OLINGAN';b1.className='pill-btn done';}if(b2&&S.sub2Done){b2.textContent='✓ OLINGAN';b2.className='pill-btn done';}if(S.sub1Done&&S.sub2Done&&$('tChan')){$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}const tRem=getTurboRefillLeft();$('boostLeft').textContent=tRem>0?`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES} · ⏳ ${fmtTime(Math.ceil(tRem/1000))}`:`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES}`;if($('bTurboSub'))$('bTurboSub').textContent=tRem>0?`20s · 10x coin · tiklanish: ${fmtTime(Math.ceil(tRem/1000))}`:`20s · 10x coin · har 12 soatda 3 ta`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr${batOn?'':' · ⏸ Quvvat 0%'}`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className='fbtn blue';if(!cd)$('dailyBtn').className='fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;if($('refAppUrl'))$('refAppUrl').textContent=`https://t.me/${BOT_USER}/app?startapp=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;updateSpinUI();if($('v-boost')&&$('v-boost').classList.contains('active')&&boostMode==='bat')renderBatteryPane();if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}
 (()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),maxSec=safeNum(S.batPct,0,100)*cfg.minPerPct*60,activeDt=Math.min(dt,maxSec);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-activeDt/(cfg.minPerPct*60));const g=pph*(activeDt/3600);if(g>0){S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!${activeDt<dt?' (Batareya tugadi!)':''}`),500);}}else if(dt>10&&pph>0&&safeNum(S.batPct,0,100)<=0){setTimeout(()=>toast('🪫 Batareya 0%! Botlar to‘xtagan, zaryadlang!'),700);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));checkTurboRefill(true);})();
 $('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
 function verifySub(n){
@@ -2340,7 +2561,7 @@ function copyRef(){const u=$('refUrl')?$('refUrl').textContent:`https://t.me/${B
 function shareRef(){const u=`https://t.me/share/url?url=${encodeURIComponent($('refUrl')?$('refUrl').textContent:`https://t.me/${BOT_USER}?start=ref_${myId}`)}&text=${encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsumda 0 dan boshlang! 🎄')}`;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
 function copyRefApp(){const u=$('refAppUrl')?$('refAppUrl').textContent:`https://t.me/${BOT_USER}/app?startapp=ref_${myId}`;navigator.clipboard&&navigator.clipboard.writeText(u).catch(()=>{});toast('2-havola (Mini App) nusxalandi!');}
 function shareRefApp(){const u=`https://t.me/share/url?url=${encodeURIComponent($('refAppUrl')?$('refAppUrl').textContent:`https://t.me/${BOT_USER}/app?startapp=ref_${myId}`)}&text=${encodeURIComponent('ARCO Coin — Mini App orqali qo‘shiling! 🎄')}`;if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(u);return;}catch(x){}}location.href=u;}
-function go(v){if(v==='owner'&&!isOwner)return toast('Faqat Owner uchun!');if(v==='admin'&&!isStaff())return toast('Faqat Owner va Adminlar uchun!');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const vw=$('v-'+v);if(vw)vw.classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='boost'){setBoostMode(boostMode);}if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();renderSpinWheel();}if(v==='shop'){setThemeSubMode(themeSubMode);renderShopMarket();renderBankPane();syncLeaderboard(true);if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}if(v==='owner'){refreshOwnerPanel();}if(v==='admin'){refreshAdminPanel();}}
+function go(v){if(window._arcoOffline&&v!=='mine'&&v!=='shop'){toast('📡 Internet yo‘q — hozir faqat Coin, Top va Profil ishlaydi!');return;}if(v==='owner'&&!isOwner)return toast('Faqat Owner uchun!');if(v==='admin'&&!isStaff())return toast('Faqat Owner va Adminlar uchun!');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const vw=$('v-'+v);if(vw)vw.classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));if(v==='boost'){setBoostMode(boostMode);}if(v==='earn'){renderTaskChips();renderTasks();renderCardChips();renderCards();renderSpinWheel();}if(v==='shop'){if(window._arcoOffline){setShopMode(shopModeOfflineSafe());}else{setThemeSubMode(themeSubMode);renderShopMarket();renderBankPane();syncLeaderboard(true);if($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')renderProfile();}}if(v==='owner'){refreshOwnerPanel();}if(v==='admin'){refreshAdminPanel();}}
 function setEarnMode(m){earnMode=m;$('etTasks').classList.toggle('active',m==='tasks');$('etCards').classList.toggle('active',m==='cards');if($('etSpin'))$('etSpin').classList.toggle('active',m==='spin');$('earnTasksPane').style.display=m==='tasks'?'flex':'none';$('earnCardsPane').style.display=m==='cards'?'flex':'none';if($('earnSpinPane'))$('earnSpinPane').style.display=m==='spin'?'flex':'none';if(m==='tasks'){renderTaskChips();renderTasks();}else if(m==='cards'){renderCardChips();renderCards();}else{renderSpinWheel();updateSpinUI();}}
 const SPIN_PRIZES=[
   {lbl:'+2.5K',val:2500,type:'coin',col:'#0f766e'},
@@ -2456,7 +2677,7 @@ function renderProfile(){
   const refLink=`https://t.me/${BOT_USER}?start=ref_${myId}`;
   const refAppLink=`https://t.me/${BOT_USER}/app?startapp=ref_${myId}`;
   const cs=SEASONS.find(x=>x.key===getRealSeason())||SEASONS[3];
-  const syncStatus=hasRealTg?(cloudReady?'☁️ Sinxronlangan':'⏳ Yuklanmoqda...'):'📱 Lokal rejim';
+  const syncStatus=isAuthedCloud?(cloudReady?'☁️ Sinxronlangan':'⏳ Yuklanmoqda...'):'📱 Lokal rejim';
   el.innerHTML=`
     <div class="prof-lock">🔒 Shaxsiy profil — bu ma'lumotlar faqat sizga ko‘rinadi</div>
     <div class="gcard" style="padding:12px">
@@ -2475,7 +2696,7 @@ function renderProfile(){
     </div>
     <div class="gcard" style="padding:11px">
       <div class="prof-sec-t"><span>👤 Shaxsiy ma'lumotlar</span><span style="font-size:10px;color:var(--em-glow)">${roleLabel}</span></div>
-      <div class="prof-row"><span>Hisob turi</span><b>${hasRealTg?'✅ Real Telegram':'⚠️ Lokal (Brauzer)'}</b></div>
+      <div class="prof-row"><span>Hisob turi</span><b>${hasRealTg?'✅ Real Telegram':(authSession?'☁️ Telegramga ulangan (APK/Web)':'⚠️ Lokal (Brauzer)')}</b></div>
       <div class="prof-row"><span>Telegram ID</span><b>${esc(myId)}</b></div>
       <div class="prof-row"><span>Ko‘rinish nomi</span><b>${esc(myName)}</b></div>
       <div class="prof-row"><span>VIP / Owner Temalar</span><b class="${PAID_THEMES.some(x=>hasVipTheme(x.id))?'prof-vip':''}">${PAID_THEMES.filter(x=>hasVipTheme(x.id)).length} / ${PAID_THEMES.length} ta (${S.adminOwned?'15⭐ Faol':'VIP'})</b></div>
@@ -2547,7 +2768,23 @@ function renderProfile(){
       <div class="prof-row"><span>Karta (ARCO Bank)</span><b>${(S.bankCard||isOwner||isAdminUser(myId))?'✅ '+esc(isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0]).name)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (5K–1B)'}</b></div>
       <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v44 (100 Live Watch · Profil · Owner Super)</b></div>
+      <div class="prof-row"><span>Ilova / APK</span><b><button class="btn em" style="padding:4px 9px;font-size:10px" onclick="openInstallModal()">📲 O‘rnatish / APK</button></b></div>
+      <div class="prof-row"><span>Yangilanish</span><b><button class="btn" style="padding:4px 9px;font-size:10px" onclick="checkAppVersionUpdate(true)">🔄 Tekshirish</button></b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v48 (Login/Parol · Auto Obnovleniya · Cloud Sync)</b></div>
+    </div>
+    <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(250,204,21,.48)">
+      <div class="prof-sec-t"><span>🔐 Ilova / APK Login &amp; Parol</span></div>
+      <div class="prof-row"><span>Loginingiz</span><b style="color:#fef08a">${esc(myName.replace(/^@/,''))} / ${esc(myId)}</b></div>
+      ${isOwner?'<div class="sec-s" style="color:#fde68a">👑 Owner logini: <b>@ra1kxim</b> yoki <b>6546431946</b> — pastdan parol o‘rnating yoki avto yarating!</div>':''}
+      ${isAuthedCloud?`
+        <input class="search" id="arcoPwdInp" type="password" placeholder="Yangi parol (kamida 6 ta belgi)">
+        <div style="display:flex;gap:6px">
+          <button class="btn em" style="flex:1;padding:7px;font-size:10.5px" onclick="saveMyAppPassword()">🔑 Parolni saqlash</button>
+          <button class="btn" style="flex:1;padding:7px;font-size:10.5px;border-color:#fde047" onclick="genMyAppPassword()">🎲 Avto parol</button>
+        </div>
+        <div class="sec-s" id="arcoPwdStat">Sayt yoki APKga kirishda ushbu login va paroldan foydalaning.</div>
+      `:'<div class="sec-s">Login va parol olish uchun Telegram → <b>@musiqatashabot</b> orqali kiring!</div>'}
+      ${(!hasRealTg&&authSession)?'<button class="btn red" style="width:100%;padding:7px;font-size:10.5px" onclick="logoutArcoAuth()">🚪 Hisobdan chiqish</button>':''}
     </div>
   `;
 }
@@ -3612,12 +3849,12 @@ function renderHubPane(){
     </div>`;
   }else if(hubMode==='style'){
     body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:9px">
-      <div class="sec-t">🎭 Stikerlar / Avatarlar</div>
-      <div class="stk-grid">${STICKERS.map(x=>{const own=(S.ownedStickers||[]).includes(x.id),act=S.activeSticker===x.id;return `<button class="stk-btn ${act?'active':''}" onclick="buyEquipSticker('${x.id}')"><span style="font-size:20px">${x.e}</span><b>${x.n}</b><span>${act?'✓':own?'Tanla':fmtS(x.cost)}</span></button>`;}).join('')}</div>
-      <div class="sec-t">🖼️ Harakatlanuvchi Ramkalar</div>
-      <div class="hub-grid">${AVA_FRAMES.map(f=>{const own=(S.ownedFrames||[]).includes(f.id),act=S.activeFrame===f.id;return `<button class="tier-btn ${act?'active':''}" onclick="buyEquipFrame('${f.id}')"><b>${f.n}</b><span>${act?'✓ Faol':own?'Qo‘llash':fmtS(f.cost)+' $ARCO'}</span></button>`;}).join('')}</div>
-      <div class="sec-t">🏅 Maxsus Unvonlar</div>
-      <div class="hub-grid">${TITLES.map(t=>{const own=(S.ownedTitles||[]).includes(t.id),act=S.activeTitle===t.id;return `<button class="tier-btn ${act?'active':''}" onclick="buyEquipTitle('${t.id}')"><b>${t.n}</b><span>${act?'✓ Faol':own?'Qo‘llash':fmtS(t.cost)+' $ARCO'}</span></button>`;}).join('')}</div>
+      <div class="style-sec-hdr"><div class="sec-t">🎭 Stikerlar / Avatarlar</div><span class="style-cnt">${(S.ownedStickers||[]).length} / ${STICKERS.length}</span></div>
+      <div class="style-scroll"><div class="stk-grid">${STICKERS.map(x=>{const own=(S.ownedStickers||[]).includes(x.id),act=S.activeSticker===x.id;return `<button class="stk-btn ${act?'active':''}" onclick="buyEquipSticker('${x.id}')"><span style="font-size:20px">${x.e}</span><b>${x.n}</b><span>${act?'✓':own?'Tanla':fmtS(x.cost)}</span></button>`;}).join('')}</div></div>
+      <div class="style-sec-hdr"><div class="sec-t">🖼️ Harakatlanuvchi Ramkalar</div><span class="style-cnt">${(S.ownedFrames||[]).length} / ${AVA_FRAMES.length}</span></div>
+      <div class="style-scroll"><div class="hub-grid">${AVA_FRAMES.map(f=>{const own=(S.ownedFrames||[]).includes(f.id),act=S.activeFrame===f.id;return `<button class="tier-btn ${act?'active':''}" onclick="buyEquipFrame('${f.id}')"><div class="fr-row"><span class="fr-prev ${f.cls}"></span><div style="min-width:0"><b>${f.n}</b><span>${act?'✓ Faol':own?'Qo‘llash':fmtS(f.cost)+' $ARCO'}</span></div></div></button>`;}).join('')}</div></div>
+      <div class="style-sec-hdr"><div class="sec-t">🏅 Maxsus Unvonlar</div><span class="style-cnt">${(S.ownedTitles||[]).length} / ${TITLES.length}</span></div>
+      <div class="style-scroll"><div class="hub-grid">${TITLES.map(t=>{const own=(S.ownedTitles||[]).includes(t.id),act=S.activeTitle===t.id;return `<button class="tier-btn ${act?'active':''}" onclick="buyEquipTitle('${t.id}')"><b>${t.n}</b><span>${act?'✓ Faol':own?'Qo‘llash':fmtS(t.cost)+' $ARCO'}</span></button>`;}).join('')}</div></div>
     </div>`;
   }else if(hubMode==='kino'){
     body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
@@ -3660,7 +3897,9 @@ function renderHubPane(){
   }
   el.innerHTML=bar+body;
 }
+function shopModeOfflineSafe(){return($('shopProfilePane')&&$('shopProfilePane').style.display!=='none')?'profile':'top';}
 function setShopMode(m){
+  if(window._arcoOffline&&m!=='top'&&m!=='profile'){toast('📡 Internet yo‘q — faqat Coin, Top va Profil ochiq!');m='top';}
   if(m==='skins')m='themes';
   if($('stThemes'))$('stThemes').classList.toggle('active',m==='themes');
   if($('stBank'))$('stBank').classList.toggle('active',m==='bank');
@@ -3716,7 +3955,7 @@ function applyCloudBackup(cs){
 let cloudHydratePromise=null;
 async function hydrateFromCloud(){
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
-  if(!base||!hasRealTg){cloudReady=true;return false;}
+  if(!base||!isAuthedCloud||!navigator.onLine){cloudReady=true;return false;}
   if(cloudHydratePromise)return cloudHydratePromise;
   cloudHydrating=true;
   cloudHydratePromise=(async()=>{
@@ -3790,7 +4029,7 @@ async function syncReferrals(){
 }
 async function pushScore(){
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
-  if(!base||!hasRealTg)return;
+  if(!base||!isAuthedCloud||!navigator.onLine)return;
   if(!cloudReady){await hydrateFromCloud();}
   if(S.balance<cloudBestBal&&S.totalTaps<cloudBestTaps)return;
   try{
@@ -4324,22 +4563,53 @@ async function refreshAdminPanel(){
   }catch(e){}
   updateStaffUI();
 }
+function loadLbCache(){
+  try{
+    const raw=localStorage.getItem('arco_lb_cache_v1');
+    if(!raw)return null;
+    const obj=JSON.parse(raw);
+    if(obj&&Array.isArray(obj.list)&&obj.list.length)return obj;
+  }catch(e){}
+  return null;
+}
+function saveLbCache(list){
+  try{if(Array.isArray(list)&&list.length)localStorage.setItem('arco_lb_cache_v1',JSON.stringify({list,at:Date.now()}));}catch(e){}
+}
 async function syncLeaderboard(silent){
   const hint=$('lbHint'),base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
-  if(!base){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];hint.textContent="Hozircha faqat sizning real natijangiz.";renderLB();return;}
+  if(!navigator.onLine){
+    const c=loadLbCache();
+    if(c){
+      lbData=c.list;
+      if(hint)hint.textContent=`📡 Offlayn kesh: ${lbData.length} ta o‘yinchi (oxirgi yangilanish: ${fmtDate(c.at)}).`;
+    }else{
+      lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];
+      if(hint)hint.textContent="📡 Offlayn rejim: hozircha saqlangan reyting yo‘q — faqat sizning natijangiz.";
+    }
+    renderLB();
+    return;
+  }
+  if(!base){lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];if(hint)hint.textContent="Hozircha faqat sizning real natijangiz.";saveLbCache(lbData);renderLB();return;}
   try{
-    if(hasRealTg){await pushScore();}
+    if(isAuthedCloud){await pushScore();}
     const [gr,ar]=await Promise.all([fetch(`${base}/players.json`),fetch(`${base}/admins.json`).catch(()=>null)]);
     if(!gr.ok)throw new Error('HTTP '+gr.status);
     const obj=await gr.json();
     if(ar&&ar.ok){const ao=await ar.json();adminIds=new Set(ao&&typeof ao==='object'?Object.keys(ao).filter(k=>ao[k]):[]);updateStaffUI();}
     lbData=obj?Object.entries(obj).map(([id,v])=>({id,name:v.name||'Player',bal:Number(v.bal)||0,taps:Number(v.taps)||0,photo:(v.photo&&/^https?:\/\//i.test(v.photo))?v.photo:''})).sort((a,b)=>b.bal-a.bal).slice(0,100):[];
-    hint.textContent=lbData.length?`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`:`Jonli baza ulangan — birinchi o'yinchi bo'ling!`;
+    saveLbCache(lbData);
+    if(hint)hint.textContent=lbData.length?`Jonli bazadan ${lbData.length} ta real o'yinchi yuklandi.`:`Jonli baza ulangan — birinchi o'yinchi bo'ling!`;
     if(!silent)toast('Reyting yangilandi!');
   }catch(e){
-    lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];
-    const isDenied=String(e&&e.message).includes('401')||String(e&&e.message).includes('403');
-    hint.textContent=isDenied?"Firebase Rules ruxsati yopiq — Rules da .read/.write: true qiling.":"Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";
+    const c=loadLbCache();
+    if(c){
+      lbData=c.list;
+      if(hint)hint.textContent=`📡 Aloqa uzildi — keshlangan ${lbData.length} ta o‘yinchi ko‘rsatilmoqda.`;
+    }else{
+      lbData=[{id:myId,name:myName,bal:Math.floor(S.balance),taps:Math.floor(S.totalTaps||0),photo:myPhoto}];
+      const isDenied=String(e&&e.message).includes('401')||String(e&&e.message).includes('403');
+      if(hint)hint.textContent=isDenied?"Firebase Rules ruxsati yopiq — Rules da .read/.write: true qiling.":"Firebase URL ulanmadi — hozircha faqat sizning natijangiz.";
+    }
   }
   renderLB();
 }
@@ -4409,13 +4679,13 @@ let audioCtx=null,mTimer=null,mStart=false,nIdx=0;
 const MELODY=[[659,.24],[659,.24],[659,.48],[659,.24],[659,.24],[659,.48],[659,.24],[784,.24],[523,.32],[587,.16],[659,.72],[698,.24],[698,.24],[698,.32],[698,.16],[698,.24],[659,.24],[659,.24],[659,.24],[659,.24],[587,.24],[587,.24],[659,.24],[587,.44],[784,.48],[392,.24],[523,.24],[523,.14],[587,.14],[523,.14],[494,.14],[440,.24],[440,.24],[440,.24],[587,.24],[587,.14],[659,.14],[587,.14],[523,.14],[494,.24],[392,.24]];
 function playNext(){if(!S.musicOn||!audioCtx)return;const[f,d]=MELODY[nIdx++%MELODY.length],o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.03,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d+.02);mTimer=setTimeout(playNext,d*1000+25);}
 function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playNext();}catch(e){}}
-function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}save();}
+function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}if(typeof window.syncArcoMediaSession==='function')window.syncArcoMediaSession();save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
 (()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const draw=()=>{t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.shadowBlur=10;ctx.shadowColor='#f97316';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.shadowBlur=14;ctx.shadowColor='#38bdf8';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();if($('v-themes')&&$('v-themes').classList.contains('active')&&$('themeAuraSubPane')&&$('themeAuraSubPane').style.display!=='none'&&$('auraNightBanner'))renderAuraNightBanner();},1000);
 setInterval(save,5000);
 setInterval(()=>{tickMarketPrices();if($('shopBankPane')&&$('shopBankPane').style.display!=='none'&&bankSubMode==='market')renderBankPane();},2500);
-if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);setTimeout(pushScore,1800);setInterval(pushScore,30000);setInterval(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);},30000);registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
+if(isAuthedCloud){hydrateFromCloud().finally(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);setTimeout(pushScore,1800);setInterval(pushScore,20000);setInterval(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);},30000);if(hasRealTg){registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);}});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
 updateStaffUI();renderDynamicChannels();
 $('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyAvaFrame();applyLang();applyTheme(S.theme);applyCoinAura();renderThemes();renderNotifBar();renderTop();renderSpinWheel();
 if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window._seasonChangedToast;setTimeout(()=>toast(`${ns.emoji} ${ns.name} mavsumi boshlandi! Yangi fasl ochildi!`),700);}
@@ -5444,6 +5714,146 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #wos[data-wframe="round"] .ws-card{border-radius:22px;padding:10px 12px}
 #wos[data-wframe="round"] .ws-big{font-size:19px}
 #osBtn{font-size:15px;font-weight:900;color:#fde68a}
+
+/* === v45: ARCO WATCH FULL iOS 27 LIQUID GLASS === */
+#wos .w-frames{
+  background:linear-gradient(145deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 100%)!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+  backdrop-filter:blur(26px) saturate(200%)!important;-webkit-backdrop-filter:blur(26px) saturate(200%)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08)!important;
+}
+#wos .w-frames button.on{
+  background:linear-gradient(165deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 100%)!important;
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+#wos .w-actions button{
+  background:linear-gradient(155deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 100%)!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  backdrop-filter:blur(22px) saturate(190%)!important;-webkit-backdrop-filter:blur(22px) saturate(190%)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+#wos .w-actions button.primary{
+  background:linear-gradient(155deg,rgba(254,240,138,.36) 0%,rgba(217,119,6,.22) 100%)!important;
+  border-color:rgba(254,240,138,.62)!important;
+  box-shadow:0 8px 24px rgba(245,158,11,.26),inset 0 1px 0 rgba(255,255,255,.58)!important;
+}
+#wos .w-scr:after{
+  background:
+    radial-gradient(ellipse 96% 18% at 50% 0%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 46%,transparent 78%),
+    radial-gradient(ellipse 80% 14% at 50% 100%,rgba(186,230,253,.14) 0%,transparent 75%),
+    linear-gradient(125deg,rgba(255,255,255,.12) 0%,transparent 26%,transparent 76%,rgba(255,255,255,.06) 100%)!important;
+}
+#wos #wGrid{
+  background:linear-gradient(180deg,rgba(12,20,34,.30) 0%,rgba(4,8,16,.44) 100%)!important;
+  backdrop-filter:blur(24px) saturate(195%)!important;-webkit-backdrop-filter:blur(24px) saturate(195%)!important;
+}
+#wos .wg-ap i{
+  border:1px solid rgba(255,255,255,.44);
+  backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);
+  box-shadow:0 8px 18px rgba(0,0,0,.44),inset 0 1.5px 0 rgba(255,255,255,.62),inset 0 -2px 6px rgba(0,0,0,.22)!important;
+}
+#wos .wg-ap i:after{
+  background:linear-gradient(180deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.08) 60%,transparent 100%)!important;
+}
+#wos #wApp{
+  background:linear-gradient(160deg,rgba(255,255,255,.12) 0%,rgba(12,18,30,.46) 45%,rgba(6,10,18,.60) 100%)!important;
+  backdrop-filter:blur(28px) saturate(200%)!important;-webkit-backdrop-filter:blur(28px) saturate(200%)!important;
+}
+#wos .wa-h button{
+  background:linear-gradient(155deg,rgba(255,255,255,.26),rgba(255,255,255,.09))!important;
+  border:1px solid rgba(255,255,255,.36)!important;
+  backdrop-filter:blur(18px) saturate(185%)!important;-webkit-backdrop-filter:blur(18px) saturate(185%)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.52)!important;
+}
+#wos .os-row,#wos .wa-list button,#wos .wp-stat div,#wos .wp-row div{
+  background:linear-gradient(148deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 100%)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  backdrop-filter:blur(18px) saturate(185%)!important;-webkit-backdrop-filter:blur(18px) saturate(185%)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.36)!important;
+}
+#wos .os-btn{
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;
+  border:1px solid rgba(255,255,255,.34)!important;
+  backdrop-filter:blur(16px) saturate(180%)!important;-webkit-backdrop-filter:blur(16px) saturate(180%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+#wos .os-btn.g{
+  background:linear-gradient(155deg,#fef08a 0%,var(--wa) 55%,#d97706 100%)!important;
+  border-color:rgba(255,255,255,.65)!important;
+  color:#1d1400!important;
+}
+#wos .wa-wt,#wos .wl-card{
+  border:1px solid rgba(255,255,255,.34)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.40)!important;
+}
+#wos .wl-tabs button{
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+}
+#wos .wl-tabs button.on{
+  background:linear-gradient(155deg,rgba(254,240,138,.36),rgba(245,158,11,.20))!important;
+  border-color:rgba(254,240,138,.72)!important;
+}
+#wos #wCC{
+  background:linear-gradient(170deg,rgba(255,255,255,.20) 0%,rgba(16,24,38,.44) 52%,rgba(8,12,22,.56) 100%)!important;
+  backdrop-filter:blur(28px) saturate(205%)!important;-webkit-backdrop-filter:blur(28px) saturate(205%)!important;
+  border-bottom:1px solid rgba(255,255,255,.36)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.48),inset 0 -1px 0 rgba(255,255,255,.22)!important;
+}
+#wos #wCC .t button{
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.07))!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+  backdrop-filter:blur(16px) saturate(185%)!important;-webkit-backdrop-filter:blur(16px) saturate(185%)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+#wos #wCC .t button.on{
+  background:linear-gradient(155deg,#fef08a 0%,var(--wa) 60%,#d97706 100%)!important;
+  border-color:rgba(255,255,255,.72)!important;
+  color:#1d1400!important;
+}
+#wos #wStack{
+  background:linear-gradient(180deg,rgba(10,16,28,.34) 0%,rgba(6,10,20,.54) 100%)!important;
+  backdrop-filter:blur(26px) saturate(195%)!important;-webkit-backdrop-filter:blur(26px) saturate(195%)!important;
+}
+#wos .ws-hdr{
+  background:linear-gradient(180deg,rgba(10,16,28,.45) 60%,transparent)!important;
+}
+#wos .ws-card{
+  background:linear-gradient(148deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 100%)!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  backdrop-filter:blur(24px) saturate(195%)!important;-webkit-backdrop-filter:blur(24px) saturate(195%)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 0 rgba(255,255,255,.06)!important;
+}
+#wos .ws-card.hero{
+  background:linear-gradient(148deg,rgba(52,211,153,.30) 0%,rgba(255,255,255,.08) 52%,rgba(251,191,36,.26) 100%)!important;
+  border-color:rgba(254,240,138,.52)!important;
+}
+#wos .ws-card.bank{
+  background:linear-gradient(145deg,rgba(45,212,191,.24) 0%,rgba(15,23,42,.42) 60%,rgba(255,255,255,.08) 100%)!important;
+  border-color:rgba(94,234,212,.48)!important;
+}
+#wos .ws-card.boss{
+  background:linear-gradient(145deg,rgba(248,113,113,.32) 0%,rgba(15,23,42,.44) 100%)!important;
+  border-color:rgba(252,165,165,.48)!important;
+}
+#wos .ws-bar-box,#wos .ws-open,#wos .ws-dock button,#wos .ws-all-btn{
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+#wos .wf-id-top,#wos .wf-id-nick,#wos .wf-notif-pill,#wos .wf-chip,#wos .wf-toast{
+  background:linear-gradient(155deg,rgba(255,255,255,.20) 0%,rgba(10,16,28,.36) 100%)!important;
+  border:1px solid rgba(255,255,255,.34)!important;
+  backdrop-filter:blur(22px) saturate(195%)!important;-webkit-backdrop-filter:blur(22px) saturate(195%)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.46)!important;
+}
+#wos[data-idlayout="split"] .wf-id-nick{
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(8,12,24,.30))!important;
+  border-radius:999px;padding:2px 9px;
+}
 </style>
 
 <div id="osPill"></div><div id="osPillHit"></div><div id="osDim"></div>
@@ -6680,6 +7090,302 @@ setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.bod
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireTilt);
   else wireTilt();
   setTimeout(wireTilt, 600);
+})();
+</script>
+<script>
+/* === v46: PWA / APK INSTALL + OFFLINE TOP REYTING GATE === */
+(function(){
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  }
+  let deferredInstall = null;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const hdrBtn = document.getElementById('pwaHdrBtn');
+  if(isStandalone && hdrBtn) hdrBtn.style.display = 'none';
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredInstall = e;
+    if(hdrBtn && !window._arcoOffline) hdrBtn.style.display = 'flex';
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredInstall = null;
+    if(hdrBtn) hdrBtn.style.display = 'none';
+    if(typeof toast === 'function') toast('✅ ARCO Coin ilova sifatida o‘rnatildi!');
+  });
+
+  window.triggerPwaInstall = async function(){
+    if(deferredInstall){
+      await deferredInstall.prompt();
+      const ch = await deferredInstall.userChoice;
+      if(ch && ch.outcome === 'accepted'){
+        if(typeof closeModal === 'function') closeModal();
+        if(typeof toast === 'function') toast('📲 O‘rnatish boshlandi!');
+      }
+      deferredInstall = null;
+    }else if(isIOS){
+      if(typeof toast === 'function') toast('Safari → Ulashish → Ekraningizga qo‘shish');
+    }else{
+      if(typeof toast === 'function') toast('Chrome menyusi (⋮) → "Ilovani o‘rnatish"');
+    }
+  };
+
+  window.syncArcoMediaSession = function(){
+    if(!('mediaSession' in navigator)) return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'ARCO Coin — Ambient Audio',
+        artist: 'ARCO Coin (AirPods / Bluetooth)',
+        album: 'ARCO OS 27',
+        artwork: [
+          { src: './pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: './pwa-512x512.png', sizes: '512x512', type: 'image/png' }
+        ]
+      });
+      navigator.mediaSession.playbackState = (typeof S !== 'undefined' && S.musicOn) ? 'playing' : 'paused';
+      navigator.mediaSession.setActionHandler('play', function(){ if(typeof S !== 'undefined' && !S.musicOn && typeof toggleMusic === 'function') toggleMusic(); });
+      navigator.mediaSession.setActionHandler('pause', function(){ if(typeof S !== 'undefined' && S.musicOn && typeof toggleMusic === 'function') toggleMusic(); });
+      navigator.mediaSession.setActionHandler('stop', function(){ if(typeof S !== 'undefined' && S.musicOn && typeof toggleMusic === 'function') toggleMusic(); });
+    }catch(e){}
+  };
+  setTimeout(window.syncArcoMediaSession, 800);
+
+  window.openInstallModal = function(){
+    if(typeof openModal !== 'function') return;
+    const isMac = /macintosh|mac os x/i.test(navigator.userAgent) && !isIOS;
+    const pwaBtnTxt = deferredInstall
+      ? '📲 Qurilmaga hoziroq o‘rnatish (PWA)'
+      : (isIOS ? '🍎 iPhone / iPad (Safari → Ulashish → Ekran)' : (isMac ? '🖥️ Mac (Safari: File → Add to Dock)' : '💻 Android / PC / Mac ga o‘rnatish'));
+    openModal(
+      '<h3>📲 ARCO Coin — Barcha Qurilmalar</h3>'+
+      '<p><b>Android (APK), iPhone/iPad (iOS), Windows (.exe), macOS (.dmg), Linux (.AppImage)</b> va <b>AirPods</b> Bluetooth audio qo‘llab-quvvatlanadi!</p>'+
+      '<div style="font-size:10.5px;line-height:1.4;background:rgba(56,189,248,.12);border:1px solid rgba(125,211,252,.32);padding:8px 10px;border-radius:12px;margin:6px 0;color:#e0f2fe">'+
+      '<b>🎧 AirPods:</b> ilova AirPods ichiga o‘rnatilmaydi (ekran/OS yo‘q), lekin quloqchinni bosib ARCO Coin musiqasini yoqish/o‘chirish (MediaSession) ishlaydi!</div>'+
+      '<div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">'+
+      '<button class="btn em" style="width:100%;padding:9px" onclick="triggerPwaInstall()">'+pwaBtnTxt+'</button>'+
+      '<a class="btn" style="width:100%;padding:9px;text-align:center;text-decoration:none" href="./download.html" target="_blank" rel="noopener">🌐 Yuklab olish sahifasi (arcoin skachat)</a>'+
+      '<a class="btn" style="width:100%;padding:9px;text-align:center;text-decoration:none" href="https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest" target="_blank" rel="noopener">📦 APK / EXE / DMG / AppImage (Releases)</a>'+
+      '<button class="btn" onclick="closeModal()">Yopish</button>'+
+      '</div>'
+    );
+  };
+
+  let prevView = 'mine';
+  let prevShopMode = 'themes';
+  window._arcoOffline = false;
+
+  function applyOfflineState(isOff, silent){
+    const wasOff = !!window._arcoOffline;
+    window._arcoOffline = !!isOff;
+    document.body.classList.toggle('offline-only-top', !!isOff);
+    if(isOff){
+      try{
+        if(typeof closeWatch === 'function') closeWatch(true);
+        const gate = document.getElementById('authGate');
+        if(gate) gate.classList.remove('on');
+        const act = document.querySelector('.view.active');
+        const vid = act && act.id ? act.id.slice(2) : 'mine';
+        if(vid !== 'mine' && vid !== 'shop'){
+          prevView = vid;
+          if(typeof go === 'function') go('mine');
+        }else if(vid === 'shop'){
+          if(typeof setShopMode === 'function') setShopMode(shopModeOfflineSafe());
+        }
+      }catch(e){}
+      if(typeof syncLeaderboard === 'function') syncLeaderboard(true);
+      if(!silent && !wasOff && typeof toast === 'function'){
+        toast('📡 Internet o‘chdi — faqat Coin, Top va Profil ishlaydi.');
+      }
+    }else if(wasOff){
+      if(typeof go === 'function') go(prevView || 'mine');
+      if(typeof pushScore === 'function') pushScore();
+      if(typeof syncLeaderboard === 'function') syncLeaderboard(true);
+      if(typeof toast === 'function') toast('✅ Internet ulandi — barcha bo‘limlar ochildi va sinxronlandi!');
+    }
+  }
+
+  window.recheckOnlineNow = async function(){
+    if(navigator.onLine){
+      applyOfflineState(false, false);
+      return;
+    }
+    try{
+      const r = await fetch('./manifest.webmanifest?t=' + Date.now(), { cache: 'no-store' });
+      if(r && r.ok){ applyOfflineState(false, false); return; }
+    }catch(e){}
+    if(typeof toast === 'function') toast('📡 Hali internet yo‘q. Internet yoqilgach qayta bosing!');
+  };
+
+  window.addEventListener('offline', function(){ applyOfflineState(true, false); });
+  window.addEventListener('online', function(){ applyOfflineState(false, false); });
+  if(!navigator.onLine){
+    setTimeout(function(){ applyOfflineState(true, true); }, 250);
+  }
+})();
+</script>
+<div id="authGate" aria-modal="true" role="dialog">
+  <div class="auth-card">
+    <img class="auth-logo" src="./pwa-192x192.png" alt="ARCO Coin">
+    <h2>🔐 ARCO Coin ga kirish</h2>
+    <p class="auth-sub">Login va parolni Telegram → <b>@musiqatashabot</b> → Ilova → <b>Profilim</b> bo‘limidan oling!</p>
+    <input class="auth-inp" id="authLoginInp" type="text" placeholder="Login (@username yoki Telegram ID)" autocomplete="username">
+    <input class="auth-inp" id="authPassInp" type="password" placeholder="Parol" autocomplete="current-password">
+    <div class="auth-err" id="authErr"></div>
+    <button class="btn em" style="width:100%;padding:11px;font-size:13.5px" onclick="submitArcoLogin()">🔑 Kirish</button>
+    <a class="btn" style="width:100%;padding:10px;text-align:center;text-decoration:none" href="https://t.me/musiqatashabot" target="_blank" rel="noopener">✈️ Telegram (@musiqatashabot) dan login olish</a>
+    <button class="btn" style="width:100%;padding:8px;font-size:11px;opacity:.82" onclick="bypassAuthOffline()">📡 Offlayn rejim (Coin / Top / Profil)</button>
+  </div>
+</div>
+<script>
+/* === v48: TELEGRAM-LINKED LOGIN/PAROL (SHA-256 SALTED) + AUTO OBNOVLENIYA === */
+async function arcoHashPass(salt, pass){
+  const data = new TextEncoder().encode(String(salt) + ':' + String(pass));
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+function arcoNormLogin(v){
+  return String(v||'').trim().toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9_.-]/g,'');
+}
+function arcoGenSalt(){
+  const a = new Uint8Array(12);
+  crypto.getRandomValues(a);
+  return Array.from(a).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+async function savePasswordHashToCloud(pwd){
+  const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+  if(!base || !isAuthedCloud) return toast('Avval internetga ulangan Telegram hisobida kiring!');
+  const salt = arcoGenSalt();
+  const hash = await arcoHashPass(salt, pwd);
+  const loginNorm = arcoNormLogin(myName);
+  const payload = { uid: String(myId), login: loginNorm, name: myName, photo: myPhoto || '', salt: salt, hash: hash, updatedAt: Date.now() };
+  const ops = [
+    fetch(`${base}/auth_users/${encodeURIComponent(myId)}.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }),
+    fetch(`${base}/auth_index/${encodeURIComponent(myId)}.json`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(String(myId)) })
+  ];
+  if(loginNorm && loginNorm !== String(myId)){
+    ops.push(fetch(`${base}/auth_index/${encodeURIComponent(loginNorm)}.json`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(String(myId)) }));
+  }
+  await Promise.all(ops);
+}
+async function saveMyAppPassword(){
+  const inp = $('arcoPwdInp'), st = $('arcoPwdStat');
+  const pwd = (inp && inp.value || '').trim();
+  if(pwd.length < 6) return toast('Parol kamida 6 ta belgi bo‘lsin!');
+  try{
+    if(st) st.textContent = '⏳ Saqlanmoqda...';
+    await savePasswordHashToCloud(pwd);
+    if(inp) inp.value = '';
+    if(st) st.textContent = `✅ Saqlandi! Login: ${arcoNormLogin(myName)} yoki ${myId}`;
+    toast('🔑 Login & Parol saqlandi!');
+  }catch(e){
+    if(st) st.textContent = '❌ Saqlashda xatolik — internetni tekshiring.';
+    toast('Internet xatosi!');
+  }
+}
+async function genMyAppPassword(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  const r = new Uint8Array(10); crypto.getRandomValues(r);
+  const pwd = Array.from(r).map(b => chars[b % chars.length]).join('');
+  try{
+    await savePasswordHashToCloud(pwd);
+    if(navigator.clipboard) navigator.clipboard.writeText(pwd).catch(()=>{});
+    openModal(
+      '<h3>🔑 Yangi Parolingiz Tayyor!</h3>'+
+      '<p>Ushbu parolni saqlab qo‘ying — sayt va APK ga kirishda kerak bo‘ladi:</p>'+
+      `<div style="padding:10px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid #fde047;font:800 18px ui-monospace,monospace;letter-spacing:.06em;color:#fef08a;text-align:center;margin:8px 0">${esc(pwd)}</div>`+
+      `<div class="sec-s">Login: <b>${esc(arcoNormLogin(myName))}</b> yoki <b>${esc(myId)}</b></div>`+
+      '<button class="btn em" style="width:100%;margin-top:10px" onclick="closeModal()">Tushunarli (nusxalandi)</button>'
+    );
+  }catch(e){ toast('Internet xatosi!'); }
+}
+async function submitArcoLogin(){
+  const lInp = $('authLoginInp'), pInp = $('authPassInp'), err = $('authErr');
+  const rawLogin = arcoNormLogin(lInp ? lInp.value : '');
+  const pwd = (pInp ? pInp.value : '').trim();
+  if(!rawLogin || !pwd){ if(err) err.textContent = 'Login va parolni kiriting!'; return; }
+  if(!navigator.onLine){ if(err) err.textContent = 'Kirish uchun internet kerak!'; return; }
+  try{
+    if(err) err.textContent = '⏳ Tekshirilmoqda...';
+    const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+    const idxR = await fetch(`${base}/auth_index/${encodeURIComponent(rawLogin)}.json`);
+    const uid = idxR && idxR.ok ? await idxR.json() : null;
+    if(!uid){ if(err) err.textContent = 'Bunday login topilmadi. Avval Telegram → Profilim da parol yarating!'; return; }
+    const uR = await fetch(`${base}/auth_users/${encodeURIComponent(String(uid))}.json`);
+    const u = uR && uR.ok ? await uR.json() : null;
+    if(!u || !u.salt || !u.hash){ if(err) err.textContent = 'Parol o‘rnatilmagan. Telegram → Profilim da yarating!'; return; }
+    const h = await arcoHashPass(u.salt, pwd);
+    if(h !== u.hash){ if(err) err.textContent = '❌ Parol noto‘g‘ri!'; return; }
+    // Fetch live Telegram name & avatar photo
+    const plR = await fetch(`${base}/players/${encodeURIComponent(String(uid))}.json`).catch(()=>null);
+    const pl = plR && plR.ok ? await plR.json().catch(()=>null) : null;
+    const session = {
+      uid: String(uid),
+      login: rawLogin,
+      name: (pl && pl.name) || u.name || '@' + rawLogin,
+      photo: (pl && pl.photo && /^https?:\/\//i.test(pl.photo)) ? pl.photo : (u.photo || ''),
+      at: Date.now()
+    };
+    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+    if(err) err.textContent = '✅ Muvaffaqiyatli! Yuklanmoqda...';
+    setTimeout(()=>location.reload(), 250);
+  }catch(e){
+    if(err) err.textContent = 'Tarmoq xatosi — internetni tekshiring.';
+  }
+}
+function logoutArcoAuth(){
+  localStorage.removeItem(AUTH_SESSION_KEY);
+  location.reload();
+}
+function bypassAuthOffline(){
+  const g = $('authGate');
+  if(g) g.classList.remove('on');
+  document.body.classList.add('offline-only-top');
+  window._arcoOffline = true;
+  if(typeof go === 'function') go('mine');
+  toast('📡 Offlayn rejim: faqat Coin, Top va Profil ochiq.');
+}
+async function publishAppUpdate(){
+  if(!isOwner) return toast('Faqat Owner!');
+  const v = Math.floor(safeNum(($('ownVerNum')&&$('ownVerNum').value)||APP_VERSION, 1, 99999));
+  const url = safeHttpsUrl(($('ownVerUrl')&&$('ownVerUrl').value)||'') || APP_UPDATE_URL;
+  const notes = String(($('ownVerNotes')&&$('ownVerNotes').value)||'Yangi yangilanish chiqdi!').trim().slice(0,260);
+  try{
+    const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+    await fetch(`${base}/config/app_version.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ version:v, url:url, notes:notes, at:Date.now(), by:myId }) });
+    if($('ownVerStatus')) $('ownVerStatus').textContent = `✅ E’lon qilindi: v${v}`;
+    toast(`🚀 Obnovleniya v${v} yuborildi!`);
+  }catch(e){ toast('Internet xatosi!'); }
+}
+async function checkAppVersionUpdate(manual){
+  if(!navigator.onLine){ if(manual) toast('Internet yo‘q!'); return; }
+  try{
+    const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+    const r = await fetch(`${base}/config/app_version.json?t=${Date.now()}`, { cache:'no-store' });
+    if(!r.ok) return;
+    const info = await r.json();
+    const remoteVer = Number(info && info.version || 0);
+    if(remoteVer > APP_VERSION){
+      const updUrl = safeHttpsUrl(info.url || '') || APP_UPDATE_URL;
+      openModal(
+        `<h3>🔄 Yangilanish chiqdi: v${remoteVer}</h3>`+
+        `<p>${esc(info.notes || 'Yangi imkoniyatlar va tuzatishlar qo‘shildi. Ilovani yangilang!')}</p>`+
+        `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">`+
+        `<a class="btn em" style="width:100%;padding:11px;text-align:center;text-decoration:none" href="${esc(updUrl)}" target="_blank" rel="noopener">🔄 Obnovleniya qilish (Sayt / APK)</a>`+
+        `<button class="btn" onclick="closeModal()">Keyinroq</button>`+
+        `</div>`
+      );
+    }else if(manual){
+      toast(`✅ Eng so‘nggi versiya: v${APP_VERSION}`);
+    }
+  }catch(e){ if(manual) toast('Tekshirib bo‘lmadi.'); }
+}
+(function(){
+  if(!hasRealTg && !(authSession && authSession.uid) && navigator.onLine){
+    const g = $('authGate');
+    if(g) g.classList.add('on');
+  }
+  setTimeout(()=>checkAppVersionUpdate(false), 2200);
 })();
 </script>
 </body>
