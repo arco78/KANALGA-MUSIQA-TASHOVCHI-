@@ -7,6 +7,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>ARCO Coin — Zumrad Qishki Mavsum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
@@ -15,7 +18,7 @@
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{margin:0;padding:0;width:100%;height:100%;background:var(--em-dark);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+html,body{margin:0;padding:0;width:100%;height:100%;background:var(--em-dark);color:var(--txt);font-family:ui-rounded,"SF Pro Rounded","Plus Jakarta Sans","Outfit",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;overflow:hidden}
 input,button{font-family:inherit}
 input{user-select:text;-webkit-user-select:text}
 /* Photorealistic #5 Emerald Forest Background */
@@ -85,7 +88,7 @@ input{user-select:text;-webkit-user-select:text}
 .hero-l{display:flex;flex-direction:column;gap:2px;min-width:0}
 .bal-row{display:flex;align-items:center;gap:8px}
 .big-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4c2,#e2b14b 58%,#7d5316);color:#442905;font-size:19px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(240,204,108,.5)}
-.bal{font-size:38px;font-weight:900;line-height:1;letter-spacing:-.5px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fffbe0 15%,#edd180 65%,#b98d39 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 12px rgba(0,0,0,.75))}
+.bal{font-family:ui-rounded,"SF Pro Rounded","Outfit","Plus Jakarta Sans",-apple-system,sans-serif;font-size:38px;font-weight:800;line-height:1;letter-spacing:-.8px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fffbe0 15%,#edd180 65%,#b98d39 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 12px rgba(0,0,0,.75))}
 .skin-sub{font-size:11px;color:var(--sub);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .boost-pill{padding:7px 13px;border-radius:999px;background:linear-gradient(180deg,#f0cc6c,#b8862b);color:#1f1303;font-size:11.5px;font-weight:900;border:1px solid #fff0b8;cursor:pointer;white-space:nowrap;box-shadow:0 0 18px rgba(240,204,108,.45),inset 0 1px 0 rgba(255,255,255,.6)}
 .boost-pill.on{animation:pulseGold .9s infinite}
@@ -1119,126 +1122,293 @@ body.vip-anim-omega .vip-bg-fx{background:conic-gradient(from 0deg,rgba(250,204,
       <div id="shopProfilePane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0"></div>
     </section>
     <section class="view" id="v-owner">
-      <div class="gcard" style="padding:11px;border-color:rgba(250,204,21,.6)">
+      <div class="gcard own-hero-card" style="padding:11px;border-color:rgba(250,204,21,.6)">
         <div class="sec-h">
-          <div class="sec-t" style="color:#fef08a">👑 Owner Panel (Faqat siz)</div>
-          <button class="btn em" style="padding:5px 9px;font-size:10px" onclick="refreshOwnerPanel()">Yangilash</button>
+          <div class="sec-t" style="color:#fef08a">👑 Owner Super Panel</div>
+          <div style="display:flex;gap:5px">
+            <button class="btn em" style="padding:6px 10px;font-size:10.5px" onclick="refreshOwnerPanel();syncSuperCfg(false)">Yangilash</button>
+          </div>
         </div>
-        <div class="adm-stats-4" style="margin-top:8px">
-          <div class="adm-stat"><b id="ownPlayersCnt">0</b><span>O'yinchi</span></div>
+        <div class="adm-stats-4" style="margin-top:8px;grid-template-columns:repeat(5,1fr)">
+          <div class="adm-stat"><b id="ownPlayersCnt">0</b><span>O‘yinchi</span></div>
           <div class="adm-stat"><b id="ownAdminsCnt">0</b><span>Admin</span></div>
-          <div class="adm-stat"><b id="ownVipsCnt">0</b><span>15⭐ VIP</span></div>
+          <div class="adm-stat"><b id="ownVipsCnt">0</b><span>VIP</span></div>
           <div class="adm-stat"><b id="ownBansCnt">0</b><span>Ban</span></div>
+          <div class="adm-stat"><b id="ownLiveCnt">100</b><span>Live</span></div>
+        </div>
+        <div class="own-safety-bar" style="margin-top:8px">
+          <span class="own-safety-lbl">Xavfsizlik:</span>
+          <button type="button" class="own-sf-btn" id="sfBtn_confirm" onclick="setOwnerSafety('confirm')">Tasdiqlash</button>
+          <button type="button" class="own-sf-btn" id="sfBtn_instant" onclick="setOwnerSafety('instant')">Tezkor</button>
+          <button type="button" class="own-sf-btn" id="sfBtn_archive" onclick="setOwnerSafety('archive')">Arxiv</button>
+        </div>
+        <div class="own-tabs" id="ownTabs">
+          <button type="button" class="active" data-ot="general" onclick="switchOwnerTab('general')">Umumiy</button>
+          <button type="button" data-ot="players" onclick="switchOwnerTab('players')">O‘yinchilar</button>
+          <button type="button" data-ot="watch" onclick="switchOwnerTab('watch')">ARCO Watch</button>
+          <button type="button" data-ot="economy" onclick="switchOwnerTab('economy')">Iqtisod</button>
+          <button type="button" data-ot="archive" onclick="switchOwnerTab('archive')">Arxiv <span id="ownArchBadge">0</span></button>
         </div>
       </div>
-      <div class="gcard" id="ownTreasuryBox" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(74,222,128,.5)">
-        <div class="sec-h">
-          <div class="sec-t" style="font-size:12.5px;color:#86efac">🏦 Owner Xazina (Karta 100K + Treyd 300K)</div>
-          <button class="btn em" style="padding:4px 8px;font-size:10px" onclick="claimOwnerTreasury(true)">Qabul qilish</button>
+
+      <!-- TAB 1: UMUMIY -->
+      <div class="own-pane active" id="ownPane_general">
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(248,113,113,.45)">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px;color:#fca5a5">Tizim Holati &amp; Texnik Tanaffus</div>
+            <button type="button" class="btn" id="ownMaintToggle" style="padding:5px 10px;font-size:10.5px" onclick="toggleMaintenanceMode()">O‘chiq</button>
+          </div>
+          <input class="search" id="ownMaintMsg" placeholder="Texnik tanaffus xabari (masalan: Yangilanish ketyapti...)">
+          <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="saveMaintenanceMsg()">Xabarni saqlash</button>
         </div>
-        <div class="sec-s" id="ownTreasurySum">Jami tushum: 0 $ARCO</div>
-        <div class="tx-log" id="ownTreasuryList"><div class="empty">Hozircha to‘lovlar yo‘q</div></div>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
-        <div class="sec-t" style="font-size:12.5px">📣 Chat, Bot &amp; ARCO Watch SMS</div>
-        <input class="search" id="ownMsgInp" placeholder="O'yin chati / e'lon / bot xabar / Watch SMS...">
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#ffe58a" onclick="sendOwnerAnnouncement()">💬 Chat + E'lon</button>
-          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="sendBotBroadcastFromGame('xabar')">🤖 Bot + SMS</button>
-          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#7dd3fc;color:#bae6fd" onclick="sendGlobalWatchSms()">⌚ Faqat SMS</button>
-          <button class="btn red" style="padding:6px 8px;font-size:10.5px" onclick="clearOwnerAnnouncement()">O'chir</button>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
+          <div class="sec-t" style="font-size:12.5px">Chat, Bot &amp; ARCO Watch SMS</div>
+          <input class="search" id="ownMsgInp" placeholder="O‘yin chati / e’lon / bot xabar / Watch SMS...">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn" style="flex:1;padding:7px 8px;font-size:10.5px;border-color:#ffe58a" onclick="sendOwnerAnnouncement()">Chat + E’lon</button>
+            <button class="btn em" style="flex:1;padding:7px 8px;font-size:10.5px" onclick="sendBotBroadcastFromGame('xabar')">Bot + SMS</button>
+            <button class="btn" style="flex:1;padding:7px 8px;font-size:10.5px;border-color:#7dd3fc;color:#bae6fd" onclick="sendGlobalWatchSms()">Faqat SMS</button>
+            <button class="btn red" style="padding:7px 9px;font-size:10.5px" onclick="ownerExec({label:'E’lonni o‘chirish',type:'announcement',run:clearOwnerAnnouncement})">O‘chir</button>
+          </div>
+          <div class="sec-s" id="ownBcastStatus"></div>
         </div>
-        <div class="sec-s" id="ownBcastStatus"></div>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(52,211,153,.55)">
-        <div class="sec-t" style="font-size:12.5px;color:#6ee7b7">🎉 Haftalik Konkurs &amp; Referal SMS Nazorati</div>
-        <input class="search" id="ownContestTitle" placeholder="Konkurs nomi (masalan: Haftalik Ref Konkurs)">
-        <div style="display:flex;gap:6px">
-          <input class="search" id="ownContestPrize" placeholder="Mukofot (10M $ARCO)" style="flex:1.4">
-          <input class="search" id="ownContestDays" type="number" min="1" max="30" value="7" placeholder="Kun" style="flex:.6">
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(167,139,250,.55)">
+          <div class="sec-t" style="font-size:12.5px;color:#ddd6fe">Global Event &amp; Tezkor Promo</div>
+          <div class="sec-s" id="ownEventStatus">Hozirgi Event: x1</div>
+          <div style="display:flex;gap:5px">
+            <button class="btn" style="flex:1;padding:7px 4px;font-size:10.5px" onclick="setGlobalEvent(1)">x1 Off</button>
+            <button class="btn em" style="flex:1;padding:7px 4px;font-size:10.5px" onclick="setGlobalEvent(2)">x2</button>
+            <button class="btn em" style="flex:1;padding:7px 4px;font-size:10.5px" onclick="setGlobalEvent(3)">x3</button>
+            <button class="btn" style="flex:1;padding:7px 4px;font-size:10.5px;border-color:#facc15;color:#fef08a" onclick="setGlobalEvent(5)">x5</button>
+          </div>
+          <div style="display:flex;gap:5px;margin-top:2px">
+            <input class="search" id="ownPromoCode" placeholder="KOD (ARCO27)" style="flex:1.1">
+            <input class="search" id="ownPromoRew" type="number" min="1000" value="50000" placeholder="Summa" style="flex:1">
+            <input class="search" id="ownPromoLim" type="number" min="1" value="50" placeholder="Limit" style="flex:.7">
+          </div>
+          <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="createOwnerPromo()">Promo kod yaratish + SMS</button>
         </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="launchOwnerContest()">🎉 E'lon qilish</button>
-          <button class="btn red" style="padding:6px 10px;font-size:10.5px" onclick="endOwnerContest()">🏁 Yakunlash</button>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(52,211,153,.55)">
+          <div class="sec-t" style="font-size:12.5px;color:#6ee7b7">Haftalik Konkurs &amp; Referal SMS</div>
+          <input class="search" id="ownContestTitle" placeholder="Konkurs nomi (masalan: Haftalik Ref Konkurs)">
+          <div style="display:flex;gap:6px">
+            <input class="search" id="ownContestPrize" placeholder="Mukofot (10M $ARCO)" style="flex:1.4">
+            <input class="search" id="ownContestDays" type="number" min="1" max="30" value="7" placeholder="Kun" style="flex:.6">
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn em" style="flex:1;padding:7px;font-size:10.5px" onclick="launchOwnerContest()">E’lon qilish</button>
+            <button class="btn red" style="padding:7px 10px;font-size:10.5px" onclick="ownerExec({label:'Konkursni yakunlash',type:'contest',run:endOwnerContest})">Yakunlash</button>
+          </div>
+          <div class="sec-s" id="ownContestStatus">Holat: yuklanmoqda...</div>
+          <div class="vip-list" id="ownRefSmsList" style="max-height:150px"><div class="empty">Hali referal SMS yo‘q</div></div>
         </div>
-        <div class="sec-s" id="ownContestStatus">Holat: yuklanmoqda...</div>
-        <div class="sec-t" style="font-size:11px;margin-top:2px">🔗 So'nggi Referal SMS Jurnali</div>
-        <div class="vip-list" id="ownRefSmsList" style="max-height:170px"><div class="empty">Hali referal SMS yo'q</div></div>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(167,139,250,.55)">
-        <div class="sec-t" style="font-size:12.5px;color:#ddd6fe">⚡ Owner Ultimate — Global Event &amp; Promo</div>
-        <div class="sec-s" id="ownEventStatus">Hozirgi Event: x1</div>
-        <div style="display:flex;gap:5px">
-          <button class="btn" style="flex:1;padding:5px;font-size:10.5px" onclick="setGlobalEvent(1)">x1 Off</button>
-          <button class="btn em" style="flex:1;padding:5px;font-size:10.5px" onclick="setGlobalEvent(2)">x2</button>
-          <button class="btn em" style="flex:1;padding:5px;font-size:10.5px" onclick="setGlobalEvent(3)">x3</button>
-          <button class="btn" style="flex:1;padding:5px;font-size:10.5px;border-color:#facc15;color:#fef08a" onclick="setGlobalEvent(5)">x5 🔥</button>
-        </div>
-        <div style="display:flex;gap:5px;margin-top:4px">
-          <input class="search" id="ownPromoCode" placeholder="KOD (ARCO27)" style="flex:1.1">
-          <input class="search" id="ownPromoRew" type="number" min="1000" value="50000" placeholder="Summa" style="flex:1">
-          <input class="search" id="ownPromoLim" type="number" min="1" value="50" placeholder="Limit" style="flex:.7">
-        </div>
-        <button class="btn em" style="width:100%;padding:6px 8px;font-size:10.5px" onclick="createOwnerPromo()">🎁 Promo kod yaratish + SMS</button>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">📢 Kanal qo'shish / o'chirish</div>
-        <div style="display:flex;gap:6px">
-          <input class="search" id="ownChUserInp" placeholder="@kanal_nomi" style="flex:1.4">
-          <input class="search" id="ownChRewInp" type="number" min="0" value="50000" placeholder="Bonus" style="flex:0.8">
-          <button class="btn em" style="padding:6px 9px;font-size:10.5px" onclick="addCustomChannel()">+ Qo'sh</button>
-        </div>
-        <div class="vip-list" id="ownChList"><div class="empty">Faqat asosiy 2 kanal</div></div>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">⭐ VIP & Owner Temalar boshqaruvi (12 ta)</div>
-        <div class="sec-s">Adminlar VIP bera olmaydi — barcha 12 pulli tema (220⭐ Owner Supreme ham) faqat Owner tasdig‘i bilan ochiladi.</div>
-        <select class="vip-select" id="ownVipThemeSel" onchange="refreshOwnerPanel()"></select>
-        <div style="display:flex;gap:6px">
-          <input class="search" id="ownVipUidInp" placeholder="Telegram ID..." style="flex:1">
-          <button class="btn" style="padding:6px 9px;font-size:10.5px;border-color:#ffe58a" onclick="grantVipById(($('ownVipUidInp').value||'').trim(),($('ownVipThemeSel')&&$('ownVipThemeSel').value)||'admin_royal')">+ VIP ber</button>
-          <button class="btn red" style="padding:6px 9px;font-size:10.5px" onclick="revokeVipById(($('ownVipUidInp').value||'').trim(),($('ownVipThemeSel')&&$('ownVipThemeSel').value)||'admin_royal')">O'chir</button>
-        </div>
-        <div class="vip-list" id="ownVipList"><div class="empty">Yuklanmoqda...</div></div>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">👑 Admin berish / olish (Kengaytirilgan, VIP yopiq)</div>
-        <div style="display:flex;gap:6px">
-          <input class="search" id="ownAdmUidInp" placeholder="Telegram ID..." style="flex:1">
-          <button class="btn em" style="padding:6px 10px;font-size:11px" onclick="setAdminRole(($('ownAdmUidInp').value||'').trim(),true)">+ Admin</button>
-        </div>
-        <div class="vip-list" id="ownAdmList"><div class="empty">Yuklanmoqda...</div></div>
-      </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">💰 O'yinchini To'liq Boshqarish</div>
-        <div style="display:flex;gap:5px">
-          <input class="search" id="ownBalUidInp" placeholder="ID" style="flex:1.1">
-          <input class="search" id="ownBalAmtInp" type="number" placeholder="Summa" style="flex:1">
-        </div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('add')">+ Qo'sh</button>
-          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('sub')">- Ayir</button>
-          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#7dd3fc" onclick="adjustPlayerCoins('energy')">⚡ 100%</button>
-          <button class="btn" style="flex:1;padding:6px 8px;font-size:10.5px;border-color:#facc15" onclick="adjustPlayerCoins('aura')">₳ Aura</button>
-          <button class="btn red" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="adjustPlayerCoins('zero')">0 ga</button>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">Fasllar &amp; Firebase Sozlamalar</div>
+          <div class="season-row-btns">
+            <button class="btn" onclick="ownerForceSeason('spring')">Bahor</button>
+            <button class="btn" onclick="ownerForceSeason('summer')">Yoz</button>
+            <button class="btn" onclick="ownerForceSeason('autumn')">Kuz</button>
+            <button class="btn" onclick="ownerForceSeason('winter')">Qish</button>
+          </div>
+          <button class="btn em" style="width:100%" onclick="openOwner()">Firebase URL / Stars API / Lokal Reset</button>
         </div>
       </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(96,165,250,.45)">
-        <div class="sec-h">
-          <div class="sec-t" style="font-size:12.5px;color:#93c5fd">🛡️ Barcha Klanlar (Kim qo‘shildi / chiqdi)</div>
-          <button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">🔄</button>
+
+      <!-- TAB 2: O'YINCHILAR -->
+      <div class="own-pane" id="ownPane_players">
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(240,204,108,.45)">
+          <div class="sec-t" style="font-size:12.5px">O‘yinchini To‘liq Boshqarish (Qo‘sh / Ayir / O‘chir)</div>
+          <div style="display:flex;gap:5px">
+            <input class="search" id="ownBalUidInp" placeholder="Telegram ID..." style="flex:1.15">
+            <input class="search" id="ownBalAmtInp" type="number" placeholder="Miqdor" style="flex:.85">
+          </div>
+          <div class="own-btn-grid">
+            <button class="btn em" onclick="ownerAdjustPlayer('add')">+ Coin</button>
+            <button class="btn" onclick="ownerAdjustPlayer('sub')">− Coin</button>
+            <button class="btn" style="border-color:#fde68a" onclick="ownerAdjustPlayer('set')">= Coin</button>
+            <button class="btn" style="border-color:#c4b5fd" onclick="ownerAdjustPlayer('aura')">+ Aura</button>
+            <button class="btn" style="border-color:#7dd3fc" onclick="ownerAdjustPlayer('energy')">Energiya 100%</button>
+            <button class="btn" style="border-color:#6ee7b7" onclick="ownerAdjustPlayer('taplv')">Tap Lv +</button>
+            <button class="btn" style="border-color:#86efac" onclick="ownerAdjustPlayer('card_add')">+ Karta</button>
+            <button class="btn red" onclick="ownerAdjustPlayer('card_del')">Karta ol</button>
+            <button class="btn" style="border-color:#38bdf8" onclick="ownerAdjustPlayer('sim_del')">eSIM ol</button>
+            <button class="btn" style="border-color:#f9a8d4" onclick="ownerAdjustPlayer('ban')">Ban</button>
+            <button class="btn em" onclick="ownerAdjustPlayer('unban')">Unban</button>
+            <button class="btn red" onclick="ownerAdjustPlayer('zero')">0 ga tushir</button>
+          </div>
+          <button class="btn red" style="width:100%;padding:8px;font-size:11px" onclick="ownerDeletePlayerFull()">O‘yinchini butunlay o‘chirish (Arxivga saqlab)</button>
+          <div class="sec-s" id="ownPlActionInfo">O‘yinchi ID ni kiriting yoki pastdagi ro‘yxatdan tanlang.</div>
         </div>
-        <div class="vip-list" id="ownClansList" style="max-height:220px"><div class="empty">Yuklanmoqda...</div></div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px">Barcha O‘yinchilar Ro‘yxati</div>
+            <button class="btn" style="padding:4px 8px;font-size:10px" onclick="renderOwnerPlayersList()">Yangilash</button>
+          </div>
+          <input class="search" id="ownPlSearchInp" placeholder="Ism, @nik yoki ID qidirish..." oninput="renderOwnerPlayersList()">
+          <div class="vip-list" id="ownPlList" style="max-height:240px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">VIP &amp; Owner Temalar (22 ta)</div>
+          <select class="vip-select" id="ownVipThemeSel" onchange="refreshOwnerPanel()"></select>
+          <div style="display:flex;gap:6px">
+            <input class="search" id="ownVipUidInp" placeholder="Telegram ID..." style="flex:1">
+            <button class="btn" style="padding:7px 9px;font-size:10.5px;border-color:#ffe58a" onclick="grantVipById(($('ownVipUidInp').value||'').trim(),($('ownVipThemeSel')&&$('ownVipThemeSel').value)||'admin_royal')">+ VIP</button>
+            <button class="btn red" style="padding:7px 9px;font-size:10.5px" onclick="ownerExec({label:'VIP temani olish',type:'vip',run:()=>revokeVipById(($('ownVipUidInp').value||'').trim(),($('ownVipThemeSel')&&$('ownVipThemeSel').value)||'admin_royal')})">O‘chir</button>
+          </div>
+          <div class="vip-list" id="ownVipList" style="max-height:170px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">Adminlar Boshqaruvi</div>
+          <div style="display:flex;gap:6px">
+            <input class="search" id="ownAdmUidInp" placeholder="Telegram ID..." style="flex:1">
+            <button class="btn em" style="padding:7px 10px;font-size:11px" onclick="setAdminRole(($('ownAdmUidInp').value||'').trim(),true)">+ Admin</button>
+          </div>
+          <div class="vip-list" id="ownAdmList" style="max-height:170px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
       </div>
-      <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-        <div class="sec-t" style="font-size:12.5px">📦 Fasllar Test & Sozlamalar</div>
-        <div class="season-row-btns">
-          <button class="btn" onclick="ownerForceSeason('spring')">🌸 Bahor</button>
-          <button class="btn" onclick="ownerForceSeason('summer')">☀️ Yoz</button>
-          <button class="btn" onclick="ownerForceSeason('autumn')">🍂 Kuz</button>
-          <button class="btn" onclick="ownerForceSeason('winter')">❄️ Qish</button>
+
+      <!-- TAB 3: ARCO WATCH -->
+      <div class="own-pane" id="ownPane_watch">
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(125,211,252,.5)">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px;color:#bae6fd">ARCO Watch Global Nazorat</div>
+            <button type="button" class="btn em" id="ownWatchToggleBtn" style="padding:5px 10px;font-size:10.5px" onclick="toggleSuperFeature('watchEnabled')">Yoqiq</button>
+          </div>
+          <div class="sec-s">Bosh ekran profil joylashuvi (barcha uchun majburiy yoki standart):</div>
+          <div style="display:flex;gap:5px">
+            <button class="btn" style="flex:1;padding:7px 4px;font-size:10.5px" onclick="ownerPushWatchLayout('split')">Ajratilgan</button>
+            <button class="btn" style="flex:1;padding:7px 4px;font-size:10.5px" onclick="ownerPushWatchLayout('top')">Tepada</button>
+            <button class="btn" style="flex:1;padding:7px 4px;font-size:10.5px" onclick="ownerPushWatchLayout('bottom')">Pastda</button>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="btn em" style="flex:1;padding:7px;font-size:10.5px" onclick="if(window.ARCO_OS)ARCO_OS.open(true)">Soatni ochish</button>
+            <button class="btn" style="flex:1;padding:7px;font-size:10.5px;border-color:#7dd3fc" onclick="sendGlobalWatchSmsPrompt()">Soatga SMS</button>
+            <button class="btn red" style="flex:1;padding:7px;font-size:10.5px" onclick="ownerResetWatchGlobal()">Watch Reset</button>
+          </div>
         </div>
-        <button class="btn em" style="width:100%" onclick="openOwner()">⚙️ Firebase URL / Stars API / Reset</button>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(167,139,250,.48)">
+          <div class="sec-t" style="font-size:12.5px;color:#ddd6fe">Yangi Live Tema Qo‘shish</div>
+          <input class="search" id="ownNewThName" placeholder="Tema nomi (masalan: Samarkand Gold)">
+          <div style="display:flex;gap:5px">
+            <select class="vip-select" id="ownNewThCat" style="flex:1">
+              <option value="smooth">Silliq</option>
+              <option value="particles">Zarrachali</option>
+              <option value="calm">Sokin</option>
+            </select>
+            <select class="vip-select" id="ownNewThFx" style="flex:1">
+              <option value="none">Effektsiz</option>
+              <option value="stars">Yulduzlar</option>
+              <option value="gold">Oltin chang</option>
+              <option value="ember">Uchqunlar</option>
+              <option value="rain">Yomg‘ir</option>
+              <option value="snow">Qor</option>
+              <option value="prism">Prizma</option>
+              <option value="firefly">Yaltiroq</option>
+              <option value="orb">Sharcha</option>
+              <option value="comet">Kometa</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <label class="sec-s" style="flex:1;display:flex;align-items:center;gap:5px">Rang 1 <input type="color" id="ownNewThC1" value="#0f172a" class="own-col"></label>
+            <label class="sec-s" style="flex:1;display:flex;align-items:center;gap:5px">Rang 2 <input type="color" id="ownNewThC2" value="#0ea5e9" class="own-col"></label>
+            <label class="sec-s" style="flex:1;display:flex;align-items:center;gap:5px">Rang 3 <input type="color" id="ownNewThC3" value="#f0cc6c" class="own-col"></label>
+          </div>
+          <button class="btn em" style="width:100%;padding:8px;font-size:11px" onclick="ownerAddCustomLiveTheme()">+ Live Tema Qo‘shish</button>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px">Live Temalar Boshqaruvi (<span id="ownThVisCnt">100</span>)</div>
+            <button class="btn" style="padding:4px 8px;font-size:10px" onclick="ownerUnhideAllThemes()">Hammasini och</button>
+          </div>
+          <input class="search" id="ownThSearchInp" placeholder="Tema nomi qidirish..." oninput="renderOwnerThemesList()">
+          <div class="vip-list" id="ownThemesList" style="max-height:260px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: IQTISOD -->
+      <div class="own-pane" id="ownPane_economy">
+        <div class="gcard" id="ownTreasuryBox" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(74,222,128,.5)">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px;color:#86efac">Owner Xazina</div>
+            <button class="btn em" style="padding:5px 9px;font-size:10px" onclick="claimOwnerTreasury(true)">Qabul qilish</button>
+          </div>
+          <div class="sec-s" id="ownTreasurySum">Jami tushum: 0 $ARCO</div>
+          <div class="tx-log" id="ownTreasuryList"><div class="empty">Hozircha to‘lovlar yo‘q</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">Bo‘limlarni Yoqish / O‘chirish</div>
+          <div class="own-feat-grid" id="ownFeatGrid"></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">Do‘kon Narx Koeffitsienti</div>
+          <div class="sec-s" id="ownMultLbl">Hozirgi narx: x1</div>
+          <div style="display:flex;gap:5px">
+            <button class="btn" style="flex:1;padding:6px;font-size:10.5px" onclick="ownerSetPriceMult(0.5)">x0.5</button>
+            <button class="btn em" style="flex:1;padding:6px;font-size:10.5px" onclick="ownerSetPriceMult(1)">x1</button>
+            <button class="btn" style="flex:1;padding:6px;font-size:10.5px" onclick="ownerSetPriceMult(2)">x2</button>
+            <button class="btn" style="flex:1;padding:6px;font-size:10.5px" onclick="ownerSetPriceMult(3)">x3</button>
+            <button class="btn" style="flex:1;padding:6px;font-size:10.5px" onclick="ownerSetPriceMult(5)">x5</button>
+          </div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px">Auksion Lotlari</div>
+            <button class="btn" style="padding:4px 8px;font-size:10px" onclick="renderOwnerEconomyLists()">Yangilash</button>
+          </div>
+          <div class="vip-list" id="ownAucList" style="max-height:170px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px">eSIM (+111) Raqamlar</div>
+            <button class="btn" style="padding:4px 8px;font-size:10px" onclick="renderOwnerEconomyLists()">Yangilash</button>
+          </div>
+          <div style="display:flex;gap:5px">
+            <input class="search" id="ownSimNumInp" placeholder="6 xonali (777777)" maxlength="8" style="flex:1">
+            <input class="search" id="ownSimUidInp" placeholder="ID (bo‘sh = o‘chirish)" style="flex:1">
+            <button class="btn em" style="padding:6px 9px;font-size:10.5px" onclick="ownerAssignOrFreeSim()">Bajar</button>
+          </div>
+          <div class="vip-list" id="ownSimList" style="max-height:160px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">Kanallar (Qo‘shish / O‘chirish)</div>
+          <div style="display:flex;gap:6px">
+            <input class="search" id="ownChUserInp" placeholder="@kanal_nomi" style="flex:1.4">
+            <input class="search" id="ownChRewInp" type="number" min="0" value="50000" placeholder="Bonus" style="flex:.8">
+            <button class="btn em" style="padding:6px 9px;font-size:10.5px" onclick="addCustomChannel()">+ Qo‘sh</button>
+          </div>
+          <div class="vip-list" id="ownChList"><div class="empty">Faqat asosiy 2 kanal</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px">Klanlar</div>
+            <button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">Yangilash</button>
+          </div>
+          <div class="vip-list" id="ownClansList" style="max-height:180px"><div class="empty">Yuklanmoqda...</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(248,113,113,.5)">
+          <div class="sec-t" style="font-size:12.5px;color:#fca5a5">Global Tozalash Amallari</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn red" style="flex:1;padding:7px;font-size:10.5px" onclick="ownerClearGlobalChat()">Chatni tozalash</button>
+            <button class="btn red" style="flex:1;padding:7px;font-size:10.5px" onclick="ownerClearAllAuctions()">Auksionlarni o‘chir</button>
+            <button class="btn red" style="flex:1;padding:7px;font-size:10.5px" onclick="ownerClearTreasury()">Xazinani nolga</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ARXIV -->
+      <div class="own-pane" id="ownPane_archive">
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
+          <div class="sec-h">
+            <div class="sec-t" style="font-size:12.5px;color:#fde68a">Arxiv va Qayta Tiklash Ombori</div>
+            <button class="btn red" style="padding:4px 9px;font-size:10px" onclick="ownerPurgeAllArchive()">Tozalash</button>
+          </div>
+          <div class="sec-s">O‘chirilgan o‘yinchi, tema, auksion, kanal va eSIM yozuvlari shu yerda saqlanadi.</div>
+          <div class="vip-list" id="ownArchiveList" style="max-height:260px"><div class="empty">Arxiv bo‘sh</div></div>
+        </div>
+        <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+          <div class="sec-t" style="font-size:12.5px">Oxirgi Owner Amallari Jurnali</div>
+          <div class="vip-list" id="ownActionLogList" style="max-height:190px"><div class="empty">Hali amal yo‘q</div></div>
+        </div>
       </div>
     </section>
     <section class="view" id="v-admin">
@@ -1316,7 +1486,7 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
 const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_muzzz',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_1_NAME='@arco_muzzz',CHANNEL_2_NAME='@arcocoin_news',BOT_USER='musiqatashabot',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=15,BANK_CARD_COST=100000,TRADE_UNLOCK_COST=300000;
 const resolveTgUser=()=>{
-  const clean=u=>{if(!u||typeof u!=='object'||!u.id)return null;const id=String(u.id).replace(/[^0-9]/g,'');if(!id)return null;return {id,username:u.username?String(u.username).replace(/^@/,''):'',first_name:u.first_name?String(u.first_name):'',photo_url:(u.photo_url&&/^https?:\/\//i.test(u.photo_url))?String(u.photo_url):''};};
+  const clean=u=>{if(!u||typeof u!=='object'||!u.id)return null;const id=String(u.id).replace(/[^0-9]/g,'');if(!id)return null;return {id,username:u.username?String(u.username).replace(/^@/,''):'',first_name:u.first_name?String(u.first_name):'',last_name:u.last_name?String(u.last_name):'',photo_url:(u.photo_url&&/^https?:\/\//i.test(u.photo_url))?String(u.photo_url):''};};
   const fromInitStr=raw=>{try{if(!raw)return null;const p=new URLSearchParams(raw);const u=p.get('user');return u?clean(JSON.parse(u)):null;}catch(e){return null;}};
   try{
     const direct=clean(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user);
@@ -2377,7 +2547,7 @@ function renderProfile(){
       <div class="prof-row"><span>Karta (ARCO Bank)</span><b>${(S.bankCard||isOwner||isAdminUser(myId))?'✅ '+esc(isOwner?'ARCO OWNER':isAdminUser(myId)?'ARCO ADMIN':(CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0]).name)+' (••'+esc(genCardNumber(myId).slice(-4))+')':'🔒 Ochilmagan (5K–1B)'}</b></div>
       <div class="prof-row"><span>Valyuta (${CURRENCY_CODE})</span><b>${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE} (1 ${CURRENCY_SYM} = ${fmt(CURRENCY_RATE)} $ARCO)</b></div>
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v42 (250 Aura + 10 Animatsiyali VIP 250–1100⭐)</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v44 (100 Live Watch · Profil · Owner Super)</b></div>
     </div>
   `;
 }
@@ -4249,6 +4419,431 @@ if(hasRealTg){hydrateFromCloud().finally(()=>{syncConfigAndStatus();syncIncoming
 updateStaffUI();renderDynamicChannels();
 $('soundBtn').classList.toggle('muted',!S.musicOn);setUserAvatar();applyAvaFrame();applyLang();applyTheme(S.theme);applyCoinAura();renderThemes();renderNotifBar();renderTop();renderSpinWheel();
 if(window._seasonChangedToast){const ns=window._seasonChangedToast;delete window._seasonChangedToast;setTimeout(()=>toast(`${ns.emoji} ${ns.name} mavsumi boshlandi! Yangi fasl ochildi!`),700);}
+
+/* === v44: OWNER SUPER CONTROL CENTER (ARCO Coin + ARCO Watch) === */
+const SUPER_CFG_KEY='arco_super_cfg_v1',ARCHIVE_KEY='arco_archive_v1',OWN_LOG_KEY='arco_own_log_v1',OWN_SAFE_KEY='arco_own_safety_v1';
+const FEAT_LIST=[
+  ['watchEnabled','ARCO Watch'],['auctionsEnabled','Auksion'],['bankEnabled','Bank'],
+  ['simEnabled','eSIM (+111)'],['shopEnabled','Do‘kon'],['chatEnabled','Chat'],
+  ['tradeEnabled','Treyd'],['clansEnabled','Klanlar']
+];
+let superCfg={watchEnabled:true,auctionsEnabled:true,bankEnabled:true,simEnabled:true,shopEnabled:true,chatEnabled:true,tradeEnabled:true,clansEnabled:true,maintenance:false,maintenanceMsg:'',priceMult:1,forcedWatchLayout:'',forcedWatchTheme:'',hiddenThemes:[],customThemes:[]};
+let archiveVault=[];
+let ownActionLog=[];
+let ownSafetyMode='confirm';
+try{const s=JSON.parse(localStorage.getItem(SUPER_CFG_KEY)||'null');if(s&&typeof s==='object')superCfg=Object.assign(superCfg,s);}catch(e){}
+try{const a=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');if(Array.isArray(a))archiveVault=a;}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(OWN_LOG_KEY)||'[]');if(Array.isArray(l))ownActionLog=l;}catch(e){}
+try{const m=localStorage.getItem(OWN_SAFE_KEY);if(m==='confirm'||m==='instant'||m==='archive')ownSafetyMode=m;}catch(e){}
+window.ARCO_SUPER_CFG=superCfg;
+
+function saveSuperLocal(){try{localStorage.setItem(SUPER_CFG_KEY,JSON.stringify(superCfg));}catch(e){}window.ARCO_SUPER_CFG=superCfg;}
+function saveArchiveLocal(){try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify(archiveVault.slice(0,120)));}catch(e){}}
+function logOwnerAction(txt){
+  ownActionLog.unshift({txt:String(txt||'Amal'),at:Date.now()});
+  if(ownActionLog.length>40)ownActionLog=ownActionLog.slice(0,40);
+  try{localStorage.setItem(OWN_LOG_KEY,JSON.stringify(ownActionLog));}catch(e){}
+  renderOwnerArchiveUI();
+}
+function addToArchive(type,label,payload){
+  const item={id:'arc_'+Date.now()+'_'+Math.floor(Math.random()*9999),type:String(type||'item'),label:String(label||'Yozuv'),payload:payload||null,deletedAt:Date.now()};
+  archiveVault.unshift(item);
+  if(archiveVault.length>120)archiveVault=archiveVault.slice(0,120);
+  saveArchiveLocal();
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(isOwner&&base){fetch(`${base}/config/archive.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[item.id]:item})}).catch(()=>{});}
+  renderOwnerArchiveUI();
+  return item;
+}
+async function patchSuperCfg(patchObj){
+  superCfg=Object.assign({},superCfg,patchObj);
+  saveSuperLocal();
+  applySuperCfgEffects();
+  if(!isOwner)return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(base){
+    try{await fetch(`${base}/config/super.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(patchObj)});}catch(e){}
+  }
+}
+async function syncSuperCfg(silent){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;if(!base)return;
+  try{
+    const [sr,ar]=await Promise.all([
+      fetch(`${base}/config/super.json`).catch(()=>null),
+      isOwner?fetch(`${base}/config/archive.json`).catch(()=>null):Promise.resolve(null)
+    ]);
+    if(sr&&sr.ok){
+      const d=await sr.json().catch(()=>null);
+      if(d&&typeof d==='object'){
+        superCfg=Object.assign({},superCfg,d);
+        if(!Array.isArray(superCfg.hiddenThemes))superCfg.hiddenThemes=[];
+        if(!Array.isArray(superCfg.customThemes))superCfg.customThemes=[];
+        saveSuperLocal();
+        applySuperCfgEffects();
+      }
+    }
+    if(ar&&ar.ok){
+      const a=await ar.json().catch(()=>null);
+      if(a&&typeof a==='object'){
+        const list=Object.values(a).filter(x=>x&&x.id).sort((x,y)=>(y.deletedAt||0)-(x.deletedAt||0));
+        archiveVault=list.slice(0,120);
+        saveArchiveLocal();
+      }
+    }
+    if(isOwner&&!silent){renderOwnerSuperUI();renderOwnerThemesList();renderOwnerEconomyLists();renderOwnerArchiveUI();}
+  }catch(e){}
+}
+function applySuperCfgEffects(){
+  if(window.ARCO_OS&&typeof window.ARCO_OS.refreshSuperWatch==='function')window.ARCO_OS.refreshSuperWatch();
+  let bn=document.getElementById('arcoMaintBanner');
+  if(superCfg.maintenance&&!isOwner){
+    if(!bn){bn=document.createElement('div');bn.id='arcoMaintBanner';bn.style.cssText='position:fixed;inset:0;z-index:9998;background:rgba(3,12,9,.94);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff';document.body.appendChild(bn);}
+    bn.innerHTML=`<div class="gcard" style="max-width:340px;padding:22px;border-color:rgba(250,204,21,.5)"><h3 style="margin:0 0 8px;color:#fef08a">Texnik Tanaffus</h3><p style="margin:0;font-size:13px;opacity:.9">${esc(superCfg.maintenanceMsg||'Ilovada yangilanish ishlari olib borilmoqda. Tez orada qaytamiz!')}</p></div>`;
+  }else if(bn){bn.remove();}
+}
+function setOwnerSafety(mode){
+  if(!isOwner)return;
+  ownSafetyMode=mode;
+  try{localStorage.setItem(OWN_SAFE_KEY,mode);}catch(e){}
+  renderOwnerSafetyUI();
+  toast(mode==='confirm'?'Tasdiqlash rejimi yoqildi':mode==='instant'?'Tezkor 1-bosish rejimi yoqildi':'Arxiv + Himoya rejimi yoqildi');
+}
+function renderOwnerSafetyUI(){
+  ['confirm','instant','archive'].forEach(m=>{const b=$('sfBtn_'+m);if(b)b.classList.toggle('active',ownSafetyMode===m);});
+}
+function ownerExec(opts){
+  if(!isOwner)return toast('Faqat Owner uchun!');
+  const doRun=async()=>{
+    if(opts.archive)addToArchive(opts.type||'item',opts.label||'Yozuv',opts.archive);
+    await opts.run();
+    logOwnerAction(opts.label||'Amal bajarildi');
+  };
+  if(ownSafetyMode==='instant'){doRun();return;}
+  if(ownSafetyMode==='archive'){
+    if(opts.danger){
+      openModal(`<h3>Tasdiqlash (Arxiv bilan)</h3><p>${esc(opts.label||'Ushbu amalni')} bajarishdan oldin nusxa Arxivga saqlanadi.</p><div style="display:flex;gap:8px"><button class="btn red" style="flex:1" id="ownCfmYes">Ha, bajarish</button><button class="btn" style="flex:1" onclick="closeModal()">Bekor</button></div>`);
+      const y=$('ownCfmYes');if(y)y.onclick=()=>{closeModal();doRun();};
+      return;
+    }
+    doRun();return;
+  }
+  openModal(`<h3>Tasdiqlash</h3><p>Haqiqatan ham "${esc(opts.label||'amal')}" bajarilsinmi?</p><div style="display:flex;gap:8px"><button class="btn ${opts.danger?'red':'em'}" style="flex:1" id="ownCfmYes">Tasdiqlash</button><button class="btn" style="flex:1" onclick="closeModal()">Bekor</button></div>`);
+  const y=$('ownCfmYes');if(y)y.onclick=()=>{closeModal();doRun();};
+}
+function switchOwnerTab(tab){
+  document.querySelectorAll('#ownTabs button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-ot')===tab));
+  document.querySelectorAll('.own-pane').forEach(p=>p.classList.toggle('active',p.id==='ownPane_'+tab));
+  if(tab==='players')renderOwnerPlayersList();
+  if(tab==='watch')renderOwnerThemesList();
+  if(tab==='economy')renderOwnerEconomyLists();
+  if(tab==='archive')renderOwnerArchiveUI();
+}
+function renderOwnerSuperUI(){
+  renderOwnerSafetyUI();
+  const mt=$('ownMaintToggle');
+  if(mt){mt.textContent=superCfg.maintenance?'Yoqiq (Yopiq)':'O‘chiq';mt.className='btn '+(superCfg.maintenance?'red':'em');}
+  if($('ownMaintMsg')&&!$('ownMaintMsg').value)$('ownMaintMsg').value=superCfg.maintenanceMsg||'';
+  const wt=$('ownWatchToggleBtn');
+  if(wt){wt.textContent=superCfg.watchEnabled!==false?'Yoqiq':'O‘chiq';wt.className='btn '+(superCfg.watchEnabled!==false?'em':'red');}
+  const fg=$('ownFeatGrid');
+  if(fg){
+    fg.innerHTML=FEAT_LIST.map(([k,n])=>{
+      const on=superCfg[k]!==false;
+      return `<button type="button" class="btn ${on?'em':'red'}" style="padding:7px 6px;font-size:10px" onclick="toggleSuperFeature('${k}')">${esc(n)}: ${on?'ON':'OFF'}</button>`;
+    }).join('');
+  }
+  if($('ownMultLbl'))$('ownMultLbl').textContent=`Hozirgi narx koeffitsienti: x${superCfg.priceMult||1}`;
+  if(window.ARCO_OS&&typeof window.ARCO_OS.getLiveThemes==='function'){
+    const cnt=window.ARCO_OS.getLiveThemes(true).length;
+    if($('ownLiveCnt'))$('ownLiveCnt').textContent=String(cnt);
+    if($('ownThVisCnt'))$('ownThVisCnt').textContent=String(cnt);
+  }
+}
+async function toggleMaintenanceMode(){
+  const next=!superCfg.maintenance;
+  await patchSuperCfg({maintenance:next});
+  logOwnerAction(next?'Texnik tanaffus YOQILDI':'Texnik tanaffus O‘CHIRILDI');
+  renderOwnerSuperUI();
+  toast(next?'Texnik tanaffus yoqildi!':'Texnik tanaffus o‘chirildi!');
+}
+async function saveMaintenanceMsg(){
+  const msg=($('ownMaintMsg')&&$('ownMaintMsg').value||'').trim();
+  await patchSuperCfg({maintenanceMsg:msg});
+  logOwnerAction('Tanaffus xabari yangilandi');
+  toast('Saqlandi!');
+}
+async function toggleSuperFeature(key){
+  const cur=superCfg[key]!==false;
+  await patchSuperCfg({[key]:!cur});
+  const nm=(FEAT_LIST.find(x=>x[0]===key)||[key,key])[1];
+  logOwnerAction(`${nm}: ${!cur?'YOQILDI':'O‘CHIRILDI'}`);
+  renderOwnerSuperUI();
+  toast(`${nm}: ${!cur?'yoqildi':'o‘chirildi'}`);
+}
+async function ownerSetPriceMult(m){
+  await patchSuperCfg({priceMult:Number(m)||1});
+  logOwnerAction(`Do‘kon narx koeffitsienti: x${m}`);
+  renderOwnerSuperUI();
+  toast(`Narx koeffitsienti: x${m}`);
+}
+function renderOwnerPlayersList(){
+  const el=$('ownPlList');if(!el)return;
+  const q=(($('ownPlSearchInp')&&$('ownPlSearchInp').value)||'').trim().toLowerCase();
+  const list=(admRowsCache||[]).filter(u=>!q||String(u.name||'').toLowerCase().includes(q)||String(u.id).includes(q));
+  el.innerHTML=list.length?list.slice(0,80).map(u=>{
+    const isOwnU=u.id===OWNER_ID,isAdm=adminIds.has(u.id),isBan=bannedIds.has(u.id);
+    const tag=isOwnU?'OWNER · ':isAdm?'ADMIN · ':isBan?'BAN · ':'';
+    return `<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${tag}${esc(u.name)}</div><div class="sec-s" style="font-size:9.5px">ID: ${esc(u.id)} · ${fmtS(u.bal)} $ARCO</div></div><button class="btn em" style="padding:5px 9px;font-size:10px" onclick="$('ownBalUidInp').value='${esc(u.id)}';$('ownVipUidInp').value='${esc(u.id)}';$('ownAdmUidInp').value='${esc(u.id)}';$('ownPlActionInfo').textContent='Tanlandi: ${esc(u.name)} (${esc(u.id)})';toast('Tanlandi: ${esc(u.id)}')">Tanla</button></div>`;
+  }).join(''):'<div class="empty">O‘yinchi topilmadi</div>';
+}
+async function ownerAdjustPlayer(mode){
+  if(!isOwner)return;
+  const uid=($('ownBalUidInp').value||'').trim();
+  const amt=Math.floor(safeNum($('ownBalAmtInp').value,0,1e14));
+  if(!/^[0-9]{3,25}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  if(mode==='ban')return ownerExec({label:`ID ${uid} ni bloklash`,type:'ban',danger:true,run:()=>setBanPlayer(uid,true)});
+  if(mode==='unban')return ownerExec({label:`ID ${uid} ni blokdan chiqarish`,type:'ban',run:()=>setBanPlayer(uid,false)});
+  if(mode==='zero')return ownerExec({label:`ID ${uid} balansini 0 ga tushirish`,type:'player_reset',danger:true,archive:{uid,bal:(admRowsCache.find(x=>x.id===uid)||{}).bal||0},run:()=>adjustPlayerCoins('zero')});
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
+  if(mode==='set'){
+    return ownerExec({label:`ID ${uid} balansini ${fmt(amt)} ga o‘rnatish`,type:'coin_set',run:async()=>{
+      const [csR,plR]=await Promise.all([fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`),fetch(`${base}/players/${encodeURIComponent(uid)}.json`)]);
+      const cs=csR.ok?await csR.json():null,pl=plR.ok?await plR.json():null;
+      if(cs&&typeof cs==='object'){cs.balance=amt;cs.updatedAt=now;await fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({balance:amt,updatedAt:now})});}
+      if(pl&&typeof pl==='object'){await fetch(`${base}/players/${encodeURIComponent(uid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({bal:amt,t:now})});}
+      await fetch(`${base}/owner_adjustments/${encodeURIComponent(uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'set',amount:amt,by:myId,at:now})});
+      if(uid===String(myId)){S.balance=amt;save();renderTop();}
+      toast(`ID ${uid}: balans = ${fmt(amt)}`);refreshOwnerPanel();
+    }});
+  }
+  if(mode==='taplv'||mode==='card_add'||mode==='card_del'||mode==='sim_del'){
+    return ownerExec({label:`ID ${uid} uchun ${mode}`,type:'player_mod',danger:mode.endsWith('_del'),run:async()=>{
+      const patch={updatedAt:now};
+      if(mode==='taplv')patch.tapLevel=Math.max(1,amt||10);
+      if(mode==='card_add')patch.bankCard={tier:'vip',openedAt:now,byOwner:true};
+      if(mode==='card_del')patch.bankCard=null;
+      if(mode==='sim_del'){patch.simNum='';patch.simTier='';}
+      await fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(patch)});
+      if(uid===String(myId)){
+        if(mode==='taplv')S.tapLevel=patch.tapLevel;
+        if(mode==='card_add')S.bankCard=patch.bankCard;
+        if(mode==='card_del')S.bankCard=null;
+        if(mode==='sim_del'){S.simNum='';S.simTier='';}
+        save();renderTop();
+      }
+      toast(`ID ${uid} yangilandi!`);refreshOwnerPanel();
+    }});
+  }
+  return adjustPlayerCoins(mode);
+}
+async function ownerDeletePlayerFull(){
+  const uid=($('ownBalUidInp').value||'').trim();
+  if(!/^[0-9]{3,25}$/.test(uid))return toast('Telegram ID noto‘g‘ri!');
+  if(uid===OWNER_ID)return toast('Ownerni o‘chirib bo‘lmaydi!');
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  const [csR,plR]=await Promise.all([fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`).catch(()=>null),fetch(`${base}/players/${encodeURIComponent(uid)}.json`).catch(()=>null)]);
+  const snap={uid,cloudSave:csR&&csR.ok?await csR.json().catch(()=>null):null,player:plR&&plR.ok?await plR.json().catch(()=>null):null};
+  ownerExec({
+    label:`O‘yinchi ID ${uid} ni butunlay o‘chirish`,
+    type:'player',danger:true,archive:snap,
+    run:async()=>{
+      await Promise.all([
+        fetch(`${base}/players/${encodeURIComponent(uid)}.json`,{method:'DELETE'}),
+        fetch(`${base}/cloud_saves/${encodeURIComponent(uid)}.json`,{method:'DELETE'}),
+        fetch(`${base}/admins/${encodeURIComponent(uid)}.json`,{method:'DELETE'}),
+        fetch(`${base}/banned/${encodeURIComponent(uid)}.json`,{method:'DELETE'})
+      ]);
+      toast(`ID ${uid} o‘chirildi (Arxivda saqlandi)!`);
+      refreshOwnerPanel();
+    }
+  });
+}
+function ownerPushWatchLayout(layout){
+  patchSuperCfg({forcedWatchLayout:layout}).then(()=>{
+    if(window.ARCO_OS&&window.ARCO_OS.applyIdLayout)window.ARCO_OS.applyIdLayout(layout);
+    logOwnerAction(`ARCO Watch profil joylashuvi: ${layout}`);
+    toast(`Soat joylashuvi: ${layout}`);
+  });
+}
+function sendGlobalWatchSmsPrompt(){
+  openModal(`<h3>Soatga Global SMS</h3><input class="search" id="ownWsmsTxt" placeholder="Soat ekraniga xabar..."><div style="display:flex;gap:8px"><button class="btn em" style="flex:1" onclick="const v=$('ownWsmsTxt').value.trim();if(v){$('ownMsgInp').value=v;closeModal();sendGlobalWatchSms();}">Yuborish</button><button class="btn" style="flex:1" onclick="closeModal()">Bekor</button></div>`);
+}
+function ownerResetWatchGlobal(){
+  ownerExec({
+    label:'ARCO Watch sozlamalarini nolga tushirish',type:'watch_cfg',danger:true,
+    archive:{forcedWatchLayout:superCfg.forcedWatchLayout,forcedWatchTheme:superCfg.forcedWatchTheme,hiddenThemes:superCfg.hiddenThemes},
+    run:async()=>{
+      await patchSuperCfg({forcedWatchLayout:'',forcedWatchTheme:'',hiddenThemes:[],watchEnabled:true});
+      try{localStorage.removeItem('arco_os_v1_live');localStorage.removeItem('arco_os_v1_idlayout');}catch(e){}
+      renderOwnerSuperUI();renderOwnerThemesList();
+      toast('ARCO Watch tiklandi!');
+    }
+  });
+}
+async function ownerAddCustomLiveTheme(){
+  const name=($('ownNewThName').value||'').trim();
+  if(!name)return toast('Tema nomini kiriting!');
+  const cat=$('ownNewThCat').value||'smooth',fx=$('ownNewThFx').value||'none';
+  const c1=$('ownNewThC1').value||'#0f172a',c2=$('ownNewThC2').value||'#0ea5e9',c3=$('ownNewThC3').value||'#f0cc6c';
+  const item={id:'live_c_'+Date.now(),n:name,cat:cat,fx:fx,accent:c3,c1:c1,c2:c2,c3:c3,spd:18,custom:true};
+  const next=[item].concat(Array.isArray(superCfg.customThemes)?superCfg.customThemes:[]);
+  await patchSuperCfg({customThemes:next});
+  $('ownNewThName').value='';
+  logOwnerAction(`Yangi Live tema qo‘shildi: ${name}`);
+  renderOwnerSuperUI();renderOwnerThemesList();
+  toast(`"${name}" qo‘shildi!`);
+}
+function renderOwnerThemesList(){
+  const el=$('ownThemesList');if(!el||!window.ARCO_OS||!window.ARCO_OS.getLiveThemes)return;
+  const q=(($('ownThSearchInp')&&$('ownThSearchInp').value)||'').trim().toLowerCase();
+  const hidden=new Set(superCfg.hiddenThemes||[]);
+  const all=window.ARCO_OS.getLiveThemes(true).filter(t=>!q||t.n.toLowerCase().includes(q)||t.cat.includes(q));
+  if($('ownThVisCnt'))$('ownThVisCnt').textContent=String(window.ARCO_OS.getLiveThemes(false).length+'/'+window.ARCO_OS.getLiveThemes(true).length);
+  el.innerHTML=all.slice(0,120).map(t=>{
+    const isH=hidden.has(t.id);
+    return `<div class="vip-row"><div style="min-width:0;display:flex;align-items:center;gap:8px"><span style="width:24px;height:24px;border-radius:7px;flex-shrink:0;background:linear-gradient(135deg,${t.c1},${t.c2},${t.c3});display:block"></span><div style="min-width:0"><div style="font-weight:800;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isH?'[Yashirin] ':''}${esc(t.n)}</div><div class="sec-s" style="font-size:9px">${esc(t.cat)}${t.custom?' · Maxsus':''}</div></div></div><div style="display:flex;gap:4px;flex-shrink:0"><button class="btn" style="padding:4px 7px;font-size:9.5px" onclick="ownerForceLiveTheme('${esc(t.id)}')">Qo‘y</button><button class="btn ${isH?'em':'red'}" style="padding:4px 7px;font-size:9.5px" onclick="ownerToggleThemeVis('${esc(t.id)}')">${isH?'Och':'Yashir'}</button>${t.custom?`<button class="btn red" style="padding:4px 7px;font-size:9.5px" onclick="ownerDeleteCustomTheme('${esc(t.id)}')">O‘chir</button>`:''}</div></div>`;
+  }).join('')||'<div class="empty">Tema topilmadi</div>';
+}
+async function ownerForceLiveTheme(id){
+  await patchSuperCfg({forcedWatchTheme:id});
+  if(window.ARCO_OS&&window.ARCO_OS.applyLiveTheme)window.ARCO_OS.applyLiveTheme(id);
+  logOwnerAction(`Live tema majburiy qo‘yildi: ${id}`);
+  toast('Tema soatga qo‘yildi!');
+}
+async function ownerToggleThemeVis(id){
+  const set=new Set(superCfg.hiddenThemes||[]);
+  if(set.has(id))set.delete(id);else set.add(id);
+  await patchSuperCfg({hiddenThemes:Array.from(set)});
+  logOwnerAction(`Tema ko‘rinishi o‘zgartirildi: ${id}`);
+  renderOwnerThemesList();renderOwnerSuperUI();
+}
+function ownerDeleteCustomTheme(id){
+  const item=(superCfg.customThemes||[]).find(x=>x.id===id);if(!item)return;
+  ownerExec({label:`"${item.n}" temasini o‘chirish`,type:'theme',danger:true,archive:item,run:async()=>{
+    await patchSuperCfg({customThemes:(superCfg.customThemes||[]).filter(x=>x.id!==id)});
+    renderOwnerThemesList();renderOwnerSuperUI();toast('Tema o‘chirildi!');
+  }});
+}
+async function ownerUnhideAllThemes(){
+  await patchSuperCfg({hiddenThemes:[]});
+  logOwnerAction('Barcha yashirin temalar ochildi');
+  renderOwnerThemesList();renderOwnerSuperUI();toast('Barcha temalar ochildi!');
+}
+async function renderOwnerEconomyLists(){
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  const aucEl=$('ownAucList'),simEl=$('ownSimList');
+  try{
+    if(typeof syncAuctions==='function')await syncAuctions(true);
+    if(typeof syncSimRegistry==='function')await syncSimRegistry(true);
+  }catch(e){}
+  if(aucEl){
+    const lots=customAuctionsCache||[];
+    aucEl.innerHTML=lots.length?lots.map(l=>`<div class="vip-row"><div style="min-width:0"><b>${esc(l.name||'Lot')}</b><div class="sec-s" style="font-size:9px">${fmtS(l.start||0)} $ARCO · ${esc(l.ownerName||l.ownerId||'')}</div></div><button class="btn red" style="padding:4px 8px;font-size:10px" onclick="ownerDeleteAuc('${esc(l.id)}')">O‘chir</button></div>`).join(''):'<div class="empty">Maxsus auksion loti yo‘q</div>';
+  }
+  if(simEl){
+    const nums=Object.values(simRegistryCache||{}).filter(x=>x&&x.num);
+    simEl.innerHTML=nums.length?nums.slice(0,60).map(r=>`<div class="vip-row"><div style="min-width:0"><b>${esc(fmtSim(r.num))}</b><div class="sec-s" style="font-size:9px">${esc(r.ownerName||r.ownerId)} · ${esc(r.tier||'')}</div></div><button class="btn red" style="padding:4px 8px;font-size:10px" onclick="ownerFreeSim('${esc(r.num)}')">Bo‘shat</button></div>`).join(''):'<div class="empty">Band eSIM raqam yo‘q</div>';
+  }
+}
+function ownerDeleteAuc(id){
+  const lot=(customAuctionsCache||[]).find(x=>x.id===id);
+  ownerExec({label:`Auksion "${lot?lot.name:id}" ni o‘chirish`,type:'auction',danger:true,archive:lot||{id},run:()=>deleteAuctionLot(id).then(renderOwnerEconomyLists)});
+}
+function ownerFreeSim(num){
+  const d=cleanSimDigits(num);const rec=simRegistryCache&&simRegistryCache[d];
+  ownerExec({label:`eSIM ${fmtSim(d)} ni bo‘shatish`,type:'sim',danger:true,archive:rec||{num:d},run:async()=>{
+    const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+    await fetch(`${base}/sim_numbers.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[d]:null})});
+    delete simRegistryCache[d];renderOwnerEconomyLists();toast(`eSIM ${fmtSim(d)} bo‘shatildi!`);
+  }});
+}
+async function ownerAssignOrFreeSim(){
+  const d=cleanSimDigits(($('ownSimNumInp').value||''));
+  const uid=($('ownSimUidInp').value||'').trim();
+  if(d.length!==6)return toast('6 xonali raqam kiriting!');
+  if(!uid)return ownerFreeSim(d);
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  const rec={num:d,display:fmtSim(d),tier:priceSimNumber(d).tier,price:0,ownerId:uid,ownerName:'Owner biriktirdi',at:Date.now()};
+  await fetch(`${base}/sim_numbers.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[d]:rec})});
+  simRegistryCache[d]=rec;
+  logOwnerAction(`eSIM ${fmtSim(d)} → ID ${uid}`);
+  renderOwnerEconomyLists();toast(`eSIM ${fmtSim(d)} biriktirildi!`);
+}
+function ownerClearGlobalChat(){
+  ownerExec({label:'Global chatni tozalash',type:'chat',danger:true,run:async()=>{
+    const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+    await fetch(`${base}/chat.json`,{method:'DELETE'});toast('Chat tozalandi!');
+  }});
+}
+function ownerClearAllAuctions(){
+  ownerExec({label:'Barcha maxsus auksionlarni o‘chirish',type:'auction',danger:true,archive:{lots:customAuctionsCache},run:async()=>{
+    const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+    await fetch(`${base}/auctions_custom.json`,{method:'DELETE'});customAuctionsCache=[];renderOwnerEconomyLists();toast('Auksionlar tozalandi!');
+  }});
+}
+function ownerClearTreasury(){
+  ownerExec({label:'Owner xazina tarixini nolga tushirish',type:'treasury',danger:true,archive:{txs:ownerTreasuryCache},run:async()=>{
+    const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+    await fetch(`${base}/owner_treasury.json`,{method:'DELETE'});ownerTreasuryCache=[];renderOwnerTreasury();toast('Xazina tarixi tozalandi!');
+  }});
+}
+function renderOwnerArchiveUI(){
+  const b=$('ownArchBadge');if(b)b.textContent=String(archiveVault.length);
+  const el=$('ownArchiveList');
+  if(el){
+    el.innerHTML=archiveVault.length?archiveVault.slice(0,80).map(a=>`<div class="vip-row"><div style="min-width:0"><div style="font-weight:800;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.label)}</div><div class="sec-s" style="font-size:9px">${esc(a.type)} · ${fmtDate(a.deletedAt)}</div></div><div style="display:flex;gap:4px;flex-shrink:0"><button class="btn em" style="padding:4px 7px;font-size:9.5px" onclick="restoreArchiveItem('${esc(a.id)}')">Tikla</button><button class="btn red" style="padding:4px 7px;font-size:9.5px" onclick="purgeArchiveItem('${esc(a.id)}')">×</button></div></div>`).join(''):'<div class="empty">Arxiv bo‘sh</div>';
+  }
+  const lg=$('ownActionLogList');
+  if(lg){
+    lg.innerHTML=ownActionLog.length?ownActionLog.slice(0,30).map(x=>`<div class="vip-row"><span style="font-size:10.5px">${esc(x.txt)}</span><span class="sec-s" style="font-size:9px">${fmtDate(x.at)}</span></div>`).join(''):'<div class="empty">Hali amal yo‘q</div>';
+  }
+}
+async function restoreArchiveItem(id){
+  const it=archiveVault.find(x=>x.id===id);if(!it)return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  try{
+    if(it.type==='theme'&&it.payload&&it.payload.id){
+      const list=[it.payload].concat((superCfg.customThemes||[]).filter(x=>x.id!==it.payload.id));
+      await patchSuperCfg({customThemes:list});
+    }else if(it.type==='player'&&it.payload&&it.payload.uid){
+      const p=it.payload;
+      if(p.player)await fetch(`${base}/players/${encodeURIComponent(p.uid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(p.player)});
+      if(p.cloudSave)await fetch(`${base}/cloud_saves/${encodeURIComponent(p.uid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(p.cloudSave)});
+    }else if(it.type==='sim'&&it.payload&&it.payload.num){
+      await fetch(`${base}/sim_numbers.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[it.payload.num]:it.payload})});
+      simRegistryCache[it.payload.num]=it.payload;
+    }else if(it.type==='auction'&&it.payload&&it.payload.id){
+      await fetch(`${base}/auctions_custom.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[it.payload.id]:it.payload})});
+    }else if(it.type==='watch_cfg'&&it.payload){
+      await patchSuperCfg(it.payload);
+    }
+    archiveVault=archiveVault.filter(x=>x.id!==id);saveArchiveLocal();
+    fetch(`${base}/config/archive/${encodeURIComponent(id)}.json`,{method:'DELETE'}).catch(()=>{});
+    logOwnerAction(`Arxivdan tiklandi: ${it.label}`);
+    renderOwnerArchiveUI();renderOwnerSuperUI();renderOwnerThemesList();renderOwnerEconomyLists();
+    toast(`Tiklandi: ${it.label}`);
+  }catch(e){toast('Tiklashda xatolik!');}
+}
+function purgeArchiveItem(id){
+  archiveVault=archiveVault.filter(x=>x.id!==id);saveArchiveLocal();
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  fetch(`${base}/config/archive/${encodeURIComponent(id)}.json`,{method:'DELETE'}).catch(()=>{});
+  renderOwnerArchiveUI();
+}
+function ownerPurgeAllArchive(){
+  openModal(`<h3>Arxivni butunlay tozalash</h3><p>Arxivdagi barcha nusxalar o‘chiriladi.</p><div style="display:flex;gap:8px"><button class="btn red" style="flex:1" onclick="archiveVault=[];saveArchiveLocal();fetch((safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL)+'/config/archive.json',{method:'DELETE'}).catch(()=>{});renderOwnerArchiveUI();closeModal();toast('Arxiv tozalandi!')">Tozalash</button><button class="btn" style="flex:1" onclick="closeModal()">Bekor</button></div>`);
+}
+const _origRefreshOwn=refreshOwnerPanel;
+refreshOwnerPanel=async function(){
+  await _origRefreshOwn();
+  renderOwnerSuperUI();
+  renderOwnerPlayersList();
+  renderOwnerThemesList();
+  renderOwnerArchiveUI();
+};
+setTimeout(()=>syncSuperCfg(true),1200);
+renderOwnerSuperUI();
+renderOwnerArchiveUI();
 </script>
 <!-- ================= ARCO Watch · ARCO OS v24 ================= -->
 <style>
@@ -4278,7 +4873,7 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 #osDim{position:fixed;inset:0;z-index:9990;background:#000;opacity:0;pointer-events:none}
 
 /* ===== ARCO WATCH · ARCO OS v26 (S11 Full Edition) ===== */
-#wos{--wa:#f0cc6c;--tx:#fff;--rbg:rgba(255,255,255,.13);--gbg:rgba(255,255,255,.12);--gbd:1px solid rgba(255,255,255,.18);--acc:var(--wa);--opc:#ff9f0a;--kbg:rgba(255,255,255,.18);--wr:22px;--ir:50%;--blur:16px;--cfont:ui-rounded,"SF Pro Rounded","SF Pro Display",-apple-system,system-ui,sans-serif;
+#wos{--wa:#f0cc6c;--tx:#fff;--rbg:rgba(255,255,255,.13);--gbg:rgba(255,255,255,.12);--gbd:1px solid rgba(255,255,255,.18);--acc:var(--wa);--opc:#ff9f0a;--kbg:rgba(255,255,255,.18);--wr:22px;--ir:50%;--blur:16px;--cfont:ui-rounded,"SF Pro Rounded","Outfit","Plus Jakarta Sans","SF Pro Display",-apple-system,system-ui,sans-serif;
  position:fixed;inset:0;z-index:100;color:#fff;font-family:var(--cfont);
  background:radial-gradient(ellipse 80% 55% at 50% 42%,#142334 0%,#09111a 48%,#03060a 100%);
  opacity:0;pointer-events:none;visibility:hidden;transition:opacity .32s,visibility 0s .32s;overflow:hidden}
@@ -4633,6 +5228,106 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 @keyframes s11FlowWave{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4px,-6px) scale(1.04)}}
 #wfS11 .s11-sheen{transform-origin:168px 208px;animation:s11FlowWave 9s ease-in-out infinite}
 
+/* === v43: APPLE WATCH SERIES 11 · iOS 27 LIQUID GLASS TYPOGRAPHY === */
+#wos .wf-clock{
+  font-family:"Outfit",ui-rounded,"SF Pro Rounded","Plus Jakarta Sans",sans-serif;
+  font-size:88px;font-weight:700;letter-spacing:-.045em;line-height:.96;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"ss01" 1;
+  background:linear-gradient(180deg,#ffffff 0%,rgba(232,244,255,.95) 36%,rgba(191,219,254,.68) 64%,rgba(255,255,255,.92) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.1px rgba(255,255,255,.68);
+  filter:drop-shadow(0 8px 24px rgba(0,0,0,.58)) drop-shadow(0 0 18px rgba(186,230,253,.28));
+}
+#wos .wf-date{
+  font-family:"Plus Jakarta Sans","Outfit",ui-rounded,sans-serif;
+  font-size:14.5px;font-weight:700;letter-spacing:.035em;
+  color:rgba(255,255,255,.95);
+  text-shadow:0 2px 14px rgba(0,0,0,.78);
+}
+#wos .w-time{
+  font-family:"Outfit",ui-rounded,"SF Pro Rounded",sans-serif;
+  font-weight:700;font-size:14.5px;letter-spacing:.01em;font-variant-numeric:tabular-nums;
+}
+#wos .w-top{
+  font-family:"Outfit","Plus Jakarta Sans",ui-rounded,sans-serif;
+  letter-spacing:.26em;font-weight:700;
+}
+#wos .ws-big,#wos .wa-h h4,#wos .os-sw-d,#wos .os-cd{
+  font-family:"Outfit",ui-rounded,"SF Pro Rounded",sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+#wos[data-wf="os27"] .wf-clock{
+  font-size:92px;font-weight:700;letter-spacing:-.05em;
+  background:linear-gradient(155deg,#ffffff 0%,#bae6fd 34%,var(--wa) 68%,#ffffff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.2px rgba(255,255,255,.76);
+  filter:drop-shadow(0 10px 28px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(255,255,255,.26));
+}
+
+/* === v44: OWNER SUPER PANEL + 100 LIVE WATCH THEMES + IDENTITY === */
+.own-safety-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.own-safety-lbl{font-size:10px;font-weight:700;opacity:.75;margin-right:2px}
+.own-sf-btn{flex:1;min-height:34px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:rgba(255,255,255,.78);border-radius:10px;font:700 10px "Plus Jakarta Sans",sans-serif;cursor:pointer;padding:5px 6px;transition:background .15s,border-color .15s}
+.own-sf-btn.active{background:rgba(240,204,108,.22);border-color:rgba(240,204,108,.75);color:#fff7d6}
+.own-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.own-tabs::-webkit-scrollbar{display:none}
+.own-tabs button{flex:1 0 auto;min-height:36px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);border-radius:11px;padding:6px 9px;font:700 10.5px "Plus Jakarta Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.own-tabs button.active{background:linear-gradient(180deg,rgba(52,211,153,.3),rgba(16,185,129,.2));border-color:rgba(52,211,153,.72);color:#ecfdf5}
+.own-pane{display:none;flex-direction:column;gap:8px;flex-shrink:0}
+.own-pane.active{display:flex}
+.own-btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.own-btn-grid .btn{padding:7px 5px;font-size:10px;min-height:36px;white-space:nowrap}
+.own-feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.own-col{width:34px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;padding:0;cursor:pointer}
+
+/* Watch Live Theme Engine */
+@keyframes wLiveShift{0%{transform:translate3d(-6%,-4%,0) scale(1.16) rotate(0deg)}50%{transform:translate3d(6%,5%,0) scale(1.24) rotate(8deg)}100%{transform:translate3d(-6%,-4%,0) scale(1.16) rotate(0deg)}}
+@keyframes wLiveBreathe{0%,100%{opacity:.82;filter:saturate(1.08) brightness(.9)}50%{opacity:1;filter:saturate(1.28) brightness(1.06)}}
+@keyframes wLiveMini{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.w-live-bg{position:absolute;inset:-14%;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s ease;will-change:transform,opacity,filter}
+.w-live-bg.on{opacity:1;animation:wLiveShift var(--wls,20s) ease-in-out infinite,wLiveBreathe calc(var(--wls,20s) * .72) ease-in-out infinite}
+#wLiveFx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;border-radius:inherit}
+#wos.has-live .w-bg{opacity:.22}
+#wos[data-wf="s11flow"].has-live .w-bg,#wos[data-wf="s11flux"].has-live .w-bg{opacity:0}
+#wos[data-wf="s11flow"].has-live #wfS11 svg>rect:first-of-type,
+#wos[data-wf="s11flux"].has-live #wfS11 svg>rect:first-of-type{fill-opacity:.28}
+#wos.has-live #wFace{background:transparent!important}
+
+/* Live Theme Picker Grid */
+.wl-tabs{display:flex;gap:4px;margin:4px 0 8px;overflow-x:auto;scrollbar-width:none}
+.wl-tabs::-webkit-scrollbar{display:none}
+.wl-tabs button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-radius:999px;padding:4px 10px;font:700 10px var(--cfont);cursor:pointer;white-space:nowrap}
+.wl-tabs button.on{background:rgba(240,204,108,.24);border-color:rgba(240,204,108,.75);color:#fef3c7}
+.wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.wl-card{position:relative;height:66px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);padding:0;overflow:hidden;cursor:pointer;background-size:240% 240%;animation:wLiveMini var(--wls,9s) ease-in-out infinite;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.wl-card.on{border-color:#fde047;box-shadow:0 0 0 2px rgba(253,224,71,.38),0 6px 16px rgba(0,0,0,.5)}
+.wl-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.68) 100%);pointer-events:none}
+.wl-live-tag{position:absolute;top:4px;left:5px;z-index:2;font:800 7.5px var(--cfont);letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:1px 5px}
+.wl-name{position:absolute;left:5px;right:5px;bottom:4px;z-index:2;font:700 8.8px/1.1 var(--cfont);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+
+/* Watch Home Screen Identity (3 layouts: split | top | bottom) */
+.wf-id-top,.wf-id-nick{position:absolute;left:50%;transform:translateX(-50%);z-index:14;pointer-events:none;max-width:86%;text-align:center;font-family:"Plus Jakarta Sans","Outfit",ui-rounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-id-top{top:18px;padding:3px 11px;border-radius:999px;background:rgba(10,16,26,.54);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:10.5px;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.4);letter-spacing:.01em}
+.wf-id-top small{display:block;font-size:8.8px;font-weight:600;color:rgba(226,232,240,.85);margin-top:1px}
+.wf-id-nick{bottom:74px;font-size:9.8px;font-weight:700;color:rgba(248,250,252,.94);text-shadow:0 1px 8px rgba(0,0,0,.95);letter-spacing:.015em;line-height:1.25}
+#wos[data-wf="s11flow"] .wf-id-nick,#wos[data-wf="s11flux"] .wf-id-nick{bottom:54px}
+#wos[data-wf="s11flow"] .wf-notif-pill,#wos[data-wf="s11flux"] .wf-notif-pill{top:42px}
+#wos[data-idlayout="split"] .wf-notif-pill{top:44px}
+#wos[data-idlayout="top"] .wf-id-top{top:15px;border-radius:16px;padding:5px 12px;max-width:88%}
+#wos[data-idlayout="top"] .wf-notif-pill{display:none}
+#wos[data-idlayout="top"] .wf-id-nick{display:none}
+#wos[data-idlayout="bottom"] .wf-id-top{display:none}
+#wos[data-idlayout="bottom"] .wf-id-nick{bottom:74px;background:rgba(10,16,26,.48);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:3px 10px;backdrop-filter:blur(10px)}
+#wos[data-idlayout="bottom"][data-wf="s11flow"] .wf-id-nick,
+#wos[data-idlayout="bottom"][data-wf="s11flux"] .wf-id-nick{bottom:54px}
+#wos[data-wframe="round"] .wf-id-top{top:22px;max-width:68%;font-size:9.5px}
+#wos[data-wframe="round"] .wf-id-nick{bottom:78px;max-width:68%;font-size:8.8px}
+
+/* Global Watch OFF Screen */
+.w-watch-off{display:none;position:absolute;inset:0;z-index:40;background:rgba(3,8,14,.94);backdrop-filter:blur(14px);flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.w-watch-off.on{display:flex}
+@media (prefers-reduced-motion:reduce){.w-live-bg.on,.wl-card{animation:none!important}}
+
 /* Honeycomb Bubble App Grid */
 #wGrid{z-index:12;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:54px 0 68px;-webkit-overflow-scrolling:touch;background:rgba(0,0,0,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #wGrid::-webkit-scrollbar{display:none}
@@ -4752,7 +5447,7 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
 </style>
 
 <div id="osPill"></div><div id="osPillHit"></div><div id="osDim"></div>
-<div id="wos" data-s="boot" data-wf="s11flow" data-wframe="s11" data-os="arco" aria-hidden="true">
+<div id="wos" data-s="boot" data-wf="s11flow" data-wframe="s11" data-os="arco" data-idlayout="split" aria-hidden="true">
   <div class="w-top"><i></i><span><b>ARCO WATCH</b> · <span id="wOsLbl">ARCO OS 27</span></span></div>
   <div class="w-stage" id="wStage">
     <div class="w-strap t"></div><div class="w-strap b"></div>
@@ -4761,7 +5456,15 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
       <button class="w-action" id="wAction" type="button" aria-label="Action tugma"></button>
       <button class="w-crown" id="wCrown" type="button" aria-label="ARCO Crown"></button>
       <button class="w-side" id="wSide" type="button" aria-label="Yon tugma"></button>
-      <div class="w-scr" id="wScr"><div class="w-bg" id="wBg"></div>
+      <div class="w-scr" id="wScr">
+        <div class="w-bg" id="wBg"></div>
+        <div class="w-live-bg" id="wLiveBg"></div>
+        <canvas id="wLiveFx"></canvas>
+        <div class="w-watch-off" id="wWatchOff">
+          <b style="font-size:15px;color:#fde68a">ARCO Watch</b>
+          <span style="font-size:11px;opacity:.82">Owner tomonidan vaqtincha o‘chirilgan</span>
+          <button class="os-btn g" type="button" id="wWatchOffClose">O‘yinga qaytish</button>
+        </div>
         <div class="w-l" id="wBoot">
           <div class="lg-wrap">
             <svg class="lg-ring" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35"/></svg>
@@ -4770,11 +5473,13 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
           <b>ARCO WATCH</b><small>ARCO OS</small>
         </div>
         <div class="w-l" id="wFace">
+          <div class="wf-id-top" id="wfIdTop"></div>
           <button class="wf-notif-pill" id="wfNotif" type="button">🔔 ARCO SMS</button>
           <div class="wf-date" id="wfDate"></div>
           <div class="wf-clock" id="wfClock"></div>
           <div id="wfAn"></div>
           <div id="wfS11"></div>
+          <div class="wf-id-nick" id="wfIdNick"></div>
           <div class="wf-comp">
             <button class="wf-chip" id="wfB" type="button">🪙 0</button>
             <button class="wf-chip" id="wfE" type="button">⚡ 100%</button>
@@ -4794,8 +5499,8 @@ body.os-game #osPill,body.os-game #osPillHit{display:block}
     <div class="w-frames" id="wFrameBar"></div>
     <div class="w-actions">
       <button id="wStackQuick" type="button">🗂️ Vidjet</button>
+      <button id="wLiveQuick" type="button">🌈 Live</button>
       <button id="wFaceQuick" type="button">🎨 Siferblat</button>
-      <button id="wOsQuick" type="button">🌐 OS Stil</button>
       <button id="wWallQuick" type="button">🖼️ Oboy</button>
       <button class="primary" id="wGameBtn" type="button">🎮 ARCO Coin</button>
     </div>
@@ -4826,7 +5531,7 @@ var LKS=[
  ['rainbow','Kamalak'],['italic','Kursiv'],['twotone','Ikki rang'],['disc','Doira'],['pill','Kapsula'],
  ['bottom','Pastda soat'],['right','O‘ngga'],['analog','Analog'],['card','Karta + balans'],['mono','Mono (kod)'],
  ['eclipse','Quyosh Tutilishi'],['goldsilk','Oltin Ipak'],['emwave','Zumrad Aurora'],['sapring','Sapphire Halqa'],['crimsonneb','Qizil Nebula'],['arcticfrost','Muz Shisha'],
- ['earth','Yer (Kosmos)'],['spartan','Spartan Qizil'],['glass17','Liquid Silver'],['caldark','Xattotlik Tun'],['calsilv','Xattotlik Kumush'],['monoglass','Mono Shisha'],
+ ['earth','Yer (Kosmos)'],['spartan','Spartan Qizil'],['glass17','iOS 27 Flow'],['caldark','Xattotlik Tun'],['calsilv','Xattotlik Kumush'],['monoglass','Liquid Pearl'],
  ['liqprism','Liquid Prism 27'],['aurorsilk','Aurora Silk'],['obsgold','Obsidian Gold'],['rubycrys','Ruby Crystal'],['sapice','Sapphire Ice'],['midcos','Midnight Cosmos']];
 var WFRAMES=[['s11','S11'],['square','Classic'],['ultra','Ultra'],['round','Galaxy ●'],['glass','Shisha']];
 var WOS_THEMES=[
@@ -4868,33 +5573,33 @@ function s11FlowSvg(n){
   var digits=c.map(function(d){return '<g transform="translate('+d[0]+' '+d[1]+')">'+(FLOW_GL[d[2]]||FLOW_GL['0'])+'</g>'}).join('');
   return '<svg viewBox="0 0 336 416" preserveAspectRatio="xMidYMid slice">'+
     '<defs>'+
-      '<radialGradient id="s11Bg1" cx="28%" cy="22%" r="60%"><stop offset="0%" stop-color="#c4c9d4" stop-opacity=".55"/><stop offset="48%" stop-color="#2c3037" stop-opacity=".35"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
-      '<radialGradient id="s11Bg2" cx="76%" cy="74%" r="62%"><stop offset="0%" stop-color="#d4d8e0" stop-opacity=".48"/><stop offset="45%" stop-color="#1e2026" stop-opacity=".4"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
-      '<linearGradient id="s11Wave" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e5e7eb" stop-opacity=".52"/><stop offset="35%" stop-color="#27292e" stop-opacity=".18"/><stop offset="68%" stop-color="#f3f4f6" stop-opacity=".45"/><stop offset="100%" stop-color="#09090b" stop-opacity=".05"/></linearGradient>'+
-      '<linearGradient id="s11Glass" x1="12%" y1="0%" x2="88%" y2="100%">'+
-        '<stop offset="0%" stop-color="#0f1114" stop-opacity=".95"/>'+
-        '<stop offset="22%" stop-color="#8b909a" stop-opacity=".86"/>'+
-        '<stop offset="44%" stop-color="#0d0e11" stop-opacity=".92"/>'+
-        '<stop offset="68%" stop-color="#cfd3dc" stop-opacity=".82"/>'+
-        '<stop offset="100%" stop-color="#090a0c" stop-opacity=".96"/>'+
+      '<radialGradient id="s11Bg1" cx="24%" cy="18%" r="64%"><stop offset="0%" stop-color="#bae6fd" stop-opacity=".62"/><stop offset="42%" stop-color="#1e3a8a" stop-opacity=".34"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="s11Bg2" cx="78%" cy="78%" r="66%"><stop offset="0%" stop-color="#fde68a" stop-opacity=".46"/><stop offset="44%" stop-color="#4c1d95" stop-opacity=".34"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="s11Wave" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0f2fe" stop-opacity=".58"/><stop offset="32%" stop-color="#38bdf8" stop-opacity=".22"/><stop offset="68%" stop-color="#c4b5fd" stop-opacity=".44"/><stop offset="100%" stop-color="#09090b" stop-opacity=".06"/></linearGradient>'+
+      '<linearGradient id="s11Glass" x1="8%" y1="0%" x2="92%" y2="100%">'+
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>'+
+        '<stop offset="22%" stop-color="#bae6fd" stop-opacity=".62"/>'+
+        '<stop offset="48%" stop-color="#0f172a" stop-opacity=".80"/>'+
+        '<stop offset="76%" stop-color="#e0e7ff" stop-opacity=".76"/>'+
+        '<stop offset="100%" stop-color="#f8fafc" stop-opacity=".94"/>'+
       '</linearGradient>'+
       '<linearGradient id="s11Rim" x1="0%" y1="0%" x2="100%" y2="100%">'+
-        '<stop offset="0%" stop-color="rgba(255,255,255,.78)"/>'+
-        '<stop offset="42%" stop-color="rgba(255,255,255,.16)"/>'+
-        '<stop offset="76%" stop-color="rgba(255,255,255,.54)"/>'+
-        '<stop offset="100%" stop-color="rgba(255,255,255,.12)"/>'+
+        '<stop offset="0%" stop-color="rgba(255,255,255,.96)"/>'+
+        '<stop offset="35%" stop-color="rgba(186,230,253,.52)"/>'+
+        '<stop offset="70%" stop-color="rgba(253,230,138,.48)"/>'+
+        '<stop offset="100%" stop-color="rgba(255,255,255,.32)"/>'+
       '</linearGradient>'+
       '<filter id="s11Blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'+
-      '<filter id="s11Drop" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".8"/></filter>'+
+      '<filter id="s11Drop" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity=".86"/></filter>'+
     '</defs>'+
-    '<rect width="336" height="416" fill="#000"/>'+
+    '<rect width="336" height="416" fill="#020617"/>'+
     '<g class="s11-sheen">'+
       '<rect width="336" height="416" fill="url(#s11Bg1)"/>'+
       '<rect width="336" height="416" fill="url(#s11Bg2)"/>'+
       '<path d="M-20,120 C70,40 160,210 260,125 C310,82 340,150 360,175 L360,255 C280,310 205,175 110,275 C55,335 15,280 -20,250 Z" fill="url(#s11Wave)" filter="url(#s11Blur)" opacity=".92"/>'+
     '</g>'+
     '<g filter="url(#s11Drop)">'+digits+'</g>'+
-    '<ellipse cx="168" cy="24" rx="126" ry="20" fill="#fff" opacity=".06"/>'+
+    '<ellipse cx="168" cy="24" rx="134" ry="22" fill="#e0f2fe" opacity=".11"/>'+
   '</svg>';
 }
 /* Bold architectural edge-to-edge geometric digits (0-9) for S11 Flux */
@@ -4985,10 +5690,10 @@ var WALLS=[
  {id:'w_arctic',n:'Muz Shisha',img:'./assets/watch_arctic_frost.jpg'},
  {id:'w_earth',n:'Yer (HD)',img:'./assets/watch_earth.jpg'},
  {id:'w_spartan',n:'Spartan',img:'./assets/watch_spartan.jpg'},
- {id:'w_glass17',n:'Shisha 17',img:'./assets/watch_glass17.jpg'},
+ {id:'w_ios27flow',n:'iOS 27 Flow',img:'./assets/watch_ios27_flow.webp'},
  {id:'w_caldark',n:'Xattotlik',img:'./assets/watch_callig_dark.jpg'},
  {id:'w_calsilv',n:'Kumush Xat',img:'./assets/watch_callig_silver.jpg'},
- {id:'w_monogl',n:'Mono Glass',img:'./assets/watch_mono_glass.jpg'},
+ {id:'w_ios27silk',n:'Liquid Pearl',img:'./assets/watch_ios27_silk.webp'},
  {id:'g1',n:'Aurora',c:'linear-gradient(160deg,#0b1d3a,#0f5e5a 45%,#6a2c91)'},
  {id:'g2',n:'Zumrad',c:'linear-gradient(160deg,#031a12,#0b6b45 55%,#d4af37)'},
  {id:'g3',n:'Quyosh',c:'linear-gradient(160deg,#2a0a3a,#c2410c 55%,#fde047)'},
@@ -5051,7 +5756,10 @@ var WACC=['#f0cc6c','#34c759','#0a84ff','#ff375f','#bf5af2','#ff9f0a','#64d2ff',
 function wSet(s){wst=s;wos.setAttribute('data-s',s);var wt=G('wTime');if(wt){wt.style.display=(s==='grid'||s==='app')?'block':'none';wt.textContent=tm(new Date());}if(s!=='app'){stopSW()}}
 function wToast(t){if(wToastEl)wToastEl.remove();var d=document.createElement('div');d.className='wf-toast';d.textContent=t;G('wScr').appendChild(d);wToastEl=d;setTimeout(function(){if(d.parentNode)d.remove()},1450)}
 function wBg(){
-  var w=ls('wall','w_liqprism'),el=G('wBg'),it=WALLS.filter(function(x){return x.id===w})[0];
+  var w=ls('wall','w_liqprism'),el=G('wBg');
+  if(w==='w_glass17'){w='w_ios27flow';lw('wall',w);}
+  if(w==='w_monogl'){w='w_ios27silk';lw('wall',w);}
+  var it=WALLS.filter(function(x){return x.id===w})[0];
   el.style.filter='brightness(.82) saturate(1.14)';
   if(w==='black'){el.style.background='#000';el.style.filter='none'}
   else if(w==='custom'){
@@ -5077,7 +5785,7 @@ function wFrame(id){
   wRenderFrameBar();
   wLast='';wFaceUpd();
 }
-var FACE_WALL={eclipse:'w_eclipse',goldsilk:'w_goldsilk',emwave:'w_emwave',sapring:'w_sapring',crimsonneb:'w_crimson',arcticfrost:'w_arctic',earth:'w_earth',spartan:'w_spartan',glass17:'w_glass17',caldark:'w_caldark',calsilv:'w_calsilv',monoglass:'w_monogl',liqprism:'w_liqprism',aurorsilk:'w_aurorsilk',obsgold:'w_obsgold',rubycrys:'w_rubycrys',sapice:'w_sapice',midcos:'w_midcos'};
+var FACE_WALL={eclipse:'w_eclipse',goldsilk:'w_goldsilk',emwave:'w_emwave',sapring:'w_sapring',crimsonneb:'w_crimson',arcticfrost:'w_arctic',earth:'w_earth',spartan:'w_spartan',glass17:'w_ios27flow',caldark:'w_caldark',calsilv:'w_calsilv',monoglass:'w_ios27silk',liqprism:'w_liqprism',aurorsilk:'w_aurorsilk',obsgold:'w_obsgold',rubycrys:'w_rubycrys',sapice:'w_sapice',midcos:'w_midcos'};
 function wFace(id){
   if(!LKS.some(function(x){return x[0]===id}))id='s11flow';
   wos.setAttribute('data-wf',id);lw('wf',id);
@@ -5542,17 +6250,282 @@ function pickWatchCustomWall(){
   }
   inp.click();
 }
+/* === v44: 100 LIVE WATCH THEMES ENGINE + IDENTITY === */
+var BASE_LIVE_THEMES=(function(){
+  var smoothPairs=[
+    ['Aurora Borealis','#021a20','#0ea5e9','#34d399'],
+    ['Liquid Prism','#0c1022','#7dd3fc','#f5d782'],
+    ['Emerald Glass','#021b14','#10b981','#a7f3d0'],
+    ['Sapphire Flow','#020d26','#2563eb','#7dd3fc'],
+    ['Crimson Silk','#1f060f','#e11d48','#fb923c'],
+    ['Violet Mist','#110626','#7c3aed','#e879f9'],
+    ['Amber Horizon','#1d0f03','#d97706','#fde68a'],
+    ['Glacier Drift','#071923','#38bdf8','#e0f2fe'],
+    ['Rose Quartz','#220a18','#ec4899','#fbcfe8'],
+    ['Mint Vapor','#041d1c','#14b8a6','#99f6e4'],
+    ['Indigo Wave','#080b28','#4f46e5','#a5b4fc'],
+    ['Copper Sheen','#1c0e06','#ea580c','#fdba74'],
+    ['Pearl Sheen','#111827','#cbd5e1','#bae6fd'],
+    ['Lagoon Calm','#031d2b','#0891b2','#67e8f9'],
+    ['Berry Velvet','#1b0720','#c026d3','#f5d0fe'],
+    ['Sunlit Jade','#041e16','#059669','#facc15'],
+    ['Nordic Twilight','#091326','#3b82f6','#c4b5fd'],
+    ['Coral Breeze','#210d0f','#f43f5e','#fde68a'],
+    ['Titanium Blue','#0b1220','#64748b','#7dd3fc'],
+    ['Olive Gold','#111806','#65a30d','#f5d782'],
+    ['Plasma Mist','#100526','#9333ea','#22d3ee'],
+    ['Deep Fjord','#021622','#0284c7','#2dd4bf'],
+    ['Magenta Silk','#21061b','#db2777','#a78bfa'],
+    ['Champagne Wave','#1b160c','#ca8a04','#fef3c7'],
+    ['Frost Silver','#0f172a','#94a3b8','#e2e8f0'],
+    ['Electric Aqua','#021d24','#06b6d4','#6ee7b7'],
+    ['Sunset Orchid','#230c1f','#e879f9','#fb923c'],
+    ['Oceanic Opal','#041526','#0ea5e9','#c084fc'],
+    ['Canyon Glow','#220c05','#dc2626','#fbbf24'],
+    ['Pine Aurora','#031912','#16a34a','#38bdf8'],
+    ['Ice Lilac','#131127','#818cf8','#f5d0fe'],
+    ['Solar Gold','#1c1202','#eab308','#fb923c'],
+    ['Midnight Teal','#03151a','#0d9488','#60a5fa'],
+    ['Ruby Silk','#22040a','#be123c','#fda4af'],
+    ['Steel Violet','#0e0f1f','#6366f1','#cbd5e1'],
+    ['Citrus Glass','#111b04','#84cc16','#fde047'],
+    ['Cobalt Mirage','#050d26','#1d4ed8','#38bdf8'],
+    ['Peach Cloud','#24120c','#f97316','#fbcfe8'],
+    ['Jade Crystal','#021c18','#10b981','#fde68a'],
+    ['Obsidian Mist','#05070c','#334155','#f0cc6c']
+  ];
+  var partSpecs=[
+    ['Starfield Night','#020512','#1e293b','#bae6fd','stars'],
+    ['Golden Dust','#130e04','#78350f','#fde68a','gold'],
+    ['Ember Drift','#1c0704','#9a3412','#fb923c','ember'],
+    ['Neon Rain','#030b1a','#0369a1','#67e8f9','rain'],
+    ['Winter Snow','#071526','#334155','#e0f2fe','snow'],
+    ['Prism Shards','#0e0924','#6d28d9','#f472b6','prism'],
+    ['Forest Fireflies','#03170d','#166534','#fef08a','firefly'],
+    ['Aqua Bubbles','#021824','#0e7490','#99f6e4','bubble'],
+    ['Floating Orbs','#0f0a24','#4338ca','#c4b5fd','orb'],
+    ['Comet Shower','#030618','#1e3a8a','#f8fafc','comet'],
+    ['Emerald Spark','#021912','#047857','#6ee7b7','gold'],
+    ['Ruby Embers','#1f0409','#9f1239','#fda4af','ember'],
+    ['Arctic Flurry','#061420','#0284c7','#f0f9ff','snow'],
+    ['Sapphire Stars','#020b24','#1d4ed8','#93c5fd','stars'],
+    ['Honey Fireflies','#1a1203','#a16207','#fde047','firefly'],
+    ['Cyber Rain','#06091f','#7e22ce','#38bdf8','rain'],
+    ['Pearl Bubbles','#0f172a','#475569','#f1f5f9','bubble'],
+    ['Amethyst Orbs','#160726','#7c3aed','#e879f9','orb'],
+    ['Opal Prism','#071422','#0891b2','#fde68a','prism'],
+    ['Meteor Gold','#0c0910','#92400e','#fef3c7','comet'],
+    ['Mint Snow','#031a18','#0f766e','#ccfbf1','snow'],
+    ['Sunset Sparks','#210b0c','#be123c','#fdba74','ember'],
+    ['Deep Sea Dots','#020f1c','#0369a1','#67e8f9','bubble'],
+    ['Twilight Stars','#0b061d','#312e81','#e9d5ff','stars'],
+    ['Lime Fireflies','#0c1a04','#3f6212','#d9f99d','firefly'],
+    ['Silver Rain','#090d14','#334155','#cbd5e1','rain'],
+    ['Rose Orbs','#1f0816','#be185d','#fbcfe8','orb'],
+    ['Aurora Dust','#02181c','#0d9488','#a7f3d0','gold'],
+    ['Frost Prism','#081326','#1d4ed8','#f5d0fe','prism'],
+    ['Phoenix Trail','#220704','#b91c1c','#fde047','comet'],
+    ['Jade Snow','#041712','#059669','#d1fae5','snow'],
+    ['Copper Dust','#1b0c05','#b45309','#fed7aa','gold'],
+    ['Violet Rain','#100520','#6b21a8','#c4b5fd','rain'],
+    ['Solar Orbs','#1b1102','#ca8a04','#fef08a','orb'],
+    ['Cosmic Stars','#02030c','#1e1b4b','#f5d782','stars']
+  ];
+  var calmPairs=[
+    ['OLED Carbon','#000000','#0f172a','#334155'],
+    ['Midnight Velvet','#02030a','#1e1b4b','#4338ca'],
+    ['Deep Emerald','#010f0a','#064e3b','#10b981'],
+    ['Obsidian Gold','#050402','#292524','#d4af37'],
+    ['Quiet Ocean','#010d17','#0c4a6e','#0284c7'],
+    ['Dusk Plum','#0b0312','#4a044e','#a21caf'],
+    ['Warm Espresso','#0d0704','#451a03','#b45309'],
+    ['Slate Mist','#070a0f','#1e293b','#64748b'],
+    ['Shadow Ruby','#110206','#4c0519','#be123c'],
+    ['Pine Dusk','#020d08','#14532d','#22c55e'],
+    ['Eclipse Ash','#030305','#18181b','#71717a'],
+    ['Cobalt Calm','#020617','#172554','#2563eb'],
+    ['Lotus Quiet','#12050d','#500724','#db2777'],
+    ['Moss Velvet','#060f04','#1a2e05','#65a30d'],
+    ['Ink Sapphire','#020714','#1e3a8a','#60a5fa'],
+    ['Bronze Night','#0f0a03','#422006','#eab308'],
+    ['Steel Calm','#090c10','#1f2937','#94a3b8'],
+    ['Bordeaux Dark','#100207','#4c0519','#fb7185'],
+    ['Fjord Deep','#010d12','#134e4a','#2dd4bf'],
+    ['Graphite Gold','#060608','#27272a','#f0cc6c'],
+    ['Indigo Dusk','#050414','#312e81','#818cf8'],
+    ['Amber Calm','#120902','#78350f','#f59e0b'],
+    ['Ice Quiet','#040c14','#0f172a','#7dd3fc'],
+    ['Berry Calm','#0f0416','#3b0764','#c084fc'],
+    ['Pure Abyss','#000000','#090d16','#f8fafc']
+  ];
+  var out=[];
+  smoothPairs.forEach(function(p,i){out.push({id:'live_s'+(i+1),n:p[0],cat:'smooth',fx:'none',c1:p[1],c2:p[2],c3:p[3],accent:p[3],spd:18+(i%5)*3});});
+  partSpecs.forEach(function(p,i){out.push({id:'live_p'+(i+1),n:p[0],cat:'particles',fx:p[4],c1:p[1],c2:p[2],c3:p[3],accent:p[3],spd:16+(i%6)*2});});
+  calmPairs.forEach(function(p,i){out.push({id:'live_c'+(i+1),n:p[0],cat:'calm',fx:'none',c1:p[1],c2:p[2],c3:p[3],accent:p[3],spd:24+(i%4)*3});});
+  return out;
+})();
+
+function getSuperCfg(){try{return window.ARCO_SUPER_CFG||{};}catch(e){return {};}}
+function getAllLiveThemes(includeHidden){
+  var sc=getSuperCfg();
+  var customs=Array.isArray(sc.customThemes)?sc.customThemes:[];
+  var hidden=new Set(Array.isArray(sc.hiddenThemes)?sc.hiddenThemes:[]);
+  var list=customs.concat(BASE_LIVE_THEMES);
+  return includeHidden?list:list.filter(function(t){return !hidden.has(t.id);});
+}
+var wLiveRaf=null,wLiveParts=[],wLiveCurFx='none',wLiveCurAcc='#f0cc6c',wLiveCat='all';
+function wStopLiveFx(){if(wLiveRaf){cancelAnimationFrame(wLiveRaf);wLiveRaf=null;}}
+function wStartLiveFx(fx,accent){
+  wStopLiveFx();
+  var cv=G('wLiveFx');if(!cv)return;
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  wLiveCurFx=fx||'none';wLiveCurAcc=accent||'#f0cc6c';
+  var W=cv.width=336,H=cv.height=416;
+  ctx.clearRect(0,0,W,H);
+  if(wLiveCurFx==='none'||!wos.classList.contains('on'))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cnt=wLiveCurFx==='comet'?14:wLiveCurFx==='rain'?46:wLiveCurFx==='orb'?12:34;
+  wLiveParts=[];
+  for(var i=0;i<cnt;i++){
+    wLiveParts.push({x:Math.random()*W,y:Math.random()*H,r:wLiveCurFx==='orb'?14+Math.random()*24:1+Math.random()*2.5,vx:(Math.random()-.5)*(wLiveCurFx==='comet'?2.4:.35),vy:(wLiveCurFx==='rain'?2.6+Math.random()*2.2:wLiveCurFx==='ember'||wLiveCurFx==='bubble'?-(.4+Math.random()*.8):.25+Math.random()*.55),a:.22+Math.random()*.58,p:Math.random()*6.28});
+  }
+  var t=0;
+  function tick(){
+    if(!wos.classList.contains('on')||wLiveCurFx==='none'){wStopLiveFx();return;}
+    t+=.018;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<wLiveParts.length;i++){
+      var q=wLiveParts[i];
+      if(wLiveCurFx==='comet'){q.x-=1.8;q.y+=1.5;if(q.y>H+25||q.x<-25){q.x=Math.random()*W*1.3;q.y=-15;}}
+      else{q.y+=q.vy;q.x+=q.vx+Math.sin(t+q.p)*.18;if(q.y>H+20)q.y=-15;if(q.y<-20)q.y=H+15;if(q.x<-20)q.x=W+15;if(q.x>W+20)q.x=-15;}
+      ctx.save();
+      ctx.globalAlpha=q.a*(wLiveCurFx==='stars'||wLiveCurFx==='firefly'?(.45+.55*Math.sin(t*2.4+q.p)):1);
+      if(wLiveCurFx==='rain'){ctx.strokeStyle=wLiveCurAcc;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-2,q.y+12);ctx.stroke();}
+      else if(wLiveCurFx==='comet'){var g=ctx.createLinearGradient(q.x,q.y,q.x+24,q.y-20);g.addColorStop(0,wLiveCurAcc);g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x+24,q.y-20);ctx.stroke();}
+      else if(wLiveCurFx==='orb'){var rg=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r);rg.addColorStop(0,wLiveCurAcc);rg.addColorStop(1,'transparent');ctx.globalAlpha=.14;ctx.fillStyle=rg;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill();}
+      else if(wLiveCurFx==='prism'){ctx.fillStyle=i%3===0?'#67e8f9':i%3===1?'#f472b6':wLiveCurAcc;ctx.translate(q.x,q.y);ctx.rotate(t+q.p);ctx.fillRect(-q.r,-q.r,q.r*2,q.r*2);}
+      else if(wLiveCurFx==='bubble'){ctx.strokeStyle=wLiveCurAcc;ctx.lineWidth=.9;ctx.beginPath();ctx.arc(q.x,q.y,q.r*1.8,0,6.283);ctx.stroke();}
+      else{ctx.fillStyle=wLiveCurAcc;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill();}
+      ctx.restore();
+    }
+    wLiveRaf=requestAnimationFrame(tick);
+  }
+  wLiveRaf=requestAnimationFrame(tick);
+}
+function wApplyLiveTheme(id){
+  var list=getAllLiveThemes(true);
+  var lb=G('wLiveBg');
+  if(!id||id==='off'){
+    lw('live','off');wos.classList.remove('has-live');
+    if(lb){lb.classList.remove('on');lb.style.background='';}
+    wStopLiveFx();return;
+  }
+  var th=list.filter(function(x){return x.id===id})[0]||list[0];
+  if(!th)return;
+  lw('live',th.id);
+  wos.classList.add('has-live');
+  wos.style.setProperty('--wa',th.accent||'#f0cc6c');
+  wos.style.background='radial-gradient(ellipse 85% 60% at 50% 42%,'+th.c2+'55 0%,'+th.c1+' 64%,#02040a 100%)';
+  if(lb){
+    lb.style.setProperty('--wls',(th.spd||18)+'s');
+    lb.style.background='radial-gradient(circle at 22% 22%,'+th.c3+'aa 0%,transparent 48%),radial-gradient(circle at 78% 76%,'+th.c2+'cc 0%,transparent 52%),linear-gradient(145deg,'+th.c1+' 0%,'+th.c2+' 52%,'+th.c3+' 100%)';
+    lb.classList.add('on');
+  }
+  if(G('wOsLbl'))G('wOsLbl').textContent=th.n.toUpperCase();
+  if(wos.classList.contains('on'))wStartLiveFx(th.fx,th.accent);
+}
+function wNextLiveTheme(){
+  var list=getAllLiveThemes(false);if(!list.length)return;
+  var cur=ls('live','live_s1'),idx=-1;
+  list.forEach(function(x,k){if(x.id===cur)idx=k;});
+  var nx=list[(idx+1)%list.length];
+  wApplyLiveTheme(nx.id);
+  wToast('🌈 '+nx.n+' ('+((idx+1)%list.length+1)+'/'+list.length+')');
+}
+function wApplyIdLayout(mode){
+  var m=(mode==='top'||mode==='bottom')?mode:'split';
+  lw('idlayout',m);
+  wos.setAttribute('data-idlayout',m);
+  wUpdateIdentity();
+}
+function wUpdateIdentity(){
+  var topEl=G('wfIdTop'),nickEl=G('wfIdNick');
+  if(!topEl&&!nickEl)return;
+  var u=(typeof tgUser!=='undefined'&&tgUser)?tgUser:{};
+  var full=((u.first_name||'')+' '+(u.last_name||'')).trim()||(u.username?'@'+u.username:'ARCO Player');
+  var nick=u.username?'@'+String(u.username).replace(/^@/,''):'@arco_user';
+  var idStr=(typeof myId!=='undefined'&&myId)?String(myId):'local';
+  var bal=num(function(){return S.balance},0);
+  var mode=wos.getAttribute('data-idlayout')||ls('idlayout','split');
+  if(topEl){
+    if(mode==='top'){
+      topEl.innerHTML=esc2(full)+'<small>'+esc2(nick)+' · ID: '+esc2(idStr)+' · '+F(bal)+' $ARCO</small>';
+    }else{
+      topEl.textContent=full;
+    }
+  }
+  if(nickEl){
+    if(mode==='bottom'){
+      nickEl.innerHTML=esc2(full)+'<br>'+esc2(nick)+' · ID: '+esc2(idStr);
+    }else{
+      nickEl.textContent=nick+' · ID: '+idStr;
+    }
+  }
+}
+function wRefreshSuperState(){
+  var sc=getSuperCfg();
+  var offEl=G('wWatchOff');
+  var blocked=(sc.watchEnabled===false)&&!(typeof isOwner!=='undefined'&&isOwner);
+  if(offEl)offEl.classList.toggle('on',blocked);
+  if(sc.forcedWatchLayout&&!ls('idlayout_user',''))wApplyIdLayout(sc.forcedWatchLayout);
+  if(sc.forcedWatchTheme&&!ls('live_user',''))wApplyLiveTheme(sc.forcedWatchTheme);
+}
 function pgSet(b){
-  var wf=ls('wf','s11flow'),w=ls('wall','w_liqprism'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11'),osId=ls('wos','liqprism');
+  var wf=ls('wf','s11flow'),w=ls('wall','w_liqprism'),ac=ls('wacc',WACC[0]),fr=ls('wframe','s11'),osId=ls('wos','liqprism'),liveId=ls('live','live_s1'),idL=ls('idlayout','split');
+  if(w==='w_glass17')w='w_ios27flow';
+  if(w==='w_monogl')w='w_ios27silk';
+  var allLive=getAllLiveThemes(false);
   b.innerHTML='<div class="os-row"><div>Musiqa</div><button class="os-sw'+(num(function(){return S.musicOn?1:0},0)?' on':'')+'" id="psM"></button></div>'+
    '<div class="os-row"><div>Til (8 ta)</div><button class="os-btn" id="psL"></button></div>'+
    '<div class="os-row"><div>Soat bilan boshlash</div><button class="os-sw'+(ls('auto','1')==='1'?' on':'')+'" id="psA"></button></div>'+
+   '<div style="font-weight:800;margin:10px 2px 6px;font-size:12.5px">Bosh ekran profili (Ism · @nik · ID)</div>'+
+   '<div class="wa-list" id="psIdL"></div>'+
+   '<div style="font-weight:800;margin:12px 2px 4px;font-size:12.5px">Live Temalar ('+allLive.length+' ta · Barchasi jonli)</div>'+
+   '<div class="wl-tabs" id="psLiveTabs"></div>'+
+   '<div class="wl-grid" id="psLiveGrid"></div>'+
    '<button class="os-btn g" id="psUploadW" style="width:100%;margin:4px 0 6px">📸 Galereyadan oboy qo‘yish</button>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">OS Temalari (18 ta)</div><div class="wa-list" id="psOs"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Korpus turi (5 tur)</div><div class="wa-list" id="psFr"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Aksent rangi</div><div class="wa-sw" id="psC"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Oboylar (18 HD + 16 Gradient)</div><div class="wa-wgrid" id="psW"></div>'+
    '<div style="font-weight:800;margin:10px 2px 7px;font-size:12.5px">Siferblat (44 ta)</div><div class="wa-list" id="psF"></div>';
+  [['split','Ajratilgan'],['top','Tepada'],['bottom','Pastda']].forEach(function(it){
+    var x=document.createElement('button');x.textContent=it[1];x.className=it[0]===idL?'on':'';
+    x.onclick=function(){lw('idlayout_user','1');wApplyIdLayout(it[0]);Array.prototype.forEach.call(G('psIdL').children,function(y){y.className=''});x.className='on';wToast('Profil: '+it[1])};
+    G('psIdL').appendChild(x);
+  });
+  function drawLiveGrid(cat){
+    wLiveCat=cat;
+    var g=G('psLiveGrid');if(!g)return;
+    var curL=ls('live','live_s1');
+    var list=getAllLiveThemes(false).filter(function(t){return cat==='all'||(cat==='custom'?!!t.custom:t.cat===cat);});
+    g.innerHTML='';
+    list.forEach(function(t){
+      var c=document.createElement('button');
+      c.type='button';
+      c.className='wl-card'+(t.id===curL?' on':'');
+      c.style.setProperty('--wls',(Math.max(6,Math.round((t.spd||18)*0.48)))+'s');
+      c.style.backgroundImage='linear-gradient(135deg,'+t.c1+' 0%,'+t.c2+' 50%,'+t.c3+' 100%)';
+      c.innerHTML='<span class="wl-live-tag">'+(t.fx&&t.fx!=='none'?'FX · ':'')+'LIVE</span><span class="wl-name">'+esc2(t.n)+'</span>';
+      c.onclick=function(){hap();lw('live_user','1');wApplyLiveTheme(t.id);Array.prototype.forEach.call(g.children,function(y){y.classList.remove('on')});c.classList.add('on');wToast('🌈 '+t.n)};
+      g.appendChild(c);
+    });
+  }
+  [['all','Hammasi'],['smooth','Silliq'],['particles','Zarrachali'],['calm','Sokin'],['custom','Maxsus']].forEach(function(it){
+    var x=document.createElement('button');x.textContent=it[1];x.className=it[0]===wLiveCat?'on':'';
+    x.onclick=function(){Array.prototype.forEach.call(G('psLiveTabs').children,function(y){y.className=''});x.className='on';drawLiveGrid(it[0]);};
+    G('psLiveTabs').appendChild(x);
+  });
+  drawLiveGrid(wLiveCat);
   G('psUploadW').onclick=function(){hap();pickWatchCustomWall()};
   WOS_THEMES.forEach(function(it){var x=document.createElement('button');x.textContent='🌐 '+it.n;x.className=it.id===osId?'on':'';x.onclick=function(){wApplyOs(it.id);Array.prototype.forEach.call(G('psOs').children,function(y){y.className=''});x.className='on';wToast('🌐 '+it.n)};G('psOs').appendChild(x)});
   G('psL').textContent=(function(){try{return S.lang}catch(e){return 'UZ'}})();
@@ -5567,7 +6540,7 @@ function pgSet(b){
     else if(it.c)x.style.background=it.c;
     else x.style.background='linear-gradient(135deg,#0f3d2e,#0b1320)';
     x.innerHTML='<span>'+esc2(it.n)+'</span>';
-    x.onclick=function(){lw('wall',it.id);wBg();Array.prototype.forEach.call(G('psW').children,function(y){y.classList.remove('on')});x.classList.add('on')};
+    x.onclick=function(){lw('wall',it.id);wApplyLiveTheme('off');wBg();Array.prototype.forEach.call(G('psW').children,function(y){y.classList.remove('on')});x.classList.add('on')};
     G('psW').appendChild(x);
   });
   LKS.forEach(function(it){var x=document.createElement('button');x.textContent=it[1];x.className=it[0]===wf?'on':'';x.onclick=function(){wFace(it[0]);Array.prototype.forEach.call(G('psF').children,function(y){y.className=''});x.className='on'};G('psF').appendChild(x)});
@@ -5603,7 +6576,7 @@ function wCCRender(){
   var t=G('wCCT');t.innerHTML='';var mus=num(function(){return S.musicOn?1:0},0);
   [{e:'🔔',n:'SMS',on:0,f:function(){G('wCC').classList.remove('open');wOpen(wById('notif'))}},
    {e:'🗂️',n:'Vidjet',on:0,f:function(){G('wCC').classList.remove('open');wSet('stack');wStackUpd()}},
-   {e:'⌚',n:'Korpus',on:0,f:function(){var i=0,c=ls('wframe','s11');WFRAMES.forEach(function(x,k){if(x[0]===c)i=k});var nx=WFRAMES[(i+1)%WFRAMES.length];wFrame(nx[0]);wToast('⌚ '+nx[1])}},
+   {e:'🌈',n:'Live',on:ls('live','live_s1')!=='off'?1:0,f:wNextLiveTheme},
    {e:'🎵',n:'Musiqa',on:mus,f:function(){try{toggleMusic()}catch(e){}wCCRender()}},
    {e:'🌐',n:'OS Stil',on:0,f:nextOsTheme},
    {e:'🎨',n:'Siferblat',on:0,f:nextFace},
@@ -5617,15 +6590,20 @@ function openWatch(skipBoot){
   if(!ls('v26_s11','')){lw('v26_s11','1');lw('wframe','s11');lw('wf','s11flow');}
   wApplyOs(ls('wos','arco'));
   wFrame(ls('wframe','s11'));
-  wBg();wFace(ls('wf','s11flow'));wBuildStack();wBuildGrid();wScale();
+  wBg();wFace(ls('wf','s11flow'));
+  wApplyIdLayout(ls('idlayout',(getSuperCfg().forcedWatchLayout||'split')));
   wos.classList.add('on');wos.setAttribute('aria-hidden','false');G('wCC').classList.remove('open');
+  wApplyLiveTheme(ls('live',(getSuperCfg().forcedWatchTheme||'live_s1')));
+  wRefreshSuperState();
+  wBuildStack();wBuildGrid();wUpdateIdentity();wScale();
   try{window.Telegram.WebApp.disableVerticalSwipes&&window.Telegram.WebApp.disableVerticalSwipes()}catch(e){}
-  clearInterval(wTimer);wTimer=setInterval(function(){if(!wos.classList.contains('on'))return;wFaceUpd();wUpd()},500);
+  clearInterval(wTimer);wTimer=setInterval(function(){if(!wos.classList.contains('on'))return;wFaceUpd();wUpdateIdentity();wUpd()},500);
   if(!wDone&&!skipBoot){wSet('boot');setTimeout(function(){wDone=true;wSet('face')},1350)}else{wDone=true;wSet('face')}
 }
 function openOS(skip){openWatch(skip)}
 function closeWatch(toGame){
   if(typeof phStopCall==='function'&&phState)phStopCall(true);
+  wStopLiveFx();
   G('wCC').classList.remove('open');G('wAB').innerHTML='';stopSW();wCur=null;
   wos.classList.remove('on');wos.setAttribute('aria-hidden','true');clearInterval(wTimer);
   if(toGame)document.body.classList.add('os-game');
@@ -5637,10 +6615,11 @@ G('wSide').addEventListener('click',function(){hap();wCCToggle()});
 if(G('wAction'))G('wAction').addEventListener('click',function(){hap();wOpen(wById('tap'))});
 G('wBack').addEventListener('click',function(){hap();if(typeof phStopCall==='function'&&phState)phStopCall(true);wSet('grid')});
 G('wGameBtn').addEventListener('click',function(){hap();wGameGo('mine')()});
+if(G('wWatchOffClose'))G('wWatchOffClose').addEventListener('click',function(){hap();closeWatch(true)});
 if(G('wStackQuick'))G('wStackQuick').addEventListener('click',function(){hap();G('wCC').classList.remove('open');if(wst==='stack')wSet('face');else{var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd();}});
+if(G('wLiveQuick'))G('wLiveQuick').addEventListener('click',function(){hap();wNextLiveTheme()});
 if(G('wFaceQuick'))G('wFaceQuick').addEventListener('click',function(){hap();nextFace()});
-if(G('wOsQuick'))G('wOsQuick').addEventListener('click',function(){hap();nextOsTheme()});
-if(G('wWallQuick'))G('wWallQuick').addEventListener('click',function(){hap();nextWall()});
+if(G('wWallQuick'))G('wWallQuick').addEventListener('click',function(){hap();wApplyLiveTheme('off');nextWall()});
 if(G('wfGrab'))G('wfGrab').addEventListener('click',function(){hap();var el=G('wStack');if(el)el.scrollTop=0;wSet('stack');wStackUpd()});
 if(G('wfNotif'))G('wfNotif').addEventListener('click',function(){hap();wOpen(wById('notif'))});
 G('wfB').addEventListener('click',function(){hap();wOpen(wById('tap'))});
@@ -5671,7 +6650,7 @@ var hb=document.createElement('button');hb.className='ico-btn';hb.id='osBtn';hb.
 var hr=document.querySelector('.hdr-r');if(hr)hr.insertBefore(hb,hr.firstChild);
 window.openOS=openWatch;
 window.openWatch=openWatch;
-window.ARCO_OS={open:openWatch,home:function(){wSet('face')},frame:wFrame};
+window.ARCO_OS={open:openWatch,close:closeWatch,home:function(){wSet('face')},frame:wFrame,getLiveThemes:getAllLiveThemes,applyLiveTheme:wApplyLiveTheme,applyIdLayout:wApplyIdLayout,refreshSuperWatch:wRefreshSuperState};
 setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.body.classList.add('os-game')},450);
 })();
 </script>

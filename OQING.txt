@@ -1,10 +1,12 @@
-ARCO COIN — v42.1 (GitHub Pages: index.html + assets/)
+ARCO COIN v44 (100 Live Watch Tema · Bosh Ekran Profili · Owner Super Panel)
+============================================================================
+YANGILIKLAR (v44):
+- ARCO Watch: 100 ta sekin, silliq LIVE animatsiyali tema (40 Silliq + 35 Zarrachali + 25 Sokin).
+- Barcha temalar jonli prevyu kartochkada va soat fonida real vaqtda ko'rinadi.
+- Soat bosh ekranida ism-familiya, @nik, ID va coin balansi (3 xil joylashuv: Ajratilgan / Tepada / Pastda).
+- Owner Super Panel (5 tab): Umumiy, O'yinchilar, ARCO Watch, Iqtisod, Arxiv va Qayta tiklash.
+- 3 xil xavfsizlik rejimi: Tasdiqlash, Tezkor, Arxiv.
 
-YANGILANISH (v42.1):
-- 10 ta Animatsiyali VIP Temaning (250⭐ – 1,100⭐) HAR BIRIGA o'ziga xos,
-  alohida shaffof zargarlik tangasi tayyorlandi (vip_coin_*.webp)!
-- Hech bir animatsiyali tema bir xil tangani ishlatmaydi va tanga chetida qora halqa yo'q!
-
-MUHIM: GitHub Pages reposiga HAM index.html, HAM assets/ papkasini
-(ichidagi BARCHA yangi vip_coin_*.webp va vip_anim_*.webp fayllar bilan)
-birga yuklang — aks holda yangi tanga va fonlar ko'rinmaydi!
+MUHIM O'RNATISH QOIDASI (GitHub Pages):
+1. index.html VA to'liq assets/ papkasini BIRGA yuklang!
+2. Bot: @musiqatashabot | Owner: @ra1kxim (ID: 6546431946)
