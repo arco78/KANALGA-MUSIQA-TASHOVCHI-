@@ -1,3 +1,1 @@
-# ARCO Coin Bot faqat Python 3.8+ standart kutubxonalaridan foydalanadi.
-# Qo'shimcha pip install kerak emas!
-# Start command: python bot.py
+# Python 3.8+ stdlib only (0 external packages)

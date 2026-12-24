@@ -1,27 +1,18 @@
-====================================================
-ARCO COIN BOT — MEGA ALL-IN-ONE TO'PLAM (v41)
-====================================================
+ARCO COIN — v42 (GitHub Pages: index.html + assets/)
 
-BU ARXIV ICHIDA BOTGA TEGISHLI HAMMA NARSA BOR:
-  1. index.html                   — Asosiy Telegram Mini App (v41)
-  2. bot.py                       — Python Telegram Bot (@musiqatashabot)
-  3. liquid_glass_variant.html    — Qo'shimcha Liquid Glass nusxasi
-  4. assets/ (77 ta fayl)         — Barcha HD fonlar, tangalar, ramkalar, 18 soat oboylari
-  5. christmas-bg.jpg             — Qo'shimcha qishki fon
-  6. ARCO_BOT_ROADMAP.jpg         — Vizual sxema (nimalar bor + yana nima qo'shish kerak)
-  7. ARCO_BOT_TOLIQ_HUJJAT.md     — To'liq o'zbekcha qo'llanma va reja
-  8. env.example                  — Render/VPS sozlamalar namunasi
-  9. requirements.txt             — Kutubxona talablari (0 ta tashqi paket)
- 10. Procfile                     — Render/Railway ishga tushirish fayli
- 11. docs/FIREBASE_STRUCTURE.json — Firebase RTDB baza tuzilmasi
+YANGILANISHLAR (v42):
+1) 10 ta YANGI ANIMATSIYALI VIP TEMA (hammasi 220⭐ dan baland: 250⭐ – 1,100⭐):
+   - Celestial Throne (250⭐) · Phoenix Nova (290⭐) · Quantum Prism (340⭐)
+   - Void Emperor (400⭐) · Golden Seraph (470⭐) · Chrono Infinity (550⭐)
+   - Aurora Eclipse (650⭐) · Crimson Dragon (780⭐) · Astral Glacier (920⭐)
+   - Omega Sovereign (1,100⭐)
+   - Har birida jonli harakatlanuvchi fon, nurlar, zarralar (meteor, olov uchquni,
+     prizma, kosmik girdob, yulduzcha, chaqmoq) va LIVE preview karta!
+   - Hammasi bot.py VIP_CATALOG bilan 1:1 mos!
+2) v41 dagi barcha yangiliklar saqlangan:
+   - 250 ta animatsiyali Aura (eng qimmat 15 ta Celestial & Divine 00:00–05:00 da)
+   - Owner va Liquid Glass tangalaridagi qora halqa 100% olib tashlangan
+   - +111 Virtual eSIM, ARCO Watch Telefon & Wallet, 18 HD oboy, Jonli Auksion
+   - Owner @ra1kxim (ID: 6546431946), Bot @musiqatashabot, Karta 9090 1212 1212 1212
 
-ISHGA TUSHIRISH:
-  A) MINI APP (GitHub Pages):
-     index.html + assets/ papkasini GitHub reposiga yuklang.
-  B) TELEGRAM BOT (Render / VPS / Railway):
-     bot.py + Procfile + requirements.txt ni yuklang,
-     Environment ga env.example dagi o'zgaruvchilarni kiriting:
-     BOT_TOKEN, WEBAPP_URL, OWNER_ID, FB_URL.
-     Start command: python bot.py
-  C) EGASI:
-     @ra1kxim (ID: 6546431946) · Shaxsiy karta: 9090 1212 1212 1212
+GitHub Pages ga HAM index.html, HAM assets/ papkasini birga yuklang!

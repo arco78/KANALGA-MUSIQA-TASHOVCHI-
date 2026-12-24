@@ -31,7 +31,17 @@ VIP_CATALOG = {
     "vip_frost":     {"name": "Diamond Glacier",  "stars": 115, "coins": 1400000000, "pph": 14000000, "tap": 120},
     "vip_bronze":    {"name": "Imperial Chronos", "stars": 130, "coins": 1600000000, "pph": 16000000, "tap": 140},
     "vip_obsidian":  {"name": "Obsidian Phantom", "stars": 150, "coins": 2000000000, "pph": 20000000, "tap": 175},
-    "owner_supreme": {"name": "Owner Supreme",    "stars": 220, "coins": 2500000000, "pph": 25000000, "tap": 250},
+    "owner_supreme":       {"name": "Owner Supreme",    "stars": 220,  "coins": 2500000000,  "pph": 25000000,  "tap": 250},
+    "vip_celestial_throne":{"name": "Celestial Throne", "stars": 250,  "coins": 3000000000,  "pph": 30000000,  "tap": 300},
+    "vip_phoenix_nova":    {"name": "Phoenix Nova",     "stars": 290,  "coins": 3500000000,  "pph": 35000000,  "tap": 350},
+    "vip_quantum_prism":   {"name": "Quantum Prism",    "stars": 340,  "coins": 4200000000,  "pph": 42000000,  "tap": 420},
+    "vip_void_emperor":    {"name": "Void Emperor",     "stars": 400,  "coins": 5000000000,  "pph": 50000000,  "tap": 500},
+    "vip_golden_seraph":   {"name": "Golden Seraph",    "stars": 470,  "coins": 6000000000,  "pph": 60000000,  "tap": 600},
+    "vip_chrono_infinity": {"name": "Chrono Infinity",  "stars": 550,  "coins": 7500000000,  "pph": 75000000,  "tap": 750},
+    "vip_aurora_eclipse":  {"name": "Aurora Eclipse",   "stars": 650,  "coins": 9000000000,  "pph": 90000000,  "tap": 900},
+    "vip_crimson_dragon":  {"name": "Crimson Dragon",   "stars": 780,  "coins": 11000000000, "pph": 110000000, "tap": 1100},
+    "vip_astral_glacier":  {"name": "Astral Glacier",   "stars": 920,  "coins": 14000000000, "pph": 140000000, "tap": 1400},
+    "vip_omega_sovereign": {"name": "Omega Sovereign",  "stars": 1100, "coins": 20000000000, "pph": 200000000, "tap": 2000},
 }
 
 # Premium emoji to'plamlari (birinchisi ustun)
