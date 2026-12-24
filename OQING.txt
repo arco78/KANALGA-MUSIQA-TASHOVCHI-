@@ -1,18 +1,10 @@
-ARCO COIN — v42 (GitHub Pages: index.html + assets/)
+ARCO COIN — v42.1 (GitHub Pages: index.html + assets/)
 
-YANGILANISHLAR (v42):
-1) 10 ta YANGI ANIMATSIYALI VIP TEMA (hammasi 220⭐ dan baland: 250⭐ – 1,100⭐):
-   - Celestial Throne (250⭐) · Phoenix Nova (290⭐) · Quantum Prism (340⭐)
-   - Void Emperor (400⭐) · Golden Seraph (470⭐) · Chrono Infinity (550⭐)
-   - Aurora Eclipse (650⭐) · Crimson Dragon (780⭐) · Astral Glacier (920⭐)
-   - Omega Sovereign (1,100⭐)
-   - Har birida jonli harakatlanuvchi fon, nurlar, zarralar (meteor, olov uchquni,
-     prizma, kosmik girdob, yulduzcha, chaqmoq) va LIVE preview karta!
-   - Hammasi bot.py VIP_CATALOG bilan 1:1 mos!
-2) v41 dagi barcha yangiliklar saqlangan:
-   - 250 ta animatsiyali Aura (eng qimmat 15 ta Celestial & Divine 00:00–05:00 da)
-   - Owner va Liquid Glass tangalaridagi qora halqa 100% olib tashlangan
-   - +111 Virtual eSIM, ARCO Watch Telefon & Wallet, 18 HD oboy, Jonli Auksion
-   - Owner @ra1kxim (ID: 6546431946), Bot @musiqatashabot, Karta 9090 1212 1212 1212
+YANGILANISH (v42.1):
+- 10 ta Animatsiyali VIP Temaning (250⭐ – 1,100⭐) HAR BIRIGA o'ziga xos,
+  alohida shaffof zargarlik tangasi tayyorlandi (vip_coin_*.webp)!
+- Hech bir animatsiyali tema bir xil tangani ishlatmaydi va tanga chetida qora halqa yo'q!
 
-GitHub Pages ga HAM index.html, HAM assets/ papkasini birga yuklang!
+MUHIM: GitHub Pages reposiga HAM index.html, HAM assets/ papkasini
+(ichidagi BARCHA yangi vip_coin_*.webp va vip_anim_*.webp fayllar bilan)
+birga yuklang — aks holda yangi tanga va fonlar ko'rinmaydi!

@@ -1,1 +1,1 @@
-# Python 3.8+ stdlib only (0 external packages)
+# Python 3.8+ stdlib only
