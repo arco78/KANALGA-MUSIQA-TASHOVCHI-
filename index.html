@@ -58,7 +58,7 @@ body.offline-only-top #shopHubPane,
 body.offline-only-top #shopMarketPane{display:none!important}
 .apk-btn{border:1px solid rgba(110,231,183,.58)!important;background:linear-gradient(155deg,rgba(16,185,129,.34),rgba(5,150,105,.22))!important;color:#ecfdf5!important}
 /* === v48: LOGIN / PAROL GATE === */
-#authGate{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(52,211,153,.24),transparent 62%),linear-gradient(180deg,rgba(4,16,12,.96),rgba(3,8,14,.98));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#authGate{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(52,211,153,.24),transparent 62%),linear-gradient(180deg,rgba(4,16,12,.96),rgba(3,8,14,.98));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);touch-action:manipulation}
 #authGate.on{display:flex}
 .auth-card{width:100%;max-width:390px;padding:22px 18px;border-radius:26px;background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.32);box-shadow:0 24px 60px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.46);display:flex;flex-direction:column;gap:10px;text-align:center}
 .auth-logo{width:76px;height:76px;border-radius:22px;margin:0 auto;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 24px rgba(54,227,157,.3)}
@@ -83,13 +83,23 @@ input{user-select:text;-webkit-user-select:text}
 /* Shell */
 .app{position:relative;z-index:2;width:100%;max-width:440px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 8px) 12px calc(var(--safe-b) + 8px)}
 /* Header (1:1 to #5) */
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 7px;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.hdr-r{display:flex;align-items:center;gap:6px}
-.ico-btn{width:35px;height:35px;min-width:35px;min-height:35px;border-radius:50%;background:linear-gradient(145deg,rgba(24,72,54,.68),rgba(8,30,22,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(240,204,108,.5);color:var(--gold-lt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px rgba(0,0,0,.35);padding:0;margin:0;line-height:0;text-decoration:none;flex-shrink:0;position:relative;box-sizing:border-box}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 2px 7px;flex-shrink:0;min-width:0}
+.brand{display:flex;align-items:center;gap:5px;font-size:19px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 10px rgba(0,0,0,.7);white-space:nowrap;flex-shrink:0}
+.hdr-r{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.ico-btn{width:34px;height:34px;min-width:34px;min-height:34px;border-radius:50%;background:linear-gradient(145deg,rgba(24,72,54,.68),rgba(8,30,22,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(240,204,108,.5);color:var(--gold-lt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11.5px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 12px rgba(0,0,0,.35);padding:0;margin:0;line-height:0;text-decoration:none;flex-shrink:0;position:relative;box-sizing:border-box}
 .ico-btn svg{display:block;flex-shrink:0;pointer-events:none;margin:0}
 .ico-btn.gold{border-color:rgba(240,204,108,.82);box-shadow:0 0 14px rgba(240,204,108,.3),inset 0 1px 0 rgba(255,244,196,.4)}
 .ico-btn.muted{opacity:.55;border-color:rgba(255,255,255,.22)}
+@media (max-width:430px){
+  .brand{font-size:16px;gap:4px}
+  .brand svg{width:17px;height:17px}
+  .hdr-r{gap:4px}
+  .ico-btn{width:30px;height:30px;min-width:30px;min-height:30px;font-size:10.5px}
+  .ico-btn svg{width:14px;height:14px}
+}
+@media (min-width:700px){
+  .app{max-width:480px}
+}
 /* Glass Panels */
 .gcard{background:linear-gradient(160deg,rgba(20,66,50,.48),rgba(7,28,21,.56));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(235,215,148,.32);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3)}
 /* Views */
@@ -344,12 +354,12 @@ input{user-select:text;-webkit-user-select:text}
 .prof-no{color:#fca5a5!important}
 .prof-vip{color:#fde047!important}
 /* Modal & Toast */
-.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(2,12,8,.78);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg{position:fixed;inset:0;z-index:300;background:rgba(2,12,8,.78);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal-bg.open{display:flex}
 .modal{width:100%;max-width:360px;background:linear-gradient(160deg,#0f3a2c,#051812);border:1px solid rgba(240,204,108,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 46px rgba(0,0,0,.85)}
 .modal h3{margin:0;font-size:16px;color:var(--gold-lt)}
 .modal p{margin:0;font-size:12px;color:var(--sub);line-height:1.45}
-.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(14px);z-index:80;background:rgba(6,28,20,.94);border:1px solid rgba(240,204,108,.65);color:#fff;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:all .22s;max-width:92%;text-align:center}
+.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(14px);z-index:320;background:rgba(6,28,20,.94);border:1px solid rgba(240,204,108,.65);color:#fff;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:all .22s;max-width:92%;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* v14 VIP Gallery, Owner Supreme & Shop */
 .owner-hero-card{border-color:rgba(250,204,21,.9)!important;background:linear-gradient(155deg,rgba(127,29,29,.68),rgba(28,16,8,.82) 55%,rgba(146,64,14,.55))!important;box-shadow:0 0 26px rgba(250,204,21,.3),inset 0 1px 0 rgba(255,243,199,.55)!important}
@@ -1622,8 +1632,8 @@ const resolveTgUser=()=>{
     if(h){const hp=new URLSearchParams(h);const fromH=fromInitStr(hp.get('tgWebAppData'))||fromInitStr(h);if(fromH){try{localStorage.setItem('arco_last_tg_user',JSON.stringify(fromH));}catch(e){}return fromH;}}
     const q=String(location.search||'').replace(/^\?/,'');
     if(q){const qp=new URLSearchParams(q);const fromQ=fromInitStr(qp.get('tgWebAppData'))||fromInitStr(q);if(fromQ){try{localStorage.setItem('arco_last_tg_user',JSON.stringify(fromQ));}catch(e){}return fromQ;}}
-    const cached=localStorage.getItem('arco_last_tg_user');
-    if(cached){const c=clean(JSON.parse(cached));if(c)return c;}
+    const isInsideTgEnv=Boolean((tg&&tg.initData)||(tg&&tg.platform&&tg.platform!=='unknown')||(h&&h.includes('tgWebAppData'))||(q&&q.includes('tgWebAppData')));
+    if(isInsideTgEnv){const cached=localStorage.getItem('arco_last_tg_user');if(cached){const c=clean(JSON.parse(cached));if(c)return c;}}
   }catch(e){}
   return {};
 };
@@ -7061,7 +7071,7 @@ var hr=document.querySelector('.hdr-r');if(hr)hr.insertBefore(hb,hr.firstChild);
 window.openOS=openWatch;
 window.openWatch=openWatch;
 window.ARCO_OS={open:openWatch,close:closeWatch,home:function(){wSet('face')},frame:wFrame,getLiveThemes:getAllLiveThemes,applyLiveTheme:wApplyLiveTheme,applyIdLayout:wApplyIdLayout,refreshSuperWatch:wRefreshSuperState};
-setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.body.classList.add('os-game')},450);
+setTimeout(function(){var ag=document.getElementById('authGate');if(ag&&ag.classList.contains('on')){document.body.classList.add('os-game');return;}if(ls('auto','1')==='1')openWatch(false);else document.body.classList.add('os-game')},450);
 })();
 </script>
 <!-- ================= /ARCO Watch · ARCO OS ================= -->
@@ -7239,17 +7249,41 @@ setTimeout(function(){if(ls('auto','1')==='1')openWatch(false);else document.bod
 </div>
 <script>
 /* === v48: TELEGRAM-LINKED LOGIN/PAROL (SHA-256 SALTED) + AUTO OBNOVLENIYA === */
+function arcoSha256Fallback(str){
+  const bytes=[];for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);if(c<128)bytes.push(c);else if(c<2048){bytes.push(192|(c>>6),128|(c&63));}else if(c<55296||c>=57344){bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63));}else{i++;c=65536+(((c&1023)<<10)|(str.charCodeAt(i)&1023));bytes.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63));}}
+  const K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+  const ror=(n,x)=>(x>>>n)|(x<<(32-n));
+  const H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+  const bitLen=bytes.length*8;bytes.push(128);
+  while(bytes.length%64!==56)bytes.push(0);
+  for(let i=7;i>=0;i--)bytes.push((i>=4?0:(bitLen>>>(i*8))&255));
+  const W=new Array(64);
+  for(let i=0;i<bytes.length;i+=64){
+    for(let t=0;t<16;t++)W[t]=(bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|bytes[i+t*4+3];
+    for(let t=16;t<64;t++){const s0=ror(7,W[t-15])^ror(18,W[t-15])^(W[t-15]>>>3);const s1=ror(17,W[t-2])^ror(19,W[t-2])^(W[t-2]>>>10);W[t]=(W[t-16]+s0+W[t-7]+s1)|0;}
+    let [a,b,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=ror(6,e)^ror(11,e)^ror(25,e);const ch=(e&f)^((~e)&g);const t1=(h+S1+ch+K[t]+W[t])|0;const S0=ror(2,a)^ror(13,a)^ror(22,a);const maj=(a&b)^(a&c)^(b&c);const t2=(S0+maj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
 async function arcoHashPass(salt, pass){
-  const data = new TextEncoder().encode(String(salt) + ':' + String(pass));
-  const buf = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  const raw = String(salt) + ':' + String(pass);
+  if(window.crypto && crypto.subtle && typeof TextEncoder !== 'undefined'){
+    try{
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }catch(e){}
+  }
+  return arcoSha256Fallback(raw);
 }
 function arcoNormLogin(v){
   return String(v||'').trim().toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9_.-]/g,'');
 }
 function arcoGenSalt(){
   const a = new Uint8Array(12);
-  crypto.getRandomValues(a);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for(let i=0;i<12;i++) a[i]=Math.floor(Math.random()*256);
   return Array.from(a).map(b => b.toString(16).padStart(2,'0')).join('');
 }
 async function savePasswordHashToCloud(pwd){
