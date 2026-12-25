@@ -1,0 +1,71 @@
+name: Build ARCO Coin APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install ImageMagick for Android icons
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Prepare web dist
+        run: |
+          rm -rf www
+          mkdir -p www
+          cp index.html download.html manifest.webmanifest sw.js robots.txt sitemap.xml favicon.ico icon-1024x1024.png icon-512x512.png pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png apple-touch-icon.png www/
+          cp -r assets www/
+      - name: Initialize Capacitor Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "ARCO Coin" "uz.arcocoin.app" --web-dir www
+          npx cap add android
+      - name: Generate Android Launcher Icons (ARCO Coin)
+        run: |
+          SRC=icon-1024x1024.png
+          RES=android/app/src/main/res
+          for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+            IFS=':' read -r d sz fg <<< "$pair"
+            mkdir -p "$RES/mipmap-$d"
+            convert "$SRC" -alpha off -resize "${sz}x${sz}" -depth 8 "PNG24:$RES/mipmap-$d/ic_launcher.png"
+            convert "$SRC" -alpha off -resize "${sz}x${sz}" -depth 8 "PNG24:$RES/mipmap-$d/ic_launcher_round.png"
+            convert "$SRC" -alpha off -resize "${fg}x${fg}" -depth 8 "PNG24:$RES/mipmap-$d/ic_launcher_foreground.png"
+          done
+          npx cap sync android
+      - name: Doimiy imzo va versiya raqami
+        run: |
+          mkdir -p "$HOME/.android"
+          echo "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" | base64 -d > "$HOME/.android/debug.keystore"
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          grep -n "versionCode" android/app/build.gradle
+      - name: Build Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../arco-coin.apk
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "ARCO Coin (Multi-OS Releases)"
+          body: "ARCO Coin rasmiy o'rnatish fayllari: Android APK, Windows EXE, macOS DMG, Linux AppImage."
+          files: arco-coin.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
