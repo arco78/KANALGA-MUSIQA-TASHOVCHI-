@@ -894,7 +894,7 @@ body.vip-anim-omega .vip-bg-fx{background:conic-gradient(from 0deg,rgba(250,204,
 #updDlg img{width:96px;height:96px;border-radius:24px;animation:updFloat 2.2s ease-in-out infinite}
 #updDlg h3{margin:14px 0 4px;font-size:21px;color:#fde68a}
 #updDlg p{margin:0 0 18px;font-size:14px;line-height:1.45;opacity:.9;word-break:break-word}
-#updDlg button{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
+#updDlg button,#updDlg a{display:block;width:100%;box-sizing:border-box;text-decoration:none;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
 #updDlg [data-a=ok]{color:#3a2500;background:linear-gradient(110deg,#d9a53a 30%,#fff1b8 50%,#d9a53a 70%);background-size:220% 100%;animation:updShine 1.8s linear infinite}
 #updDlg [data-a=no]{margin-top:6px;background:none;color:#cfe9dd;font-weight:600}
 @keyframes updFade{from{opacity:0}}
@@ -912,6 +912,338 @@ button{transition:scale .12s ease}
 button:active{scale:.95}
 @keyframes arcoIn{from{opacity:0;translate:0 14px}}
 @media (prefers-reduced-motion:reduce){#updDlg,#updDlg *,.view.active>*,.modal-bg .modal{animation:none!important}}
+</style>
+<style id="arcoLiquidGlassV55">
+/* === v55: 1:1 LIQUID GLASS TOP LEADERBOARD & CHROME (iOS / Android / Desktop) === */
+.shop-tools-6{gap:5px!important}
+.shop-tools-6 .chip{
+  border-radius:999px!important;
+  padding:6px 4px!important;
+  font-size:9.3px!important;
+  font-weight:800!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.20) 0%,rgba(145,195,245,.12) 55%,rgba(255,255,255,.07) 100%)!important;
+  backdrop-filter:blur(18px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(165%)!important;
+  border:1px solid rgba(255,255,255,.44)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 4px 12px rgba(0,0,0,.22)!important;
+  color:#f8fbff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.55)!important;
+}
+.shop-tools-6 .chip.active,.shop-tools-6 .chip.on{
+  background:linear-gradient(155deg,rgba(255,255,255,.32) 0%,rgba(253,224,138,.22) 55%,rgba(255,255,255,.14) 100%)!important;
+  border-color:rgba(255,242,188,.82)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 0 14px rgba(255,226,138,.26),0 4px 12px rgba(0,0,0,.24)!important;
+}
+.ico-btn{
+  background:linear-gradient(150deg,rgba(255,255,255,.22) 0%,rgba(120,170,220,.16) 55%,rgba(20,40,68,.30) 100%)!important;
+  backdrop-filter:blur(18px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(165%)!important;
+  border:1.2px solid rgba(255,255,255,.48)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.64),0 6px 16px rgba(0,0,0,.28)!important;
+}
+.ico-btn.gold{
+  border-color:rgba(250,204,21,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,248,200,.72),0 0 16px rgba(250,204,21,.28),0 6px 16px rgba(0,0,0,.28)!important;
+}
+/* Jonli Reyting Liquid Glass Header Card */
+.lg-lb-head{
+  padding:13px 14px 12px!important;
+  border-radius:22px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.20) 0%,rgba(148,194,240,.14) 52%,rgba(28,60,104,.22) 100%)!important;
+  backdrop-filter:blur(22px) saturate(170%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(170%)!important;
+  border:1.25px solid rgba(255,255,255,.46)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.64),inset 0 -1px 0 rgba(255,255,255,.14),0 10px 26px rgba(0,0,0,.28)!important;
+}
+.lg-lb-head .sec-t{
+  font-size:15px!important;
+  font-weight:900!important;
+  color:#fff!important;
+  letter-spacing:-.01em;
+  text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
+}
+.lg-lb-head .sec-s{
+  font-size:11.5px!important;
+  font-weight:600!important;
+  color:rgba(241,248,255,.9)!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.45)!important;
+}
+.lg-refresh-btn{
+  border-radius:999px!important;
+  padding:7px 16px!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  color:#fff!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(180,215,248,.16) 55%,rgba(255,255,255,.08) 100%)!important;
+  border:1.4px solid rgba(255,255,255,.68)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.76),0 6px 16px rgba(0,0,0,.22)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  cursor:pointer;
+  transition:transform .14s ease,filter .14s ease;
+  white-space:nowrap;
+}
+.lg-refresh-btn:active{transform:scale(.95)}
+/* Top 3 Liquid Glass Podium */
+.lb-podium{
+  display:grid;
+  grid-template-columns:1fr 1.09fr 1fr;
+  gap:8px;
+  align-items:end;
+  padding:28px 1px 4px;
+  margin-bottom:6px;
+}
+.lb-pod{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:14px 6px 12px;
+  min-height:178px;
+  border-radius:22px;
+  background:linear-gradient(175deg,rgba(168,204,240,.30) 0%,rgba(54,96,148,.34) 55%,rgba(22,52,92,.44) 100%);
+  backdrop-filter:blur(22px) saturate(172%);
+  -webkit-backdrop-filter:blur(22px) saturate(172%);
+  border:1.45px solid rgba(235,244,255,.66);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.64),inset 0 -1px 0 rgba(255,255,255,.16),0 12px 26px rgba(0,0,0,.32);
+  overflow:visible;
+  min-width:0;
+}
+.lb-pod::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,.05) 100%);
+}
+.lb-pod.r1{
+  min-height:198px;
+  padding:18px 6px 14px;
+  border-radius:24px;
+  border:1.85px solid rgba(252,211,77,.88);
+  background:linear-gradient(175deg,rgba(218,204,174,.32) 0%,rgba(74,98,136,.36) 52%,rgba(24,48,84,.48) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,248,204,.78),inset 0 -1px 0 rgba(250,204,21,.22),0 0 28px rgba(250,204,21,.22),0 14px 30px rgba(0,0,0,.36);
+}
+.lb-pod.r2{
+  border-color:rgba(226,238,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 0 18px rgba(226,238,255,.16),0 12px 26px rgba(0,0,0,.30);
+}
+.lb-pod.r3{
+  border-color:rgba(245,204,142,.74);
+  box-shadow:inset 0 1px 0 rgba(255,240,210,.64),0 0 18px rgba(245,190,115,.16),0 12px 26px rgba(0,0,0,.30);
+}
+.lb-pod.me-pod{
+  outline:1.5px solid rgba(254,240,138,.55);
+  outline-offset:1px;
+}
+.lb-pod-crown{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:38px;
+  height:30px;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.46));
+  z-index:3;
+}
+.lb-pod.r1 .lb-pod-crown{
+  top:-28px;
+  width:50px;
+  height:38px;
+  filter:drop-shadow(0 5px 14px rgba(250,204,21,.45)) drop-shadow(0 4px 10px rgba(0,0,0,.48));
+}
+.lb-pod-medal{
+  font-size:13px;
+  line-height:1;
+  margin-bottom:8px;
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+.lb-pod-ava{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:900;
+  color:#fff;
+  position:relative;
+  z-index:2;
+  flex-shrink:0;
+  border:2px solid rgba(255,255,255,.86);
+  box-shadow:0 6px 18px rgba(0,0,0,.38),0 0 14px rgba(255,255,255,.22);
+}
+.lb-pod.r1 .lb-pod-ava{
+  width:68px;
+  height:68px;
+  font-size:26px;
+  border:2.6px solid rgba(254,236,162,.95);
+  box-shadow:0 8px 22px rgba(0,0,0,.44),0 0 20px rgba(250,204,21,.34);
+}
+.lb-pod.r3 .lb-pod-ava{
+  border-color:rgba(255,220,170,.9);
+}
+.lb-pod-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-pod-name{
+  width:100%;
+  max-width:100%;
+  margin-top:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-size:10.5px;
+  font-weight:800;
+  color:#fff;
+  line-height:1.25;
+  position:relative;
+  z-index:2;
+  min-width:0;
+  text-shadow:0 1px 5px rgba(0,0,0,.62);
+}
+.lb-pod-name .owner-badge,.lb-pod-name .admin-badge{
+  font-size:7.6px!important;
+  padding:1px 4.5px!important;
+  border-radius:999px!important;
+}
+.lb-pod-name .uname-txt{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.lb-pod-taps{
+  font-size:9.8px;
+  font-weight:600;
+  color:rgba(235,244,255,.86);
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+  position:relative;
+  z-index:2;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.lb-pod-bal{
+  margin-top:auto;
+  padding-top:8px;
+  font-size:11.2px;
+  font-weight:900;
+  color:#ffe082;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;
+  position:relative;
+  z-index:2;
+  text-shadow:0 1px 8px rgba(0,0,0,.62);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+.lb-pod.r1 .lb-pod-bal{font-size:12.4px;color:#ffe694}
+/* Rank 4+ Liquid Glass Pill Rows */
+.lb-row{
+  border-radius:18px!important;
+  padding:10px 14px!important;
+  background:linear-gradient(155deg,rgba(165,205,246,.26) 0%,rgba(56,104,158,.30) 52%,rgba(28,58,100,.38) 100%)!important;
+  backdrop-filter:blur(20px) saturate(168%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(168%)!important;
+  border:1.15px solid rgba(255,255,255,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.56),inset 0 -1px 0 rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.22)!important;
+}
+.lb-row.owner-row{
+  border-color:rgba(252,211,77,.88)!important;
+  box-shadow:inset 0 1px 0 rgba(255,248,200,.66),0 0 18px rgba(250,204,21,.28),0 8px 18px rgba(0,0,0,.24)!important;
+}
+.lb-row.admin-row{
+  border-color:rgba(125,211,252,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(224,242,254,.64),0 0 16px rgba(56,189,248,.24),0 8px 18px rgba(0,0,0,.24)!important;
+}
+.lb-row.me{
+  border-color:rgba(254,240,138,.86)!important;
+  box-shadow:inset 0 1px 0 rgba(255,248,200,.68),0 0 16px rgba(250,204,21,.24),0 8px 18px rgba(0,0,0,.24)!important;
+}
+.lb-rank-num{
+  width:24px;
+  font-size:13.2px;
+  font-weight:900;
+  color:#fff;
+  text-align:center;
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 5px rgba(0,0,0,.55);
+}
+.lb-ava-sm{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  font-size:13.5px;
+  font-weight:800;
+  color:#fff;
+  overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.5);
+  box-shadow:0 3px 10px rgba(0,0,0,.28);
+}
+.lb-ava-sm img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-row .row-t{
+  font-size:13px!important;
+  font-weight:800!important;
+  color:#fff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.5)!important;
+}
+.lb-row .row-s{
+  font-size:10.8px!important;
+  font-weight:600!important;
+  color:rgba(235,245,255,.84)!important;
+}
+.lb-bal-txt{
+  font-size:13.5px;
+  font-weight:900;
+  color:#ffe082;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 6px rgba(0,0,0,.56);
+  flex-shrink:0;
+}
+/* Rounded Liquid Glass Pill Badges */
+.owner-badge,.admin-badge{border-radius:999px!important;padding:1.5px 7px!important}
+/* Floating Liquid Glass Bottom Dock (exact glowing active ring from screenshot) */
+.dock{
+  background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(120,168,216,.14) 55%,rgba(24,52,88,.24) 100%)!important;
+  backdrop-filter:blur(24px) saturate(175%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+  border:1.25px solid rgba(255,255,255,.52)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.38)!important;
+}
+.dock .tab.active{
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08))!important;
+  border-color:rgba(255,255,255,.92)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(255,255,255,.28),0 0 18px rgba(255,255,255,.42),0 4px 14px rgba(0,0,0,.22)!important;
+}
+@media (max-width:360px){
+  .lb-podium{gap:5px}
+  .lb-pod{padding:12px 4px 10px;min-height:166px}
+  .lb-pod.r1{min-height:184px}
+  .lb-pod-ava{width:48px;height:48px}
+  .lb-pod.r1 .lb-pod-ava{width:58px;height:58px}
+  .lb-pod-bal{font-size:10px}
+  .lb-pod.r1 .lb-pod-bal{font-size:11px}
+}
+
+#updDlg .upd-box{width:100%;max-width:340px;text-align:center;color:#fff;padding:24px 20px 18px;border-radius:24px;background:linear-gradient(165deg,#184e77,#081d33);border:1.4px solid rgba(255,255,255,.52);box-shadow:0 0 40px rgba(125,211,252,.22),0 24px 60px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#updDlg .upd-t{margin:0 0 8px;font-size:19px;font-weight:900;color:#fde68a;display:flex;align-items:center;gap:6px}
+#updDlg .upd-notes{margin:0 0 16px;font-size:13.5px;line-height:1.45;color:rgba(241,248,255,.92)}
+#updDlg .upd-acts{display:flex;flex-direction:column;gap:7px}
+#updDlg .upd-acts .upd-ok{color:#2b1a00;background:linear-gradient(110deg,#f59e0b 25%,#fff1b8 50%,#f59e0b 75%);background-size:220% 100%;animation:updShine 1.8s linear infinite}
+#updDlg .upd-acts [data-a=no]{background:rgba(255,255,255,.12);color:#e2f0ff;font-weight:700;border:1px solid rgba(255,255,255,.28)}
 </style>
 </head>
 <body>
@@ -1346,12 +1678,12 @@ button:active{scale:.95}
           <button class="btn" style="width:100%;padding:7px 10px;font-size:11px;border-color:#ffe58a" onclick="openSupport()">📩 @ra1kxim ga qo‘lda buyurtma berish</button>
         </div>
       </div>
-      <div id="shopTopPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
-        <div class="gcard" style="padding:10px">
-          <div class="sec-h"><div class="sec-t">🏆 Jonli Reyting</div><button class="btn em" onclick="syncLeaderboard()">Yangilash</button></div>
-          <div class="sec-s" id="lbHint" style="margin-top:4px"></div>
+      <div id="shopTopPane" style="display:none;flex-direction:column;gap:9px;flex-shrink:0">
+        <div class="gcard lg-lb-head">
+          <div class="sec-h"><div class="sec-t">🏆 Jonli Reyting</div><button class="lg-refresh-btn" onclick="syncLeaderboard()">Yangilash</button></div>
+          <div class="sec-s" id="lbHint" style="margin-top:5px"></div>
         </div>
-        <div id="lbList" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div id="lbList" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
       <div id="shopHubPane" style="display:none;flex-direction:column;gap:9px;flex-shrink:0"></div>
       <div id="shopProfilePane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0"></div>
@@ -1403,8 +1735,8 @@ button:active{scale:.95}
             <input class="search" id="ownVerUrl" value="https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html" placeholder="Sayt / APK havola" style="flex:1.4">
           </div>
           <input class="search" id="ownVerNotes" placeholder="Nimalar yangilandi (masalan: Yangi temalar va xatolar tuzatildi)">
-          <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="publishAppUpdate()">🚀 Hamma foydalanuvchilarga Obnovleniya yuborish</button>
-          <div class="sec-s" id="ownVerStatus">Joriy build: v50</div>
+          <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="publishAppUpdate()">🚀 IPA, APK va EXE ga Obnovleniya yuborish</button>
+          <div class="sec-s" id="ownVerStatus">Joriy build: v51 (Yangilanish faqat APK ilovada chiqadi)</div>
         </div>
         <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
           <div class="sec-t" style="font-size:12.5px">Chat, Bot &amp; ARCO Watch SMS</div>
@@ -1747,7 +2079,7 @@ const resolveTgUser=()=>{
   }catch(e){}
   return {};
 };
-const APP_VERSION=50;
+const APP_VERSION=51;
 const APP_APK_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.apk';
 const APP_UPDATE_URL='https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html';
 const AUTH_SESSION_KEY='arco_auth_session_v1';
@@ -2900,7 +3232,7 @@ function renderProfile(force){
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
       <div class="prof-row"><span>Ilova / APK</span><b><button class="btn em" style="padding:4px 9px;font-size:10px" onclick="openInstallModal()">📲 O‘rnatish / APK</button></b></div>
       <div class="prof-row"><span>Yangilanish</span><b><button class="btn" style="padding:4px 9px;font-size:10px" onclick="checkAppVersionUpdate(true)">🔄 Tekshirish</button></b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v50 (Login/Parol · Auto Obnovleniya · Cloud Sync)</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v51 (Login/Parol · Auto Obnovleniya · Cloud Sync)</b></div>
     </div>
     <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(250,204,21,.48)">
       <div class="prof-sec-t"><span>🔐 Ilova / APK Login &amp; Parol</span></div>
@@ -4270,7 +4602,9 @@ async function syncConfigAndStatus(){
       const gs=await gsr.json();
       if(gs&&gs.id&&gs.title&&gs.id!==S.lastGlobalSmsId){
         S.lastGlobalSmsId=gs.id;
-        pushNotif(String(gs.title),String(gs.body||''),String(gs.kind||'konkurs'));
+        if(String(gs.kind||'').toLowerCase()!=='update' || isArcoApkApp()){
+          pushNotif(String(gs.title),String(gs.body||''),String(gs.kind||'konkurs'));
+        }
       }
     }
     if(rsr&&rsr.ok){
@@ -4750,7 +5084,42 @@ async function syncLeaderboard(silent){
   }
   renderLB();
 }
-function renderLB(){$('lbList').innerHTML=lbData.map((u,i)=>{const uid=String(u.id),isOwnRow=uid===OWNER_ID,isAdmRow=!isOwnRow&&adminIds.has(uid);const av=u.photo?`<img src="${esc(u.photo)}" alt="" onerror="this.remove()">`:esc((u.name||'P').replace(/^@/,'').slice(0,1).toUpperCase());const bdg=isOwnRow?`<span class="owner-badge">OWNER</span>`:isAdmRow?`<span class="admin-badge">ADMIN</span>`:'';const nmHtml=bdg?`<span class="lb-name-wrap">${bdg}<span class="uname-txt">${esc(u.name)}</span></span>`:esc(u.name);return `<div class="gcard row lb-row ${uid===myId?'me':''} ${isOwnRow?'owner-row':isAdmRow?'admin-row':''}"><div class="row-l"><div style="width:20px;font-size:12px;font-weight:900;text-align:center">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div class="row-ico" style="width:32px;height:32px;border-radius:50%;font-size:12px">${av}</div><div style="min-width:0"><div class="row-t">${nmHtml}</div><div class="row-s">${fmt(u.taps||0)} tap</div></div></div><div class="sec-t" style="font-size:12px;color:var(--gold)">${fmt(u.bal)}</div></div>`;}).join('');}
+const LB_AV_COLORS=['linear-gradient(135deg,#f87171,#ef4444)','linear-gradient(135deg,#2dd4bf,#0d9488)','linear-gradient(135deg,#818cf8,#6366f1)','linear-gradient(135deg,#fb923c,#ea580c)','linear-gradient(135deg,#38bdf8,#0284c7)','linear-gradient(135deg,#c084fc,#9333ea)','linear-gradient(135deg,#fb7185,#e11d48)','linear-gradient(135deg,#4ade80,#16a34a)'];
+function lbAvBg(seed){const s=String(seed||'P');let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return LB_AV_COLORS[Math.abs(h)%LB_AV_COLORS.length];}
+function lbInitTxt(name){const clean=String(name||'P').replace(/^@/,'').trim();if(!clean)return'P';const parts=clean.split(/[\s_.-]+/).filter(Boolean);if(parts.length>=2)return(parts[0][0]+parts[1][0]).toUpperCase();return clean.slice(0,clean.length<=2?2:1).toUpperCase();}
+function lbCrownSvg(rank){
+  if(rank===1)return '<svg viewBox="0 0 64 48" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="48%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><path d="M6 38 L2 14 L18 24 L32 6 L46 24 L62 14 L58 38 Z" fill="url(#cg1)" stroke="#fef08a" stroke-width="1.6" stroke-linejoin="round"/><rect x="8" y="38" width="48" height="6" rx="3" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2"/><circle cx="32" cy="5.5" r="3.4" fill="#fde047"/><circle cx="2" cy="13.5" r="2.6" fill="#fef08a"/><circle cx="62" cy="13.5" r="2.6" fill="#fef08a"/><circle cx="32" cy="29" r="3.5" fill="#fb7185"/><circle cx="19" cy="31" r="2.2" fill="#38bdf8"/><circle cx="45" cy="31" r="2.2" fill="#34d399"/></svg>';
+  if(rank===2)return '<svg viewBox="0 0 64 48" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs><path d="M7 38 L4 16 L19 26 L32 9 L45 26 L60 16 L57 38 Z" fill="url(#cg2)" stroke="#f8fafc" stroke-width="1.5" stroke-linejoin="round"/><rect x="9" y="38" width="46" height="5.5" rx="2.7" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1"/><circle cx="32" cy="8.5" r="2.8" fill="#ffffff"/><circle cx="4" cy="15.5" r="2.2" fill="#f1f5f9"/><circle cx="60" cy="15.5" r="2.2" fill="#f1f5f9"/><circle cx="32" cy="30" r="2.6" fill="#7dd3fc"/></svg>';
+  return '<svg viewBox="0 0 64 48" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><path d="M7 38 L4 16 L19 26 L32 9 L45 26 L60 16 L57 38 Z" fill="url(#cg3)" stroke="#fde68a" stroke-width="1.4" stroke-linejoin="round"/><rect x="9" y="38" width="46" height="5.5" rx="2.7" fill="#d97706" stroke="#fde68a" stroke-width="1"/><circle cx="32" cy="8.5" r="2.8" fill="#fef08a"/><circle cx="4" cy="15.5" r="2.2" fill="#fde68a"/><circle cx="60" cy="15.5" r="2.2" fill="#fde68a"/><circle cx="32" cy="30" r="2.6" fill="#fb923c"/></svg>';
+}
+function renderLB(){
+  const box=$('lbList'); if(!box) return;
+  if(!lbData.length){ box.innerHTML='<div class="gcard lb-row" style="justify-content:center;color:rgba(255,255,255,.8);font-size:12px">Hozircha o‘yinchilar yo‘q</div>'; return; }
+  const makeRole=(uid)=>{const isO=uid===OWNER_ID,isA=!isO&&adminIds.has(uid);return {isO,isA,bdg:isO?'<span class="owner-badge">OWNER</span>':isA?'<span class="admin-badge">ADMIN</span>':''};};
+  const makeAv=(u,cls)=>{const bg=lbAvBg(u.id||u.name);const init=esc(lbInitTxt(u.name));if(u.photo){return `<div class="${cls}" style="background:${bg}"><img src="${esc(u.photo)}" alt="" onerror="this.remove();this.parentNode.textContent='${init}'"></div>`;}return `<div class="${cls}" style="background:${bg}">${init}</div>`;};
+  const podOrder=[{idx:1,rank:2,medal:'🥈'},{idx:0,rank:1,medal:'🥇'},{idx:2,rank:3,medal:'🥉'}];
+  const hasPod=lbData.length>=1;
+  let html='';
+  if(hasPod){
+    const cards=podOrder.map(p=>{
+      const u=lbData[p.idx];
+      if(!u) return '<div style="visibility:hidden"></div>';
+      const uid=String(u.id),{bdg}=makeRole(uid);
+      const isMe=uid===myId;
+      return `<div class="lb-pod r${p.rank}${isMe?' me-pod':''}"><div class="lb-pod-crown">${lbCrownSvg(p.rank)}</div><div class="lb-pod-medal">${p.medal}</div>${makeAv(u,'lb-pod-ava')}<div class="lb-pod-name">${bdg}<span class="uname-txt">${esc(u.name)}</span></div><div class="lb-pod-taps">${fmt(u.taps||0)} tap</div><div class="lb-pod-bal">${fmt(u.bal)}</div></div>`;
+    }).join('');
+    html+=`<div class="lb-podium">${cards}</div>`;
+  }
+  const rest=lbData.slice(3);
+  if(rest.length){
+    html+=rest.map((u,idx)=>{
+      const rank=idx+4,uid=String(u.id),{isO,isA,bdg}=makeRole(uid);
+      const nmHtml=bdg?`<span class="lb-name-wrap">${bdg}<span class="uname-txt">${esc(u.name)}</span></span>`:esc(u.name);
+      return `<div class="gcard row lb-row ${uid===myId?'me':''} ${isO?'owner-row':isA?'admin-row':''}"><div class="row-l"><div class="lb-rank-num">${rank}</div>${makeAv(u,'lb-ava-sm')}<div style="min-width:0"><div class="row-t">${nmHtml}</div><div class="row-s">${fmt(u.taps||0)} tap</div></div></div><div class="lb-bal-txt">${fmt(u.bal)}</div></div>`;
+    }).join('');
+  }
+  box.innerHTML=html;
+}
 function openOwner(){if(!isOwner)return;openModal(`<h3>👑 Owner Sozlamalar</h3><p>PIN kod:</p><input class="search" id="pinInp" type="password" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="verifyOwner()">Kirish</button><button class="btn red" onclick="closeModal()">Yopish</button></div>`);}
 function verifyOwner(){if(!isOwner)return;if(($('pinInp').value||'')!==OWNER_PIN)return toast('PIN noto‘g‘ri!');openModal(`<h3>👑 Owner Sozlamalar</h3><button class="btn" style="width:100%;border-color:#ffe58a;background:linear-gradient(180deg,rgba(245,207,107,.42),rgba(159,18,57,.48));color:#fff7d6" onclick="closeModal();go('owner')">👑 Owner Panelni ochish</button><p>Firebase RTDB URL (https://):</p><input class="search" id="fbInp" value="${esc(S.fbUrl)}" placeholder="https://...firebaseio.com"><p>Avto Telegram Stars API URL (ixtiyoriy):</p><input class="search" id="starsApiInp" value="${esc(S.starsApiUrl)}" placeholder="https://worker.../create-invoice"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn em" style="flex:1" onclick="saveFbUrl()">Saqlash</button><button class="btn red" onclick="confirmResetZero()">0 ga tushirish</button><button class="btn" onclick="closeModal()">Yopish</button></div>`);}
 async function openOwnerVipModal(){if(!isOwner)return;go('owner');}
@@ -7518,6 +7887,51 @@ function bypassAuthOffline(){
   if(typeof go === 'function') go('mine');
   toast('📡 Offlayn rejim: faqat Coin, Top va Profil ochiq.');
 }
+const APP_IPA_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.ipa';
+const APP_EXE_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.exe';
+const APP_APK_DIRECT_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.apk';
+function getArcoNativePlatform(){
+  try{
+    const ua = navigator.userAgent || '';
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const locExtra = (location.hash || '') + ' ' + (location.search || '');
+    if(
+      (tg && tg.initData) ||
+      (tg && tg.platform && tg.platform !== 'unknown') ||
+      window.TelegramWebviewProxy ||
+      window.TelegramGameProxy ||
+      /tgWebApp/i.test(locExtra) ||
+      /Telegram/i.test(ua)
+    ) return '';
+    const sp = new URLSearchParams(location.search || '');
+    if(sp.get('ipa') === '1' || sp.get('ios_app') === '1') return 'ios';
+    if(sp.get('exe') === '1' || sp.get('win_app') === '1') return 'windows';
+    if(sp.get('apk') === '1') return 'android';
+    try{
+      const savedPlat = localStorage.getItem('arco_native_platform');
+      if(savedPlat === 'ios' || savedPlat === 'android' || savedPlat === 'windows') return savedPlat;
+      if(localStorage.getItem('arco_is_apk') === '1') return 'android';
+    }catch(e){}
+    const cap = window.Capacitor;
+    if(cap && cap.isNativePlatform && cap.isNativePlatform()){
+      const plat = typeof cap.getPlatform === 'function' ? String(cap.getPlatform()).toLowerCase() : '';
+      if(plat === 'ios') return 'ios';
+      if(plat === 'android') return 'android';
+    }
+    if(window.cordova){
+      if(/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      if(/Android/i.test(ua)) return 'android';
+    }
+    if(/Electron/i.test(ua) || window.__TAURI__ || window.ARCO_EXE === true || (window.chrome && window.chrome.webview && /Windows/i.test(ua))) return 'windows';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    if(isIOS && (window.ARCO_IPA === true || (window.webkit && window.webkit.messageHandlers && !/Safari\//i.test(ua)))) return 'ios';
+    const isAndroid = /Android/i.test(ua);
+    if(window.ARCO_APK === true || window.Android || window.AndroidInterface) return 'android';
+    if(isAndroid && (/;\s*wv\)|\bwv\b/i.test(ua) || /^(file|capacitor|app):/i.test(location.protocol || ''))) return 'android';
+  }catch(e){}
+  return '';
+}
+function isArcoApkApp(){ return !!getArcoNativePlatform(); }
 async function publishAppUpdate(){
   if(!isOwner) return toast('Faqat Owner!');
   const v = Math.floor(safeNum(($('ownVerNum')&&$('ownVerNum').value)||APP_VERSION, 1, 99999));
@@ -7525,28 +7939,38 @@ async function publishAppUpdate(){
   const notes = String(($('ownVerNotes')&&$('ownVerNotes').value)||'Yangi yangilanish chiqdi!').trim().slice(0,260);
   try{
     const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
-    await fetch(`${base}/config/app_version.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ version:v, url:url, notes:notes, at:Date.now(), by:myId }) });
-    if($('ownVerStatus')) $('ownVerStatus').textContent = `✅ E’lon qilindi: v${v}`;
-    toast(`🚀 Obnovleniya v${v} yuborildi!`);
+    await fetch(`${base}/config/app_version.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ version:v, url:url, ipaUrl:APP_IPA_URL, apkUrl:APP_APK_DIRECT_URL, exeUrl:APP_EXE_URL, notes:notes, at:Date.now(), by:myId }) });
+    if($('ownVerStatus')) $('ownVerStatus').textContent = `✅ E’lon qilindi (IPA / APK / EXE): v${v}`;
+    toast(`🚀 Obnovleniya v${v} IPA, APK va EXE ilovalariga yuborildi!`);
   }catch(e){ toast('Internet xatosi!'); }
 }
-function showUpdateDialog(updUrl, ver, notes){
+function showUpdateDialog(updUrl, ver, notes, meta){
+  const plat = getArcoNativePlatform();
+  if(!plat) return;
   if(document.getElementById('updDlg')) return;
+  const m = meta || {};
+  const label = plat === 'ios' ? 'iPhone (IPA)' : (plat === 'windows' ? 'Windows (EXE)' : 'Android (APK)');
+  const fallback = plat === 'ios' ? APP_IPA_URL : (plat === 'windows' ? APP_EXE_URL : APP_APK_DIRECT_URL);
+  const specific = plat === 'ios' ? m.ipaUrl : (plat === 'windows' ? m.exeUrl : m.apkUrl);
+  const extMatch = plat === 'ios' ? /\.ipa(\?|$)/i : (plat === 'windows' ? /\.exe(\?|$)/i : /\.apk(\?|$)/i);
+  const rawCand = safeHttpsUrl(specific || '') || (extMatch.test(updUrl || '') ? safeHttpsUrl(updUrl) : '') || safeHttpsUrl(fallback) || safeHttpsUrl(updUrl) || APP_UPDATE_URL;
   const d=document.createElement('div'); d.id='updDlg';
-  d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="updTtl"><img src="pwa-192x192.png" alt=""><h3 id="updTtl">Yangilanish chiqdi!</h3><p></p><button type="button" data-a="ok">🚀 Yangilash</button><button type="button" data-a="no">Keyinroq</button></div>';
-  d.querySelector('p').textContent='v'+ver+' — '+(notes||'Yangi imkoniyatlar qo‘shildi.');
-  d.addEventListener('click',async function(e){
-    const a=e.target.getAttribute('data-a'); if(!a) return;
-    d.remove(); if(a!=='ok') return;
-    const cap=window.Capacitor, native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform());
-    if(native){ window.open(/\.apk(\?|$)/i.test(updUrl)?updUrl:APP_APK_URL,'_blank'); return; }
-    if(/\.apk(\?|$)/i.test(updUrl)){ window.open(updUrl,'_blank'); return; }
-    try{ if(window.caches){ const keys=await caches.keys(); await Promise.all(keys.map(k=>caches.delete(k))); } }catch(err){}
-    const u=new URL(location.href); u.searchParams.set('v',ver); location.replace(u.toString());
+  const noteText = notes || `Yangi ${label} versiya tayyor! Yangilash orqali barcha tangalaringiz va hisobingiz saqlanadi.`;
+  d.innerHTML=`<div class="upd-box" role="alertdialog" aria-modal="true" aria-labelledby="updTxt"><img src="pwa-192x192.png" alt="" style="width:78px;height:78px;border-radius:20px;margin:0 auto 10px;display:block"><h3 class="upd-t" id="updTxt" style="justify-content:center">🚀 ${esc(label)} Yangilanish v${esc(ver)}</h3><p class="upd-notes" style="text-align:center">${esc(String(noteText))}</p><div class="upd-acts"><button type="button" data-a="no">Keyinroq</button><a class="upd-ok" href="${esc(rawCand)}" target="_blank" rel="noopener" data-a="close">⬇️ Yuklab olish (v${esc(ver)})</a></div></div>`;
+  d.addEventListener('click',function(e){
+    const t=e.target.closest('[data-a]'); if(!t) return;
+    const a=t.getAttribute('data-a');
+    if(a==='close'){ setTimeout(()=>d.remove(), 120); return; }
+    d.remove();
   });
   document.body.appendChild(d);
 }
 async function checkAppVersionUpdate(manual){
+  const plat = getArcoNativePlatform();
+  if(!plat){
+    if(manual) toast('Yangilanish oynasi faqat iOS IPA, Android APK va Windows EXE ilovalarda chiqadi.');
+    return;
+  }
   if(!navigator.onLine){ if(manual) toast('Internet yo‘q!'); return; }
   try{
     const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
@@ -7556,7 +7980,7 @@ async function checkAppVersionUpdate(manual){
     const remoteVer = Number(info && info.version || 0);
     if(remoteVer > APP_VERSION){
       const updUrl = safeHttpsUrl(info.url || '') || APP_UPDATE_URL;
-      showUpdateDialog(updUrl, remoteVer, String((info && info.notes) || '').slice(0,260));
+      showUpdateDialog(updUrl, remoteVer, String((info && info.notes) || '').slice(0,260), info);
     }else if(manual){
       toast(`✅ Eng so‘nggi versiya: v${APP_VERSION}`);
     }
@@ -7567,7 +7991,10 @@ async function checkAppVersionUpdate(manual){
     const g = $('authGate');
     if(g) g.classList.add('on');
   }
-  setTimeout(()=>checkAppVersionUpdate(false), 2200);
+  if(isArcoApkApp()){
+    setTimeout(()=>checkAppVersionUpdate(false), 2200);
+    setInterval(()=>{ if(!document.hidden && navigator.onLine) checkAppVersionUpdate(false); }, 60000);
+  }
 })();
 </script>
 <script>
@@ -7588,6 +8015,80 @@ async function checkAppVersionUpdate(manual){
     else{lamp.className='v-lamp';void card.offsetWidth;card.classList.add('no');}
   }).observe(err,{childList:true,characterData:true,subtree:true});
   setTimeout(function(){spin(360);},600);
+})();
+</script>
+<style id="subGateCss">
+#subGate{position:fixed;inset:0;z-index:255;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:#0b1219}
+#subGate.on{display:flex}
+#subGate>div{margin:auto;width:100%;max-width:370px;background:#16212d;border:1px solid #3a4a5c;border-radius:14px;padding:20px 16px;color:#f2ead8;display:flex;flex-direction:column;gap:10px}
+#subGate h2{margin:0;font-size:20px;text-align:center}
+#subGate p{margin:0;font-size:12px;color:#9fb0c2;text-align:center;line-height:1.45;min-height:17px}
+#subGate .sg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0a1118;border:1px solid #31404f;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+#subGate button{border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:12.5px;cursor:pointer;background:#31404f;color:#f2ead8;flex:none}
+#subGate .sg-row button.seen{background:#1f6f45}
+#subGate #sgCheck{padding:13px;font-size:14px;background:linear-gradient(180deg,#e7c67e,#b58b3f);color:#1b1306}
+</style>
+<div id="subGate" role="dialog" aria-modal="true"><div>
+  <h2>Avval obuna bo‘ling</h2>
+  <p>O‘yinni boshlash uchun quyidagi kanal va chatga qo‘shiling.</p>
+  <div id="sgList" style="display:flex;flex-direction:column;gap:8px"></div>
+  <p id="sgMsg" role="status"></p>
+  <button type="button" id="sgCheck">Tekshirish</button>
+</div></div>
+<script>
+/* === Majburiy obuna oynasi ===
+   SUB_CHECK_URL ga subcheck.py serverining manzilini yozing, masalan 'https://nomi.onrender.com' */
+const SUB_CHECK_URL='';
+(function(){
+  const gate=document.getElementById('subGate'),list=document.getElementById('sgList'),msg=document.getElementById('sgMsg'),btn=document.getElementById('sgCheck');
+  const KEY='arco_subgate_ok',opened={};
+  let server=null; /* serverdan kelgan javob: {channels, missing} */
+  const need=()=>server?server.channels:['arco_muzzz','arcocoin_news'].concat(extraChannels.map(c=>c.username));
+  const passed=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}};
+  const initData=()=>(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||'';
+  const useServer=()=>!!(SUB_CHECK_URL&&initData());
+  let waiting=useServer();
+  function render(){
+    const names=need(),ok=passed();
+    const done=server?!server.missing.length:names.every(n=>ok.includes(n));
+    gate.classList.toggle('on',!(window._arcoOffline||!navigator.onLine||waiting||done));
+    list.innerHTML='';
+    names.forEach(n=>{
+      const joined=server&&!server.missing.includes(n),seen=joined||(!server&&opened[n]);
+      const row=document.createElement('div');row.className='sg-row';
+      const s=document.createElement('span');s.textContent='@'+n;
+      const b=document.createElement('button');b.type='button';b.textContent=joined?'✓ Obuna bo‘lgan':seen?'✓ Ochildi':'Qo‘shilish';if(seen)b.className='seen';
+      b.onclick=()=>{opened[n]=1;render();openTgUser(n);};
+      row.append(s,b);list.append(row);
+    });
+  }
+  async function ask(){
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+    try{
+      const r=await fetch(SUB_CHECK_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:initData()})});
+      if(!r.ok)return false;
+      const d=await r.json();
+      if(!Array.isArray(d.channels)||!Array.isArray(d.missing))return false;
+      server=d;return true;
+    }catch(e){return false;}finally{clearTimeout(t);}
+  }
+  btn.onclick=async()=>{
+    if(useServer()){
+      msg.textContent='Tekshirilmoqda...';btn.disabled=true;
+      const ok=await ask();btn.disabled=false;
+      if(ok){render();msg.textContent=server.missing.length?'Hali qo‘shilmagansiz: '+server.missing.map(n=>'@'+n).join(', '):'';return;}
+      server=null;
+    }
+    /* server yo'q yoki javob bermadi: havolalar ochilganini tekshiradi */
+    const names=need(),missing=names.filter(n=>!opened[n]);
+    if(missing.length){render();msg.textContent='Avval oching: '+missing.map(n=>'@'+n).join(', ');return;}
+    try{localStorage.setItem(KEY,JSON.stringify(names));}catch(e){}
+    msg.textContent='';gate.classList.remove('on');
+  };
+  if(waiting)ask().then(()=>{waiting=false;render();});
+  const oldRender=renderDynamicChannels;renderDynamicChannels=function(){oldRender.apply(this,arguments);render();};
+  const oldBypass=bypassAuthOffline;bypassAuthOffline=function(){oldBypass.apply(this,arguments);render();};
+  render();
 })();
 </script>
 </body>
