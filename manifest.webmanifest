@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "ARCO Coin — ArCoin Skachat",
+  "short_name": "ARCO Coin",
+  "description": "ARCO Coin ilovasini Android, iOS, Windows, macOS va Linux qurilmalarga o'rnating. AirPods va Bluetooth audio qo'llab-quvvatlanadi. Offlayn rejimda Top Reyting ishlaydi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "theme_color": "#051812",
+  "background_color": "#051812",
+  "lang": "uz",
+  "categories": ["games", "entertainment", "finance"],
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-1024x1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
