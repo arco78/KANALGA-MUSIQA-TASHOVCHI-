@@ -1,0 +1,26 @@
+ARCO COIN v48 — Barcha Qurilmalar Uchun (Android APK, iOS, Windows, macOS, Linux, AirPods)
+========================================================================================
+v48 yangiliklari:
+1. Birinchi kirishda Login / Parol oynasi (#authGate):
+   - APK, Web va Desktop ilovaga kirishda login va parol so'raladi.
+   - O'yinchilar login va parolni Telegram -> @musiqatashabot -> Ilova -> Profilim bo'limidan oladi.
+   - Owner uchun @ra1kxim / 6546431946 logini Profilim ichida tayyor (1 bosishda Avto parol).
+   - Parollar xavfsiz SHA-256 + salt ko'rinishida Firebase'da saqlanadi.
+2. Avtomatik Obnovleniya tizimi:
+   - Owner Panel -> Umumiy -> Ilova Versiyasi & Obnovleniya dan yangi versiya e'lon qilinganda
+     foydalanuvchilar kirishda Obnovleniya qilish oynasini ko'radi va download.html ga o'tadi.
+3. Telegram <-> APK/Web to'liq sinxron:
+   - Ilovada yig'ilgan tangalar Telegram Top Reytingida ham ko'rinadi.
+   - O'yinchining Telegram profil rasmi avtomatik ko'rsatiladi.
+4. Yangilangan Offlayn rejim:
+   - Internet o'chganda FAQAT 3 bo'lim ishlaydi: Coin, Top Reyting va Profil.
+   - Qolgan barcha bo'limlar (ARCO Watch, Boost, Earn, Friends, Tema/Bank/Hub, Owner, Admin)
+     internet yoqilgandan keyin avtomatik ochiladi.
+5. Oldingi barcha imkoniyatlar saqlangan (100 Live Watch tema, Liquid Glass, 40 stiker,
+   28 animatsiyali ramka, 36 unvon, 250 aura, 10 animatsiyali VIP tema, AirPods MediaSession,
+   Android/Desktop GitHub Actions workflowlar va arcoin skachat SEO).
+
+O'rnatish:
+- ZIP ichidagi hamma fayl va papkalarni (assets/ va .github/ bilan) GitHub repoga yuklang.
+- GitHub -> Settings -> Pages -> main / (root) ni yoqing.
+- GitHub -> Actions -> Build ARCO Coin APK / Build ARCO Coin Desktop -> Run workflow.
