@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/sitemap.xml
