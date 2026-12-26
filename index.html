@@ -1446,6 +1446,101 @@ html,body,.views,.view,.own-tabs,.vip-list,.chat-feed{
   -webkit-backdrop-filter:blur(6px)!important;
 }
 </style>
+<style id="arcoDragonInfernoV28">
+/* ARCO Coin v2.8 — Inferno Dragon (2,000 Stars) Live Backlight, Smoke & Hero Card */
+body[data-theme="dragon_inferno"]{background:#090201!important}
+body[data-theme="dragon_inferno"] .bg{background:radial-gradient(circle at 52% 42%,#451106 0%,#140402 58%,#060101 100%)!important}
+body[data-theme="dragon_inferno"] .bg-img{object-position:center center!important;transform:none!important;animation:dragonHeatPulse 3.6s ease-in-out infinite!important;will-change:filter}
+@keyframes dragonHeatPulse{
+  0%,100%{filter:brightness(1.03) contrast(1.06) saturate(1.16)}
+  35%{filter:brightness(1.17) contrast(1.12) saturate(1.30)}
+  58%{filter:brightness(1.08) contrast(1.08) saturate(1.22)}
+  82%{filter:brightness(1.20) contrast(1.13) saturate(1.34)}
+}
+body[data-theme="dragon_inferno"] .bg::before{
+  content:"";position:absolute;inset:-8%;pointer-events:none;z-index:1;mix-blend-mode:screen;
+  background:
+    radial-gradient(46% 36% at 54% 40%,rgba(255,140,28,.46) 0%,rgba(234,88,12,.22) 38%,transparent 72%),
+    radial-gradient(36% 28% at 76% 48%,rgba(249,115,22,.34) 0%,rgba(185,28,28,.16) 44%,transparent 74%),
+    radial-gradient(34% 26% at 26% 48%,rgba(251,146,60,.30) 0%,rgba(153,27,27,.14) 45%,transparent 74%);
+  animation:dragonBackBlaze 2.9s ease-in-out infinite alternate;
+}
+body[data-theme="dragon_inferno"] .bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;
+  background:
+    radial-gradient(85% 42% at 50% 96%,rgba(234,88,12,.28) 0%,rgba(127,29,29,.14) 48%,transparent 80%),
+    linear-gradient(180deg,rgba(251,146,60,.04) 0%,transparent 28%,rgba(249,115,22,.10) 70%,rgba(185,28,28,.18) 100%);
+  animation:dragonMagmaWave 4.4s ease-in-out infinite alternate;
+}
+@keyframes dragonBackBlaze{
+  0%{opacity:.58;transform:scale(.99)}
+  50%{opacity:.95;transform:scale(1.025)}
+  100%{opacity:.72;transform:scale(1.005)}
+}
+@keyframes dragonMagmaWave{
+  0%{opacity:.48}
+  100%{opacity:.92}
+}
+body[data-theme="dragon_inferno"] .coin-img{
+  filter:drop-shadow(0 0 18px rgba(249,115,22,.68)) drop-shadow(0 0 38px rgba(220,38,38,.40))!important;
+  animation:dragonCoinGlow 3.2s ease-in-out infinite alternate;
+}
+@keyframes dragonCoinGlow{
+  0%{filter:drop-shadow(0 0 14px rgba(249,115,22,.56)) drop-shadow(0 0 28px rgba(185,28,28,.34))}
+  100%{filter:drop-shadow(0 0 24px rgba(251,191,36,.85)) drop-shadow(0 0 46px rgba(239,68,68,.55))}
+}
+body[data-theme="dragon_inferno"] .card,
+body[data-theme="dragon_inferno"] .sub-card,
+body[data-theme="dragon_inferno"] .gcard,
+body[data-theme="dragon_inferno"] .hdr,
+body[data-theme="dragon_inferno"] .nav{
+  border-color:rgba(251,146,60,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,237,213,.22),0 8px 26px rgba(20,4,2,.28)!important;
+}
+.dragon-hero-card{
+  grid-column:1 / -1;
+  position:relative;overflow:hidden;
+  border:1.5px solid rgba(251,146,60,.88)!important;
+  background:linear-gradient(155deg,rgba(124,20,8,.52),rgba(24,6,3,.34) 55%,rgba(194,65,12,.38))!important;
+  box-shadow:0 0 28px rgba(249,115,22,.42),inset 0 1px 0 rgba(255,237,213,.48)!important;
+  animation:dragonCardFlare 2.8s ease-in-out infinite alternate;
+  margin-bottom:8px;
+}
+@keyframes dragonCardFlare{
+  0%{border-color:rgba(251,146,60,.74);box-shadow:0 0 20px rgba(249,115,22,.32),inset 0 1px 0 rgba(255,237,213,.38)}
+  100%{border-color:rgba(254,215,170,.98);box-shadow:0 0 36px rgba(239,68,68,.62),0 0 14px rgba(251,191,36,.42),inset 0 1px 0 rgba(255,247,237,.65)}
+}
+.dragon-hero-card .theme-prev{height:186px!important;position:relative;overflow:hidden}
+.dragon-hero-card .theme-pbg{object-position:center 38%!important;animation:dragonCardImgPulse 3.6s ease-in-out infinite!important}
+@keyframes dragonCardImgPulse{
+  0%,100%{filter:brightness(1.04) saturate(1.18)}
+  50%{filter:brightness(1.22) saturate(1.38)}
+}
+.dragon-hero-card .theme-prev::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(50% 60% at 34% 48%,rgba(251,146,60,.45),transparent 64%),
+             radial-gradient(60% 55% at 62% 44%,rgba(239,68,68,.38),transparent 70%);
+  animation:dragonBackBlaze 2.4s ease-in-out infinite alternate;
+}
+.dragon-hero-card .theme-pcoin{width:88px!important;height:88px!important;margin-top:16px!important;filter:drop-shadow(0 0 16px rgba(251,146,60,.82)) drop-shadow(0 6px 14px rgba(0,0,0,.78))!important;z-index:2}
+.dragon-tag{
+  position:absolute;top:8px;left:8px;z-index:3;
+  font-size:9.5px;font-weight:900;letter-spacing:.6px;
+  padding:3px 8px;border-radius:999px;
+  color:#fff7ed;border:1px solid rgba(254,215,170,.72);
+  background:linear-gradient(90deg,rgba(153,27,27,.82),rgba(234,88,12,.82));
+  box-shadow:0 0 12px rgba(249,115,22,.65);
+}
+.dragon-live-pill{
+  position:absolute;bottom:8px;left:8px;z-index:3;
+  font-size:9.5px;font-weight:800;letter-spacing:.35px;
+  padding:3px 8px;border-radius:999px;
+  color:#ffedd5;border:1px solid rgba(251,146,60,.62);
+  background:rgba(18,4,2,.58);backdrop-filter:blur(6px);
+  box-shadow:0 0 10px rgba(249,115,22,.45);
+}
+.dragon-hero-card .theme-badge{z-index:3}
+</style>
 </head>
 <body>
 <div id="arcoIntro">
@@ -2362,6 +2457,7 @@ const VIP_THEMES=[
   {id:'vip_crimson_dragon',vip:true,paid:true,anim:true,animMode:'ember',stars:780,coins:11000000000,pph:110000000,tapBonus:1100,tierLabel:'ANIM XVIII',emoji:'🐉',name:'Crimson Dragon',sub:'780 ⭐ · Animatsiyali · +11B · +110M/s · +1100/tap',bg:'./assets/watch_ruby_crystal.webp',santa:'./assets/theme_hacker_santa.jpg',coin:'./assets/vip_coin_dragon.webp',hdr:'#24040a',dark:'#110205',glass:'rgba(62,10,20,.38)',glassHi:'rgba(102,18,34,.32)',line:'rgba(251,113,133,.76)',lineEm:'rgba(250,204,21,.6)',gold:'#fb7185',goldLt:'#ffe4e6',goldDk:'#be123c',glow:'#f43f5e',enGrad:'linear-gradient(90deg,#881337 0%,#f43f5e 48%,#facc15 100%)',enGlow:'rgba(244,63,94,.92)',fx:'embers'},
   {id:'vip_astral_glacier',vip:true,paid:true,anim:true,animMode:'prism',stars:920,coins:14000000000,pph:140000000,tapBonus:1400,tierLabel:'ANIM XIX',emoji:'❄️',name:'Astral Glacier',sub:'920 ⭐ · Animatsiyali · +14B · +140M/s · +1400/tap',bg:'./assets/watch_sapphire_ice.webp',santa:'./assets/theme_frost_santa.jpg',coin:'./assets/vip_coin_glacier.webp',hdr:'#071d36',dark:'#030e1c',glass:'rgba(14,44,82,.34)',glassHi:'rgba(28,74,126,.28)',line:'rgba(186,230,253,.78)',lineEm:'rgba(125,211,252,.65)',gold:'#bae6fd',goldLt:'#f0f9ff',goldDk:'#0284c7',glow:'#38bdf8',enGrad:'linear-gradient(90deg,#0369a1 0%,#38bdf8 50%,#ffffff 100%)',enGlow:'rgba(56,189,248,.92)',fx:'meteors'},
   {id:'vip_omega_sovereign',vip:true,paid:true,anim:true,animMode:'omega',stars:1100,coins:20000000000,pph:200000000,tapBonus:2000,tierLabel:'ANIM XX',emoji:'👑',name:'Omega Sovereign',sub:'1,100 ⭐ · Animatsiyali · +20B · +200M/s · +2000/tap',bg:'./assets/watch_midnight_cosmos.webp',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/vip_coin_omega.webp',hdr:'#140826',dark:'#070312',glass:'rgba(36,16,66,.36)',glassHi:'rgba(68,28,118,.30)',line:'rgba(253,224,71,.88)',lineEm:'rgba(232,121,249,.75)',gold:'#fde047',goldLt:'#fffbeb',goldDk:'#a16207',glow:'#facc15',enGrad:'linear-gradient(90deg,#7e22ce 0%,#ec4899 35%,#facc15 72%,#ffffff 100%)',enGlow:'rgba(250,204,21,.95)',fx:'divine'},
+  {id:'dragon_inferno',vip:true,paid:true,anim:true,mythic:true,animMode:'ember',stars:2000,coins:50000000000,pph:500000000,tapBonus:5000,tierLabel:'MYTHIC LIVE',emoji:'🐉',name:'Inferno Dragon',sub:'2,000 ⭐ · Jonli tutun & olov · +50B · +500M/s · +5000/tap',bg:'./assets/theme_dragon_bg.jpg',santa:'./assets/theme_dragon_bg.jpg',coin:'./assets/theme_dragon_coin.webp',hdr:'#140503',dark:'#080201',glass:'rgba(255,90,30,.07)',glassHi:'rgba(255,140,40,.13)',line:'rgba(251,146,60,.62)',lineEm:'rgba(239,68,68,.52)',gold:'#fb923c',goldLt:'#ffedd5',goldDk:'#b45309',glow:'#f97316',enGrad:'linear-gradient(90deg,#7f1d1d 0%,#ea580c 42%,#facc15 80%,#fff7d6 100%)',enGlow:'rgba(249,115,22,.92)',fx:'dragon'},
 ];
 const PAID_THEMES=[OWNER_THEME,ADMIN_THEME,...VIP_THEMES];
 const getPaidTheme=id=>PAID_THEMES.find(t=>t.id===id)||null;
@@ -2931,6 +3027,8 @@ function grantVipThemePack(tid,source){
 function grantAdminPack(source){return grantVipThemePack('admin_royal',source);}
 function renderAdminTheme(){
   const el=$('adminThemeBox');if(!el)return;
+  const dr=VIP_THEMES.find(x=>x.id==='dragon_inferno'),drOwned=dr?hasVipTheme(dr.id):false,drAct=dr?S.theme===dr.id&&drOwned:false;
+  const drHtml=dr?`<div class="theme-card dragon-hero-card ${drAct?'active':''}" onclick="selectVipTheme('${dr.id}')"><div class="theme-prev"><img class="theme-pbg" src="${dr.bg}" alt="" loading="lazy"><img class="theme-pcoin" src="${dr.coin}" alt="" loading="lazy"><div class="dragon-tag">🐉 ${dr.tierLabel}</div><div class="dragon-live-pill">🔥 JONLI TUTUN & OLOV</div><div class="theme-badge admin-b" style="background:linear-gradient(90deg,rgba(153,27,27,.86),rgba(234,88,12,.86));border-color:#fed7aa;color:#fff7ed">${drAct?'✓ FAOL':drOwned?'✓ OLINGAN':`⭐ 2,000 STARS`}</div></div><div class="theme-info"><div class="theme-name" style="color:#fed7aa;font-size:14px">${dr.emoji} ${esc(dr.name)} — 2,000 ⭐</div><div class="sec-s" style="margin:2px 0 6px;color:rgba(255,237,213,.84)">Og‘zidan jonli tutun va olov chiqadigan, orqa foni yonib turuvchi afsonaviy ajdarho temasi!</div><div class="vip-perks-mini"><span class="vip-perk-chip" style="border-color:rgba(251,146,60,.55)">+${fmtS(dr.coins)} $ARCO</span><span class="vip-perk-chip" style="border-color:rgba(251,146,60,.55)">+${fmtS(dr.pph)}/soat</span><span class="vip-perk-chip" style="border-color:rgba(251,146,60,.55)">+${dr.tapBonus}/tap</span></div><button class="btn ${drAct?'done':drOwned?'em':''}" style="width:100%;padding:8px 10px;font-size:11.5px;border-color:#fb923c;color:#fff7ed;${drAct||drOwned?'':'background:linear-gradient(90deg,rgba(153,27,27,.88),rgba(234,88,12,.88),rgba(217,119,6,.88))'}">${drAct?'✓ FAOL INFERNO DRAGON':drOwned?'🐉 AJDARHONI YOQISH':`🔥 2,000 ⭐ STARSGA OLISH`}</button></div></div>`:'';
   const ow=OWNER_THEME,owOwned=hasVipTheme(ow.id),owAct=S.theme===ow.id&&owOwned;
   const ad=ADMIN_THEME,adOwned=hasVipTheme(ad.id),adAct=S.theme===ad.id&&adOwned;
   const ownedCnt=PAID_THEMES.filter(x=>hasVipTheme(x.id)).length;
@@ -2943,8 +3041,8 @@ function renderAdminTheme(){
     return `<div class="theme-card vip-card ${v.anim?'anim-card':''} ${act?'active':''}" onclick="selectVipTheme('${v.id}')"><div class="theme-prev"><img class="theme-pbg" src="${v.bg}" alt="" loading="lazy" style="${hf}"><img class="theme-pcoin" src="${v.coin}" alt="" loading="lazy" style="${hf} drop-shadow(0 6px 12px rgba(0,0,0,.7))"><div class="season-tag">${v.emoji} ${v.tierLabel}</div>${animTag}<div class="theme-badge ${act?'':'vip-price-b'}">${act?'✓ FAOL':owned?'✓ SIZDA':`⭐ ${v.stars}`}</div></div><div class="theme-info"><div class="theme-name">${esc(v.name)}</div><div class="vip-perks-mini"><span class="vip-perk-chip">+${fmtS(v.coins)}</span><span class="vip-perk-chip">+${fmtS(v.pph)}/s</span><span class="vip-perk-chip">+${v.tapBonus}t</span></div><button class="btn ${act?'done':owned?'em':''}" style="width:100%;padding:5px 7px;font-size:10px;border-color:${v.gold}">${act?'FAOL':owned?'YOQISH':`⭐ ${v.stars} STARS`}</button></div></div>`;
   };
   const vipClassic=VIP_THEMES.filter(v=>!v.anim).map(cardFor).join('');
-  const vipAnim=VIP_THEMES.filter(v=>v.anim).map(cardFor).join('');
-  el.innerHTML=`${owHtml}${adHtml}
+  const vipAnim=VIP_THEMES.filter(v=>v.anim&&v.id!=='dragon_inferno').map(cardFor).join('');
+  el.innerHTML=`${drHtml}${owHtml}${adHtml}
     <div class="gcard vip-hdr-anim" style="padding:10px"><div class="sec-h"><div class="sec-t">🎬 10 ta Animatsiyali VIP Tema (250⭐ – 1,100⭐)</div><span class="shop-tag">${VIP_THEMES.filter(v=>v.anim&&hasVipTheme(v.id)).length} / ${VIP_THEMES.filter(v=>v.anim).length}</span></div><div class="sec-s" style="margin-top:3px">Jonli harakatlanuvchi fon, nurlar, zarralar va maxsus effektlar — hammasi 220⭐ dan baland eksklyuziv!</div></div>
     <div class="vip-grid">${vipAnim}</div>
     <div class="gcard" style="padding:10px;border-color:rgba(250,204,21,.45)"><div class="sec-h"><div class="sec-t">💎 VIP Temalar (20⭐ – 150⭐)</div><span class="shop-tag">${ownedCnt} / ${PAID_THEMES.length}</span></div><div class="sec-s" style="margin-top:3px">Har bir VIP tema doimiy +tap, +soatlik daromad va katta $ARCO bonus beradi. Barchasi pulli — faqat Owner tasdig‘i bilan ochiladi!</div></div>
@@ -5391,7 +5489,7 @@ function playNext(){if(!S.musicOn||!audioCtx)return;const[f,d]=MELODY[nIdx++%MEL
 function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playNext();}catch(e){}}
 function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}if(typeof window.syncArcoMediaSession==='function')window.syncArcoMediaSession();save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
-(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const draw=()=>{t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.shadowBlur=10;ctx.shadowColor='#f97316';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.shadowBlur=14;ctx.shadowColor='#38bdf8';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
+(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const drSmoke=[],drFire=[],drEmbers=[];const coverMap=(u,v)=>{const ir=9/16,vr=W/(H||1);let dw,dh,ox,oy;if(vr>ir){dw=W;dh=W/ir;ox=0;oy=(H-dh)*.5;}else{dh=H;dw=H*ir;ox=(W-dw)*.5;oy=0;}return {x:ox+u*dw,y:oy+v*dh,dw,dh};};const resetEmber=e=>{const b=coverMap(.12+Math.random()*.76,.56+Math.random()*.42);e.x=b.x;e.y=b.y;e.vx=(Math.random()-.5)*.9;e.vy=-.7-Math.random()*2.1;e.r=1.1+Math.random()*2.8;e.a=.45+Math.random()*.55;e.life=0;e.max=90+Math.random()*130;e.c=Math.random();return e;};for(let i=0;i<46;i++){const e=resetEmber({});e.life=Math.random()*e.max;e.y-=e.life*.9;drEmbers.push(e);}const drawDragon=()=>{const roar=Math.max(0,Math.sin(t*1.35)-.35)*1.55;const pulse=.78+.22*Math.sin(t*4.6)+.14*Math.sin(t*11.3);const glPts=[[0.56,0.36,0.22],[0.62,0.44,0.20],[0.78,0.48,0.24],[0.26,0.47,0.22],[0.32,0.56,0.18]];ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<glPts.length;i++){const p=coverMap(glPts[i][0],glPts[i][1]),rad=p.dw*glPts[i][2]*(.92+.18*Math.sin(t*(3.1+i*.7)+i));const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);g.addColorStop(0,'rgba(255,195,88,'+((0.20+0.12*roar)*pulse).toFixed(3)+')');g.addColorStop(.42,'rgba(234,88,12,'+((0.12+0.08*roar)*pulse).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.283);ctx.fill();}const mouth=coverMap(0.355,0.405),sc=Math.max(.55,mouth.dw/430);const mGlow=ctx.createRadialGradient(mouth.x,mouth.y,0,mouth.x,mouth.y,44*sc*(1+.45*roar));mGlow.addColorStop(0,'rgba(255,244,184,'+(.55+.28*roar).toFixed(3)+')');mGlow.addColorStop(.38,'rgba(251,146,60,'+(.42+.2*roar).toFixed(3)+')');mGlow.addColorStop(1,'rgba(234,88,12,0)');ctx.fillStyle=mGlow;ctx.beginPath();ctx.arc(mouth.x,mouth.y,44*sc*(1+.45*roar),0,6.283);ctx.fill();ctx.restore();if(drSmoke.length<38&&Math.random()<(.48+.36*roar)){drSmoke.push({x:mouth.x-4*sc,y:mouth.y+2*sc,vx:-(1.1+Math.random()*1.45+roar*.9)*sc,vy:-(.28+Math.random()*.82)*sc,r:(9+Math.random()*9)*sc,life:0,max:76+Math.random()*58,seed:Math.random()*6.28,hot:Math.random()<.72});}if(drFire.length<26&&Math.random()<(.58+.40*roar)){drFire.push({x:mouth.x+2*sc,y:mouth.y+1*sc,vx:-(1.9+Math.random()*2.5+roar*1.6)*sc,vy:(.18+(Math.random()-.36)*.95)*sc,r:(6+Math.random()*8.5)*sc,life:0,max:22+Math.random()*18+roar*9,seed:Math.random()*6.28});}for(let i=drSmoke.length-1;i>=0;i--){const s=drSmoke[i];s.life++;const p=s.life/s.max;if(p>=1){drSmoke.splice(i,1);continue;}s.x+=s.vx+Math.sin(t*2.4+s.seed+p*4)*.45*sc;s.y+=s.vy-.26*sc;s.r+=(.58+.42*p)*sc;const al=(p<.18?p/.18:1-Math.pow((p-.18)/.82,1.35))*(.36+.14*roar);const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);if(p<.28&&s.hot){const k=1-p/.28;g.addColorStop(0,'rgba('+Math.round(92+160*k)+','+Math.round(62+85*k)+','+Math.round(52+24*k)+','+(al*.95).toFixed(3)+')');g.addColorStop(.55,'rgba(72,48,42,'+(al*.62).toFixed(3)+')');}else{g.addColorStop(0,'rgba(84,68,66,'+(al*.72).toFixed(3)+')');g.addColorStop(.52,'rgba(44,34,34,'+(al*.45).toFixed(3)+')');}g.addColorStop(1,'rgba(18,12,12,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}ctx.save();ctx.globalCompositeOperation='lighter';for(let i=drFire.length-1;i>=0;i--){const f=drFire[i];f.life++;const p=f.life/f.max;if(p>=1){drFire.splice(i,1);continue;}f.x+=f.vx;f.y+=f.vy+Math.sin(t*14+f.seed)*.55*sc;f.r+=(p<.3?.42:-.18)*sc;if(f.r<1)continue;const al=(1-p)*(.78+.22*roar);const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);if(p<.35){g.addColorStop(0,'rgba(255,250,210,'+al.toFixed(3)+')');g.addColorStop(.48,'rgba(251,146,60,'+(al*.8).toFixed(3)+')');g.addColorStop(1,'rgba(220,38,38,0)');}else{g.addColorStop(0,'rgba(251,146,60,'+(al*.9).toFixed(3)+')');g.addColorStop(.5,'rgba(220,38,38,'+(al*.65).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');}ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}for(let i=0;i<drEmbers.length;i++){const e=drEmbers[i];e.life++;e.x+=e.vx+Math.sin(t*2.6+e.c*8)*.55;e.y+=e.vy;if(e.life>=e.max||e.y<-20){resetEmber(e);continue;}const p=e.life/e.max,al=e.a*(p<.15?p/.15:1-p)*(.75+.25*Math.sin(t*9+i));ctx.fillStyle=e.c<.33?'rgba(254,240,138,'+al.toFixed(3)+')':e.c<.68?'rgba(251,146,60,'+al.toFixed(3)+')':'rgba(239,68,68,'+al.toFixed(3)+')';ctx.beginPath();ctx.arc(e.x,e.y,e.r*(.7+.4*(1-p)),0,6.283);ctx.fill();}ctx.restore();};const draw=()=>{t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';if(fx==='dragon'){drawDragon();requestAnimationFrame(draw);return;}for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.shadowBlur=10;ctx.shadowColor='#f97316';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.shadowBlur=14;ctx.shadowColor='#38bdf8';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();if($('v-themes')&&$('v-themes').classList.contains('active')&&$('themeAuraSubPane')&&$('themeAuraSubPane').style.display!=='none'&&$('auraNightBanner'))renderAuraNightBanner();},1000);
 setInterval(save,5000);
 setInterval(()=>{tickMarketPrices();if($('shopBankPane')&&$('shopBankPane').style.display!=='none'&&bankSubMode==='market')renderBankPane();},2500);
