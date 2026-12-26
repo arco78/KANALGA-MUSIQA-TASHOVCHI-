@@ -1245,6 +1245,207 @@ button:active{scale:.95}
 #updDlg .upd-acts .upd-ok{color:#2b1a00;background:linear-gradient(110deg,#f59e0b 25%,#fff1b8 50%,#f59e0b 75%);background-size:220% 100%;animation:updShine 1.8s linear infinite}
 #updDlg .upd-acts [data-a=no]{background:rgba(255,255,255,.12);color:#e2f0ff;font-weight:700;border:1px solid rgba(255,255,255,.28)}
 </style>
+<style id="arcoV28LiquidGlass">
+/* === v2.8: FROSTED LIQUID GLASS OWNER PANEL, CLEAN BOTTOM & 120FPS SMOOTHNESS === */
+html,body,.views,.view,.own-tabs,.vip-list,.chat-feed{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.app{
+  padding-bottom:max(4px,calc(env(safe-area-inset-bottom,0px)*0.3 + 4px))!important;
+  border-bottom:0!important;
+}
+.dock{
+  margin-top:4px!important;
+  margin-bottom:0!important;
+  border-bottom-color:rgba(255,255,255,.46)!important;
+}
+.lb-row,.lb-pod,.own-pane .gcard{contain:layout style}
+/* Unified v2.8 Readable Frosted Liquid Glass for Owner Super Panel & Admin */
+#v-owner .own-hero-card{
+  background:linear-gradient(155deg,rgba(24,20,14,.62) 0%,rgba(14,16,24,.68) 55%,rgba(30,22,12,.58) 100%)!important;
+  backdrop-filter:blur(24px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+  border:1.3px solid rgba(252,211,77,.58)!important;
+  border-radius:22px!important;
+  box-shadow:inset 0 1px 0 rgba(255,248,204,.48),0 14px 32px rgba(0,0,0,.44)!important;
+}
+#v-owner .own-pane .gcard,#v-admin .gcard{
+  background:linear-gradient(155deg,rgba(20,18,16,.58) 0%,rgba(10,14,22,.66) 55%,rgba(24,18,12,.56) 100%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  border:1.15px solid rgba(255,240,196,.38)!important;
+  border-radius:20px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 26px rgba(0,0,0,.38)!important;
+}
+#v-owner .adm-stat,#v-admin .adm-stat{
+  background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,220,130,.08) 100%)!important;
+  border:1px solid rgba(255,235,175,.36)!important;
+  border-radius:14px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34)!important;
+  padding:8px 4px!important;
+}
+#v-owner .adm-stat b,#v-admin .adm-stat b{
+  color:#fef08a!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.65)!important;
+  font-variant-numeric:tabular-nums;
+}
+#v-owner .adm-stat span,#v-admin .adm-stat span{
+  color:rgba(255,248,225,.88)!important;
+}
+#v-owner .own-sf-btn,#v-owner .own-tabs button{
+  border-radius:999px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.06))!important;
+  border:1px solid rgba(255,240,196,.38)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38)!important;
+  backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+}
+#v-owner .own-sf-btn.active{
+  background:linear-gradient(155deg,rgba(250,204,21,.48),rgba(180,120,16,.40))!important;
+  border-color:rgba(254,240,138,.88)!important;
+  color:#fff9db!important;
+  box-shadow:inset 0 1px 0 rgba(255,250,210,.62),0 0 14px rgba(250,204,21,.28)!important;
+}
+#v-owner .own-tabs button.active{
+  background:linear-gradient(155deg,rgba(52,211,153,.46),rgba(16,120,82,.42))!important;
+  border-color:rgba(167,243,208,.86)!important;
+  color:#ecfdf5!important;
+  box-shadow:inset 0 1px 0 rgba(220,255,240,.58),0 0 14px rgba(52,211,153,.26)!important;
+}
+#v-owner .search,#v-admin .search{
+  background:rgba(6,10,16,.58)!important;
+  border:1px solid rgba(255,235,175,.38)!important;
+  border-radius:14px!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.4)!important;
+}
+#v-owner .search::placeholder,#v-admin .search::placeholder{color:rgba(255,245,215,.64)!important}
+#v-owner .btn,#v-admin .btn{
+  border-radius:999px!important;
+  backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 4px 12px rgba(0,0,0,.24)!important;
+  font-weight:800!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.6)!important;
+}
+#v-owner .btn:active,#v-admin .btn:active{transform:scale(.96)}
+#v-owner .vip-row,#v-admin .vip-row{
+  background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(12,16,24,.48))!important;
+  border:1px solid rgba(255,235,175,.32)!important;
+  border-radius:16px!important;
+  padding:8px 10px!important;
+}
+#v-owner .sec-t,#v-admin .sec-t{
+  color:#fff!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.72)!important;
+}
+#v-owner .sec-s,#v-admin .sec-s{
+  color:rgba(255,248,225,.88)!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.65)!important;
+}
+/* Crisp pill version badge */
+.v28-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:9px;font-weight:900;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#201200;border:1px solid rgba(255,250,210,.8);letter-spacing:.3px;vertical-align:middle}
+</style>
+<style id="arcoCrystalClearV28">
+/* === v2.8 FINAL: POLNIY CRYSTAL SEE-THROUGH LIQUID GLASS (ORQASI TO‘LIQ KO‘RINADI) === */
+.hdr,.gcard,.sub-card,.stat,.userbar,.tier,.row,.modal,.modal-box,
+.lg-lb-head,.lb-pod,.lb-row,.adm-stat,.vip-row,.chat-msg,
+#v-owner .own-hero-card,#v-owner .own-pane .gcard,#v-admin .gcard,
+#v-owner .adm-stat,#v-admin .adm-stat,#v-owner .vip-row,#v-admin .vip-row{
+  background:linear-gradient(155deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.025) 52%,rgba(255,255,255,.06) 100%)!important;
+  backdrop-filter:blur(7px) saturate(142%)!important;
+  -webkit-backdrop-filter:blur(7px) saturate(142%)!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.16)!important;
+}
+.sub-scrim{background:linear-gradient(90deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.12) 55%,rgba(0,0,0,0) 80%)!important}
+.bg-vignette{background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 75%,rgba(0,0,0,.18) 100%)!important}
+.lb-pod.r1,.lb-row.owner-row,#v-owner .own-hero-card{
+  border:1.15px solid rgba(253,224,71,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,250,210,.68),0 0 20px rgba(250,204,21,.20),0 8px 20px rgba(0,0,0,.18)!important;
+}
+.lb-pod.r2{
+  border:1px solid rgba(241,245,249,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 0 14px rgba(226,238,255,.16),0 8px 20px rgba(0,0,0,.16)!important;
+}
+.lb-pod.r3{
+  border:1px solid rgba(245,204,142,.68)!important;
+  box-shadow:inset 0 1px 0 rgba(255,240,210,.62),0 0 14px rgba(245,190,115,.16),0 8px 20px rgba(0,0,0,.16)!important;
+}
+.lb-row.admin-row{
+  border:1px solid rgba(125,211,252,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(224,242,254,.64),0 0 16px rgba(56,189,248,.22),0 8px 18px rgba(0,0,0,.16)!important;
+}
+/* Header, Pills, Inputs & Buttons — yupqa shaffof aylana/kapsula */
+.ico-btn,.shop-tools-6 .chip,.lg-refresh-btn,.btn,.skin-btn,
+#v-owner .btn,#v-admin .btn,#v-owner .own-sf-btn,#v-owner .own-tabs button{
+  background:linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 55%,rgba(255,255,255,.07) 100%)!important;
+  backdrop-filter:blur(7px) saturate(140%)!important;
+  -webkit-backdrop-filter:blur(7px) saturate(140%)!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 4px 12px rgba(0,0,0,.14)!important;
+  color:#fff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.86),0 0 8px rgba(0,0,0,.45)!important;
+}
+.search,#v-owner .search,#v-admin .search,.auth-inp{
+  background:rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(7px)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  border-radius:999px!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.72)!important;
+}
+.search::placeholder,#v-owner .search::placeholder,#v-admin .search::placeholder{color:rgba(255,255,255,.78)!important}
+/* Crystal see-through bottom dock & thin circular active ring */
+.dock{
+  background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.05) 100%)!important;
+  backdrop-filter:blur(8px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(8px) saturate(145%)!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.64),inset 0 -1px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.22)!important;
+}
+.dock .tab{
+  border-radius:999px!important;
+  border:1px solid transparent!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.92),0 0 8px rgba(0,0,0,.6)!important;
+}
+.dock .tab.active{
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04))!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 0 14px rgba(255,255,255,.32)!important;
+}
+/* Crisp readability for ALL text over clear glass */
+.gcard .sec-t,.gcard .row-t,.stat-v,.bal,.brand,.userbar,.tier-lbl,
+#v-owner .sec-t,#v-admin .sec-t,#v-owner .adm-stat b,#v-admin .adm-stat b{
+  text-shadow:0 1px 5px rgba(0,0,0,.88),0 0 10px rgba(0,0,0,.52)!important;
+}
+.gcard .sec-s,.gcard .row-s,#v-owner .sec-s,#v-admin .sec-s,
+#v-owner .adm-stat span,#v-admin .adm-stat span,.lb-pod-taps{
+  text-shadow:0 1px 4px rgba(0,0,0,.86),0 0 8px rgba(0,0,0,.48)!important;
+}
+/* Active Owner / Admin pill rings stay thin & glowing */
+#v-owner .own-sf-btn.active{
+  border:1px solid rgba(254,240,138,.92)!important;
+  box-shadow:inset 0 1px 0 rgba(255,252,220,.7),0 0 12px rgba(250,204,21,.34)!important;
+}
+#v-owner .own-tabs button.active{
+  border:1px solid rgba(110,231,183,.92)!important;
+  box-shadow:inset 0 1px 0 rgba(220,255,240,.7),0 0 12px rgba(52,211,153,.32)!important;
+}
+/* Ensure transparent energy bar frame */
+.energy-bar{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  backdrop-filter:blur(6px)!important;
+  -webkit-backdrop-filter:blur(6px)!important;
+}
+</style>
 </head>
 <body>
 <div id="arcoIntro">
@@ -1691,17 +1892,18 @@ button:active{scale:.95}
     <section class="view" id="v-owner">
       <div class="gcard own-hero-card" style="padding:11px;border-color:rgba(250,204,21,.6)">
         <div class="sec-h">
-          <div class="sec-t" style="color:#fef08a">👑 Owner Super Panel</div>
+          <div class="sec-t" style="color:#fef08a">👑 Owner Super Panel <span class="v28-pill">v2.8</span></div>
           <div style="display:flex;gap:5px">
             <button class="btn em" style="padding:6px 10px;font-size:10.5px" onclick="refreshOwnerPanel();syncSuperCfg(false)">Yangilash</button>
           </div>
         </div>
-        <div class="adm-stats-4" style="margin-top:8px;grid-template-columns:repeat(5,1fr)">
+        <div class="adm-stats-4" style="margin-top:8px;grid-template-columns:repeat(3,1fr);gap:6px">
+          <div class="adm-stat"><b id="ownBotUsersCnt">—</b><span>Bot obunachi</span></div>
           <div class="adm-stat"><b id="ownPlayersCnt">0</b><span>O‘yinchi</span></div>
           <div class="adm-stat"><b id="ownAdminsCnt">0</b><span>Admin</span></div>
           <div class="adm-stat"><b id="ownVipsCnt">0</b><span>VIP</span></div>
           <div class="adm-stat"><b id="ownBansCnt">0</b><span>Ban</span></div>
-          <div class="adm-stat"><b id="ownLiveCnt">100</b><span>Live</span></div>
+          <div class="adm-stat"><b id="ownLiveCnt">100</b><span>Live · v2.8</span></div>
         </div>
         <div class="own-safety-bar" style="margin-top:8px">
           <span class="own-safety-lbl">Xavfsizlik:</span>
@@ -1736,7 +1938,7 @@ button:active{scale:.95}
           </div>
           <input class="search" id="ownVerNotes" placeholder="Nimalar yangilandi (masalan: Yangi temalar va xatolar tuzatildi)">
           <button class="btn em" style="width:100%;padding:7px;font-size:10.5px" onclick="publishAppUpdate()">🚀 IPA, APK va EXE ga Obnovleniya yuborish</button>
-          <div class="sec-s" id="ownVerStatus">Joriy build: v51 (Yangilanish faqat APK ilovada chiqadi)</div>
+          <div class="sec-s" id="ownVerStatus">Joriy versiya: v2.8 (build 52 · IPA/APK/EXE)</div>
         </div>
         <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,.45)">
           <div class="sec-t" style="font-size:12.5px">Chat, Bot &amp; ARCO Watch SMS</div>
@@ -2040,7 +2242,7 @@ button:active{scale:.95}
 
   <nav class="dock" id="bottomDock">
     <button class="tab active" data-v="mine" onclick="go('mine')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#f0cc6c" stroke-width="2.2"/><circle cx="12" cy="12" r="4.5" fill="#f0cc6c" opacity=".35"/></svg><span data-i="navMine">Bosh</span></button>
-    <button class="tab" data-v="boost" onclick="go('boost')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.2-2 5-2 5s3.8-.5 5-2l9-9a4 4 0 00-5.6-5.6l-9 9z"/><path d="M12 8l4 4"/></svg><span data-i="navBoost">Kuchaytir</span></button>
+    <button class="tab" data-v="boost" onclick="go('boost')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity=".78"/><path d="M13 6.5L8.2 13H12l-1 4.5L15.8 11H12l1-4.5z" fill="currentColor" fill-opacity=".22"/></svg><span data-i="navBoost">Kuchaytir</span></button>
     <button class="tab" data-v="earn" onclick="go('earn')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c0-1.1-1.1-1.9-2.5-1.9s-2.5.8-2.5 1.9 1.1 1.6 2.5 1.9 2.5.9 2.5 2-1.1 1.9-2.5 1.9-2.5-.8-2.5-1.9M12 6v12" stroke-linecap="round"/></svg><span data-i="navEarn">Topish</span></button>
     <button class="tab" data-v="friends" onclick="go('friends')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.5-4.8 6-4.8s6 1.8 6 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M17.5 14.2c2.2.4 3.5 1.8 3.5 4.2"/></svg><span data-i="navFriends">Do‘stlar</span></button>
     <button class="tab" data-v="shop" onclick="go('shop')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 01-12 0V4z"/><path d="M6 6H3v2a3 3 0 003 3M18 6h3v2a3 3 0 01-3 3M12 14v4M8 20h8"/></svg><span data-i="navShop">Tema/Top</span></button>
@@ -2079,7 +2281,8 @@ const resolveTgUser=()=>{
   }catch(e){}
   return {};
 };
-const APP_VERSION=51;
+const APP_VERSION=52;
+const APP_DISPLAY_VER='2.8';
 const APP_APK_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.apk';
 const APP_UPDATE_URL='https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html';
 const AUTH_SESSION_KEY='arco_auth_session_v1';
@@ -3232,7 +3435,7 @@ function renderProfile(force){
       <div class="prof-row"><span>ARCO Treyd</span><b>${(S.tradeUnlocked||isOwner)?'✅ Ochilgan':'🔒 Yopiq (300K → Owner)'}</b></div>
       <div class="prof-row"><span>Ilova / APK</span><b><button class="btn em" style="padding:4px 9px;font-size:10px" onclick="openInstallModal()">📲 O‘rnatish / APK</button></b></div>
       <div class="prof-row"><span>Yangilanish</span><b><button class="btn" style="padding:4px 9px;font-size:10px" onclick="checkAppVersionUpdate(true)">🔄 Tekshirish</button></b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v51 (Login/Parol · Auto Obnovleniya · Cloud Sync)</b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v2.8 (Liquid Glass · IPA/APK/EXE · Live Counter)</b></div>
     </div>
     <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(250,204,21,.48)">
       <div class="prof-sec-t"><span>🔐 Ilova / APK Login &amp; Parol</span></div>
@@ -4968,6 +5171,7 @@ async function refreshOwnerPanel(){
     admRowsCache=rows;
     const vipUserIds=new Set([...Object.keys(vObj),...Object.keys(vtAll).filter(k=>vtAll[k]&&Object.keys(vtAll[k]).length)]);
     if($('ownPlayersCnt'))$('ownPlayersCnt').textContent=fmt(rows.length);
+    try{const _bsr=await fetch(`${base}/config/bot_stats.json?t=${Date.now()}`,{cache:'no-store'});if(_bsr.ok){const _bs=await _bsr.json();if(_bs&&typeof _bs.total==='number'&&$('ownBotUsersCnt'))$('ownBotUsersCnt').textContent=fmt(_bs.total);}}catch(_e){}
     if($('ownAdminsCnt'))$('ownAdminsCnt').textContent=fmt(adminIds.size);
     if($('ownVipsCnt'))$('ownVipsCnt').textContent=fmt(vipUserIds.size);
     if($('ownBansCnt'))$('ownBansCnt').textContent=fmt(bannedIds.size);
