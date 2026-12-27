@@ -1,7 +1,7 @@
 """ARCO COIN boti v3. Qo'shimcha kutubxona kerak emas (faqat Python 3.8+).
 Render: Start command -> python bot.py ; Environment -> BOT_TOKEN
 """
-import copy, csv, html, io, json, os, re, sqlite3, threading, time, urllib.error, urllib.request, uuid
+import copy, csv, html, io, json, os, random, re, sqlite3, threading, time, urllib.error, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN = os.environ.get("BOT_TOKEN", "")
@@ -43,6 +43,15 @@ VIP_CATALOG = {
     "vip_astral_glacier":  {"name": "Astral Glacier",   "stars": 920,  "coins": 14000000000, "pph": 140000000, "tap": 1400},
     "vip_omega_sovereign": {"name": "Omega Sovereign",  "stars": 1100, "coins": 20000000000, "pph": 200000000, "tap": 2000},
     "dragon_inferno":      {"name": "Inferno Dragon",   "stars": 2000, "coins": 50000000000, "pph": 500000000, "tap": 5000},
+    "titan_galaktika":     {"name": "Titan Galaktika",  "stars": 5000, "coins": 150000000000, "pph": 1500000000, "tap": 15000},
+    "sovereign_absolute_10k": {"name": "Absolute Sovereign 10K", "stars": 10000, "coins": 500000000000, "pph": 5000000000, "tap": 50000},
+    # 💳 LIVE ARCO CARD TEMALARI (Telegram Stars)
+    "card_matrix_live":    {"name": "💳 Cyber Matrix Card",   "stars": 80,  "coins": 50000000,   "pph": 500000,   "tap": 15},
+    "card_aurora_live":    {"name": "💳 Aurora Silk Card",    "stars": 95,  "coins": 75000000,   "pph": 750000,   "tap": 20},
+    "card_thunder_live":   {"name": "💳 Zeus Lightning Card", "stars": 120, "coins": 120000000,  "pph": 1200000,  "tap": 30},
+    "card_dragon_live":    {"name": "💳 Inferno Dragon Card", "stars": 150, "coins": 200000000,  "pph": 2000000,  "tap": 45},
+    "card_holo_prism":     {"name": "💳 Holo Prism Card",     "stars": 180, "coins": 300000000,  "pph": 3000000,  "tap": 60},
+    "card_gold_sovereign": {"name": "💳 Imperial Gold Card",  "stars": 250, "coins": 500000000,  "pph": 5000000,  "tap": 90},
 }
 
 # Premium emoji to'plamlari (birinchisi ustun)
@@ -52,6 +61,8 @@ EMOJI = {}
 BOT_NAME = ""
 BROADCAST_LOCK = threading.Lock()
 BROADCAST_RUNNING = False
+WHEEL_LOCK = threading.Lock()
+_SYS_RNG = random.SystemRandom()
 ADMIN_CACHE = {"ids": set(), "at": 0}
 OWNER_STATE = {}
 ADMIN_BONUS_CD = {}
@@ -268,9 +279,9 @@ def get_download_links():
     if DL_CACHE["data"] and now - DL_CACHE["at"] < 60:
         return DL_CACHE["data"]
     info = {
-        "ver": "2.8",
-        "build": 52,
-        "notes": "Inferno Dragon (2,000 ⭐) jonli temasi, ultra-clean iOS 27 Liquid Glass va guruh komandalari!",
+        "ver": "2.9",
+        "build": 53,
+        "notes": "🎄 Yangi Yil v2.9: 15 sekundli Katta Baraban (random g'olib), Inferno Dragon (2,000 ⭐), tuzatilgan iOS IPA va iOS 27 Liquid Glass!",
         "apk": DEFAULT_APK_URL,
         "ipa": DEFAULT_IPA_URL,
         "exe": DEFAULT_EXE_URL,
@@ -424,7 +435,7 @@ def send_vip_shop(chat_id):
     pair = []
     bot_u = BOT_NAME or "musiqatashabot"
     for tid, t in VIP_CATALOG.items():
-        prefix = "🐉 " if tid == "dragon_inferno" else "• "
+        prefix = "👑 " if tid == "sovereign_absolute_10k" else ("🌌 " if tid == "titan_galaktika" else ("🐉 " if tid == "dragon_inferno" else ("🎬 " if tid.startswith("card_") else "✨ ")))
         lines.append(
             f"{prefix}<b>{html.escape(t['name'])}</b> — <b>{t['stars']} ⭐</b> "
             f"<i>(+{fmt(t['coins'])} · +{fmt(t['pph'])}/s · +{t['tap']}/tap)</i>"
@@ -643,6 +654,220 @@ def save_contest_data(d):
     db.execute("REPLACE INTO kv VALUES('contest', ?)", (json.dumps(d),))
     db.commit()
     fb_put("config/contest", d)
+
+
+# ---------- 🎄 Yangi Yil Katta Baraban (15 sekundli random g'olib) ----------
+def get_wheel_data():
+    w = fb_get("config/wheel")
+    return w if isinstance(w, dict) else {}
+
+
+def wheel_participants_list(w):
+    pm = w.get("participants") if isinstance(w, dict) else None
+    if not isinstance(pm, dict):
+        return []
+    out = []
+    for k, v in pm.items():
+        if isinstance(v, dict):
+            out.append({
+                "id": str(v.get("id") or k),
+                "name": str(v.get("name") or f"ID {k}"),
+                "at": int(v.get("at") or 0),
+            })
+    out.sort(key=lambda x: x["at"])
+    return out
+
+
+def open_new_wheel(prize="10,000,000 $ARCO", title="🎄 Yangi Yil Katta Baraban", by_id=None):
+    now_ms = int(time.time() * 1000)
+    wid = f"w_{now_ms // 1000}"
+    w = {
+        "id": wid,
+        "title": str(title or "🎄 Yangi Yil Katta Baraban")[:80],
+        "prize": str(prize or "10,000,000 $ARCO")[:80],
+        "status": "open",
+        "durationSec": 15,
+        "createdAt": now_ms,
+        "spinStartedAt": 0,
+        "endAt": 0,
+        "by": str(by_id or OWNER_ID),
+        "participants": {},
+        "winner": None,
+    }
+    fb_put("config/wheel", w)
+    return w
+
+
+def join_wheel_user(user):
+    w = get_wheel_data()
+    if not w or w.get("status") != "open":
+        return None, "closed"
+    uid = str(user["id"])
+    pm = w.get("participants") if isinstance(w.get("participants"), dict) else {}
+    if uid in pm:
+        return w, "already"
+    nick = "@" + user["username"] if user.get("username") else (user.get("first_name") or f"ID {uid}")
+    entry = {"id": uid, "name": nick[:40], "at": int(time.time() * 1000)}
+    fb_put(f"config/wheel/participants/{uid}", entry)
+    pm[uid] = entry
+    w["participants"] = pm
+    return w, "joined"
+
+
+def wheel_inline_keyboard(w, staff_flag=False, is_group=False):
+    wid = str(w.get("id") or "now")
+    st = w.get("status") or "open"
+    rows = []
+    if st == "open":
+        rows.append([{"text": "🎉 Barabanga qo'shilish", "callback_data": f"wjoin:{wid}", "style": "success"}])
+    if staff_flag:
+        if st == "open":
+            rows.append([
+                {"text": "🎰 15s Aylantirish", "callback_data": f"wspin:{wid}", "style": "danger"},
+                {"text": "🔄 Yangi Baraban", "callback_data": "wnew", "style": "primary"},
+            ])
+        elif st == "done":
+            rows.append([{"text": "➕ Yangi Baraban boshlash", "callback_data": "wnew", "style": "primary"}])
+    bot_u = BOT_NAME or "musiqatashabot"
+    rows.append([
+        {"text": "🎡 O'yinda ko'rish", "url": f"https://t.me/{bot_u}?startapp=wheel"}
+        if is_group else
+        {"text": "🎡 O'yinda Katta Baraban", "web_app": {"url": WEBAPP_URL}, "style": "primary"}
+    ])
+    return {"inline_keyboard": rows}
+
+
+def wheel_status_text(w):
+    if not w:
+        return (
+            "🎄 <b>YANGI YIL KATTA BARABAN (15s)</b>\n\n"
+            "⚪ Hozircha faol baraban yo'q.\n"
+            "<i>Owner <code>/baraban boshla Mukofot</code> buyrug'i bilan boshlaydi!</i>"
+        )
+    plist = wheel_participants_list(w)
+    st = w.get("status") or "open"
+    st_lbl = "🟢 QO'SHILISH OCHIQ" if st == "open" else ("🎰 AYLANMOQDA (15s)..." if st == "spinning" else "🏆 YAKUNLANDI")
+    lines = [
+        f"🎄 <b>{html.escape(str(w.get('title') or 'Yangi Yil Katta Baraban'))}</b>",
+        f"📌 Holat: <b>{st_lbl}</b>",
+        f"🎁 Mukofot: <b>{html.escape(str(w.get('prize') or 'Maxsus sovrin'))}</b>",
+        f"⏱️ Aylanish: <b>15 sekund (100% random!)</b>",
+        f"👥 Ishtirokchilar: <b>{len(plist)} ta</b>",
+    ]
+    if plist:
+        preview = ", ".join(html.escape(p["name"]) for p in plist[-10:])
+        lines.append(f"\n📝 Qo'shilganlar: <i>{preview}</i>" + (f" <i>(+{len(plist)-10} ta)</i>" if len(plist) > 10 else ""))
+    if st == "done" and isinstance(w.get("winner"), dict):
+        wn = w["winner"]
+        lines.append(
+            f"\n🎉 <b>G'OLIB: {html.escape(str(wn.get('name') or ''))}</b> "
+            f"(<code>{html.escape(str(wn.get('id') or ''))}</code>)"
+        )
+    elif st == "open":
+        lines.append("\n👇 <b>Qatnashish uchun «Barabanga qo'shilish» tugmasini bosing!</b> (Reyting ahamiyatsiz — hamma teng imkoniyatda!)")
+    return "\n".join(lines)
+
+
+def send_wheel(chat_id, staff_flag=False):
+    w = get_wheel_data()
+    try:
+        is_grp = int(chat_id) < 0
+    except Exception:
+        is_grp = False
+    send(chat_id, wheel_status_text(w), keyboard=wheel_inline_keyboard(w, staff_flag, is_grp))
+
+
+def start_wheel_spin_async(chat_id, staff_flag=True):
+    if not WHEEL_LOCK.acquire(blocking=False):
+        return send(chat_id, "⏳ Baraban hozir aylanmoqda! 15 sekund kuting...")
+    w = get_wheel_data()
+    plist = wheel_participants_list(w)
+    if not w or w.get("status") != "open":
+        WHEEL_LOCK.release()
+        return send(chat_id, "⚠️ Hozir ochiq baraban yo'q. Yangi ochish: <code>/baraban boshla Mukofot</code>")
+    if len(plist) < 1:
+        WHEEL_LOCK.release()
+        return send(chat_id, "⚠️ Hali hech kim qo'shilmagan! Avval bolalar <b>🎉 Barabanga qo'shilish</b> tugmasini bossin.")
+
+    winner = _SYS_RNG.choice(plist)
+    now_ms = int(time.time() * 1000)
+    w["status"] = "spinning"
+    w["spinStartedAt"] = now_ms
+    w["endAt"] = now_ms + 15000
+    w["winner"] = winner
+    fb_put("config/wheel", w)
+
+    # Initial Telegram roulette message
+    res = send(
+        chat_id,
+        f"🎡 <b>{html.escape(str(w.get('title') or 'Katta Baraban'))} — 15s AYLANMOQDA!</b>\n\n"
+        f"🎁 Mukofot: <b>{html.escape(str(w.get('prize') or ''))}</b>\n"
+        f"👥 Ishtirokchilar: <b>{len(plist)} ta</b>\n"
+        f"⏳ Qoldi: <b>15s</b>\n"
+        f"<code>{_progress_bar(0, 12)}</code>\n"
+        f"👉 <b>{_SYS_RNG.choice(plist)['name']}</b>",
+    )
+    mid = res.get("result", {}).get("message_id") if isinstance(res, dict) and res.get("ok") else None
+
+    def worker():
+        try:
+            steps = [13, 11, 9, 7, 5, 3, 2, 1]
+            start_t = time.time()
+            for rem in steps:
+                target_t = start_t + (15 - rem)
+                sleep_s = max(0.2, target_t - time.time())
+                time.sleep(sleep_s)
+                if mid:
+                    pick = _SYS_RNG.choice(plist)
+                    prog = (15 - rem) / 15.0
+                    txt = (
+                        f"🎡 <b>{html.escape(str(w.get('title') or 'Katta Baraban'))} — AYLANMOQDA!</b>\n\n"
+                        f"🎁 Mukofot: <b>{html.escape(str(w.get('prize') or ''))}</b>\n"
+                        f"👥 Ishtirokchilar: <b>{len(plist)} ta</b>\n"
+                        f"⏳ Qoldi: <b>{rem}s</b>\n"
+                        f"<code>{_progress_bar(prog, 12)}</code>\n"
+                        f"👉 <b>{html.escape(pick['name'])}</b>"
+                    )
+                    api("editMessageText", {"chat_id": chat_id, "message_id": mid, "text": txt, "parse_mode": "HTML"})
+            # Wait exact end of 15s
+            left = (start_t + 15.0) - time.time()
+            if left > 0:
+                time.sleep(left)
+            w["status"] = "done"
+            w["finishedAt"] = int(time.time() * 1000)
+            fb_put("config/wheel", w)
+            push_global_sms(
+                "🏆 Baraban g'olibi!",
+                f"{winner['name']} — {w.get('prize') or ''} yutdi! (100% random)",
+                "konkurs",
+            )
+            win_txt = (
+                "🎉🎄 <b>YANGI YIL KATTA BARABAN — G'OLIB!</b> 🎄🎉\n\n"
+                f"📌 <b>{html.escape(str(w.get('title') or 'Katta Baraban'))}</b>\n"
+                f"🏆 G'olib: <b>{html.escape(winner['name'])}</b> (<code>{html.escape(winner['id'])}</code>)\n"
+                f"🎁 Mukofot: <b>{html.escape(str(w.get('prize') or ''))}</b>\n"
+                f"👥 Qatnashganlar: <b>{len(plist)} ta</b> · <i>100% random tanlandi!</i>\n\n"
+                f"Tabriklaymiz! Sovrinni olish uchun @{OWNER_USERNAME} ga yozing!"
+            )
+            if mid:
+                r = api("editMessageText", {"chat_id": chat_id, "message_id": mid, "text": win_txt, "parse_mode": "HTML"})
+                if not r.get("ok"):
+                    send(chat_id, win_txt)
+            else:
+                send(chat_id, win_txt)
+            # Notify winner directly in DM
+            if str(winner["id"]).isdigit():
+                send(
+                    int(winner["id"]),
+                    f"🎉 <b>TABRIKLAYMIZ, {html.escape(winner['name'])}!</b>\n\n"
+                    f"Siz <b>{html.escape(str(w.get('title') or 'Yangi Yil Katta Baraban'))}</b> da RANDOM g'olib bo'ldingiz!\n"
+                    f"🎁 Mukofot: <b>{html.escape(str(w.get('prize') or ''))}</b>\n"
+                    f"📩 Sovrinni olish uchun @{OWNER_USERNAME} ga yozing!",
+                )
+        finally:
+            WHEEL_LOCK.release()
+
+    threading.Thread(target=worker, daemon=True).start()
 
 
 def get_ref_leaderboard(since_ts=0, limit=10):
@@ -1058,7 +1283,7 @@ def send_stars_info(chat_id):
     bot_u = BOT_NAME or "musiqatashabot"
     txt = (
         "⭐ <b>TELEGRAM STARS BILAN VIP OLISH</b>\n\n"
-        f"• Jami temalar: <b>{len(VIP_CATALOG)} ta</b> (15 ⭐ dan 2,000 ⭐ gacha)\n"
+        f"• Jami temalar: <b>{len(VIP_CATALOG)} ta</b> (15 ⭐ dan 10,000 ⭐ MAX gacha)\n"
         "• Eng mashhurlari:\n"
         "   - Imperial Admin — <b>15 ⭐</b> (+100M, +1M/soat)\n"
         "   - Owner Supreme — <b>220 ⭐</b> (+2.5B, +25M/soat)\n"
@@ -1128,6 +1353,7 @@ def send_help(chat_id, is_group=False, staff_flag=False):
         "• <code>/profile</code> — To'liq profilingiz",
         "• <code>/top</code> — Jonli Top 10 reyting",
         "• <code>/ref</code> — Taklif havolasi (10% / 5%)",
+        "• <code>/baraban</code> — 15s Katta Baraban (random g'olib!)",
         "• <code>/konkurs</code> — Haftalik konkurs",
         "• <code>/klan</code> — Klanlar va a'zolar\n",
         "📥 <b>Ilovani yuklab olish:</b>",
@@ -1156,6 +1382,7 @@ def send_help(chat_id, is_group=False, staff_flag=False):
             "• <code>/ban</code> · <code>/unban</code> — Bloklash / ochish",
             "• <code>/mute [daq]</code> · <code>/unmute</code> — Mut qilish / ochish",
             "• <code>/del</code> — Xabarni o'chirish (reply bilan)",
+            "• <code>/baraban boshla Mukofot</code> · <code>/baraban aylantir</code>",
         ]
         if not is_group:
             lines.append("• <code>/owner</code> · <code>/admin</code> · <code>/setver</code> · <code>/xabar</code>")
@@ -1363,6 +1590,39 @@ def handle_callback(cb):
     if data == "open_vip_shop":
         api("answerCallbackQuery", {"callback_query_id": cb["id"]})
         return send_vip_shop(user["id"] if int(chat) < 0 else chat)
+    if data and data.startswith("wjoin:"):
+        w, res_st = join_wheel_user(user)
+        if res_st == "closed":
+            return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "⏳ Hozir qo'shilish yopiq yoki baraban tugagan!", "show_alert": True})
+        if res_st == "already":
+            return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "✅ Siz allaqachon barabandasiz! Omad tilaymiz!", "show_alert": False})
+        cnt = len(wheel_participants_list(w))
+        api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": f"🎉 Qo'shildingiz! (#{cnt} ishtirokchi)", "show_alert": False})
+        try:
+            msg_obj = cb.get("message") or {}
+            if msg_obj.get("message_id"):
+                is_grp = int(chat) < 0
+                api("editMessageText", {
+                    "chat_id": chat,
+                    "message_id": msg_obj["message_id"],
+                    "text": premium(wheel_status_text(w)),
+                    "parse_mode": "HTML",
+                    "reply_markup": wheel_inline_keyboard(w, is_staff(user), is_grp),
+                })
+        except Exception:
+            pass
+        return
+    if data and data.startswith("wspin:"):
+        if not is_staff(user):
+            return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Faqat Owner/Admin aylantiradi!", "show_alert": True})
+        api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "🎰 15 sekundli baraban boshlandi!"})
+        return start_wheel_spin_async(chat, True)
+    if data == "wnew":
+        if not is_staff(user):
+            return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Faqat Owner/Admin ochadi!", "show_alert": True})
+        api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "🎄 Yangi Katta Baraban ochildi!"})
+        nw = open_new_wheel("10,000,000 $ARCO", "🎄 Yangi Yil Katta Baraban", user["id"])
+        return send(chat, wheel_status_text(nw), keyboard=wheel_inline_keyboard(nw, True, int(chat) < 0))
     if data and data.startswith("adm_"):
         if not is_staff(user):
             return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Ruxsat yo'q", "show_alert": True})
@@ -1487,6 +1747,7 @@ def handle(update):
             "tema": "vip", "temalar": "vip", "themes": "vip", "shop": "vip", "dokon": "vip",
             "ajdarho": "dragon", "inferno": "dragon",
             "tolov": "stars", "narx": "stars",
+            "wheel": "baraban", "ruletka": "baraban", "giveaway": "baraban", "random": "baraban",
             "contest": "konkurs", "klanlar": "klan", "clan": "klan", "clans": "klan",
             "referal": "ref", "taklif": "ref", "link": "ref",
             "kanal": "channel", "kanallar": "channel", "community": "channel",
@@ -1529,6 +1790,18 @@ def handle(update):
             return send_dragon_info(chat)
         if g_cmd == "stars":
             return send_stars_info(chat)
+        if g_cmd == "baraban":
+            sub = g_parts[1].lower() if len(g_parts) > 1 else ""
+            if sub in ("boshla", "start", "new", "ochish") and grp_staff:
+                raw = text.split(None, 2)[2].strip() if len(g_parts) > 2 else ""
+                bits = [x.strip() for x in raw.split("|")] if raw else []
+                prize = bits[0] if bits and bits[0] else "10,000,000 $ARCO"
+                title = bits[1] if len(bits) > 1 and bits[1] else "🎄 Yangi Yil Katta Baraban"
+                nw = open_new_wheel(prize, title, OWNER_ID if is_anon_group else user["id"])
+                return send(chat, wheel_status_text(nw), keyboard=wheel_inline_keyboard(nw, True, True))
+            if sub in ("aylantir", "spin", "go", "roll") and grp_staff:
+                return start_wheel_spin_async(chat, True)
+            return send_wheel(chat, bool(grp_staff))
         if g_cmd == "konkurs":
             return send_konkurs(chat, bool(grp_staff))
         if g_cmd == "klan":
@@ -1677,6 +1950,7 @@ def handle(update):
         "tema": "vip", "temalar": "vip", "themes": "vip", "shop": "vip", "dokon": "vip",
         "ajdarho": "dragon", "inferno": "dragon",
         "tolov": "stars", "narx": "stars",
+        "wheel": "baraban", "ruletka": "baraban", "giveaway": "baraban", "random": "baraban",
         "contest": "konkurs", "referal": "ref", "taklif": "ref", "link": "ref",
         "kanal": "channel", "kanallar": "channel", "community": "channel",
         "savol": "faq", "qoida": "rules", "qoidalar": "rules",
@@ -1730,6 +2004,8 @@ def handle(update):
             return send_vip_shop(chat)
         if arg == "vip":
             return send_vip_shop(chat)
+        if arg in ("baraban", "wheel"):
+            return send_wheel(chat, is_staff(user))
         if arg in ("apk", "ipa", "exe", "download"):
             return send_download(chat, "all" if arg == "download" else arg)
         welcome(chat, user)
@@ -1791,6 +2067,21 @@ def handle(update):
             e1 = e2 = 0
         send(chat, f"👥 1-daraja do'stlar: <b>{one}</b> · {fmt(e1)} $ARCO (10%)\n👥 2-daraja do'stlar: <b>{two}</b> · {fmt(e2)} $ARCO (5%)\n🔗 https://t.me/{BOT_NAME}?start=ref_{user['id']}")
     # ---------- Konkurs & Statistika ----------
+    elif cmd == "baraban":
+        sub = parts[1].lower() if len(parts) > 1 else ""
+        if sub in ("boshla", "start", "new", "ochish", "elon") and is_staff(user):
+            raw = text.split(None, 2)[2].strip() if len(parts) > 2 else ""
+            bits = [x.strip() for x in raw.split("|")] if raw else []
+            prize = bits[0] if bits and bits[0] else "10,000,000 $ARCO"
+            title = bits[1] if len(bits) > 1 and bits[1] else "🎄 Yangi Yil Katta Baraban"
+            nw = open_new_wheel(prize, title, user["id"])
+            if sub == "elon":
+                push_global_sms(title, f"Mukofot: {prize} · 15s Katta Barabanga qo'shiling!", "konkurs")
+                return run_broadcast(chat, text=wheel_status_text(nw) + f"\n\n👇 Botda: https://t.me/{BOT_NAME or 'musiqatashabot'}?start=baraban")
+            return send(chat, wheel_status_text(nw), keyboard=wheel_inline_keyboard(nw, True, False))
+        if sub in ("aylantir", "spin", "go", "roll") and is_staff(user):
+            return start_wheel_spin_async(chat, True)
+        send_wheel(chat, is_staff(user))
     elif cmd == "konkurs":
         sub = parts[1].lower() if len(parts) > 1 else ""
         if sub in ("boshla", "elon", "e'lon", "start", "new") and is_owner(user):
@@ -1808,8 +2099,9 @@ def handle(update):
             now_ms = int(time.time() * 1000)
             c_obj = {"active": True, "title": title, "prize": prize, "startedAt": now_ms, "endAt": now_ms + days * 86400 * 1000}
             save_contest_data(c_obj)
-            push_global_sms(f"🎉 {title}", f"Mukofot: {prize} · {days} kun! Do'stlarni taklif qiling!", "konkurs")
-            return run_broadcast(chat, text=f"🎉 <b>YANGI KONKURS E'LON QILINDI!</b>\n\n📌 <b>{html.escape(title)}</b>\n🎁 Mukofot: <b>{html.escape(prize)}</b>\n⏳ Muddat: <b>{days} kun</b>\n\nDo'stlaringizni taklif qilib TOP-3 ga kiring!")
+            nw = open_new_wheel(prize, title, user["id"])
+            push_global_sms(f"🎉 {title}", f"Mukofot: {prize} · 15s Katta Barabanga qo'shiling!", "konkurs")
+            return run_broadcast(chat, text=f"🎉 <b>YANGI KONKURS + KATTA BARABAN E'LON QILINDI!</b>\n\n📌 <b>{html.escape(title)}</b>\n🎁 Mukofot: <b>{html.escape(prize)}</b>\n⏳ Muddat: <b>{days} kun</b> · 🎡 <b>15s Random Baraban ochildi!</b>\n\nQo'shilish uchun botda <code>/baraban</code> yoki o'yindagi Omad bo'limiga kiring!")
         if sub in ("tugat", "stop", "end", "yakun") and is_owner(user):
             c = get_contest_data()
             started = int(c.get("startedAt") or 0) // 1000 if int(c.get("startedAt") or 0) > 1e12 else int(c.get("startedAt") or 0)
@@ -2269,6 +2561,7 @@ def main():
         {"command": "dragon", "description": "🐉 Inferno Dragon (2,000 ⭐)"},
         {"command": "vip", "description": f"⭐ VIP Temalar ({len(VIP_CATALOG)} ta)"},
         {"command": "stars", "description": "⭐ Telegram Stars narxlari"},
+        {"command": "baraban", "description": "🎡 15s Katta Baraban (random g'olib)"},
         {"command": "konkurs", "description": "🎉 Haftalik konkurs & Top Ref"},
         {"command": "klan", "description": "🛡️ Klanlar va a'zolar"},
         {"command": "ref", "description": "🔗 Taklif havolasi (10%/5%)"},
