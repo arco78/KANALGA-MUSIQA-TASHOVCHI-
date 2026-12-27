@@ -1629,6 +1629,176 @@ body[data-theme="dragon_inferno"] .dock{
 .ny-owner-row{display:flex;gap:6px;margin-top:8px;align-items:center}
 .ny-owner-row input{flex:1;min-width:0;padding:7px 11px;font-size:11.5px}
 </style>
+<style id="arcoLiveCardThemesV29">
+/* === ARCO Bank — LIVE Animated Card Themes (Telegram Stars) === */
+.bank-card{overflow:hidden!important}
+.bank-card-live-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;border-radius:inherit}
+.bank-card-top,.bank-card-mid,.bank-card-foot{position:relative;z-index:3!important}
+.bank-card.live-active::before{background:linear-gradient(155deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.06) 50%,rgba(0,0,0,.34) 100%)!important;z-index:2!important}
+.bank-card.live-dragon{box-shadow:0 0 26px rgba(249,115,22,.56),inset 0 0 18px rgba(251,146,60,.34)!important;border:1.5px solid rgba(251,146,60,.82)!important;animation:lcBorderFire 2.4s ease-in-out infinite alternate}
+.bank-card.live-thunder{box-shadow:0 0 26px rgba(56,189,248,.58),inset 0 0 18px rgba(125,211,252,.32)!important;border:1.5px solid rgba(125,211,252,.85)!important;animation:lcBorderVolt 1.7s ease-in-out infinite alternate}
+.bank-card.live-aurora{box-shadow:0 0 24px rgba(52,211,153,.48),inset 0 0 18px rgba(167,139,250,.28)!important;border:1.5px solid rgba(110,231,183,.78)!important}
+.bank-card.live-matrix{box-shadow:0 0 24px rgba(16,185,129,.52),inset 0 0 16px rgba(52,211,153,.24)!important;border:1.5px solid rgba(74,222,128,.80)!important}
+.bank-card.live-prism{box-shadow:0 0 28px rgba(232,121,249,.52),inset 0 0 22px rgba(56,189,248,.28)!important;border:1.5px solid rgba(240,171,252,.86)!important;animation:lcBorderPrism 4s linear infinite}
+.bank-card.live-gold{box-shadow:0 0 30px rgba(250,204,21,.64),inset 0 0 20px rgba(254,240,138,.36)!important;border:1.5px solid rgba(253,224,71,.94)!important;animation:lcBorderGold 2.6s ease-in-out infinite alternate}
+@keyframes lcBorderFire{0%{border-color:rgba(251,146,60,.62);box-shadow:0 0 18px rgba(234,88,12,.42)}100%{border-color:#fed7aa;box-shadow:0 0 34px rgba(239,68,68,.72)}}
+@keyframes lcBorderVolt{0%{border-color:rgba(56,189,248,.62)}100%{border-color:#e0f2fe;box-shadow:0 0 34px rgba(56,189,248,.78)}}
+@keyframes lcBorderGold{0%{border-color:rgba(250,204,21,.72)}100%{border-color:#fef9c3;box-shadow:0 0 36px rgba(250,204,21,.84)}}
+@keyframes lcBorderPrism{0%{border-color:#38bdf8}33%{border-color:#e879f9}66%{border-color:#fde047}100%{border-color:#38bdf8}}
+
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
+.lc-card{
+  position:relative;overflow:hidden;border-radius:14px;padding:9px;cursor:pointer;text-align:left;
+  border:1px solid rgba(255,255,255,.32);border-top-color:rgba(255,255,255,.58);
+  backdrop-filter:blur(9px) saturate(155%);-webkit-backdrop-filter:blur(9px) saturate(155%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.22);
+  transition:transform .14s ease,border-color .2s ease;
+}
+.lc-card:active{transform:scale(.97)}
+.lc-card.active{border-width:1.6px!important;border-color:#fde047!important;box-shadow:0 0 18px rgba(250,204,21,.44),inset 0 1px 0 rgba(255,255,255,.65)!important}
+.lc-prev{
+  height:52px;border-radius:9px;position:relative;overflow:hidden;margin-bottom:6px;
+  border:1px solid rgba(255,255,255,.28);display:flex;align-items:flex-end;justify-content:space-between;padding:4px 6px;
+}
+.lc-prev::after{
+  content:"";position:absolute;inset:-40%;pointer-events:none;
+  background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);
+  animation:lcSheen 3.2s linear infinite;
+}
+@keyframes lcSheen{0%{transform:translateX(-45%)}100%{transform:translateX(45%)}}
+.lc-pill{
+  position:relative;z-index:2;font-size:8px;font-weight:900;letter-spacing:.5px;padding:2px 6px;border-radius:999px;
+  color:#fff;background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.42);
+}
+.lc-stars{
+  position:relative;z-index:2;font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:999px;
+  color:#fef08a;background:rgba(0,0,0,.56);border:1px solid rgba(253,224,71,.62);
+}
+.lc-name{font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-sub{font-size:9px;color:rgba(255,255,255,.82);margin:1px 0 5px;text-shadow:0 1px 2px rgba(0,0,0,.82)}
+.lc-btn{width:100%;padding:4px 6px;font-size:9.5px;font-weight:800;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.10);color:#fff;text-align:center;cursor:pointer}
+.lc-btn.buy{border-color:rgba(253,224,71,.78);background:linear-gradient(90deg,rgba(180,83,9,.58),rgba(234,88,12,.58));color:#fffbeb}
+.lc-btn.on{border-color:rgba(110,231,183,.82);background:rgba(16,185,129,.34);color:#d1fae5}
+</style>
+<style id="arcoThemeAdaptiveEarnV29">
+/* === ARCO Coin v2.9 — Theme-Adaptive Earn Frames (Hammasi temaga yarasha o‘zgaradi!) === */
+:root{
+  --tf-accent:#fde047;
+  --tf-light:#fef9c3;
+  --tf-dark:#854d0e;
+  --tf-glow:rgba(250,204,21,.55);
+  --tf-grad:linear-gradient(135deg,#059669 0%,#f59e0b 55%,#fde047 100%);
+  --tf-hue:0deg;
+  --tf-sat:1.22;
+}
+#v-earn .tcard{
+  border-radius:16px;
+  transition:filter .35s ease,transform .14s ease,box-shadow .35s ease;
+  filter:drop-shadow(0 0 12px var(--tf-glow))!important;
+}
+#v-earn .tcard::before{
+  content:"";position:absolute;inset:7% 7% 9%;border-radius:14px;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 50% 25%,var(--tf-glow),transparent 68%),rgba(255,255,255,.035);
+  opacity:.34;
+  border:1px solid color-mix(in srgb,var(--tf-accent) 46%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
+}
+#v-earn .tcard-bg{
+  filter:hue-rotate(var(--tf-hue)) saturate(var(--tf-sat)) brightness(1.06) drop-shadow(0 8px 16px rgba(0,0,0,.55))!important;
+  transition:filter .4s ease;
+}
+/* Special crisp tinting for Inferno Dragon & Mythic themes */
+body[data-theme="dragon_inferno"] #v-earn .tcard-bg{
+  filter:sepia(.55) hue-rotate(-32deg) saturate(2.3) brightness(1.04) contrast(1.08) drop-shadow(0 0 12px rgba(249,115,22,.58))!important;
+}
+body[data-theme="owner_supreme"] #v-earn .tcard-bg{
+  filter:sepia(.45) hue-rotate(8deg) saturate(1.9) brightness(1.08) drop-shadow(0 0 12px rgba(250,204,21,.55))!important;
+}
+body[data-theme="vip_omega_sovereign"] #v-earn .tcard-bg{
+  filter:hue-rotate(240deg) saturate(1.75) brightness(1.08) drop-shadow(0 0 12px rgba(232,121,249,.55))!important;
+}
+body[data-theme="vip_cyber"] #v-earn .tcard-bg,
+body[data-theme="vip_emerald"] #v-earn .tcard-bg{
+  filter:hue-rotate(92deg) saturate(1.7) brightness(1.08) drop-shadow(0 0 12px rgba(52,211,153,.52))!important;
+}
+body[data-theme="vip_sapphire"] #v-earn .tcard-bg,
+body[data-theme="vip_frost"] #v-earn .tcard-bg,
+body[data-theme="vip_astral_glacier"] #v-earn .tcard-bg{
+  filter:hue-rotate(175deg) saturate(1.65) brightness(1.12) drop-shadow(0 0 12px rgba(56,189,248,.58))!important;
+}
+body[data-theme="vip_amethyst"] #v-earn .tcard-bg,
+body[data-theme="vip_void_emperor"] #v-earn .tcard-bg{
+  filter:hue-rotate(235deg) saturate(1.65) brightness(1.06) drop-shadow(0 0 12px rgba(192,132,252,.55))!important;
+}
+body[data-theme="liquid_glass"] #v-earn .tcard-bg,
+body[data-theme="liquid_silk"] #v-earn .tcard-bg{
+  filter:saturate(.82) brightness(1.16) contrast(1.04) drop-shadow(0 0 12px rgba(186,230,253,.55))!important;
+}
+#v-earn .tcard .tcard-pill{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--tf-dark) 86%,#000),color-mix(in srgb,var(--tf-accent) 82%,#000))!important;
+  border:1px solid color-mix(in srgb,var(--tf-light) 82%,transparent)!important;
+  color:#fff!important;
+  box-shadow:0 0 10px var(--tf-glow),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)!important;
+}
+#v-earn .tcard .tcard-ico{
+  filter:drop-shadow(0 0 12px var(--tf-glow)) drop-shadow(0 3px 6px rgba(0,0,0,.68))!important;
+}
+#v-earn .tcard .tcard-rew{
+  color:var(--tf-light)!important;
+  text-shadow:0 0 10px var(--tf-glow),0 1.5px 4px rgba(0,0,0,.95)!important;
+}
+#v-earn .tcard .tcard-pfill{
+  background:var(--tf-grad)!important;
+  box-shadow:0 0 8px var(--tf-glow)!important;
+}
+#v-earn .tcard .fbtn:not(.done):not(.lock){
+  background:var(--tf-grad)!important;
+  border:1px solid color-mix(in srgb,var(--tf-light) 88%,transparent)!important;
+  color:#fff!important;
+  box-shadow:0 0 12px var(--tf-glow),inset 0 1px 0 rgba(255,255,255,.52)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.92)!important;
+}
+#v-earn .tools .chip.active{
+  border-color:color-mix(in srgb,var(--tf-accent) 85%,transparent)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.68),0 0 14px var(--tf-glow)!important;
+}
+#v-earn .ny-wheel-banner{
+  border-color:color-mix(in srgb,var(--tf-accent) 62%,transparent)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 0 18px var(--tf-glow),0 8px 22px rgba(0,0,0,.20)!important;
+}
+/* Harmonize subtle accent glows in Boost & Shop cards too */
+#v-boost .bat-upg-btn,
+#v-earn .sec-t{
+  text-shadow:0 1px 4px rgba(0,0,0,.88),0 0 12px color-mix(in srgb,var(--tf-glow) 55%,transparent)!important;
+}
+</style>
+<style id="arcoCallFixV29">
+#arcoIncomingCall{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;
+  width:min(92vw,370px);padding:12px 14px;border-radius:22px;display:none;
+  align-items:center;gap:11px;
+  background:linear-gradient(150deg,rgba(16,185,129,.22) 0%,rgba(6,22,18,.82) 55%,rgba(14,116,144,.24) 100%);
+  backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  border:1.5px solid rgba(110,231,183,.75);
+  box-shadow:0 0 28px rgba(16,185,129,.42),0 14px 34px rgba(0,0,0,.55);
+  color:#fff;animation:acCallSlide .25s ease-out;
+}
+@keyframes acCallSlide{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+#arcoIncomingCall .ac-ava{
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:19px;flex-shrink:0;
+  background:linear-gradient(135deg,#059669,#38bdf8);
+  box-shadow:0 0 0 0 rgba(74,222,128,.65);animation:acRing 1.2s ease-out infinite;
+}
+@keyframes acRing{0%{box-shadow:0 0 0 0 rgba(74,222,128,.65)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+#arcoIncomingCall .ac-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);
+  font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+#arcoIncomingCall .ac-btn.ok{background:linear-gradient(135deg,#10b981,#047857);color:#fff}
+#arcoIncomingCall .ac-btn.no{background:linear-gradient(135deg,#ef4444,#991b1b);color:#fff}
+</style>
 </head>
 <body>
 <div id="arcoIntro">
@@ -1705,6 +1875,10 @@ body[data-theme="dragon_inferno"] .dock{
       <button class="ico-btn apk-btn" id="pwaHdrBtn" onclick="openInstallModal()" title="Ilova / APK o‘rnatish" aria-label="Ilova / APK o‘rnatish">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
       </button>
+      <button class="ico-btn chat-hdr-btn" id="commChatHdrBtn" onclick="openCommunityChat()" title="ARCO Community Chat" aria-label="ARCO Community Chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="chat-hdr-dot" id="commChatHdrDot"></span>
+      </button>
       <a class="ico-btn" href="https://t.me/ra1kxim" onclick="return openSupport(event)" title="Support">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#7ce8ff" stroke="#e6fbff" stroke-width="1"/></svg>
       </a>
@@ -1738,7 +1912,7 @@ body[data-theme="dragon_inferno"] .dock{
       </div>
       <div class="ann-bar" id="annBanner">
         <span class="ann-txt" id="annText" onclick="openGameChat()">📢 E'lon</span>
-        <button class="pill-btn gold" style="height:22px;padding:0 8px" onclick="openGameChat()">💬 Chat</button>
+        <button class="pill-btn gold" style="height:22px;padding:0 8px" onclick="openCommunityChat()">💬 Chat</button>
         <button class="pill-btn" style="height:22px;padding:0 7px" onclick="dismissAnn()">×</button>
       </div>
       <div class="gcard sub-card">
@@ -2036,7 +2210,7 @@ body[data-theme="dragon_inferno"] .dock{
               <div class="sec-t">✨ Tanga Auralari (250 xil · VIP)</div>
               <button class="btn em" style="padding:5px 10px;font-size:10px" onclick="randomAura()">🎲 Tasodifiy</button>
             </div>
-            <div class="sec-s" id="auraCurLbl">235 ta VIP aura doim ochiq · 15 ta Celestial/Divine faqat 00:00–05:00 da!</div>
+            <div class="sec-s" id="auraCurLbl">235 ta VIP aura doim ochiq · 15 ta Celestial/Divine faqat 20:00–07:00 da!</div>
             <div id="auraNightBanner"></div>
             <input class="search" id="auraSearch" placeholder="Aura nomi bo‘yicha qidirish..." oninput="onAuraSearch(this.value)">
             <div class="chips" id="auraCatChips"></div>
@@ -2579,7 +2753,15 @@ const VIP_THEMES=[
   {id:'vip_omega_sovereign',vip:true,paid:true,anim:true,animMode:'omega',stars:1100,coins:20000000000,pph:200000000,tapBonus:2000,tierLabel:'ANIM XX',emoji:'👑',name:'Omega Sovereign',sub:'1,100 ⭐ · Animatsiyali · +20B · +200M/s · +2000/tap',bg:'./assets/watch_midnight_cosmos.webp',santa:'./assets/theme_admin_santa.jpg',coin:'./assets/vip_coin_omega.webp',hdr:'#140826',dark:'#070312',glass:'rgba(36,16,66,.36)',glassHi:'rgba(68,28,118,.30)',line:'rgba(253,224,71,.88)',lineEm:'rgba(232,121,249,.75)',gold:'#fde047',goldLt:'#fffbeb',goldDk:'#a16207',glow:'#facc15',enGrad:'linear-gradient(90deg,#7e22ce 0%,#ec4899 35%,#facc15 72%,#ffffff 100%)',enGlow:'rgba(250,204,21,.95)',fx:'divine'},
   {id:'dragon_inferno',vip:true,paid:true,anim:true,mythic:true,animMode:'ember',stars:2000,coins:50000000000,pph:500000000,tapBonus:5000,tierLabel:'MYTHIC LIVE',emoji:'🐉',name:'Inferno Dragon',sub:'2,000 ⭐ · Jonli tutun & olov · +50B · +500M/s · +5000/tap',bg:'./assets/theme_dragon_bg.jpg',santa:'./assets/theme_dragon_bg.jpg',coin:'./assets/theme_dragon_coin.webp',hdr:'#140503',dark:'#080201',glass:'rgba(255,90,30,.07)',glassHi:'rgba(255,140,40,.13)',line:'rgba(251,146,60,.62)',lineEm:'rgba(239,68,68,.52)',gold:'#fb923c',goldLt:'#ffedd5',goldDk:'#b45309',glow:'#f97316',enGrad:'linear-gradient(90deg,#7f1d1d 0%,#ea580c 42%,#facc15 80%,#fff7d6 100%)',enGlow:'rgba(249,115,22,.92)',fx:'dragon'},
 ];
-const PAID_THEMES=[OWNER_THEME,ADMIN_THEME,...VIP_THEMES];
+const LIVE_CARD_THEMES=[
+  {id:'card_matrix_live',cardFx:'matrix',isCardTheme:true,vip:true,paid:true,anim:true,stars:80,coins:50000000,pph:500000,tapBonus:15,tierLabel:'LIVE',emoji:'🟢',name:'Cyber Matrix',sub:'Yashil raqamli yomg‘ir',coin:'./assets/arco_coin_gold_sm.webp',gold:'#4ade80',cls:'live-matrix',bg:'linear-gradient(135deg,#021c10 0%,#064e2b 52%,#02130b 100%)',accent:'#86efac'},
+  {id:'card_aurora_live',cardFx:'aurora',isCardTheme:true,vip:true,paid:true,anim:true,stars:95,coins:75000000,pph:750000,tapBonus:20,tierLabel:'LIVE',emoji:'🌌',name:'Aurora Silk',sub:'Jonli shimol yog‘dusi',coin:'./assets/arco_coin_gold_sm.webp',gold:'#34d399',cls:'live-aurora',bg:'linear-gradient(135deg,#041e26 0%,#0f766e 40%,#4c1d95 82%,#090d26 100%)',accent:'#a7f3d0'},
+  {id:'card_thunder_live',cardFx:'thunder',isCardTheme:true,vip:true,paid:true,anim:true,stars:120,coins:120000000,pph:1200000,tapBonus:30,tierLabel:'LIVE',emoji:'⚡',name:'Zeus Lightning',sub:'Jonli chaqmoq va tok',coin:'./assets/arco_coin_gold_sm.webp',gold:'#38bdf8',cls:'live-thunder',bg:'linear-gradient(135deg,#03122a 0%,#0c4a6e 48%,#1e1b4b 100%)',accent:'#bae6fd'},
+  {id:'card_dragon_live',cardFx:'dragon',isCardTheme:true,vip:true,paid:true,anim:true,stars:150,coins:200000000,pph:2000000,tapBonus:45,tierLabel:'LIVE 🔥',emoji:'🐉',name:'Inferno Dragon',sub:'Olov va uchqunli karta',coin:'./assets/theme_dragon_coin.webp',gold:'#fb923c',cls:'live-dragon',bg:'linear-gradient(135deg,#1c0502 0%,#7c1d09 48%,#c2410c 100%)',accent:'#fed7aa'},
+  {id:'card_holo_prism',cardFx:'prism',isCardTheme:true,vip:true,paid:true,anim:true,stars:180,coins:300000000,pph:3000000,tapBonus:60,tierLabel:'MYTHIC',emoji:'💎',name:'Holo Prism',sub:'Rang-barang golografik',coin:'./assets/arco_coin_gold_sm.webp',gold:'#e879f9',cls:'live-prism',bg:'linear-gradient(135deg,#1e1b4b 0%,#701a75 38%,#0369a1 72%,#134e4a 100%)',accent:'#f5d0fe'},
+  {id:'card_gold_sovereign',cardFx:'gold',isCardTheme:true,vip:true,paid:true,anim:true,stars:250,coins:500000000,pph:5000000,tapBonus:90,tierLabel:'MYTHIC 👑',emoji:'👑',name:'Imperial Gold',sub:'24K jonli suyuq oltin',coin:'./assets/arco_coin_gold_sm.webp',gold:'#fde047',cls:'live-gold',bg:'linear-gradient(135deg,#1a1204 0%,#78350f 42%,#ca8a04 78%,#271803 100%)',accent:'#fef08a'},
+];
+const PAID_THEMES=[OWNER_THEME,ADMIN_THEME,...VIP_THEMES,...LIVE_CARD_THEMES];
 const getPaidTheme=id=>PAID_THEMES.find(t=>t.id===id)||null;
 const isPaidThemeId=id=>!!getPaidTheme(id);
 const hasVipTheme=id=>{if(id==='admin_royal')return !!S.adminOwned;return !!(S.vipOwned&&S.vipOwned[id]);};
@@ -2707,7 +2889,7 @@ const AURAS=Array.from({length:250},(_,idx)=>{
       name:`VIP ${cat} ${word} #${n}`,c1:pal[0],c2:pal[1],c3:pal[2],hueShift:shift
     };
   }
-  // 236..250: EXACTLY 15 most expensive Celestial & Divine auras — ONLY visible/buyable 00:00–05:00!
+  // 236..250: EXACTLY 15 most expensive Celestial & Divine auras — ONLY visible/buyable 20:00–07:00!
   const k=n-236; // 0..14
   const isDivine=k>=8; // 8 Celestial (236..243) + 7 Divine (244..250) = 15 total
   const cat=isDivine?'Divine':'Celestial';
@@ -2725,13 +2907,17 @@ const AURAS=Array.from({length:250},(_,idx)=>{
 });
 function isCelestialWindowOpen(nowObj){
   const h=(nowObj||new Date()).getHours();
-  return h>=0&&h<5;
+  return h>=20||h<7;
 }
 function celestialWindowInfo(){
   const now=new Date(),open=isCelestialWindowOpen(now);
   const target=new Date(now.getTime());
-  if(open){target.setHours(5,0,0,0);}
-  else{target.setDate(target.getDate()+1);target.setHours(0,0,0,0);}
+  if(open){
+    if(now.getHours()>=20)target.setDate(target.getDate()+1);
+    target.setHours(7,0,0,0);
+  }else{
+    target.setHours(20,0,0,0);
+  }
   const sec=Math.max(0,Math.floor((target.getTime()-now.getTime())/1000));
   const hh=String(Math.floor(sec/3600)).padStart(2,'0');
   const mm=String(Math.floor((sec%3600)/60)).padStart(2,'0');
@@ -2742,9 +2928,9 @@ function renderAuraNightBanner(){
   const el=$('auraNightBanner');if(!el)return;
   const info=celestialWindowInfo();
   if(info.open){
-    el.innerHTML=`<div class="aura-night-banner open"><div class="aura-night-ico">🌠</div><div><b>CELESTIAL &amp; DIVINE OCHIQ! (00:00–05:00)</b><br><span style="opacity:.9">15 ta eng qimmat afsonaviy aura hozir sotuvda · Yopilishiga: <span class="aura-night-cd">${info.countdown}</span></span></div></div>`;
+    el.innerHTML=`<div class="aura-night-banner open"><div class="aura-night-ico">🌠</div><div><b>CELESTIAL &amp; DIVINE OCHIQ! (20:00–07:00)</b><br><span style="opacity:.9">15 ta eng qimmat afsonaviy aura hozir sotuvda · Yopilishiga: <span class="aura-night-cd">${info.countdown}</span></span></div></div>`;
   }else{
-    el.innerHTML=`<div class="aura-night-banner"><div class="aura-night-ico">🌙</div><div><b>15 ta Celestial &amp; Divine aura (00:00–05:00)</b><br><span style="opacity:.86">Qolgan 235 ta VIP aura doim ochiq · Ochilishiga: <span class="aura-night-cd">${info.countdown}</span></span></div></div>`;
+    el.innerHTML=`<div class="aura-night-banner"><div class="aura-night-ico">🌙</div><div><b>15 ta Celestial &amp; Divine aura (20:00–07:00)</b><br><span style="opacity:.86">Qolgan 235 ta VIP aura doim ochiq · Ochilishiga: <span class="aura-night-cd">${info.countdown}</span></span></div></div>`;
   }
 }
 const CARD_SKINS=[
@@ -3070,6 +3256,30 @@ function applyLang(){const d=I18N[S.lang]||I18N.UZ;$('langBtn').textContent=S.la
 function cycleLang(){const idx=LANG_ORDER.indexOf(S.lang);S.lang=LANG_ORDER[(idx+1)%LANG_ORDER.length];applyLang();renderTop();save();toast(`🌐 ${S.lang} — ${LANG_NAMES[S.lang]||S.lang}`);}
 function resolveTheme(id){if(typeof id==='string'&&/^gen_\d+$/.test(id))return getGenTheme(parseInt(id.slice(4),10));return ALL_THEMES.find(t=>t.id===id)||SEASON_THEMES.find(t=>t.season===getRealSeason())||THEMES[0];}
 function getTheme(){return resolveTheme(S.theme);}
+function syncEarnThemeFrames(t){
+  try{
+    const th=t||(typeof getTheme==='function'?getTheme():null);if(!th)return;
+    const r=document.documentElement.style;
+    const gold=th.gold||'#fde047',lt=th.goldLt||'#fef9c3',dk=th.goldDk||'#854d0e';
+    const glow=th.glow||gold,grad=th.enGrad||`linear-gradient(135deg,${dk},${gold})`;
+    r.setProperty('--tf-accent',gold);
+    r.setProperty('--tf-light',lt);
+    r.setProperty('--tf-dark',dk);
+    r.setProperty('--tf-glow',glow);
+    r.setProperty('--tf-grad',grad);
+    let hue=0;
+    const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(gold);
+    if(m){
+      const rr=parseInt(m[1],16)/255,gg=parseInt(m[2],16)/255,bb=parseInt(m[3],16)/255;
+      const mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),d=mx-mn;
+      let h=0;
+      if(d){if(mx===rr)h=((gg-bb)/d+(gg<bb?6:0));else if(mx===gg)h=(bb-rr)/d+2;else h=(rr-gg)/d+4;h*=60;}
+      hue=Math.round(h-42);
+    }
+    if(th.hueShift)hue=Math.round(th.hueShift);
+    r.setProperty('--tf-hue',hue+'deg');
+  }catch(e){}
+}
 function applyTheme(id){
   if(isPaidThemeId(id)&&!hasVipTheme(id))id='season_'+getRealSeason();
   const t=resolveTheme(id);
@@ -3090,6 +3300,7 @@ function applyTheme(id){
   const tl=$('themeCurLbl');if(tl)tl.textContent=t.name;
   if(tg){try{tg.setHeaderColor&&tg.setHeaderColor(t.hdr);tg.setBackgroundColor&&tg.setBackgroundColor(t.dark);}catch(e){}}
   applyCoinSkin();
+  syncEarnThemeFrames(t);
 }
 function renderSeasons(){
   const el=$('seasonList');if(!el)return;
@@ -3272,7 +3483,7 @@ function filteredAuras(){
 }
 function auraPage(d){const t=Math.max(1,Math.ceil(filteredAuras().length/PAGE_SIZE));auraPgNum=Math.min(t,Math.max(1,auraPgNum+d));renderAuras();}
 function randomAura(){
-  const pool=filteredAuras();if(!pool.length)return toast('🌙 Celestial/Divine auralar faqat 00:00–05:00 oralig‘ida ochiladi!');
+  const pool=filteredAuras();if(!pool.length)return toast('🌙 Celestial/Divine auralar faqat 20:00–07:00 oralig‘ida ochiladi!');
   const r=pool[Math.floor(Math.random()*pool.length)];
   const idx=pool.indexOf(r);
   if(!S.ownedAuras.includes(r.id)&&r.cost>0){auraPgNum=Math.floor(idx/PAGE_SIZE)+1;renderAuras();toast(`🎲 ${r.name} — ${fmtS(r.cost)} $ARCO`);return;}
@@ -3301,7 +3512,7 @@ function buyOrEquipAura(id){
   if(!S.ownedAuras.includes(id)){
     if(a.nightOnly&&!isCelestialWindowOpen()){
       const info=celestialWindowInfo();
-      return toast(`🌙 ${a.name} faqat 00:00–05:00 da ochiladi! (${info.countdown} qoldi)`);
+      return toast(`🌙 ${a.name} faqat 20:00–07:00 da ochiladi! (${info.countdown} qoldi)`);
     }
     if(a.cost>0&&S.balance<a.cost)return toast(`Yetarli emas! ${fmt(a.cost)} $ARCO kerak.`);
     if(a.cost>0)S.balance-=a.cost;
@@ -3318,7 +3529,7 @@ function renderAuras(){
   const info=celestialWindowInfo();
   if(!info.open&&(auraCat==='Celestial'||auraCat==='Divine')){
     if($('auraPg'))$('auraPg').textContent='0 / 0';
-    el.innerHTML=`<div class="aura-night-lock-box"><div style="font-size:32px">🌙</div><div style="font-size:13px;font-weight:900">15 ta Celestial &amp; Divine Aura yopiq</div><div class="sec-s">Faqat tungi <b>00:00 – 05:00</b> oralig‘ida ko‘rinadi va ochiladi!</div><div class="aura-night-cd" style="font-size:18px;margin-top:2px">⏳ ${info.countdown}</div><button class="btn em" style="margin-top:6px;padding:6px 14px;font-size:11px" onclick="setAuraCat('ALL')">✨ 235 ta VIP aurani ko‘rish</button></div>`;
+    el.innerHTML=`<div class="aura-night-lock-box"><div style="font-size:32px">🌙</div><div style="font-size:13px;font-weight:900">15 ta Celestial &amp; Divine Aura yopiq</div><div class="sec-s">Faqat tungi <b>20:00 – 07:00</b> oralig‘ida ko‘rinadi va ochiladi!</div><div class="aura-night-cd" style="font-size:18px;margin-top:2px">⏳ ${info.countdown}</div><button class="btn em" style="margin-top:6px;padding:6px 14px;font-size:11px" onclick="setAuraCat('ALL')">✨ 235 ta VIP aurani ko‘rish</button></div>`;
     return;
   }
   const list=filteredAuras(),maxP=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
@@ -3331,7 +3542,7 @@ function renderAuras(){
     const btnTxt=act?'✓ FAOL':own?'QO‘LLASH':a.cost===0?'BEPUL':`${fmtS(a.cost)} $ARCO`;
     const tierCls=a.rarity==='DIVINE'?'tier-divine':a.rarity==='CELESTIAL'?'tier-celestial':(a.rarity==='MYTHIC'||a.rarity==='ULTRA VIP')?'tier-mythic':'';
     const bdgCls=a.rarity==='DIVINE'?'div':a.rarity==='CELESTIAL'?'cel':'';
-    return `<div class="aura-card ${act?'active':''} ${tierCls}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge ${bdgCls}">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.nightOnly?'🌙 ':''}${a.emoji}</span><div class="aura-prev-rays" style="background:conic-gradient(from 0deg,transparent 0deg,${a.c1} 22deg,transparent 52deg,${a.c2} 95deg,transparent 128deg,${a.c3} 175deg,transparent 215deg,${a.c1} 260deg,transparent 305deg,${a.c2} 335deg,transparent 360deg)"></div><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 50%,transparent 78%)"></div><div class="aura-prev-ring2" style="border:2px dashed ${a.c3}"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 14px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}${a.nightOnly?' · 00–05':''}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
+    return `<div class="aura-card ${act?'active':''} ${tierCls}" onclick="buyOrEquipAura('${a.id}')"><div class="aura-prev" style="filter:hue-rotate(${a.hueShift}deg)"><span class="aura-badge ${bdgCls}">${act?'FAOL':a.rarity}</span><span class="aura-cat-tag">${a.nightOnly?'🌙 ':''}${a.emoji}</span><div class="aura-prev-rays" style="background:conic-gradient(from 0deg,transparent 0deg,${a.c1} 22deg,transparent 52deg,${a.c2} 95deg,transparent 128deg,${a.c3} 175deg,transparent 215deg,${a.c1} 260deg,transparent 305deg,${a.c2} 335deg,transparent 360deg)"></div><div class="aura-prev-glow" style="background:radial-gradient(circle,${a.c3},${a.c1} 50%,transparent 78%)"></div><div class="aura-prev-ring2" style="border:2px dashed ${a.c3}"></div><div class="aura-prev-ring" style="border:3px solid transparent;border-top-color:${a.c1};border-bottom-color:${a.c2};box-shadow:0 0 14px ${a.c1}"></div><img class="aura-prev-coin" src="${coinSrc}" alt="" loading="lazy"></div><div class="aura-name">${esc(a.name)}</div><div class="aura-sub">${a.tapBonus>0?`+${a.tapBonus} / tap · `:''}${a.cat}${a.nightOnly?' · 20–07':''}</div><button class="btn ${act?'done':own?'em':''}" style="width:100%;padding:4px 6px;font-size:10px">${btnTxt}</button></div>`;
   }).join(''):`<div class="empty" style="grid-column:span 2">Aura topilmadi</div>`;
   if($('auraCurLbl')){const cur=getAuraObj(S.activeAura);$('auraCurLbl').textContent=cur?`Faol aura: ${cur.emoji} ${cur.name} (+${cur.tapBonus}/tap) · ${S.ownedAuras.length}/250 ochilgan`:`${S.ownedAuras.length}/250 ochilgan`;}
 }
@@ -3717,8 +3928,8 @@ function buyShopItem(id){
   toast(msg);renderTop();renderShopMarket();save();
 }
 function genCardNumber(uid){
+  if(String(uid||myId)===OWNER_ID)return '9999 9999 9999 9999';
   if(S&&S.customCardNum&&/^9090 12\d{2} \d{4} \d{4}$/.test(S.customCardNum))return S.customCardNum;
-  if(String(uid||myId)===OWNER_ID)return '9090 1212 1212 1212';
   let h=0;const s=String(uid||'0');for(let i=0;i<s.length;i++)h=((h*31)+s.charCodeAt(i))>>>0;
   const p2=String(10+(h%90)),g2=String(1000+(((h*7)+13)%9000)),g3=String(1000+(((h*13)+97)%9000));
   return `${CARD_BIN}${p2} ${g2} ${g3}`;
@@ -3764,8 +3975,10 @@ async function syncSimRegistry(silent=true){
 async function buySimNumber(raw){
   const d=cleanSimDigits(raw);
   if(d.length!==6)return toast('6 xonali raqam kiriting! (masalan: 880 080)');
-  const taken=simRegistryCache&&simRegistryCache[d];
-  if(taken&&String(taken.ownerId)!==String(myId))return toast(`❌ ${fmtSim(d)} raqami allaqachon band!`);
+  let taken=simRegistryCache&&simRegistryCache[d];
+  const _sb=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  if(_sb){try{const _sr=await fetch(`${_sb}/sim_numbers/${encodeURIComponent(d)}.json?t=${Date.now()}`,{cache:'no-store'});if(_sr&&_sr.ok){const _lj=await _sr.json();if(_lj&&_lj.ownerId){taken=_lj;simRegistryCache[d]=_lj;}}}catch(e){}}
+  if(taken&&String(taken.ownerId)!==String(myId))return toast(`🔒 ${fmtSim(d)} raqami umrbod ${taken.ownerName||'boshqa o‘yinchi'}ga tegishli! Faqat auksionga qo‘yilsa olishingiz mumkin.`);
   if((S.ownedSims||[]).includes(d)){
     S.simNum=d;S.simTier=priceSimNumber(d).tier;
     toast(`✅ Faol eSIM: ${fmtSim(d)}`);save();renderTop();if(hubMode==='sim')renderHubPane();if(typeof wStackUpd==='function')wStackUpd();return;
@@ -4007,39 +4220,45 @@ function renderBankPane(){
   const el=$('shopBankPane');if(!el)return;
   const hasCard=!!(S.bankCard||isOwner),hasTrade=!!(S.tradeUnlocked||isOwner);
   const skin=CARD_SKINS.find(c=>c.id===S.cardSkin)||(isOwner?CARD_SKINS[9]:CARD_SKINS[0]);
-  if(S.bankCard&&!String(S.bankCard.num||'').startsWith(CARD_BIN)){S.bankCard.num=genCardNumber(myId);S.bankCard.bank=CARD_BANK;}
+  if(!isOwner&&S.bankCard&&!String(S.bankCard.num||'').startsWith(CARD_BIN)){S.bankCard.num=genCardNumber(myId);S.bankCard.bank=CARD_BANK;}
   const fullNum=genCardNumber(myId);
-  const shownNum=cardMask?`${CARD_BIN}•• •••• ${fullNum.slice(-4)}`:fullNum;
+  const shownNum=cardMask?`${fullNum.slice(0,7)}•• •••• ${fullNum.slice(-4)}`:fullNum;
   ensureAdminCardBonus();
   const isAdm=!isOwner&&isAdminUser(myId);
   const curTier=CARD_TIERS.find(t=>t.id===S.cardTier)||CARD_TIERS[0];
-  const cardBadge=isOwner?'ARCO OWNER':isAdm?'ARCO ADMIN':hasCard?curTier.badge:'PREVIEW';
-  const cardNet=isOwner?'ARCO OWNER':isAdm?'ARCO ADMIN':hasCard?curTier.name.toUpperCase():CARD_TYPE;
-  const cardCur=isOwner?'OWNER ₳':isAdm?'ADMIN ₳':hasCard?curTier.cur:CURRENCY_CODE;
+  const cardBadge=isOwner?'👑 FOUNDER BLACK':isAdm?'ARCO ADMIN':hasCard?curTier.badge:'PREVIEW';
+  const cardNet=isOwner?'OWNER · @ra1kxim':isAdm?'ARCO ADMIN':hasCard?curTier.name.toUpperCase():CARD_TYPE;
+  const cardCur=isOwner?'FOUNDER ₳':isAdm?'ADMIN ₳':hasCard?curTier.cur:CURRENCY_CODE;
   const hasPhoto=isSafeCardPhoto(S.cardPhoto);
-  const cardBgStyle=hasPhoto?`background-image:url(${S.cardPhoto});background-color:#0f172a`:`background:${skin.bg}`;
+  const liveCT=(typeof getActiveLiveCardTheme==='function')?getActiveLiveCardTheme():null;
+  const isOwnerRoyal=isOwner&&!hasPhoto&&!liveCT;
+  const cardBgStyle=hasPhoto?`background-image:url(${S.cardPhoto});background-color:#0f172a`:isOwnerRoyal?'':`background:${liveCT?liveCT.bg:skin.bg}`;
+  const cardAccent=isOwnerRoyal?'#fde047':liveCT?liveCT.accent:skin.accent;
+  const cardFxName=liveCT?liveCT.cardFx:(isOwnerRoyal?'gold':'');
+  const cardExp=isOwner?'∞ / 99':'12/29';
   const cardHtml=`
-    <div class="bank-card ${hasPhoto?'has-photo':''}" style="${cardBgStyle}" onclick="toggleCardMask()">
+    <div class="bank-card ${hasPhoto?'has-photo':''} ${liveCT?'live-active '+liveCT.cls:''} ${isOwnerRoyal?'live-active owner-sovereign':''}" style="${cardBgStyle}" onclick="toggleCardMask()">
+      ${cardFxName?`<canvas id="cardLiveFxCanvas" class="bank-card-live-cv" data-fx="${cardFxName}"></canvas>`:''}
       <div class="bank-card-top">
-        <div class="bank-card-logo">🏦 ${CARD_BANK}</div>
-        <span class="bank-card-tier" style="color:${skin.accent}">${cardBadge}</span>
+        <div class="bank-card-logo">${isOwnerRoyal?'👑':'🏦'} ${CARD_BANK}</div>
+        <span class="bank-card-tier" style="color:${cardAccent}">${liveCT?liveCT.emoji+" ":""}${cardBadge}</span>
       </div>
       <div class="bank-card-mid">
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:8px"><div class="bank-card-chip"></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round"><path d="M8.5 16.5a5 5 0 0 1 0-9"/><path d="M12 19a8.5 8.5 0 0 1 0-14"/><path d="M15.5 21.5a12 12 0 0 1 0-19"/></svg></div>
-          <span class="bank-card-badge" style="color:${skin.accent}">⚡ ${cardNet}</span>
+          <div style="display:flex;align-items:center;gap:8px"><div class="bank-card-chip"></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${isOwnerRoyal?'rgba(253,224,71,.9)':'rgba(255,255,255,.78)'}" stroke-width="2" stroke-linecap="round"><path d="M8.5 16.5a5 5 0 0 1 0-9"/><path d="M12 19a8.5 8.5 0 0 1 0-14"/><path d="M15.5 21.5a12 12 0 0 1 0-19"/></svg>${isOwnerRoyal?'<span class="owner-card-crest">24K ROYAL</span>':''}</div>
+          <span class="bank-card-badge" style="color:${cardAccent}">⚡ ${cardNet}</span>
         </div>
         <div class="bank-card-num">${shownNum}</div>
       </div>
       <div class="bank-card-foot">
         <div><div class="bank-card-lbl">Karta egasi</div><div class="bank-card-val">${esc(myName)}</div></div>
-        <div><div class="bank-card-lbl">${cardCur} Balans</div><div class="bank-card-val" style="color:${skin.accent}">${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE}</div><div style="font-size:8.5px;opacity:.72">${fmtS(S.balance)} $ARCO</div></div>
-        <div style="text-align:right"><div class="bank-card-lbl">Muddat</div><div class="bank-card-val">12/29</div></div>
+        <div><div class="bank-card-lbl">${cardCur} Balans</div><div class="bank-card-val" style="color:${cardAccent}">${CURRENCY_SYM}${fmtAura(S.balance)} ${CURRENCY_CODE}</div><div style="font-size:8.5px;opacity:.72">${fmtS(S.balance)} $ARCO</div></div>
+        <div style="text-align:right"><div class="bank-card-lbl">${isOwner?'Limitsiz':'Muddat'}</div><div class="bank-card-val" style="${isOwnerRoyal?'color:#fde047':''}">${cardExp}</div></div>
       </div>
     </div>
     <div class="bank-cur-bar"><span>💱 Valyuta: <b>1 ${CURRENCY_SYM} ${CURRENCY_CODE} = ${fmt(CURRENCY_RATE)} $ARCO</b></span><span style="color:#6ee7b7"><b>${CURRENCY_SYM}${fmtAura(S.balance)}</b></span></div>`;
   const tiersHtml=`<div class="tier-grid">${CARD_TIERS.map(t=>`<button class="tier-btn ${S.cardTier===t.id&&hasCard?'active':''}" onclick="issueBankCard('${t.id}')"><b>${t.name}</b><span>${fmtS(t.cost)} $ARCO · ${t.cur}</span><span style="opacity:.75;font-size:8.8px">${t.perk}</span></button>`).join('')}</div>`;
-  const vanityHtml=`<div class="hub-grid" style="grid-template-columns:repeat(3,1fr)">${VANITY_NUMS.map(v=>{const own=(S.ownedVanity||[]).includes(v.id),act=S.customCardNum===v.num;return `<button class="tier-btn ${act?'active':''}" onclick="buyVanityNum('${v.id}')"><b>${v.label}</b><span style="font-size:8.2px;font-family:monospace">${v.num.slice(-9)}</span><span>${act?'✓ Faol':own?'Qo‘llash':fmtS(v.cost)+' $ARCO'}</span></button>`;}).join('')}</div>`;
+  const vanityHtml=`<div class="hub-grid" style="grid-template-columns:repeat(3,1fr)">${VANITY_NUMS.map(v=>{const reg=window.vanityRegistryCache&&window.vanityRegistryCache[v.id];const takenOther=reg&&String(reg.ownerId)!==String(myId);const own=(!takenOther&&((S.ownedVanity||[]).includes(v.id)||(reg&&String(reg.ownerId)===String(myId)))),act=own&&S.customCardNum===v.num;return `<div style="display:flex;flex-direction:column;gap:3px"><button class="tier-btn ${act?'active':''}" ${takenOther?'disabled style="opacity:.62;border-color:rgba(248,113,113,.5)"':''} onclick="buyVanityNum('${v.id}')"><b>${v.label}</b><span style="font-size:8.2px;font-family:monospace">${v.num.slice(-9)}</span><span>${takenOther?'🔒 Band':act?'✓ Sizniki':own?'Qo‘llash':fmtS(v.cost)+' $ARCO'}</span></button>${own?`<button class="btn" style="padding:2px 4px;font-size:8.2px" onclick="listMyVanityForAuction('${v.id}')">🔨 Auksion</button>`:''}</div>`;}).join('')}</div>`;
   const skinsHtml=`<div class="card-skins-row">${CARD_SKINS.map(c=>`<button class="card-skin-dot ${skin.id===c.id?'active':''}" style="background:${c.bg}" onclick="selectCardSkin('${c.id}')" title="${c.tier}">${c.n}</button>`).join('')}</div>`;
   let bodyHtml='';
   if(!hasTrade){
@@ -4100,6 +4319,7 @@ function renderBankPane(){
       <div style="display:flex;gap:6px">
         ${hasCard?`<button class="btn em" style="flex:1;padding:6px 8px;font-size:10.5px" onclick="copyCardNumber()">📋 Karta raqamini nusxalash</button><button class="btn" style="padding:6px 10px;font-size:10.5px" onclick="toggleCardMask()">${cardMask?'👁️ Ko‘rish':'🙈 Yashirish'}</button>`:`<button class="btn em" style="width:100%;padding:9px;font-size:11.5px" onclick="issueBankCard('starter')">💳 ARCO Start ochish — 5,000 $ARCO (+10K bonus!)</button>`}
       </div>
+      ${isOwner?`<button class="btn" style="width:100%;padding:6px 10px;font-size:10.5px;border-color:rgba(253,224,71,.72);color:#fef08a;background:rgba(250,204,21,.12)" onclick="resetOwnerRoyalCard()">👑 Owner 24K Black Karta (9999 9999 9999 9999)</button>`:''}
       <div><div class="sec-s" style="font-size:9.8px;margin-bottom:4px">💳 Karta turlari (5,000 → 1B $ARCO · birinchi ochishda +10,000 $ARCO):</div>${tiersHtml}</div>
       <div><div class="sec-s" style="font-size:9.8px;margin-bottom:4px">✨ Chiroyli karta raqami (Kumush · Oltin · VIP):</div>${vanityHtml}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -4108,6 +4328,10 @@ function renderBankPane(){
         ${hasPhoto?`<button class="btn red" style="padding:7px 10px;font-size:10.5px" onclick="clearCardPhoto()">🗑️</button>`:''}
       </div>
       <div><div class="sec-s" style="font-size:9.8px;margin-bottom:3px">Karta dizayni (10 xil):</div>${skinsHtml}</div>
+      <div>
+        <div class="sec-h" style="margin-top:4px"><div class="sec-t" style="font-size:12px;color:#fef08a">🎬 LIVE Karta Temalari (Stars)</div>${liveCT?`<button class="btn" style="padding:2px 8px;font-size:9px" onclick="clearLiveCardTheme()">✖ O‘chirish</button>`:`<span class="shop-tag">80⭐ – 250⭐</span>`}</div>
+        <div class="lc-grid">${LIVE_CARD_THEMES.map(ct=>{const own=(hasVipTheme(ct.id)||isOwner),act=!!(liveCT&&liveCT.id===ct.id);return `<div class="lc-card ${act?'active':''}" onclick="selectLiveCardTheme('${ct.id}')"><div class="lc-prev" style="background:${ct.bg}"><span class="lc-pill">${ct.emoji} ${ct.tierLabel}</span><span class="lc-stars">${act?'✓ FAOL':own?'✓ SIZDA':'⭐ '+ct.stars}</span></div><div class="lc-name">${esc(ct.name)}</div><div class="lc-sub">${esc(ct.sub)} · +${fmtS(ct.coins)}</div><div class="lc-btn ${act?'on':own?'':'buy'}">${act?'✓ FAOL LIVE':own?'YOQISH':'⭐ '+ct.stars+' STARSGA OLISH'}</div></div>`;}).join('')}</div>
+      </div>
       <div class="bank-card-info">
         <b style="color:#fef08a">ℹ️ ARCO Bank &amp; Role Kartalar:</b>
         <ul>
@@ -4123,18 +4347,42 @@ function renderBankPane(){
   `;
 }
 let hubMode='loan',bossHpMax=500000,bossHpCur=500000;
-function buyVanityNum(id){
+async function buyVanityNum(id){
   const v=VANITY_NUMS.find(x=>x.id===id);if(!v)return;
+  const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
+  // Fresh atomic Firebase ownership check — umrbod 1 kishiniki!
+  if(base){
+    try{
+      const rr=await fetch(`${base}/vanity_cards/${encodeURIComponent(id)}.json?t=${Date.now()}`,{cache:'no-store'});
+      if(rr&&rr.ok){
+        const live=await rr.json();
+        if(live&&live.ownerId){
+          if(!window.vanityRegistryCache)window.vanityRegistryCache={};
+          window.vanityRegistryCache[id]=live;
+          if(String(live.ownerId)!==String(myId)){
+            renderBankPane();
+            return toast(`🔒 ${v.num} raqami umrbod ${live.ownerName||'boshqa o‘yinchi'}ga tegishli! Faqat auksionga qo‘yilsa olishingiz mumkin.`);
+          }
+        }
+      }
+    }catch(e){}
+  }
   if(!Array.isArray(S.ownedVanity))S.ownedVanity=[];
-  if(!S.ownedVanity.includes(id)){
+  const reg=window.vanityRegistryCache&&window.vanityRegistryCache[id];
+  const alreadyMine=(S.ownedVanity.includes(id))||(reg&&String(reg.ownerId)===String(myId));
+  if(!alreadyMine){
     if(S.balance<v.cost)return toast(`Yetarli emas! ${fmt(v.cost)} $ARCO kerak.`);
     S.balance-=v.cost;S.ownedVanity.push(id);
+    const rec={id:v.id,num:v.num,label:v.label,ownerId:String(myId),ownerName:myName||'Player',claimedAt:Date.now(),permanent:true};
+    if(!window.vanityRegistryCache)window.vanityRegistryCache={};
+    window.vanityRegistryCache[id]=rec;
+    if(base){try{await fetch(`${base}/vanity_cards/${encodeURIComponent(id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});}catch(e){}}
     pushOwnerTreasury('vanity_card',v.cost);
-    logBankTx(`Chiroyli raqam: ${v.label}`,-v.cost,'out');
-    pushNotif('✨ CHIROYLI RAQAM',`${v.label} (${v.num}) sotib olindi!`,'bank');
+    logBankTx(`Chiroyli raqam (umrbod): ${v.label}`,-v.cost,'out');
+    pushNotif('✨ UMRBOD KARTA RAQAMI',`${v.label} (${v.num}) umrbod sizniki bo‘ldi!`,'bank');
   }
   S.customCardNum=v.num;if(S.bankCard)S.bankCard.num=v.num;
-  toast(`✨ Karta raqamingiz: ${v.num}`);save();renderBankPane();renderTop();
+  toast(`✨ Karta raqamingiz (umrbod sizniki): ${v.num}`);save();renderBankPane();renderTop();
 }
 function takeLoan(id){
   const p=LOAN_PLANS.find(x=>x.id===id);if(!p)return;
@@ -4445,8 +4693,15 @@ async function submitCreateAuction(){
   if(name.length<3)return toast('Lot nomini kamida 3 ta harf bilan yozing!');
   const compact=name.replace(/\s+/g,'');
   const ownCardCompact=String(S.customCardNum||(S.bankCard&&S.bankCard.num)||'').replace(/\s+/g,'');
-  if((ownCardCompact.length>=12&&compact.includes(ownCardCompact))||compact.includes('9090121212121212')){
-    return toast('🔒 Shaxsiy kartangizni himoya qilish uchun uni auksionga qo‘yish bloklangan!');
+  if(compact.includes('9090121212121212'))return toast('🔒 Rasmiy karta bloklangan!');
+  if(kind==='card'){
+    const mV=(typeof VANITY_NUMS!=='undefined')?VANITY_NUMS.find(x=>compact.includes(String(x.num).replace(/\s+/g,''))):null;
+    if(mV){const _rg=window.vanityRegistryCache&&window.vanityRegistryCache[mV.id];if(_rg&&String(_rg.ownerId)!==String(myId)&&!isOwner)return toast(`🔒 ${mV.num} boshqa o‘yinchiga tegishli — faqat egasi auksionga qo‘ya oladi!`);}
+  }
+  if(kind==='sim'){
+    const _sd=cleanSimDigits(name);
+    const _sr=(typeof simRegistryCache!=='undefined')?simRegistryCache[_sd]:null;
+    if(_sr&&String(_sr.ownerId)!==String(myId)&&!isOwner)return toast(`🔒 ${fmtSim(_sd)} boshqa o‘yinchiga tegishli — faqat egasi auksionga qo‘ya oladi!`);
   }
   const id='lot_'+Date.now()+'_'+Math.floor(Math.random()*900+100);
   const simVal=kind==='sim'?cleanSimDigits(name):'';
@@ -4501,9 +4756,8 @@ function placeAuctionBid(id){
   S.balance-=cur;S.auctions[id]=cur;
   const bidObj={bid:cur,by:myName,id:myId,at:Date.now()};
   auctionBidsCache[id]=bidObj;
-  if(a.kind==='card'&&a.val&&/^9090 12\d{2} \d{4} \d{4}$/.test(a.val)){if(!Array.isArray(S.ownedVanity))S.ownedVanity=[];S.customCardNum=a.val;}
-  else if(a.kind==='sim'&&a.val&&/^\d{6}$/.test(a.val)){if(!Array.isArray(S.ownedSims))S.ownedSims=[];if(!S.ownedSims.includes(a.val))S.ownedSims.push(a.val);S.simNum=a.val;S.simTier=priceSimNumber(a.val).tier;}
-  else if(a.kind==='aura'&&a.val&&/^aura_/.test(a.val)){if(!Array.isArray(S.ownedAuras))S.ownedAuras=[];if(!S.ownedAuras.includes(a.val))S.ownedAuras.push(a.val);}
+  /* Raqam faqat auksion yakunlanib egasi transfer qilganida o'tadi (hech kim o'g'irlab ololmaydi!) */
+  if(a.kind==='aura'&&a.val&&/^aura_/.test(a.val)){if(!Array.isArray(S.ownedAuras))S.ownedAuras=[];if(!S.ownedAuras.includes(a.val))S.ownedAuras.push(a.val);}
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL;
   if(base)fetch(`${base}/auctions.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({[id]:bidObj})}).catch(()=>{});
   pushOwnerTreasury('auction_'+id,cur);
@@ -5609,7 +5863,7 @@ function playNext(){if(!S.musicOn||!audioCtx)return;const[f,d]=MELODY[nIdx++%MEL
 function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playNext();}catch(e){}}
 function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}if(typeof window.syncArcoMediaSession==='function')window.syncArcoMediaSession();save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
-(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const drSmoke=[],drFire=[],drEmbers=[];const coverMap=(u,v)=>{const ir=9/16,vr=W/(H||1);let dw,dh,ox,oy;if(vr>ir){dw=W;dh=W/ir;ox=0;oy=(H-dh)*.5;}else{dh=H;dw=H*ir;ox=(W-dw)*.5;oy=0;}return {x:ox+u*dw,y:oy+v*dh,dw,dh};};const resetEmber=e=>{const b=coverMap(.12+Math.random()*.76,.56+Math.random()*.42);e.x=b.x;e.y=b.y;e.vx=(Math.random()-.5)*.9;e.vy=-.7-Math.random()*2.1;e.r=1.1+Math.random()*2.8;e.a=.45+Math.random()*.55;e.life=0;e.max=90+Math.random()*130;e.c=Math.random();return e;};for(let i=0;i<46;i++){const e=resetEmber({});e.life=Math.random()*e.max;e.y-=e.life*.9;drEmbers.push(e);}const drawDragon=()=>{const roar=Math.max(0,Math.sin(t*1.35)-.35)*1.55;const pulse=.78+.22*Math.sin(t*4.6)+.14*Math.sin(t*11.3);const glPts=[[0.56,0.36,0.22],[0.62,0.44,0.20],[0.78,0.48,0.24],[0.26,0.47,0.22],[0.32,0.56,0.18]];ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<glPts.length;i++){const p=coverMap(glPts[i][0],glPts[i][1]),rad=p.dw*glPts[i][2]*(.92+.18*Math.sin(t*(3.1+i*.7)+i));const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);g.addColorStop(0,'rgba(255,195,88,'+((0.20+0.12*roar)*pulse).toFixed(3)+')');g.addColorStop(.42,'rgba(234,88,12,'+((0.12+0.08*roar)*pulse).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.283);ctx.fill();}const mouth=coverMap(0.355,0.405),sc=Math.max(.55,mouth.dw/430);const mGlow=ctx.createRadialGradient(mouth.x,mouth.y,0,mouth.x,mouth.y,44*sc*(1+.45*roar));mGlow.addColorStop(0,'rgba(255,244,184,'+(.55+.28*roar).toFixed(3)+')');mGlow.addColorStop(.38,'rgba(251,146,60,'+(.42+.2*roar).toFixed(3)+')');mGlow.addColorStop(1,'rgba(234,88,12,0)');ctx.fillStyle=mGlow;ctx.beginPath();ctx.arc(mouth.x,mouth.y,44*sc*(1+.45*roar),0,6.283);ctx.fill();ctx.restore();if(drSmoke.length<38&&Math.random()<(.48+.36*roar)){drSmoke.push({x:mouth.x-4*sc,y:mouth.y+2*sc,vx:-(1.1+Math.random()*1.45+roar*.9)*sc,vy:-(.28+Math.random()*.82)*sc,r:(9+Math.random()*9)*sc,life:0,max:76+Math.random()*58,seed:Math.random()*6.28,hot:Math.random()<.72});}if(drFire.length<26&&Math.random()<(.58+.40*roar)){drFire.push({x:mouth.x+2*sc,y:mouth.y+1*sc,vx:-(1.9+Math.random()*2.5+roar*1.6)*sc,vy:(.18+(Math.random()-.36)*.95)*sc,r:(6+Math.random()*8.5)*sc,life:0,max:22+Math.random()*18+roar*9,seed:Math.random()*6.28});}for(let i=drSmoke.length-1;i>=0;i--){const s=drSmoke[i];s.life++;const p=s.life/s.max;if(p>=1){drSmoke.splice(i,1);continue;}s.x+=s.vx+Math.sin(t*2.4+s.seed+p*4)*.45*sc;s.y+=s.vy-.26*sc;s.r+=(.58+.42*p)*sc;const al=(p<.18?p/.18:1-Math.pow((p-.18)/.82,1.35))*(.36+.14*roar);const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);if(p<.28&&s.hot){const k=1-p/.28;g.addColorStop(0,'rgba('+Math.round(92+160*k)+','+Math.round(62+85*k)+','+Math.round(52+24*k)+','+(al*.95).toFixed(3)+')');g.addColorStop(.55,'rgba(72,48,42,'+(al*.62).toFixed(3)+')');}else{g.addColorStop(0,'rgba(84,68,66,'+(al*.72).toFixed(3)+')');g.addColorStop(.52,'rgba(44,34,34,'+(al*.45).toFixed(3)+')');}g.addColorStop(1,'rgba(18,12,12,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}ctx.save();ctx.globalCompositeOperation='lighter';for(let i=drFire.length-1;i>=0;i--){const f=drFire[i];f.life++;const p=f.life/f.max;if(p>=1){drFire.splice(i,1);continue;}f.x+=f.vx;f.y+=f.vy+Math.sin(t*14+f.seed)*.55*sc;f.r+=(p<.3?.42:-.18)*sc;if(f.r<1)continue;const al=(1-p)*(.78+.22*roar);const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);if(p<.35){g.addColorStop(0,'rgba(255,250,210,'+al.toFixed(3)+')');g.addColorStop(.48,'rgba(251,146,60,'+(al*.8).toFixed(3)+')');g.addColorStop(1,'rgba(220,38,38,0)');}else{g.addColorStop(0,'rgba(251,146,60,'+(al*.9).toFixed(3)+')');g.addColorStop(.5,'rgba(220,38,38,'+(al*.65).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');}ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}for(let i=0;i<drEmbers.length;i++){const e=drEmbers[i];e.life++;e.x+=e.vx+Math.sin(t*2.6+e.c*8)*.55;e.y+=e.vy;if(e.life>=e.max||e.y<-20){resetEmber(e);continue;}const p=e.life/e.max,al=e.a*(p<.15?p/.15:1-p)*(.75+.25*Math.sin(t*9+i));ctx.fillStyle=e.c<.33?'rgba(254,240,138,'+al.toFixed(3)+')':e.c<.68?'rgba(251,146,60,'+al.toFixed(3)+')':'rgba(239,68,68,'+al.toFixed(3)+')';ctx.beginPath();ctx.arc(e.x,e.y,e.r*(.7+.4*(1-p)),0,6.283);ctx.fill();}ctx.restore();};const draw=()=>{t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';if(fx==='dragon'){drawDragon();requestAnimationFrame(draw);return;}for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.shadowBlur=10;ctx.shadowColor='#f97316';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.shadowBlur=14;ctx.shadowColor='#38bdf8';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}requestAnimationFrame(draw);};draw();})();
+(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const drSmoke=[],drFire=[],drEmbers=[];const coverMap=(u,v)=>{const ir=9/16,vr=W/(H||1);let dw,dh,ox,oy;if(vr>ir){dw=W;dh=W/ir;ox=0;oy=(H-dh)*.5;}else{dh=H;dw=H*ir;ox=(W-dw)*.5;oy=0;}return {x:ox+u*dw,y:oy+v*dh,dw,dh};};const resetEmber=e=>{const b=coverMap(.12+Math.random()*.76,.56+Math.random()*.42);e.x=b.x;e.y=b.y;e.vx=(Math.random()-.5)*.9;e.vy=-.7-Math.random()*2.1;e.r=1.1+Math.random()*2.8;e.a=.45+Math.random()*.55;e.life=0;e.max=90+Math.random()*130;e.c=Math.random();return e;};for(let i=0;i<46;i++){const e=resetEmber({});e.life=Math.random()*e.max;e.y-=e.life*.9;drEmbers.push(e);}const drawDragon=()=>{const roar=Math.max(0,Math.sin(t*1.35)-.35)*1.55;const pulse=.78+.22*Math.sin(t*4.6)+.14*Math.sin(t*11.3);const glPts=[[0.56,0.36,0.22],[0.62,0.44,0.20],[0.78,0.48,0.24],[0.26,0.47,0.22],[0.32,0.56,0.18]];ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<glPts.length;i++){const p=coverMap(glPts[i][0],glPts[i][1]),rad=p.dw*glPts[i][2]*(.92+.18*Math.sin(t*(3.1+i*.7)+i));const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);g.addColorStop(0,'rgba(255,195,88,'+((0.20+0.12*roar)*pulse).toFixed(3)+')');g.addColorStop(.42,'rgba(234,88,12,'+((0.12+0.08*roar)*pulse).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.283);ctx.fill();}const mouth=coverMap(0.355,0.405),sc=Math.max(.55,mouth.dw/430);const mGlow=ctx.createRadialGradient(mouth.x,mouth.y,0,mouth.x,mouth.y,44*sc*(1+.45*roar));mGlow.addColorStop(0,'rgba(255,244,184,'+(.55+.28*roar).toFixed(3)+')');mGlow.addColorStop(.38,'rgba(251,146,60,'+(.42+.2*roar).toFixed(3)+')');mGlow.addColorStop(1,'rgba(234,88,12,0)');ctx.fillStyle=mGlow;ctx.beginPath();ctx.arc(mouth.x,mouth.y,44*sc*(1+.45*roar),0,6.283);ctx.fill();ctx.restore();if(drSmoke.length<38&&Math.random()<(.48+.36*roar)){drSmoke.push({x:mouth.x-4*sc,y:mouth.y+2*sc,vx:-(1.1+Math.random()*1.45+roar*.9)*sc,vy:-(.28+Math.random()*.82)*sc,r:(9+Math.random()*9)*sc,life:0,max:76+Math.random()*58,seed:Math.random()*6.28,hot:Math.random()<.72});}if(drFire.length<26&&Math.random()<(.58+.40*roar)){drFire.push({x:mouth.x+2*sc,y:mouth.y+1*sc,vx:-(1.9+Math.random()*2.5+roar*1.6)*sc,vy:(.18+(Math.random()-.36)*.95)*sc,r:(6+Math.random()*8.5)*sc,life:0,max:22+Math.random()*18+roar*9,seed:Math.random()*6.28});}for(let i=drSmoke.length-1;i>=0;i--){const s=drSmoke[i];s.life++;const p=s.life/s.max;if(p>=1){drSmoke.splice(i,1);continue;}s.x+=s.vx+Math.sin(t*2.4+s.seed+p*4)*.45*sc;s.y+=s.vy-.26*sc;s.r+=(.58+.42*p)*sc;const al=(p<.18?p/.18:1-Math.pow((p-.18)/.82,1.35))*(.36+.14*roar);const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);if(p<.28&&s.hot){const k=1-p/.28;g.addColorStop(0,'rgba('+Math.round(92+160*k)+','+Math.round(62+85*k)+','+Math.round(52+24*k)+','+(al*.95).toFixed(3)+')');g.addColorStop(.55,'rgba(72,48,42,'+(al*.62).toFixed(3)+')');}else{g.addColorStop(0,'rgba(84,68,66,'+(al*.72).toFixed(3)+')');g.addColorStop(.52,'rgba(44,34,34,'+(al*.45).toFixed(3)+')');}g.addColorStop(1,'rgba(18,12,12,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}ctx.save();ctx.globalCompositeOperation='lighter';for(let i=drFire.length-1;i>=0;i--){const f=drFire[i];f.life++;const p=f.life/f.max;if(p>=1){drFire.splice(i,1);continue;}f.x+=f.vx;f.y+=f.vy+Math.sin(t*14+f.seed)*.55*sc;f.r+=(p<.3?.42:-.18)*sc;if(f.r<1)continue;const al=(1-p)*(.78+.22*roar);const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);if(p<.35){g.addColorStop(0,'rgba(255,250,210,'+al.toFixed(3)+')');g.addColorStop(.48,'rgba(251,146,60,'+(al*.8).toFixed(3)+')');g.addColorStop(1,'rgba(220,38,38,0)');}else{g.addColorStop(0,'rgba(251,146,60,'+(al*.9).toFixed(3)+')');g.addColorStop(.5,'rgba(220,38,38,'+(al*.65).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');}ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}for(let i=0;i<drEmbers.length;i++){const e=drEmbers[i];e.life++;e.x+=e.vx+Math.sin(t*2.6+e.c*8)*.55;e.y+=e.vy;if(e.life>=e.max||e.y<-20){resetEmber(e);continue;}const p=e.life/e.max,al=e.a*(p<.15?p/.15:1-p)*(.75+.25*Math.sin(t*9+i));ctx.fillStyle=e.c<.33?'rgba(254,240,138,'+al.toFixed(3)+')':e.c<.68?'rgba(251,146,60,'+al.toFixed(3)+')':'rgba(239,68,68,'+al.toFixed(3)+')';ctx.beginPath();ctx.arc(e.x,e.y,e.r*(.7+.4*(1-p)),0,6.283);ctx.fill();}ctx.restore();};const nyFl=Array.from({length:64},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:.9+Math.random()*2.5,vy:.35+Math.random()*.95,vx:-.25+Math.random()*.5,a:.30+Math.random()*.58,star:i%8===0,rot:Math.random()*6.28}));const drawGlobalSnow=()=>{ctx.save();for(const sf of nyFl){sf.y+=sf.vy;sf.x+=sf.vx+Math.sin(t*1.1+sf.rot)*.28;sf.rot+=.01;if(sf.y>H+10){sf.y=-8;sf.x=Math.random()*W;}if(sf.x<-10)sf.x=W+8;if(sf.x>W+10)sf.x=-8;ctx.globalAlpha=sf.a*(.78+.22*Math.sin(t*3+sf.rot));ctx.save();ctx.translate(sf.x,sf.y);ctx.rotate(sf.rot);if(sf.star){ctx.strokeStyle='#eef9ff';ctx.lineWidth=.95;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-sf.r*2.1,0);ctx.lineTo(sf.r*2.1,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#ffffff';ctx.shadowBlur=4;ctx.shadowColor='rgba(220,245,255,.55)';ctx.beginPath();ctx.arc(0,0,sf.r,0,6.283);ctx.fill();}ctx.restore();}ctx.restore();};const draw=()=>{t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';if(fx==='dragon'){drawDragon();drawGlobalSnow();requestAnimationFrame(draw);return;}for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.shadowBlur=10;ctx.shadowColor='#f97316';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.shadowBlur=14;ctx.shadowColor='#38bdf8';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}if(fx!=='snow')drawGlobalSnow();requestAnimationFrame(draw);};draw();})();
 setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();if($('v-themes')&&$('v-themes').classList.contains('active')&&$('themeAuraSubPane')&&$('themeAuraSubPane').style.display!=='none'&&$('auraNightBanner'))renderAuraNightBanner();},1000);
 setInterval(save,5000);
 setInterval(()=>{tickMarketPrices();if($('shopBankPane')&&$('shopBankPane').style.display!=='none'&&bankSubMode==='market')renderBankPane();},2500);
@@ -8793,5 +9047,1027 @@ const SUB_CHECK_URL='';
   });
 })();
 </script>
+
+<script id="arcoLiveCardFxJS">
+/* === ARCO Bank — Real-time 60fps Live Card Canvas Renderer === */
+(function(){
+  let t = 0, raf = 0;
+  const parts = Array.from({length: 34}, (_, i) => ({
+    x: Math.random(), y: Math.random(), vx: (Math.random()-.5)*0.003, vy: 0.003 + Math.random()*0.008,
+    r: 1 + Math.random()*2.6, s: Math.random()*6.28, c: i % 3
+  }));
+  const matrixCols = Array.from({length: 22}, (_, i) => ({ x: (i+0.5)/22, y: Math.random(), v: 0.008 + Math.random()*0.016, len: 0.14 + Math.random()*0.26 }));
+  const bolts = [];
+
+  window.getActiveLiveCardTheme = function(){
+    if (typeof LIVE_CARD_THEMES === 'undefined' || typeof S === 'undefined') return null;
+    const id = S.cardLiveTheme || '';
+    if (!id) return null;
+    const obj = LIVE_CARD_THEMES.find(x => x.id === id);
+    if (!obj) return null;
+    const own = (typeof hasVipTheme === 'function' && hasVipTheme(id)) || (typeof isOwner !== 'undefined' && isOwner);
+    return own ? obj : null;
+  };
+  window.selectLiveCardTheme = function(id){
+    const obj = LIVE_CARD_THEMES.find(x => x.id === id);
+    if (!obj) return;
+    const own = (typeof hasVipTheme === 'function' && hasVipTheme(id)) || (typeof isOwner !== 'undefined' && isOwner);
+    if (own) {
+      S.cardLiveTheme = id;
+      if (typeof save === 'function') save();
+      if (typeof renderBankPane === 'function') renderBankPane();
+      if (typeof toast === 'function') toast(`${obj.emoji} ${obj.name} LIVE karta temasi yoqildi!`);
+      return;
+    }
+    if (typeof openVipBuyModal === 'function') openVipBuyModal(id);
+  };
+  window.clearLiveCardTheme = function(){
+    S.cardLiveTheme = '';
+    if (typeof save === 'function') save();
+    if (typeof renderBankPane === 'function') renderBankPane();
+    if (typeof toast === 'function') toast('Oddiy karta dizayniga qaytildi.');
+  };
+
+  function tick(){
+    const cv = document.getElementById('cardLiveFxCanvas');
+    if (cv) {
+      const fx = cv.getAttribute('data-fx') || '';
+      const rect = cv.getBoundingClientRect();
+      if (fx && rect.width > 10 && rect.height > 10) {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+        const ctx = cv.getContext('2d');
+        t += 0.018;
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        if (fx === 'dragon') {
+          ctx.globalCompositeOperation = 'lighter';
+          const bg = ctx.createRadialGradient(W*0.32, H*1.05, 0, W*0.42, H*0.82, W*0.72);
+          const p = 0.72 + 0.28 * Math.sin(t * 4.4);
+          bg.addColorStop(0, `rgba(255,190,65,${0.48*p})`);
+          bg.addColorStop(0.45, `rgba(234,88,12,${0.32*p})`);
+          bg.addColorStop(1, 'rgba(127,29,29,0)');
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          const g2 = ctx.createRadialGradient(W*0.82, H*0.18, 0, W*0.82, H*0.18, W*0.42);
+          g2.addColorStop(0, `rgba(249,115,22,${0.30*p})`); g2.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+          for (const pt of parts) {
+            pt.y -= pt.vy * 1.15; pt.x += Math.sin(t*3 + pt.s) * 0.0022;
+            if (pt.y < -0.05) { pt.y = 1.05; pt.x = Math.random(); }
+            const col = pt.c === 0 ? '#fef08a' : pt.c === 1 ? '#fb923c' : '#ef4444';
+            ctx.globalAlpha = 0.45 + 0.45 * Math.sin(t*6 + pt.s);
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(pt.x*W, pt.y*H, pt.r*dpr*1.25, 0, 6.283); ctx.fill();
+          }
+        } else if (fx === 'thunder') {
+          ctx.globalCompositeOperation = 'lighter';
+          const flash = Math.max(0, Math.sin(t*7.3)*Math.sin(t*13.1) - 0.72) * 1.6;
+          if (flash > 0) {
+            ctx.fillStyle = `rgba(125,211,252,${flash*0.22})`; ctx.fillRect(0, 0, W, H);
+          }
+          if (Math.random() < 0.09 || bolts.length === 0) {
+            const sx = Math.random()*W, sy = Math.random()*H*0.25;
+            const pts = [{x:sx, y:sy}];
+            let cx = sx, cy = sy;
+            for (let k = 0; k < 7; k++) { cx += (Math.random()-0.5)*W*0.18; cy += H*0.12 + Math.random()*H*0.06; pts.push({x:cx,y:cy}); }
+            bolts.push({pts, life: 1});
+          }
+          for (let i = bolts.length - 1; i >= 0; i--) {
+            const b = bolts[i]; b.life -= 0.08; if (b.life <= 0) { bolts.splice(i,1); continue; }
+            ctx.globalAlpha = b.life;
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4.2*dpr;
+            ctx.beginPath(); b.pts.forEach((pt,j)=>j?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y)); ctx.stroke();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6*dpr; ctx.stroke();
+          }
+          for (const pt of parts) {
+            pt.x += pt.vx; pt.y -= pt.vy*0.4; if (pt.y < 0) pt.y = 1; if (pt.x < 0) pt.x = 1; if (pt.x > 1) pt.x = 0;
+            ctx.globalAlpha = 0.35 + 0.5*Math.abs(Math.sin(t*8+pt.s)); ctx.fillStyle = '#bae6fd';
+            ctx.beginPath(); ctx.arc(pt.x*W, pt.y*H, pt.r*dpr*0.9, 0, 6.283); ctx.fill();
+          }
+        } else if (fx === 'aurora') {
+          ctx.globalCompositeOperation = 'screen';
+          for (let b = 0; b < 3; b++) {
+            const y0 = H * (0.28 + b*0.22);
+            const g = ctx.createLinearGradient(0, y0-H*0.25, W, y0+H*0.25);
+            if (b === 0) { g.addColorStop(0,'rgba(16,185,129,0)'); g.addColorStop(0.5,'rgba(52,211,153,0.44)'); g.addColorStop(1,'rgba(34,211,238,0)'); }
+            else if (b === 1) { g.addColorStop(0,'rgba(139,92,246,0)'); g.addColorStop(0.5,'rgba(167,139,250,0.40)'); g.addColorStop(1,'rgba(56,189,248,0)'); }
+            else { g.addColorStop(0,'rgba(6,182,212,0)'); g.addColorStop(0.5,'rgba(45,212,191,0.36)'); g.addColorStop(1,'rgba(192,132,252,0)'); }
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += 24) {
+              const y = y0 + Math.sin(x*0.008 + t*(1.2+b*0.35) + b*2)*H*0.14;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+          }
+        } else if (fx === 'matrix') {
+          ctx.globalCompositeOperation = 'lighter';
+          for (const mc of matrixCols) {
+            mc.y += mc.v; if (mc.y - mc.len > 1) { mc.y = 0; mc.v = 0.008 + Math.random()*0.016; }
+            const x = mc.x * W, y1 = mc.y * H, y0 = (mc.y - mc.len) * H;
+            const g = ctx.createLinearGradient(x, y0, x, y1);
+            g.addColorStop(0, 'rgba(16,185,129,0)'); g.addColorStop(0.75, 'rgba(52,211,153,0.48)'); g.addColorStop(1, 'rgba(209,250,229,0.92)');
+            ctx.strokeStyle = g; ctx.lineWidth = 2.2 * dpr;
+            ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+          }
+          const scanY = ((t * 0.28) % 1) * H;
+          const sg = ctx.createLinearGradient(0, scanY-18*dpr, 0, scanY+18*dpr);
+          sg.addColorStop(0,'rgba(74,222,128,0)'); sg.addColorStop(0.5,'rgba(74,222,128,0.28)'); sg.addColorStop(1,'rgba(74,222,128,0)');
+          ctx.fillStyle = sg; ctx.fillRect(0, scanY-18*dpr, W, 36*dpr);
+        } else if (fx === 'prism') {
+          ctx.globalCompositeOperation = 'screen';
+          const shift = (t * 0.22) % 1;
+          const pg = ctx.createLinearGradient(0, 0, W, H);
+          const hue = (shift * 360) % 360;
+          pg.addColorStop(0, `hsla(${hue},92%,65%,0.38)`);
+          pg.addColorStop(0.35, `hsla(${(hue+95)%360},95%,68%,0.36)`);
+          pg.addColorStop(0.7, `hsla(${(hue+190)%360},95%,68%,0.38)`);
+          pg.addColorStop(1, `hsla(${(hue+285)%360},92%,65%,0.36)`);
+          ctx.fillStyle = pg; ctx.fillRect(0, 0, W, H);
+          for (const pt of parts) {
+            const al = 0.25 + 0.7 * Math.pow(Math.abs(Math.sin(t*3.2 + pt.s)), 3);
+            ctx.globalAlpha = al; ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(pt.x*W, pt.y*H, pt.r*dpr*1.1, 0, 6.283); ctx.fill();
+          }
+        } else if (fx === 'gold') {
+          ctx.globalCompositeOperation = 'lighter';
+          const sx = ((t * 0.34) % 1.6 - 0.3) * W;
+          const sg = ctx.createLinearGradient(sx-W*0.25, 0, sx+W*0.25, H);
+          sg.addColorStop(0, 'rgba(254,240,138,0)');
+          sg.addColorStop(0.45, 'rgba(254,240,138,0.42)');
+          sg.addColorStop(0.55, 'rgba(255,255,255,0.52)');
+          sg.addColorStop(1, 'rgba(217,119,6,0)');
+          ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+          for (const pt of parts) {
+            pt.y -= pt.vy * 0.55; pt.x += Math.sin(t*2 + pt.s)*0.0016;
+            if (pt.y < -0.05) { pt.y = 1.05; pt.x = Math.random(); }
+            ctx.globalAlpha = 0.35 + 0.55 * Math.sin(t*4 + pt.s);
+            ctx.fillStyle = pt.c === 0 ? '#fffbeb' : '#fde047';
+            ctx.beginPath(); ctx.arc(pt.x*W, pt.y*H, pt.r*dpr*1.2, 0, 6.283); ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  window.addEventListener('load', () => { if (!raf) tick(); });
+})();
+</script>
+<div id="arcoIncomingCall" role="alertdialog" aria-label="Kiruvchi qo'ng'iroq">
+  <div class="ac-ava" id="acAva">A</div>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:10px;font-weight:800;color:#86efac;letter-spacing:.4px">📞 KIRUVCHI QO‘NG‘IROQ</div>
+    <div id="acName" style="font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ARCO</div>
+    <div id="acNum" style="font-size:10.5px;font-family:ui-monospace,monospace;color:#bae6fd">+111 000 000</div>
+  </div>
+  <button class="ac-btn no" id="acDecline" title="Rad etish">📵</button>
+  <button class="ac-btn ok" id="acAccept" title="Javob berish">📞</button>
+</div>
+
+<script id="arcoVanityLockAndCallFixV29">
+/* === ARCO Coin v2.9 — Lifetime Unique Card Numbers + Auction Protection + Live Two-Way Calls === */
+(function(){
+  const fbBase = () => (typeof FB_URL !== 'undefined' && FB_URL ? FB_URL : 'https://arco-coin-default-rtdb.firebaseio.com').replace(/\/+$/,'');
+  window.vanityRegistryCache = window.vanityRegistryCache || {};
+
+  window.syncVanityRegistry = async function(silent){
+    try {
+      const r = await fetch(`${fbBase()}/vanity_cards.json?t=${Date.now()}`, {cache:'no-store'});
+      if (r && r.ok) {
+        const d = await r.json();
+        window.vanityRegistryCache = (d && typeof d === 'object') ? d : {};
+        // Auto-reserve 0000 0001 permanently for Owner (6546431946) if completely unclaimed
+        if (typeof isOwner !== 'undefined' && isOwner && !window.vanityRegistryCache['v_vip']) {
+          const v = (typeof VANITY_NUMS !== 'undefined') ? VANITY_NUMS.find(x => x.id === 'v_vip' || String(x.num||'').includes('0001')) : null;
+          if (v) {
+            const rec = {id:v.id, num:v.num, label:v.label, ownerId:String(myId), ownerName:myName||'@ra1kxim', claimedAt:Date.now(), permanent:true};
+            window.vanityRegistryCache[v.id] = rec;
+            fetch(`${fbBase()}/vanity_cards/${encodeURIComponent(v.id)}.json`, {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{});
+          }
+        }
+        if (!silent && typeof renderBankPane === 'function') renderBankPane();
+      }
+    } catch(e){}
+  };
+
+  window.listMyVanityForAuction = function(id){
+    const v = (typeof VANITY_NUMS !== 'undefined') ? VANITY_NUMS.find(x => x.id === id) : null;
+    if (!v) return;
+    const reg = window.vanityRegistryCache && window.vanityRegistryCache[id];
+    const isMine = (reg && String(reg.ownerId) === String(myId)) || (!reg && Array.isArray(S.ownedVanity) && S.ownedVanity.includes(id));
+    if (!isMine && !(typeof isOwner !== 'undefined' && isOwner)) {
+      return toast('🔒 Faqat raqam egasi uni auksionga qo‘ya oladi!');
+    }
+    if (typeof openCreateAuctionModal === 'function') {
+      openCreateAuctionModal();
+      setTimeout(() => {
+        const k = document.getElementById('aucKindInp'), n = document.getElementById('aucNameInp'), st = document.getElementById('aucStartInp');
+        if (k) k.value = 'card';
+        if (n) n.value = v.num;
+        if (st) st.value = String(Math.max(100000, v.cost || 1000000));
+      }, 60);
+    }
+  };
+
+  // Real-time owner transfer when auction completes
+  window.transferUniqueAsset = async function(kind, val, toId, toName){
+    const b = fbBase();
+    if (kind === 'card') {
+      const v = (typeof VANITY_NUMS !== 'undefined') ? VANITY_NUMS.find(x => x.num === val || x.id === val) : null;
+      const key = v ? v.id : String(val).replace(/\s+/g,'');
+      const rec = {id:key, num:v?v.num:val, label:v?v.label:'VIP Card', ownerId:String(toId), ownerName:String(toName||'Player'), claimedAt:Date.now(), permanent:true};
+      window.vanityRegistryCache[key] = rec;
+      await fetch(`${b}/vanity_cards/${encodeURIComponent(key)}.json`, {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{});
+    } else if (kind === 'sim' && /^\d{6}$/.test(String(val||''))) {
+      const d = String(val);
+      const old = (typeof simRegistryCache !== 'undefined' && simRegistryCache[d]) || {};
+      const rec = Object.assign({}, old, {num:d, ownerId:String(toId), ownerName:String(toName||'Player'), at:Date.now()});
+      if (typeof simRegistryCache !== 'undefined') simRegistryCache[d] = rec;
+      await fetch(`${b}/sim_numbers/${encodeURIComponent(d)}.json`, {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{});
+    }
+  };
+
+  // ---- Shared Unlocked Audio Context for reliable iPhone / Android ringtone ----
+  let _ac = null, _incTimer = null, _incCall = null, _incRingIv = null, _outPollIv = null;
+  const getAC = () => {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!_ac) _ac = new AC();
+      if (_ac.state === 'suspended') _ac.resume().catch(()=>{});
+      return _ac;
+    } catch(e){ return null; }
+  };
+  document.addEventListener('pointerdown', getAC, {once:true, passive:true});
+
+  window.phAudioBeep = function(f1, f2, dur){
+    try {
+      if (typeof S !== 'undefined' && S.muted) return;
+      const ac = getAC(); if (!ac) return;
+      const now = ac.currentTime, d = dur || 0.36;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + d);
+      g.connect(ac.destination);
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f1||440, now); o.connect(g); o.start(now); o.stop(now + d);
+      if (f2) { const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.setValueAtTime(f2, now); o2.connect(g); o2.start(now); o2.stop(now + d); }
+    } catch(e){}
+  };
+
+  const stopIncRing = () => {
+    if (_incRingIv) { clearInterval(_incRingIv); _incRingIv = null; }
+    const box = document.getElementById('arcoIncomingCall');
+    if (box) box.style.display = 'none';
+  };
+  const stopOutPoll = () => {
+    if (_outPollIv) { clearInterval(_outPollIv); _outPollIv = null; }
+  };
+
+  const showIncomingOverlay = (callObj) => {
+    const box = document.getElementById('arcoIncomingCall');
+    if (!box) return;
+    _incCall = callObj;
+    const nm = String(callObj.fromName || 'ARCO');
+    document.getElementById('acAva').textContent = nm.replace(/^@/,'').slice(0,1).toUpperCase() || 'A';
+    document.getElementById('acName').textContent = nm;
+    document.getElementById('acNum').textContent = String(callObj.fromSim || '+111');
+    box.style.display = 'flex';
+    if (!_incRingIv) {
+      window.phAudioBeep(523, 659, 0.38);
+      _incRingIv = setInterval(() => window.phAudioBeep(523, 659, 0.38), 1500);
+    }
+    const acc = document.getElementById('acAccept'), dec = document.getElementById('acDecline');
+    if (acc) acc.onclick = async () => {
+      const c = _incCall; stopIncRing(); _incCall = null;
+      if (!c) return;
+      const b = fbBase();
+      try { await fetch(`${b}/calls/${encodeURIComponent(String(myId))}.json`, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'accepted',answeredAt:Date.now()})}); } catch(e){}
+      if (typeof phStopCall === 'function') phStopCall(false);
+      window.phState = phState = {
+        digits: String(c.fromSim||'').replace(/\D/g,'').slice(-6),
+        name: c.fromName || 'ARCO',
+        toId: String(myId),
+        peerId: String(c.fromId||''),
+        status: 'conn',
+        sec: 0,
+        dir: 'in'
+      };
+      if (typeof phTimer !== 'undefined' && phTimer) clearInterval(phTimer);
+      phTimer = setInterval(() => {
+        if (!phState || phState.status !== 'conn') return;
+        phState.sec++;
+        const el = document.getElementById('phSec');
+        if (el) el.textContent = p2(Math.floor(phState.sec/60)) + ':' + p2(phState.sec%60);
+      }, 1000);
+      window.phAudioBeep(660, 880, 0.22);
+      if (typeof openWatch === 'function') try { openWatch(); } catch(e){}
+      if (typeof wOpen === 'function' && typeof wById === 'function') try { wOpen(wById('phone')); } catch(e){}
+      if (typeof toast === 'function') toast(`📞 Ulandi: ${c.fromName}`);
+      // Watch for remote hangup
+      stopOutPoll();
+      _outPollIv = setInterval(async () => {
+        if (!phState || phState.status !== 'conn') { stopOutPoll(); return; }
+        try {
+          const r = await fetch(`${b}/calls/${encodeURIComponent(String(myId))}.json?t=${Date.now()}`, {cache:'no-store'});
+          const d = r.ok ? await r.json() : null;
+          if (!d || d.status === 'ended' || d.status === 'declined') {
+            stopOutPoll();
+            if (typeof phStopCall === 'function') phStopCall(false);
+            if (typeof wCur !== 'undefined' && wCur === 'phone' && typeof G === 'function' && G('wAB')) pgPhone(G('wAB'));
+            if (typeof toast === 'function') toast('📵 Qo‘ng‘iroq tugadi.');
+          }
+        } catch(e){}
+      }, 1500);
+    };
+    if (dec) dec.onclick = async () => {
+      stopIncRing(); _incCall = null;
+      const b = fbBase();
+      try { await fetch(`${b}/calls/${encodeURIComponent(String(myId))}.json`, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'declined',endedAt:Date.now()})}); } catch(e){}
+      window.phAudioBeep(300, 220, 0.22);
+    };
+  };
+
+  // Override startArcoCall with TRUE real-time two-way signaling (no fake 3.2s auto-connect!)
+  window.startArcoCall = async function(rawDigits, targetName, targetId){
+    if (!S || !S.simNum) { if (typeof wToast === 'function') wToast('⚠️ Avval eSIM (+111) oling!'); return; }
+    const d = (typeof cleanSimDigits === 'function') ? cleanSimDigits(rawDigits) : String(rawDigits||'').replace(/\D/g,'');
+    if (d.length !== 6) { if (typeof wToast === 'function') wToast('6 xonali raqam kiriting!'); return; }
+    const b = fbBase();
+    let rec = (typeof simRegistryCache !== 'undefined') ? simRegistryCache[d] : null;
+    if (!rec) {
+      try {
+        const rr = await fetch(`${b}/sim_numbers/${encodeURIComponent(d)}.json?t=${Date.now()}`, {cache:'no-store'});
+        if (rr && rr.ok) { const j = await rr.json(); if (j && j.ownerId) { rec = j; simRegistryCache[d] = j; } }
+      } catch(e){}
+    }
+    if (!rec || !rec.ownerId) { if (typeof wToast === 'function') wToast('❌ Bu raqamda ARCO eSIM yo‘q!'); window.phAudioBeep(220,180,0.3); return; }
+    if (String(rec.ownerId) === String(myId)) { if (typeof wToast === 'function') wToast('O‘zingizga qo‘ng‘iroq qila olmaysiz!'); return; }
+
+    stopOutPoll();
+    if (typeof phStopCall === 'function') phStopCall(false);
+    phMuted = false; phSpk = true;
+    const toId = String(targetId || rec.ownerId);
+    phState = { digits:d, name: targetName || rec.ownerName || fmtSim(d), toId, peerId:toId, status:'ring', sec:0, dir:'out', callKey:toId };
+    try {
+      await fetch(`${b}/calls/${encodeURIComponent(toId)}.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ fromId:String(myId), fromName:myName||'ARCO', fromSim:fmtSim(S.simNum), toSim:fmtSim(d), status:'ring', at:Date.now() })
+      });
+    } catch(e){}
+    window.phAudioBeep(425, 480, 0.40);
+    if (phRingIv) clearInterval(phRingIv);
+    phRingIv = setInterval(() => { if (phState && phState.status === 'ring') window.phAudioBeep(425, 480, 0.40); }, 1800);
+    if (typeof wCur !== 'undefined' && wCur === 'phone' && typeof G === 'function' && G('wAB')) pgPhone(G('wAB'));
+
+    const startedAt = Date.now();
+    _outPollIv = setInterval(async () => {
+      if (!phState || phState.toId !== toId) { stopOutPoll(); return; }
+      if (phState.status === 'ring' && Date.now() - startedAt > 35000) {
+        stopOutPoll();
+        fetch(`${b}/calls/${encodeURIComponent(toId)}.json`, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'ended'})}).catch(()=>{});
+        if (typeof wToast === 'function') wToast('⏳ Javob bermadi.');
+        if (typeof phStopCall === 'function') phStopCall(false);
+        if (typeof wCur !== 'undefined' && wCur === 'phone' && typeof G === 'function' && G('wAB')) pgPhone(G('wAB'));
+        return;
+      }
+      try {
+        const r = await fetch(`${b}/calls/${encodeURIComponent(toId)}.json?t=${Date.now()}`, {cache:'no-store'});
+        const stObj = r.ok ? await r.json() : null;
+        if (!stObj || stObj.status === 'ended') {
+          stopOutPoll();
+          if (typeof phStopCall === 'function') phStopCall(false);
+          if (typeof wToast === 'function') wToast('📵 Qo‘ng‘iroq tugadi.');
+          if (typeof wCur !== 'undefined' && wCur === 'phone' && typeof G === 'function' && G('wAB')) pgPhone(G('wAB'));
+        } else if (stObj.status === 'declined') {
+          stopOutPoll();
+          window.phAudioBeep(300, 220, 0.25);
+          if (typeof phStopCall === 'function') phStopCall(false);
+          if (typeof wToast === 'function') wToast('❌ Rad etildi.');
+          if (typeof wCur !== 'undefined' && wCur === 'phone' && typeof G === 'function' && G('wAB')) pgPhone(G('wAB'));
+        } else if (stObj.status === 'accepted' && phState.status === 'ring') {
+          if (phRingIv) { clearInterval(phRingIv); phRingIv = null; }
+          phState.status = 'conn';
+          window.phAudioBeep(660, 880, 0.2);
+          if (phTimer) clearInterval(phTimer);
+          phTimer = setInterval(() => {
+            if (!phState || phState.status !== 'conn') return;
+            phState.sec++;
+            const el = document.getElementById('phSec');
+            if (el) el.textContent = p2(Math.floor(phState.sec/60)) + ':' + p2(phState.sec%60);
+          }, 1000);
+          if (typeof wCur !== 'undefined' && wCur === 'phone' && typeof G === 'function' && G('wAB')) pgPhone(G('wAB'));
+        }
+      } catch(e){}
+    }, 1200);
+  };
+
+  // Override phStopCall to write status='ended' cleanly to the exact call node
+  const origStop = window.phStopCall;
+  window.phStopCall = function(sendCancel){
+    stopOutPoll();
+    if (sendCancel && typeof phState !== 'undefined' && phState && phState.toId) {
+      fetch(`${fbBase()}/calls/${encodeURIComponent(phState.toId)}.json`, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'ended',endedAt:Date.now()})}).catch(()=>{});
+    }
+    if (typeof origStop === 'function') origStop(false);
+  };
+
+  // Background incoming call poller (works on EVERY screen!)
+  const pollIncoming = async () => {
+    if (typeof myId === 'undefined' || !myId) return;
+    if (typeof phState !== 'undefined' && phState) { stopIncRing(); return; }
+    try {
+      const r = await fetch(`${fbBase()}/calls/${encodeURIComponent(String(myId))}.json?t=${Date.now()}`, {cache:'no-store'});
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d && d.status === 'ring' && Date.now() - Number(d.at||0) < 42000 && String(d.fromId) !== String(myId)) {
+        showIncomingOverlay(d);
+      } else if (_incCall) {
+        stopIncRing(); _incCall = null;
+      }
+    } catch(e){}
+  };
+
+  window.addEventListener('load', () => {
+    window.syncVanityRegistry(true);
+    if (!_incTimer) _incTimer = setInterval(pollIncoming, 2200);
+  });
+})();
+</script>
+
+<style id="arcoOwnerChatV30">
+/* ARCO v3.0 — Exclusive 24K Owner Black Card (9999 9999 9999 9999) + Moderated Community Chat */
+.bank-card.owner-sovereign{
+  background:
+    radial-gradient(circle at 82% 18%, rgba(253,224,71,.34) 0%, rgba(217,119,6,.16) 28%, transparent 56%),
+    radial-gradient(circle at 14% 88%, rgba(250,204,21,.22) 0%, transparent 48%),
+    linear-gradient(135deg,#050507 0%,#121015 30%,#271d06 52%,#0a0a0e 76%,#1b1404 100%)!important;
+  border:1.5px solid rgba(253,224,71,.78)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(254,249,195,.75),
+    inset 0 -1px 0 rgba(161,98,7,.55),
+    0 12px 34px rgba(0,0,0,.62),
+    0 0 26px rgba(250,204,21,.28)!important;
+}
+.bank-card.owner-sovereign::after{
+  content:"";position:absolute;inset:-40%;pointer-events:none;z-index:1;
+  background:linear-gradient(115deg,transparent 38%,rgba(254,249,195,.20) 48%,rgba(253,224,71,.38) 51%,transparent 61%);
+  animation:ownerGoldSheen 4.4s ease-in-out infinite;
+}
+@keyframes ownerGoldSheen{
+  0%{transform:translateX(-58%) rotate(6deg);opacity:0}
+  18%{opacity:1}
+  58%{transform:translateX(58%) rotate(6deg);opacity:.9}
+  100%{transform:translateX(58%) rotate(6deg);opacity:0}
+}
+.bank-card.owner-sovereign .bank-card-chip{
+  background:linear-gradient(135deg,#fef08a 0%,#eab308 42%,#854d0e 78%,#fde047 100%)!important;
+  border-color:rgba(254,249,195,.85)!important;
+  box-shadow:0 0 12px rgba(250,204,21,.55)!important;
+}
+.bank-card.owner-sovereign .bank-card-num{
+  background:linear-gradient(180deg,#fffbeb 0%,#fde047 52%,#ca8a04 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(250,204,21,.28));
+  letter-spacing:2.4px!important;
+  font-weight:900!important;
+}
+.bank-card.owner-sovereign .bank-card-tier{
+  background:linear-gradient(135deg,rgba(250,204,21,.28),rgba(161,98,7,.36))!important;
+  border:1px solid rgba(253,224,71,.80)!important;
+  color:#fef08a!important;
+  box-shadow:0 0 14px rgba(250,204,21,.30);
+}
+.owner-card-crest{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:8.6px;font-weight:900;letter-spacing:.9px;color:#fde047;
+  text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.9);
+}
+
+/* Header Chat Button */
+.ico-btn.chat-hdr-btn{
+  position:relative;
+  border-color:rgba(125,211,252,.55)!important;
+  color:#bae6fd!important;
+}
+.chat-hdr-dot{
+  position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;
+  background:#4ade80;box-shadow:0 0 8px #4ade80;border:1px solid rgba(0,0,0,.6);
+}
+.chat-hdr-dot.locked{background:#fbbf24;box-shadow:0 0 8px #fbbf24;}
+
+/* Community Chat Modal (iOS 27 Liquid Glass, Telegram-inspired) */
+#arcoLiveChatModal{
+  position:fixed;inset:0;z-index:9600;display:none;
+  align-items:center;justify-content:center;padding:12px;
+  background:rgba(3,7,18,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#arcoLiveChatModal.open{display:flex;}
+.lc-shell{
+  width:100%;max-width:440px;height:min(86vh,700px);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:24px;
+  background:linear-gradient(165deg,rgba(15,23,42,.88),rgba(6,10,24,.92));
+  border:1px solid rgba(255,255,255,.26);border-top-color:rgba(255,255,255,.52);
+  box-shadow:0 24px 60px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.32);
+}
+.lc-head{
+  padding:11px 13px;display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.14);
+}
+.lc-ava{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);border:1.5px solid rgba(253,224,71,.7);
+  box-shadow:0 0 14px rgba(14,165,233,.35);
+}
+.lc-title-wrap{min-width:0;flex:1}
+.lc-title{font-size:13.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-sub{font-size:10px;color:rgba(226,232,240,.82);display:flex;align-items:center;gap:6px;margin-top:1px}
+.lc-pill{
+  display:inline-flex;align-items:center;gap:3px;padding:1.5px 7px;border-radius:99px;
+  font-size:9px;font-weight:800;letter-spacing:.3px;
+  background:rgba(74,222,128,.16);color:#86efac;border:1px solid rgba(74,222,128,.42);
+}
+.lc-pill.locked{background:rgba(251,191,36,.16);color:#fde047;border-color:rgba(251,191,36,.48);}
+.lc-close{
+  width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:900;cursor:pointer;flex-shrink:0;
+}
+.lc-pin{
+  display:none;align-items:center;gap:8px;padding:7px 12px;font-size:10.8px;color:#fef9c3;
+  background:linear-gradient(90deg,rgba(250,204,21,.16),rgba(14,165,233,.10));
+  border-bottom:1px solid rgba(253,224,71,.28);border-left:3px solid #facc15;
+}
+.lc-pin.show{display:flex;}
+.lc-pin-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-staff-bar{
+  display:none;flex-direction:column;gap:6px;padding:8px 10px;
+  background:rgba(250,204,21,.07);border-bottom:1px solid rgba(253,224,71,.24);
+}
+.lc-staff-bar.show{display:flex;}
+.lc-staff-row{display:flex;gap:5px;flex-wrap:wrap}
+.lc-sbtn{
+  flex:1;min-width:74px;padding:5px 7px;border-radius:10px;font-size:10px;font-weight:800;cursor:pointer;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  white-space:nowrap;
+}
+.lc-sbtn.gold{border-color:rgba(253,224,71,.58);background:rgba(250,204,21,.18);color:#fef08a;}
+.lc-sbtn.red{border-color:rgba(248,113,113,.55);background:rgba(239,68,68,.18);color:#fecaca;}
+.lc-sbtn.active{box-shadow:0 0 12px rgba(250,204,21,.35);border-color:#fde047;}
+.lc-inline-panel{
+  display:none;gap:5px;align-items:center;
+}
+.lc-inline-panel.show{display:flex;}
+.lc-ban-box{
+  display:none;max-height:110px;overflow-y:auto;flex-direction:column;gap:4px;
+  padding:6px;border-radius:10px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12);
+}
+.lc-ban-box.show{display:flex;}
+.lc-ban-item{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#e2e8f0;gap:6px}
+.lc-feed{
+  flex:1;overflow-y:auto;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;
+  scroll-behavior:smooth;
+}
+.lc-empty{margin:auto;text-align:center;color:rgba(226,232,240,.65);font-size:12px;padding:24px 12px}
+.lc-row{display:flex;flex-direction:column;max-width:86%;align-self:flex-start}
+.lc-row.mine{align-self:flex-end}
+.lc-bub{
+  padding:8px 11px 7px;border-radius:16px 16px 16px 5px;
+  background:rgba(30,41,59,.78);border:1px solid rgba(255,255,255,.15);
+  color:#f8fafc;font-size:12.2px;line-height:1.4;word-break:break-word;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.lc-row.mine .lc-bub{
+  border-radius:16px 16px 5px 16px;
+  background:linear-gradient(135deg,rgba(14,165,233,.48),rgba(99,102,241,.48));
+  border-color:rgba(125,211,252,.42);
+}
+.lc-row.owner-msg .lc-bub{
+  background:linear-gradient(135deg,rgba(109,40,217,.74),rgba(161,98,7,.52))!important;
+  border-color:rgba(253,224,71,.72)!important;
+  box-shadow:0 6px 18px rgba(109,40,217,.30),0 0 12px rgba(250,204,21,.22)!important;
+}
+.lc-row.admin-msg .lc-bub{
+  background:linear-gradient(135deg,rgba(3,105,161,.68),rgba(14,116,144,.52))!important;
+  border-color:rgba(125,211,252,.60)!important;
+}
+.lc-row.chan-msg .lc-bub{
+  background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,41,59,.88))!important;
+  border:1px solid rgba(253,224,71,.62)!important;
+}
+.lc-meta{
+  display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:10px;font-weight:800;color:#cbd5e1;
+}
+.lc-badge{
+  padding:1px 5px;border-radius:6px;font-size:8.2px;font-weight:900;letter-spacing:.35px;
+}
+.lc-badge.owner{background:linear-gradient(135deg,#fde047,#ca8a04);color:#1f1600;}
+.lc-badge.admin{background:#38bdf8;color:#082f49;}
+.lc-badge.chan{background:#a855f7;color:#fff;}
+.lc-foot{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:4px;font-size:8.8px;color:rgba(226,232,240,.66);
+}
+.lc-mact{
+  display:inline-flex;gap:3px;margin-right:auto;
+}
+.lc-mact button{
+  padding:1px 5px;border-radius:6px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.32);color:#e2e8f0;font-size:9px;cursor:pointer;
+}
+.lc-comp{
+  padding:9px 10px 10px;display:flex;flex-direction:column;gap:6px;
+  background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.14);
+}
+.lc-comp-row{display:flex;gap:6px;align-items:center}
+.lc-inp{
+  flex:1;min-width:0;padding:9px 12px;border-radius:14px;outline:none;
+  background:rgba(15,23,42,.80);border:1px solid rgba(255,255,255,.22);
+  color:#fff;font-size:12.5px;
+}
+.lc-inp:focus{border-color:rgba(125,211,252,.72);}
+.lc-send{
+  padding:9px 14px;border-radius:14px;border:1px solid rgba(110,231,183,.55);
+  background:linear-gradient(135deg,#059669,#0ea5e9);color:#fff;font-size:12px;font-weight:900;cursor:pointer;
+  flex-shrink:0;
+}
+.lc-send:disabled{opacity:.45;cursor:not-allowed}
+.lc-note{font-size:9.8px;color:#fde047;text-align:center;font-weight:700}
+</style>
+
+<div id="arcoLiveChatModal" onclick="if(event.target===this)closeCommunityChat()">
+  <div class="lc-shell">
+    <div class="lc-head">
+      <div class="lc-ava">💬</div>
+      <div class="lc-title-wrap">
+        <div class="lc-title">ARCO COIN | COMMUNITY <span style="color:#fde047;font-size:11px">✔</span></div>
+        <div class="lc-sub">
+          <span class="lc-pill" id="lcStatusPill">🟢 OCHIQ</span>
+          <span id="lcCountLbl">0 xabar</span>
+        </div>
+      </div>
+      <button class="lc-close" onclick="closeCommunityChat()" aria-label="Yopish">✕</button>
+    </div>
+    <div class="lc-pin" id="lcPinBar">
+      <span>📌</span>
+      <span class="lc-pin-txt" id="lcPinText"></span>
+      <button class="lc-sbtn" id="lcUnpinBtn" style="flex:0;min-width:auto;padding:2px 7px;font-size:9px;display:none" onclick="chatUnpin()">✕</button>
+    </div>
+    <div class="lc-staff-bar" id="lcStaffBar">
+      <div class="lc-staff-row">
+        <button class="lc-sbtn gold" id="lcLockBtn" onclick="chatToggleLock()">🔒 Yopish</button>
+        <button class="lc-sbtn" onclick="chatTogglePinInput()">📌 E'lon</button>
+        <button class="lc-sbtn" onclick="chatToggleBanBox()">🚫 Banlar</button>
+        <button class="lc-sbtn red" id="lcClearBtn" onclick="chatClearConfirm()">🧹 Tozalash</button>
+      </div>
+      <div class="lc-inline-panel" id="lcPinPanel">
+        <input class="lc-inp" id="lcPinInp" maxlength="160" placeholder="Qadaladigan e'lon matni..." style="padding:6px 10px;font-size:11px">
+        <button class="lc-sbtn gold" style="flex:0" onclick="chatSavePin()">Qadash</button>
+      </div>
+      <div class="lc-ban-box" id="lcBanBox"></div>
+    </div>
+    <div class="lc-feed" id="lcFeed"><div class="lc-empty">Yuklanmoqda...</div></div>
+    <div class="lc-comp">
+      <div class="lc-note" id="lcNote" style="display:none"></div>
+      <div class="lc-comp-row" id="lcCompRow">
+        <button class="lc-sbtn gold" id="lcAnonBtn" style="flex:0;min-width:auto;padding:8px 9px;display:none" onclick="chatToggleAnon()" title="Kanal nomidan yozish">📢</button>
+        <input class="lc-inp" id="lcInp" maxlength="320" placeholder="Xabar yozing..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendCommunityMsg();}">
+        <button class="lc-send" id="lcSendBtn" onclick="sendCommunityMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="arcoOwnerChatV30JS">
+(function(){
+  const fb = () => (typeof safeHttpsUrl === 'function' && typeof S !== 'undefined' && safeHttpsUrl(S.fbUrl)) || (typeof DEFAULT_FB_URL !== 'undefined' ? DEFAULT_FB_URL : 'https://arco-coin-default-rtdb.firebaseio.com');
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtT = ts => { try { const d = new Date(Number(ts||Date.now())); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); } catch(e){ return ''; } };
+  const isChatOwner = () => (typeof isOwner !== 'undefined' && isOwner) || (typeof myId !== 'undefined' && typeof OWNER_ID !== 'undefined' && String(myId) === String(OWNER_ID));
+  const isChatStaff = () => isChatOwner() || (typeof isAdminUser === 'function' && typeof myId !== 'undefined' && isAdminUser(myId));
+
+  let _msgs = [], _meta = { locked: false, pinned: null }, _bans = {}, _pollIv = null, _lastSend = 0, _anonChan = false, _clearArmed = false, _clearTimer = null;
+
+  function renderHeaderDot(){
+    const dot = document.getElementById('commChatHdrDot');
+    if (dot) dot.classList.toggle('locked', !!_meta.locked);
+  }
+
+  function renderBanBox(){
+    const box = document.getElementById('lcBanBox');
+    if (!box) return;
+    const list = Object.values(_bans || {}).filter(b => b && b.uid);
+    if (!list.length) {
+      box.innerHTML = `<div style="font-size:10px;color:#94a3b8;text-align:center;padding:4px">Ban qilinganlar yo‘q</div>`;
+      return;
+    }
+    box.innerHTML = list.map(b => `<div class="lc-ban-item"><span>🚫 ${escH(b.name || b.uid)} <span style="opacity:.6">(${escH(b.uid)})</span></span><button class="lc-sbtn gold" style="flex:0;min-width:auto;padding:2px 7px;font-size:9px" onclick="chatUnbanUser('${escH(b.uid)}')">Ochish</button></div>`).join('');
+  }
+
+  function renderChat(){
+    renderHeaderDot();
+    const staff = isChatStaff();
+    const owner = isChatOwner();
+    const bannedMe = !!(_bans && _bans[String(typeof myId !== 'undefined' ? myId : '')]);
+    const pill = document.getElementById('lcStatusPill');
+    if (pill) {
+      pill.textContent = _meta.locked ? '🔒 FAQAT EGALAR' : '🟢 OCHIQ';
+      pill.classList.toggle('locked', !!_meta.locked);
+    }
+    const cnt = document.getElementById('lcCountLbl');
+    if (cnt) cnt.textContent = `${_msgs.length} xabar`;
+
+    const pinBar = document.getElementById('lcPinBar');
+    const pinTxt = document.getElementById('lcPinText');
+    const unpinBtn = document.getElementById('lcUnpinBtn');
+    if (pinBar && pinTxt) {
+      if (_meta.pinned && _meta.pinned.text) {
+        pinTxt.textContent = _meta.pinned.text;
+        pinBar.classList.add('show');
+        if (unpinBtn) unpinBtn.style.display = staff ? 'inline-block' : 'none';
+      } else {
+        pinBar.classList.remove('show');
+      }
+    }
+
+    const staffBar = document.getElementById('lcStaffBar');
+    if (staffBar) staffBar.classList.toggle('show', staff);
+    const lockBtn = document.getElementById('lcLockBtn');
+    if (lockBtn) lockBtn.textContent = _meta.locked ? '🔓 Ochish' : '🔒 Yopish';
+    const anonBtn = document.getElementById('lcAnonBtn');
+    if (anonBtn) {
+      anonBtn.style.display = staff ? 'inline-block' : 'none';
+      anonBtn.classList.toggle('active', _anonChan);
+      anonBtn.textContent = _anonChan ? '👑' : '📢';
+    }
+    const clrBtn = document.getElementById('lcClearBtn');
+    if (clrBtn) {
+      clrBtn.style.display = owner ? 'inline-block' : 'none';
+      clrBtn.textContent = _clearArmed ? '⚠️ Tasdiq?' : '🧹 Tozalash';
+    }
+
+    const note = document.getElementById('lcNote');
+    const inp = document.getElementById('lcInp');
+    const sendBtn = document.getElementById('lcSendBtn');
+    if (bannedMe && !owner) {
+      if (note) { note.style.display = 'block'; note.textContent = '🚫 Siz ushbu chatda bloklangansiz.'; }
+      if (inp) inp.disabled = true;
+      if (sendBtn) sendBtn.disabled = true;
+    } else if (_meta.locked && !staff) {
+      if (note) { note.style.display = 'block'; note.textContent = '🔒 Chat hozircha faqat kanal/chat egalari uchun ochiq.'; }
+      if (inp) inp.disabled = true;
+      if (sendBtn) sendBtn.disabled = true;
+    } else {
+      if (note) {
+        if (_anonChan && staff) { note.style.display = 'block'; note.textContent = '📢 Kanal (ARCO COIN | COMMUNITY) nomidan yozmoqdasiz'; }
+        else { note.style.display = 'none'; }
+      }
+      if (inp) inp.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+    }
+
+    const feed = document.getElementById('lcFeed');
+    if (!feed) return;
+    const atBottom = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 80;
+    if (!_msgs.length) {
+      feed.innerHTML = `<div class="lc-empty">💬 Hozircha xabarlar yo‘q.<br>Birinchi bo‘lib salom yozing!</div>`;
+    } else {
+      feed.innerHTML = _msgs.map(m => {
+        const mine = String(m.uid) === String(typeof myId !== 'undefined' ? myId : '');
+        const r = m.role || 'USER';
+        const isChan = r === 'CHANNEL';
+        const cls = isChan ? 'chan-msg' : r === 'OWNER' ? 'owner-msg' : r === 'ADMIN' ? 'admin-msg' : '';
+        const bdg = isChan
+          ? `<span class="lc-badge chan">KANAL</span>`
+          : r === 'OWNER'
+            ? `<span class="lc-badge owner">👑 OWNER</span>`
+            : r === 'ADMIN'
+              ? `<span class="lc-badge admin">ADMIN</span>`
+              : '';
+        const canMod = staff;
+        const canBan = staff && !mine && r !== 'OWNER' && !(r === 'ADMIN' && !owner);
+        const modBtns = canMod ? `<span class="lc-mact">
+          <button onclick="chatPinMsg('${escH(m.id)}')" title="Qadash">📌</button>
+          <button onclick="chatDelMsg('${escH(m.id)}')" title="O'chirish">🗑️</button>
+          ${canBan ? `<button onclick="chatBanUser('${escH(m.uid)}','${escH(String(m.name||'').replace(/'/g,''))}')" title="Ban">🚫</button>` : ''}
+        </span>` : '';
+        const dispName = isChan ? 'ARCO COIN | COMMUNITY' : escH(m.name || 'Player');
+        return `<div class="lc-row ${mine && !isChan ? 'mine' : ''} ${cls}">
+          <div class="lc-bub">
+            <div class="lc-meta"><span>${dispName}</span>${bdg}</div>
+            <div>${escH(m.text)}</div>
+            <div class="lc-foot">${modBtns}<span>${fmtT(m.at)}</span></div>
+          </div>
+        </div>`;
+      }).join('');
+      if (atBottom) feed.scrollTop = feed.scrollHeight;
+    }
+    renderBanBox();
+  }
+
+  async function fetchChat(){
+    const b = fb(); if (!b) return;
+    try {
+      const [rm, rt, rb] = await Promise.all([
+        fetch(`${b}/community_chat/messages.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null),
+        fetch(`${b}/community_chat/meta.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null),
+        fetch(`${b}/community_chat/banned.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null)
+      ]);
+      if (rm && rm.ok) {
+        const obj = await rm.json();
+        _msgs = (obj && typeof obj === 'object')
+          ? Object.values(obj).filter(x => x && x.text).sort((a,b) => Number(a.at||0) - Number(b.at||0)).slice(-90)
+          : [];
+      }
+      if (rt && rt.ok) {
+        const meta = await rt.json();
+        _meta = (meta && typeof meta === 'object') ? { locked: !!meta.locked, pinned: meta.pinned || null } : { locked: false, pinned: null };
+      }
+      if (rb && rb.ok) {
+        const bans = await rb.json();
+        _bans = (bans && typeof bans === 'object') ? bans : {};
+      }
+      renderChat();
+    } catch(e){}
+  }
+
+  window.openCommunityChat = function(){
+    const m = document.getElementById('arcoLiveChatModal');
+    if (!m) return;
+    m.classList.add('open');
+    renderChat();
+    fetchChat().then(() => {
+      const f = document.getElementById('lcFeed');
+      if (f) f.scrollTop = f.scrollHeight;
+    });
+    if (_pollIv) clearInterval(_pollIv);
+    _pollIv = setInterval(fetchChat, 2600);
+  };
+  window.closeCommunityChat = function(){
+    const m = document.getElementById('arcoLiveChatModal');
+    if (m) m.classList.remove('open');
+    if (_pollIv) { clearInterval(_pollIv); _pollIv = null; }
+  };
+  window.sendCommunityMsg = async function(){
+    const inp = document.getElementById('lcInp');
+    if (!inp) return;
+    const text = String(inp.value || '').trim().slice(0, 320);
+    if (!text) return;
+    const staff = isChatStaff(), owner = isChatOwner();
+    const uid = String(typeof myId !== 'undefined' ? myId : '0');
+    if (_bans && _bans[uid] && !owner) return toast('🚫 Siz chatda bloklangansiz!');
+    if (_meta.locked && !staff) return toast('🔒 Chat faqat egalar uchun ochiq!');
+    if (!staff && Date.now() - _lastSend < 1500) return toast('⏳ Biroz kuting (anti-spam)...');
+    _lastSend = Date.now();
+    const id = `m_${Date.now()}_${Math.floor(Math.random()*9999)}`;
+    const role = (staff && _anonChan) ? 'CHANNEL' : owner ? 'OWNER' : staff ? 'ADMIN' : 'USER';
+    const msg = { id, uid, name: (typeof myName !== 'undefined' ? myName : 'Player'), role, text, at: Date.now() };
+    inp.value = '';
+    _msgs.push(msg);
+    renderChat();
+    const f = document.getElementById('lcFeed'); if (f) f.scrollTop = f.scrollHeight;
+    try {
+      await fetch(`${fb()}/community_chat/messages/${encodeURIComponent(id)}.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(msg)
+      });
+    } catch(e){ if (typeof toast === 'function') toast('⚠️ Xabar yuborishda xatolik!'); }
+  };
+  window.chatToggleAnon = function(){
+    if (!isChatStaff()) return;
+    _anonChan = !_anonChan;
+    renderChat();
+  };
+  window.chatToggleLock = async function(){
+    if (!isChatStaff()) return toast('Faqat chat/kanal egalari boshqara oladi!');
+    _meta.locked = !_meta.locked;
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/meta/locked.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(_meta.locked)
+      });
+      toast(_meta.locked ? '🔒 Chat yopildi (faqat egalar yozadi)' : '🔓 Chat hamma uchun ochildi');
+    } catch(e){}
+  };
+  window.chatTogglePinInput = function(){
+    if (!isChatStaff()) return;
+    const p = document.getElementById('lcPinPanel');
+    if (p) p.classList.toggle('show');
+  };
+  window.chatSavePin = async function(){
+    if (!isChatStaff()) return toast('Faqat chat/kanal egalari qaday oladi!');
+    const inp = document.getElementById('lcPinInp');
+    const text = String((inp && inp.value) || '').trim().slice(0, 160);
+    if (!text) return toast('Matn kiriting!');
+    const pin = { text, by: String(typeof myName !== 'undefined' ? myName : 'Owner'), at: Date.now() };
+    _meta.pinned = pin;
+    if (inp) inp.value = '';
+    const p = document.getElementById('lcPinPanel'); if (p) p.classList.remove('show');
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/meta/pinned.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(pin)
+      });
+      toast('📌 E‘lon chat tepasiga qadaldi!');
+    } catch(e){}
+  };
+  window.chatPinMsg = async function(id){
+    if (!isChatStaff()) return;
+    const m = _msgs.find(x => x.id === id); if (!m) return;
+    const pin = { text: String(m.text).slice(0, 160), by: String(typeof myName !== 'undefined' ? myName : 'Owner'), at: Date.now() };
+    _meta.pinned = pin;
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/meta/pinned.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(pin)
+      });
+      toast('📌 Xabar qadaldi!');
+    } catch(e){}
+  };
+  window.chatUnpin = async function(){
+    if (!isChatStaff()) return;
+    _meta.pinned = null;
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/meta/pinned.json`, { method: 'DELETE' });
+      toast('E‘lon olib tashlandi.');
+    } catch(e){}
+  };
+  window.chatDelMsg = async function(id){
+    if (!isChatStaff()) return toast('Ruxsat yo‘q!');
+    _msgs = _msgs.filter(x => x.id !== id);
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/messages/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
+      toast('🗑️ Xabar o‘chirildi.');
+    } catch(e){}
+  };
+  window.chatBanUser = async function(uid, name){
+    if (!isChatStaff()) return toast('Ruxsat yo‘q!');
+    if (!uid || String(uid) === String(typeof OWNER_ID !== 'undefined' ? OWNER_ID : '6546431946')) return toast('Owner’ni ban qilib bo‘lmaydi!');
+    const rec = { uid: String(uid), name: String(name || uid), at: Date.now(), by: String(typeof myId !== 'undefined' ? myId : '') };
+    _bans[String(uid)] = rec;
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/banned/${encodeURIComponent(String(uid))}.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(rec)
+      });
+      toast(`🚫 ${name || uid} chatdan bloklandi!`);
+    } catch(e){}
+  };
+  window.chatUnbanUser = async function(uid){
+    if (!isChatStaff()) return toast('Ruxsat yo‘q!');
+    delete _bans[String(uid)];
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/banned/${encodeURIComponent(String(uid))}.json`, { method: 'DELETE' });
+      toast(`✅ ${uid} blokdan chiqarildi.`);
+    } catch(e){}
+  };
+  window.chatToggleBanBox = function(){
+    if (!isChatStaff()) return;
+    const box = document.getElementById('lcBanBox');
+    if (box) box.classList.toggle('show');
+    renderBanBox();
+  };
+  window.chatClearConfirm = async function(){
+    if (!isChatOwner()) return toast('Faqat Owner chatni tozalay oladi!');
+    if (!_clearArmed) {
+      _clearArmed = true;
+      renderChat();
+      if (_clearTimer) clearTimeout(_clearTimer);
+      _clearTimer = setTimeout(() => { _clearArmed = false; renderChat(); }, 4000);
+      return;
+    }
+    _clearArmed = false;
+    if (_clearTimer) clearTimeout(_clearTimer);
+    _msgs = [];
+    renderChat();
+    try {
+      await fetch(`${fb()}/community_chat/messages.json`, { method: 'DELETE' });
+      toast('🧹 Chat tozalandi!');
+    } catch(e){}
+  };
+  window.resetOwnerRoyalCard = function(){
+    if (!isChatOwner()) return;
+    S.cardSkin = 'owner';
+    S.cardPhoto = '';
+    S.cardLiveTheme = '';
+    if (S.bankCard) S.bankCard.num = '9999 9999 9999 9999';
+    if (typeof save === 'function') save();
+    if (typeof renderBankPane === 'function') renderBankPane();
+    if (typeof toast === 'function') toast('👑 24K ARCO Founder Black (9999 9999 9999 9999) faol!');
+  };
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      fetch(`${fb()}/community_chat/meta/locked.json?t=${Date.now()}`, {cache:'no-store'})
+        .then(r => r && r.ok ? r.json() : false)
+        .then(v => { _meta.locked = !!v; renderHeaderDot(); })
+        .catch(() => {});
+    }, 1800);
+  });
+})();
+</script>
+
 </body>
 </html>
