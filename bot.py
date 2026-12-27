@@ -42,6 +42,7 @@ VIP_CATALOG = {
     "vip_crimson_dragon":  {"name": "Crimson Dragon",   "stars": 780,  "coins": 11000000000, "pph": 110000000, "tap": 1100},
     "vip_astral_glacier":  {"name": "Astral Glacier",   "stars": 920,  "coins": 14000000000, "pph": 140000000, "tap": 1400},
     "vip_omega_sovereign": {"name": "Omega Sovereign",  "stars": 1100, "coins": 20000000000, "pph": 200000000, "tap": 2000},
+    "dragon_inferno":      {"name": "Inferno Dragon",   "stars": 2000, "coins": 50000000000, "pph": 500000000, "tap": 5000},
 }
 
 # Premium emoji to'plamlari (birinchisi ustun)
@@ -54,6 +55,12 @@ BROADCAST_RUNNING = False
 ADMIN_CACHE = {"ids": set(), "at": 0}
 OWNER_STATE = {}
 ADMIN_BONUS_CD = {}
+DL_CACHE = {"data": None, "at": 0}
+GH_RELEASES_URL = "https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest"
+DOWNLOAD_PAGE_URL = "https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html"
+DEFAULT_APK_URL = f"{GH_RELEASES_URL}/download/arco-coin.apk"
+DEFAULT_IPA_URL = f"{GH_RELEASES_URL}/download/arco-coin.ipa"
+DEFAULT_EXE_URL = f"{GH_RELEASES_URL}/download/arco-coin.exe"
 
 db = sqlite3.connect(DB_PATH, check_same_thread=False)
 db.execute("""CREATE TABLE IF NOT EXISTS users(
@@ -64,6 +71,8 @@ db.execute("""CREATE TABLE IF NOT EXISTS vip_orders(
     charge_id TEXT PRIMARY KEY, user_id INTEGER, stars INTEGER, created INTEGER)""")
 db.execute("""CREATE TABLE IF NOT EXISTS bans(
     user_id INTEGER PRIMARY KEY, created INTEGER)""")
+db.execute("""CREATE TABLE IF NOT EXISTS mutes(
+    user_id INTEGER PRIMARY KEY, until INTEGER, created INTEGER)""")
 db.execute("""CREATE TABLE IF NOT EXISTS ref_events(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     inviter_id INTEGER, inviter_nick TEXT,
@@ -216,6 +225,8 @@ MENU = {
     "🎉 Konkurs": "konkurs",
     "👤 Profilim": "profile",
     "👥 Do'stlarim": "ref",
+    "📥 APK / Yuklab olish": "download",
+    "🐉 Inferno Dragon": "dragon",
     "📢 Kanal": "channel",
     "🆘 Yordam": "help",
     "📖 Qo'llanma": "guide",
@@ -232,6 +243,7 @@ def menu_keyboard(staff=False, owner_flag=False):
         [{"text": "🎮 ARCO Coin o'ynash", "style": "success"}, {"text": "⭐ VIP Do'kon", "style": "danger"}],
         [{"text": "🏆 Top 10", "style": "primary"}, {"text": "🎉 Konkurs", "style": "success"}],
         [{"text": "👤 Profilim", "style": "success"}, {"text": "👥 Do'stlarim", "style": "primary"}],
+        [{"text": "📥 APK / Yuklab olish", "style": "success"}, {"text": "🐉 Inferno Dragon", "style": "danger"}],
         [{"text": "📢 Kanal", "style": "primary"}, {"text": "📖 Qo'llanma", "style": "primary"}],
         [{"text": "🆘 Yordam", "style": "danger"}],
     ]
@@ -248,6 +260,81 @@ def play_inline_keyboard():
     if "🎄" in EMOJI:
         b["icon_custom_emoji_id"] = EMOJI["🎄"]
     return {"inline_keyboard": [[b]]}
+
+
+def get_download_links():
+    """Live app_version.json (60s kesh) + GitHub releases zaxira havolalar."""
+    now = time.time()
+    if DL_CACHE["data"] and now - DL_CACHE["at"] < 60:
+        return DL_CACHE["data"]
+    info = {
+        "ver": "2.8",
+        "build": 52,
+        "notes": "Inferno Dragon (2,000 ⭐) jonli temasi, ultra-clean iOS 27 Liquid Glass va guruh komandalari!",
+        "apk": DEFAULT_APK_URL,
+        "ipa": DEFAULT_IPA_URL,
+        "exe": DEFAULT_EXE_URL,
+        "page": DOWNLOAD_PAGE_URL,
+        "releases": GH_RELEASES_URL,
+    }
+    try:
+        cfg = fb_get("config/app_version")
+        if isinstance(cfg, dict):
+            if cfg.get("ver"):
+                info["build"] = int(cfg["ver"])
+            if cfg.get("displayVer"):
+                info["ver"] = str(cfg["displayVer"])
+            if cfg.get("notes"):
+                info["notes"] = str(cfg["notes"])[:280]
+            if str(cfg.get("apkUrl") or "").startswith("https://"):
+                info["apk"] = str(cfg["apkUrl"])
+            if str(cfg.get("ipaUrl") or "").startswith("https://"):
+                info["ipa"] = str(cfg["ipaUrl"])
+            if str(cfg.get("exeUrl") or "").startswith("https://"):
+                info["exe"] = str(cfg["exeUrl"])
+    except Exception:
+        pass
+    DL_CACHE["data"] = info
+    DL_CACHE["at"] = now
+    return info
+
+
+def group_play_keyboard():
+    """Guruh/superguruh uchun Telegram API ruxsat beradigan URL tugmalar (web_app guruhda ishlamaydi!)."""
+    bot_u = BOT_NAME or "musiqatashabot"
+    dl = get_download_links()
+    return {
+        "inline_keyboard": [
+            [{"text": "🎮 ARCO COIN o'ynash", "url": f"https://t.me/{bot_u}?startapp=play", "style": "success"}],
+            [
+                {"text": "📥 Android APK", "url": dl["apk"], "style": "primary"},
+                {"text": "🍎 iOS IPA", "url": dl["ipa"], "style": "primary"},
+            ],
+            [
+                {"text": "💻 Windows EXE", "url": dl["exe"]},
+                {"text": "🌐 Yuklab olish sahifasi", "url": dl["page"]},
+            ],
+        ]
+    }
+
+
+def download_keyboard(is_group=False):
+    bot_u = BOT_NAME or "musiqatashabot"
+    dl = get_download_links()
+    play_btn = (
+        {"text": "🎮 ARCO COIN o'ynash", "url": f"https://t.me/{bot_u}?startapp=play", "style": "success"}
+        if is_group
+        else {"text": "🎮 ARCO COIN o'ynash", "web_app": {"url": WEBAPP_URL}, "style": "success"}
+    )
+    return {
+        "inline_keyboard": [
+            [{"text": "🤖 Android APK yuklab olish", "url": dl["apk"], "style": "success"}],
+            [{"text": "🍎 iPhone IPA yuklab olish", "url": dl["ipa"], "style": "primary"}],
+            [{"text": "💻 Windows EXE yuklab olish", "url": dl["exe"], "style": "primary"}],
+            [{"text": "🌐 Barcha versiyalar (Web)", "url": dl["page"]}, {"text": "📦 GitHub Releases", "url": dl["releases"]}],
+            [play_btn],
+        ]
+    }
 
 
 def admin_inline_keyboard(owner_flag=False):
@@ -293,7 +380,11 @@ def ask_subscribe(chat_id, missing):
 def send(chat_id, text, button=False, keyboard=None):
     data = {"chat_id": chat_id, "text": premium(text), "parse_mode": "HTML"}
     if button:
-        data["reply_markup"] = play_inline_keyboard()
+        try:
+            is_grp_chat = int(chat_id) < 0
+        except Exception:
+            is_grp_chat = False
+        data["reply_markup"] = group_play_keyboard() if is_grp_chat else play_inline_keyboard()
     if keyboard:
         data["reply_markup"] = keyboard
     res = api("sendMessage", data)
@@ -322,16 +413,26 @@ def _resolve_vip_theme(token):
 
 
 def send_vip_shop(chat_id):
-    """Barcha 12 ta VIP temani narxi va bonuslari bilan inline ro'yxatda ko'rsatadi."""
-    lines = ["⭐ <b>ARCO COIN — VIP TEMALAR DO'KONI (12 ta)</b>\n", "Kerakli temani tanlang — to'lov (Telegram Stars) shu botga keladi va tasdiqlangach avtomatik beriladi:\n"]
+    """Barcha VIP va Mythic temalarni narxi va bonuslari bilan ko'rsatadi."""
+    cnt = len(VIP_CATALOG)
+    try:
+        is_grp = int(chat_id) < 0
+    except Exception:
+        is_grp = False
+    lines = [f"⭐ <b>ARCO COIN — VIP & MYTHIC TEMALAR DO'KONI ({cnt} ta)</b>\n", "Kerakli temani tanlang — to'lov (Telegram Stars) bot orqali avtomatik tasdiqlanadi:\n"]
     rows = []
     pair = []
+    bot_u = BOT_NAME or "musiqatashabot"
     for tid, t in VIP_CATALOG.items():
+        prefix = "🐉 " if tid == "dragon_inferno" else "• "
         lines.append(
-            f"• <b>{html.escape(t['name'])}</b> — <b>{t['stars']} ⭐</b> "
+            f"{prefix}<b>{html.escape(t['name'])}</b> — <b>{t['stars']} ⭐</b> "
             f"<i>(+{fmt(t['coins'])} · +{fmt(t['pph'])}/s · +{t['tap']}/tap)</i>"
         )
-        btn = {"text": f"{t['name']} · {t['stars']}⭐", "callback_data": f"buyvip:{tid}", "style": "danger" if t["stars"] >= 100 else "primary"}
+        if is_grp:
+            btn = {"text": f"{t['name']} · {t['stars']}⭐", "url": f"https://t.me/{bot_u}?start=vip_{tid}", "style": "danger" if t["stars"] >= 100 else "primary"}
+        else:
+            btn = {"text": f"{t['name']} · {t['stars']}⭐", "callback_data": f"buyvip:{tid}", "style": "danger" if t["stars"] >= 100 else "primary"}
         pair.append(btn)
         if len(pair) == 2:
             rows.append(pair)
@@ -399,6 +500,29 @@ def grant_vip_firebase(uid, stars, charge_id="", theme_id="admin_royal"):
 
 
 # ---------- Baza & Rollar ----------
+def sync_bot_stats(new_user=None):
+    """Real unikal foydalanuvchilar sonini hisoblab Firebase config/bot_stats.json ga jonli yozadi."""
+    try:
+        now = int(time.time())
+        total_u = max(0, count("SELECT COUNT(*) FROM users"))
+        new_24 = max(0, count("SELECT COUNT(*) FROM users WHERE joined>?", now - 86400))
+        act_30 = max(0, count("SELECT COUNT(*) FROM users WHERE seen>?", now - 30 * 86400))
+        fb_put("config/bot_stats", {
+            "total": total_u,
+            "new24": new_24,
+            "active30d": act_30,
+            "version": "2.8",
+            "updatedAt": int(time.time() * 1000),
+        })
+        if new_user and OWNER_ID and int(new_user.get("id") or 0) != OWNER_ID:
+            nick = "@" + new_user["username"] if new_user.get("username") else html.escape(new_user.get("first_name") or "Yangi")
+            send(OWNER_ID, f"🆕 <b>Yangi obunachi!</b> {nick} (<code>{new_user['id']}</code>)\n👥 Jami obunachi: <b>{fmt(total_u)} ta</b> · 30 kun faol: <b>{fmt(act_30)} ta</b>")
+        return total_u
+    except Exception as e:
+        print("bot_stats sync xato:", e)
+        return 0
+
+
 def register(user, ref=None):
     now, uid = int(time.time()), user["id"]
     name = " ".join(x for x in (user.get("first_name"), user.get("last_name")) if x)
@@ -410,6 +534,8 @@ def register(user, ref=None):
     else:
         db.execute("UPDATE users SET username=?, name=?, seen=? WHERE id=?", (user.get("username"), name, now, uid))
     db.commit()
+    if new:
+        threading.Thread(target=sync_bot_stats, args=(user,), daemon=True).start()
     return new
 
 
@@ -675,6 +801,52 @@ def is_banned(uid):
     return db.execute("SELECT 1 FROM bans WHERE user_id=?", (uid,)).fetchone() is not None
 
 
+def is_muted(uid):
+    row = db.execute("SELECT until FROM mutes WHERE user_id=?", (uid,)).fetchone()
+    if not row:
+        return False
+    until = int(row[0] or 0)
+    if until > 0 and time.time() > until:
+        db.execute("DELETE FROM mutes WHERE user_id=?", (uid,))
+        db.commit()
+        return False
+    return True
+
+
+def set_mute_user(uid, minutes=0, by_id=OWNER_ID):
+    now = int(time.time())
+    mins = max(0, int(minutes or 0))
+    until_s = now + mins * 60 if mins > 0 else 0
+    db.execute("REPLACE INTO mutes VALUES(?,?,?)", (int(uid), until_s, now))
+    db.commit()
+    fb_put(
+        f"muted/{uid}",
+        {
+            "by": str(by_id),
+            "at": now * 1000,
+            "minutes": mins,
+            "until": until_s * 1000 if until_s > 0 else 0,
+        },
+    )
+
+
+def clear_mute_user(uid):
+    db.execute("DELETE FROM mutes WHERE user_id=?", (int(uid),))
+    db.commit()
+    fb_delete(f"muted/{uid}")
+
+
+def resolve_target_uid(msg, parts):
+    """Reply yoki /cmd ID dan foydalanuvchi ID sini oladi."""
+    if len(parts) > 1 and re.fullmatch(r"\d{3,20}", parts[1]):
+        return int(parts[1]), 2
+    reply = msg.get("reply_to_message") or {}
+    r_from = reply.get("from") or {}
+    if r_from.get("id"):
+        return int(r_from["id"]), 1
+    return None, 1
+
+
 def count(sql, *args):
     return db.execute(sql, args).fetchone()[0]
 
@@ -751,6 +923,245 @@ def send_profile(chat_id, user):
     )
 
 
+def send_balance(chat_id, user, is_anon=False):
+    if is_anon or not user or user.get("id") == 1087968824:
+        bot_u = BOT_NAME or "musiqatashabot"
+        return send(
+            chat_id,
+            f"💰 <b>ARCO COIN BALANS</b>\n\nSiz anonim admin sifatida yozdingiz. Shaxsiy balansingizni ko'rish uchun oddiy profil bilan <code>/balans</code> yozing yoki botga o'ting: https://t.me/{bot_u}",
+            button=True,
+        )
+    uid = user["id"]
+    nick = "@" + user["username"] if user.get("username") else (user.get("first_name") or "Player")
+    all_pl = fb_get("players") or {}
+    pl = all_pl.get(str(uid)) if isinstance(all_pl, dict) else {}
+    if not isinstance(pl, dict):
+        pl = {}
+    bal = int(pl.get("bal") or 0)
+    taps = int(pl.get("taps") or 0)
+    pph = int(pl.get("pph") or 0)
+    rank_pos = "-"
+    total_pl = 0
+    if isinstance(all_pl, dict):
+        ranked = sorted(
+            [(str(k), int(v.get("bal") or 0)) for k, v in all_pl.items() if isinstance(v, dict)],
+            key=lambda x: x[1],
+            reverse=True,
+        )
+        total_pl = len(ranked)
+        for i, (k, _) in enumerate(ranked, 1):
+            if k == str(uid):
+                rank_pos = f"#{i}"
+                break
+    tag = "👑 <b>[OWNER]</b> " if uid == OWNER_ID else ("🛡️ <b>[ADMIN]</b> " if str(uid) in get_admin_ids() else "")
+    send(
+        chat_id,
+        f"💰 {tag}<b>{html.escape(nick)} — BALANS</b>\n\n"
+        f"• Balans: <b>{fmt(bal)} $ARCO</b>\n"
+        f"• Reyting: <b>{rank_pos} / {total_pl}</b>\n"
+        f"• Daraja: <b>{get_rank(bal)}</b>\n"
+        f"• Soatlik daromad: <b>+{fmt(pph)}/soat</b>\n"
+        f"• Jami taplar: <b>{fmt(taps)}</b>",
+        button=True,
+    )
+
+
+def send_download(chat_id, mode="all"):
+    dl = get_download_links()
+    try:
+        is_grp = int(chat_id) < 0
+    except Exception:
+        is_grp = False
+    if mode == "apk":
+        txt = (
+            f"🤖 <b>ARCO COIN v{html.escape(dl['ver'])} — ANDROID APK</b>\n\n"
+            f"📦 Versiya: <b>v{html.escape(dl['ver'])} (build {dl['build']})</b>\n"
+            f"✨ {html.escape(dl['notes'])}\n\n"
+            "<b>O'rnatish:</b>\n"
+            "1️⃣ Pastdagi <b>Android APK yuklab olish</b> tugmasini bosing\n"
+            "2️⃣ Faylni ochib <i>Noma'lum manbalardan o'rnatish</i>ga ruxsat bering\n"
+            "3️⃣ Ilova yangilanganda o'zi ichida xabar chiqadi!\n\n"
+            f"🔗 To'g'ridan-to'g'ri havola:\n{html.escape(dl['apk'])}"
+        )
+    elif mode == "ipa":
+        txt = (
+            f"🍎 <b>ARCO COIN v{html.escape(dl['ver'])} — iPHONE (iOS IPA)</b>\n\n"
+            f"📦 Versiya: <b>v{html.escape(dl['ver'])} (build {dl['build']})</b>\n"
+            "<b>iPhone uchun 2 ta qulay usul:</b>\n"
+            "1️⃣ <b>Safari Web App (eng oson):</b> yuklab olish sahifasini Safari'da ochib → <i>Ulashish → Bosh ekranga qo'shish</i>\n"
+            "2️⃣ <b>IPA fayl:</b> pastdagi tugmadan <code>arco-coin.ipa</code> ni yuklab olib AltStore / Sideloadly / Scarlet orqali o'rnating!\n\n"
+            f"🔗 IPA havola:\n{html.escape(dl['ipa'])}"
+        )
+    elif mode == "exe":
+        txt = (
+            f"💻 <b>ARCO COIN v{html.escape(dl['ver'])} — WINDOWS EXE</b>\n\n"
+            f"📦 Versiya: <b>v{html.escape(dl['ver'])} (build {dl['build']})</b>\n"
+            "Pastdagi tugmadan kompyuter uchun <code>arco-coin.exe</code> faylini yuklab oling va ishga tushiring!\n\n"
+            f"🔗 EXE havola:\n{html.escape(dl['exe'])}"
+        )
+    elif mode == "version":
+        txt = (
+            f"🔄 <b>ARCO COIN — HOZIRGI VERSIYA</b>\n\n"
+            f"📌 Versiya: <b>v{html.escape(dl['ver'])}</b> (build <b>{dl['build']}</b>)\n"
+            f"📝 Yangiliklar: {html.escape(dl['notes'])}\n\n"
+            "👇 O'zingizga kerakli platformani tanlab yuklab oling:"
+        )
+    else:
+        txt = (
+            f"📥 <b>ARCO COIN v{html.escape(dl['ver'])} — YUKLAB OLISH MARKAZI</b>\n\n"
+            f"✨ {html.escape(dl['notes'])}\n\n"
+            "🤖 <b>Android (.apk):</b> To'g'ridan-to'g'ri o'rnatish\n"
+            "🍎 <b>iPhone (.ipa):</b> AltStore / Sideloadly / Safari App\n"
+            "💻 <b>Windows (.exe):</b> Kompyuter versiyasi\n"
+            "🎮 <b>Telegram / Web:</b> O'rnatmasdan darhol o'ynash\n\n"
+            "👇 Kerakli tugmani bosing:"
+        )
+    send(chat_id, txt, keyboard=download_keyboard(is_grp))
+
+
+def send_dragon_info(chat_id):
+    t = VIP_CATALOG.get("dragon_inferno")
+    if not t:
+        return send_vip_shop(chat_id)
+    try:
+        is_grp = int(chat_id) < 0
+    except Exception:
+        is_grp = False
+    bot_u = BOT_NAME or "musiqatashabot"
+    txt = (
+        "🐉 <b>INFERNO DRAGON — MYTHIC LIVE (2,000 ⭐)</b>\n\n"
+        "🔥 Og'zidan jonli <b>tutun va olov</b> chiqadigan, orqa foni yonib turuvchi afsonaviy ajdarho temasi!\n"
+        "💎 Maxsus olovli ajdarho tangasi + ultra-clean iOS 27 Liquid Glass!\n\n"
+        f"• 💰 Bonus: <b>+{fmt(t['coins'])} $ARCO</b>\n"
+        f"• ⚡ Soatlik daromad: <b>+{fmt(t['pph'])} / soat</b>\n"
+        f"• 👆 Har bir tap: <b>+{fmt(t['tap'])} / tap</b>\n"
+        f"• ⭐ Narxi: <b>{t['stars']} Telegram Stars</b>"
+    )
+    buy_btn = (
+        {"text": "🔥 2,000 ⭐ Sotib olish (Botda)", "url": f"https://t.me/{bot_u}?start=vip_dragon_inferno", "style": "danger"}
+        if is_grp
+        else {"text": "🔥 2,000 ⭐ Stars bilan sotib olish", "callback_data": "buyvip:dragon_inferno", "style": "danger"}
+    )
+    play_btn = (
+        {"text": "🎮 O'yinni ochish", "url": f"https://t.me/{bot_u}?startapp=play", "style": "success"}
+        if is_grp
+        else {"text": "🎮 O'yinni ochish", "web_app": {"url": WEBAPP_URL}, "style": "success"}
+    )
+    send(chat_id, txt, keyboard={"inline_keyboard": [[buy_btn], [play_btn]]})
+
+
+def send_stars_info(chat_id):
+    try:
+        is_grp = int(chat_id) < 0
+    except Exception:
+        is_grp = False
+    bot_u = BOT_NAME or "musiqatashabot"
+    txt = (
+        "⭐ <b>TELEGRAM STARS BILAN VIP OLISH</b>\n\n"
+        f"• Jami temalar: <b>{len(VIP_CATALOG)} ta</b> (15 ⭐ dan 2,000 ⭐ gacha)\n"
+        "• Eng mashhurlari:\n"
+        "   - Imperial Admin — <b>15 ⭐</b> (+100M, +1M/soat)\n"
+        "   - Owner Supreme — <b>220 ⭐</b> (+2.5B, +25M/soat)\n"
+        "   - Omega Sovereign — <b>1,100 ⭐</b> (+20B, +200M/soat)\n"
+        "   - 🐉 Inferno Dragon — <b>2,000 ⭐</b> (+50B, +500M/soat)\n\n"
+        "To'lov avtomatik tasdiqlanadi va tema darhol o'yinda ochiladi!"
+    )
+    kb = {"inline_keyboard": [[
+        {"text": "⭐ VIP Do'konni ochish", "url": f"https://t.me/{bot_u}?start=vip", "style": "primary"}
+        if is_grp else
+        {"text": "⭐ VIP Do'konni ochish", "callback_data": "open_vip_shop", "style": "primary"}
+    ]]}
+    send(chat_id, txt, keyboard=kb)
+
+
+def send_rules(chat_id):
+    send(
+        chat_id,
+        "📜 <b>ARCO COIN — GURUH VA O'YIN QOIDALARI</b>\n\n"
+        "1️⃣ Hurmat bilan muloqot qiling (so'kish/haqorat — mute/ban)\n"
+        "2️⃣ Spam, reklama va begona havolalar taqiqlanadi\n"
+        "3️⃣ Aldash, bot/skript va firibgarlik — doimiy ban\n"
+        "4️⃣ Savol yoki VIP to'lov muammosi bo'lsa: @" + OWNER_USERNAME + "\n"
+        "5️⃣ Barcha rasmiy yangiliklar faqat rasmiy kanallarda e'lon qilinadi!",
+        button=True,
+    )
+
+
+def send_faq(chat_id):
+    send(
+        chat_id,
+        "❓ <b>KO'P SO'RALADIGAN SAVOLLAR (FAQ)</b>\n\n"
+        "<b>• O'yinni qanday yuklab olaman?</b>\n"
+        "<code>/apk</code> (Android), <code>/ipa</code> (iPhone), <code>/exe</code> (Windows) yoki <code>/download</code> yozing.\n\n"
+        "<b>• Balans va o'rnimni qanday ko'raman?</b>\n"
+        "<code>/balans</code> yoki <code>/profile</code>, reyting uchun <code>/top</code>.\n\n"
+        "<b>• VIP tema qanday olinadi?</b>\n"
+        "<code>/vip</code> yoki <code>/dragon</code> yozib Telegram Stars bilan to'lang — avtomatik ochiladi!\n\n"
+        "<b>• Do'st taklif qilsam nima beradi?</b>\n"
+        "1-daraja: <b>10%</b>, 2-daraja: <b>5%</b> bonus! Havola: <code>/ref</code>.\n\n"
+        f"🆘 Yordam: @{OWNER_USERNAME}",
+        button=True,
+    )
+
+
+def send_about(chat_id):
+    dl = get_download_links()
+    total_u = max(0, count("SELECT COUNT(*) FROM users"))
+    send(
+        chat_id,
+        f"ℹ️ <b>ARCO COIN v{html.escape(dl['ver'])}</b>\n\n"
+        "✨ Ultra-clean iOS 27 Liquid Glass dizayni\n"
+        f"👥 Bot obunachilar: <b>{fmt(total_u)}</b>\n"
+        f"🎨 VIP & Mythic temalar: <b>{len(VIP_CATALOG)} ta</b>\n"
+        "📱 Platformalar: Telegram · Android APK · iPhone IPA · Windows EXE\n"
+        f"👑 Egasi: @{OWNER_USERNAME}",
+        button=True,
+    )
+
+
+def send_help(chat_id, is_group=False, staff_flag=False):
+    lines = [
+        "📋 <b>ARCO COIN — BARCHA BUYRUQLAR</b>\n",
+        "🎮 <b>O'yin va Profil:</b>",
+        "• <code>/play</code> — O'yinni ochish",
+        "• <code>/balans</code> — Balans va o'rningiz",
+        "• <code>/profile</code> — To'liq profilingiz",
+        "• <code>/top</code> — Jonli Top 10 reyting",
+        "• <code>/ref</code> — Taklif havolasi (10% / 5%)",
+        "• <code>/konkurs</code> — Haftalik konkurs",
+        "• <code>/klan</code> — Klanlar va a'zolar\n",
+        "📥 <b>Ilovani yuklab olish:</b>",
+        "• <code>/download</code> — Barcha versiyalar (APK/IPA/EXE)",
+        "• <code>/apk</code> — Android APK yuklab olish",
+        "• <code>/ipa</code> — iPhone IPA yuklab olish",
+        "• <code>/exe</code> — Windows EXE yuklab olish",
+        "• <code>/version</code> — Hozirgi versiya va yangiliklar\n",
+        "⭐ <b>Temalar va Ma'lumot:</b>",
+        f"• <code>/vip</code> — VIP temalar do'koni ({len(VIP_CATALOG)} ta)",
+        "• <code>/dragon</code> — Inferno Dragon (2,000 ⭐)",
+        "• <code>/stars</code> — Stars narxlari",
+        "• <code>/guide</code> — Qo'llanma",
+        "• <code>/faq</code> — Ko'p so'raladigan savollar",
+        "• <code>/rules</code> — Qoidalar",
+        "• <code>/channel</code> — Rasmiy kanallar",
+        "• <code>/admins</code> — Owner & Adminlar",
+        "• <code>/id</code> — Sizning Telegram ID",
+        f"• <code>/support</code> — Egasi bilan aloqa (@{OWNER_USERNAME})",
+        "• <code>/info</code> — ARCO Coin haqida",
+    ]
+    if staff_flag:
+        lines += [
+            "\n🛡️ <b>Admin / Owner (Guruh + Bot):</b>",
+            "• <code>/stats</code> — Jonli statistika",
+            "• <code>/ban</code> · <code>/unban</code> — Bloklash / ochish",
+            "• <code>/mute [daq]</code> · <code>/unmute</code> — Mut qilish / ochish",
+            "• <code>/del</code> — Xabarni o'chirish (reply bilan)",
+        ]
+        if not is_group:
+            lines.append("• <code>/owner</code> · <code>/admin</code> · <code>/setver</code> · <code>/xabar</code>")
+    send(chat_id, "\n".join(lines), button=True)
+
+
 def send_admin_list(chat_id):
     admins = sorted(get_admin_ids(force=True))
     lines = ["🛡️ <b>ARCO COIN ADMINLARI</b>\n", f"👑 <b>[OWNER]</b> @{OWNER_USERNAME} (<code>{OWNER_ID}</code>)"]
@@ -790,10 +1201,11 @@ def send_owner_stats(chat_id, user):
     send(
         chat_id,
         "╔══════════════════════╗\n"
-        "   📊 <b>ARCO COIN STATISTIKA</b>\n"
+        "   📊 <b>ARCO COIN v2.8 STATISTIKA</b>\n"
         "╚══════════════════════╝\n"
         f"👤 {html.escape(nick)} (<code>{user['id']}</code>)\n\n"
-        f"👥 Bot obunachilar: <b>{fmt(total_u)}</b>\n"
+        f"👥 Bot obunachilar (real): <b>{fmt(total_u)}</b>\n"
+        f"📅 Oxirgi 30 kun faol: <b>{fmt(count('SELECT COUNT(*) FROM users WHERE seen>?', now - 30 * 86400))}</b>\n"
         f"🎮 O'yinchilar (Cloud): <b>{fmt(fb_cnt)}</b>\n"
         f"🔥 24s faol: <b>{fmt(act_24)}</b> ({int(act_pct*100)}%)\n"
         f"<code>{_progress_bar(act_pct, 12)}</code>\n\n"
@@ -809,7 +1221,7 @@ def send_owner_stats(chat_id, user):
 def send_vip_list(chat_id):
     grants = fb_get("vip_grants") or {}
     themes = fb_get("vip_themes") or {}
-    lines = ["⭐ <b>VIP & OWNER TEMALAR RO'YXATI (12 ta)</b>\n"]
+    lines = [f"⭐ <b>VIP & OWNER TEMALAR RO'YXATI ({len(VIP_CATALOG)} ta)</b>\n"]
     seen = 0
     if isinstance(grants, dict):
         for uid, v in list(grants.items())[:20]:
@@ -867,7 +1279,14 @@ def run_broadcast(owner_chat, text=None, from_chat=None, from_msg_id=None):
 
 # ---------- Buyruqlar ----------
 def welcome(chat, user=None):
-    send(chat, "🎄 <b>ARCO COIN</b> ga xush kelibsiz!\n🪙 Tangani bosing, 🚀 kartalarni oling, 🎉 konkurslarda yuting!", button=True)
+    total_u = max(0, count("SELECT COUNT(*) FROM users"))
+    send(
+        chat,
+        f"🎄 <b>ARCO COIN v2.8</b> ga xush kelibsiz!\n"
+        f"👥 Jami real o'yinchilar: <b>{fmt(total_u)} ta</b>\n"
+        "🪙 Tangani bosing, 🚀 kartalarni oling, 🎉 konkurslarda yuting!",
+        button=True,
+    )
     send(chat, "👇 Pastdagi menyudan foydalaning", keyboard=menu_keyboard(is_staff(user) if user else False, is_owner(user) if user else False))
 
 
@@ -939,7 +1358,11 @@ def handle_callback(cb):
         if tid not in VIP_CATALOG:
             return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Tema topilmadi", "show_alert": True})
         api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": f"⭐ {VIP_CATALOG[tid]['stars']} Stars to'lov yuborilmoqda..."})
-        return send_vip_invoice(chat, user["id"], tid)
+        target_dm = user["id"] if int(chat) < 0 else chat
+        return send_vip_invoice(target_dm, user["id"], tid)
+    if data == "open_vip_shop":
+        api("answerCallbackQuery", {"callback_query_id": cb["id"]})
+        return send_vip_shop(user["id"] if int(chat) < 0 else chat)
     if data and data.startswith("adm_"):
         if not is_staff(user):
             return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Ruxsat yo'q", "show_alert": True})
@@ -981,18 +1404,20 @@ def handle_callback(cb):
                 return send(
                     chat,
                     "👑 <b>OWNER FULL BUYRUQLAR:</b>\n\n"
-                    "• <code>xabar Matn</code> yoki <code>/send Matn</code> — hammaga SMS+Bot\n"
-                    "• <code>/sms Matn</code> — barchaning ARCO Watch SMS ga\n"
-                    "• <code>/konkurs boshla | Nomi | Mukofot | 7</code>\n"
-                    "• <code>/konkurs tugat</code> · <code>/reflog</code>\n"
+                    "• <code>/ban ID</code> (yoki reply) — Telegram + O'yin ban\n"
+                    "• <code>/unban ID</code> — bandan chiqarish\n"
+                    "• <code>/mute ID [daqiqa]</code> (0=doimiy, reply ham ishlaydi)\n"
+                    "• <code>/unmute ID</code> — mutdan chiqarish\n"
+                    "• <code>/del</code> (xabarga reply) — xabarni o'chirish\n"
+                    "• <code>/deluser ID</code> — foydalanuvchini butunlay o'chirish\n"
+                    "• <code>/setver 50 [havola] [izoh]</code> — barchaga Obnovleniya\n"
+                    "• <code>/addcoin ID SUM</code> · <code>/subcoin ID SUM</code> · <code>/zero ID</code>\n"
                     "• <code>/givecoin ID SUM</code> · <code>/takecoin ID SUM</code> · <code>/zerocoin ID</code>\n"
                     "• <code>/giveaura ID SUM</code> · <code>/resetuser ID</code>\n"
-                    "• <code>/event x2|x3|x5|off</code>\n"
-                    "• <code>/promo KOD SUMMA LIMIT</code>\n"
-                    "• <code>/addadmin ID</code> · <code>/deladmin ID</code>\n"
-                    "• <code>/givevip ID [tema]</code> · <code>/delvip ID [tema]</code>\n"
-                    "• <code>/find @user</code> · <code>/ban ID</code> · <code>/unban ID</code>\n"
-                    "• <code>/stats</code> · <code>/db</code> · <code>/admin</code>",
+                    "• <code>/xabar Matn</code> · <code>/sms Matn</code> · <code>/event x2|x3|x5|off</code>\n"
+                    "• <code>/promo KOD SUMMA LIMIT</code> · <code>/konkurs boshla|tugat</code>\n"
+                    "• <code>/addadmin ID</code> · <code>/deladmin ID</code> · <code>/givevip ID [tema]</code> · <code>/delvip ID [tema]</code>\n"
+                    "• <code>/find @user</code> · <code>/reflog</code> · <code>/stats</code> · <code>/db</code> · <code>/owner</code>",
                 )
             return send(
                 chat,
@@ -1003,8 +1428,9 @@ def handle_callback(cb):
                 "• <code>/bonus ID SUM</code> — kichik bonus (max 50,000, 10d cooldown)\n"
                 "• <code>/energy ID</code> — energiyasini 100% to'ldirish\n"
                 "• <code>/ban ID</code> / <code>/unban ID</code>\n"
+                "• <code>/mute ID [daq]</code> / <code>/unmute ID</code> / <code>/del</code> (reply)\n"
                 "• <code>/top</code> · <code>/stats</code> · <code>/admins</code>\n"
-                "<i>VIP, Stars, rassilka va katta tanga faqat Owner vakolatida.</i>",
+                "<i>VIP, Stars, rassilka, o'chirish va obnovleniya faqat Owner vakolatida.</i>",
             )
     return api("answerCallbackQuery", {"callback_query_id": cb["id"]})
 
@@ -1017,20 +1443,247 @@ def handle(update):
     msg = update.get("message") or {}
     user = msg.get("from")
     chat_obj = msg.get("chat") or {}
-    if not user or chat_obj.get("type") != "private":
+    chat_type = chat_obj.get("type")
+    chat = chat_obj.get("id")
+    if not chat:
         return
-    chat = chat_obj["id"]
+    text = (msg.get("text") or msg.get("caption") or "").strip()
+    sender_chat = msg.get("sender_chat") or {}
+    is_anon_group = (
+        chat_type in ("group", "supergroup")
+        and (
+            (sender_chat.get("id") and sender_chat.get("id") == chat)
+            or (user and user.get("id") == 1087968824)
+        )
+    )
+    if not user and not is_anon_group:
+        return
+
+    # ---------- Guruh / Superguruh buyruqlari va moderatsiyasi ----------
+    if chat_type in ("group", "supergroup"):
+        grp_staff = is_anon_group or (user and is_staff(user))
+        if not grp_staff and user and (is_banned(user["id"]) or is_muted(user["id"])):
+            api("deleteMessage", {"chat_id": chat, "message_id": msg.get("message_id")})
+            return
+        if not text.startswith("/"):
+            return
+        g_parts = text.split()
+        tok0 = g_parts[0].lower().lstrip("/")
+        if "@" in tok0:
+            raw_g, target_bot = tok0.split("@", 1)
+            if BOT_NAME and target_bot != BOT_NAME.lower():
+                return
+        else:
+            raw_g = tok0
+        g_alias = {
+            "oyin": "play", "game": "play",
+            "balance": "balans", "bal": "balans", "tangalar": "balans", "hisob": "balans",
+            "profil": "profile", "me": "profile",
+            "reyting": "top", "leaderboard": "top", "rating": "top",
+            "android": "apk", "ios": "ipa", "iphone": "ipa",
+            "pc": "exe", "windows": "exe", "komp": "exe",
+            "yuklab": "download", "yuklash": "download", "app": "download", "ilova": "download", "skachat": "download", "dl": "download",
+            "versiya": "version", "yangilanish": "version", "update": "version",
+            "tema": "vip", "temalar": "vip", "themes": "vip", "shop": "vip", "dokon": "vip",
+            "ajdarho": "dragon", "inferno": "dragon",
+            "tolov": "stars", "narx": "stars",
+            "contest": "konkurs", "klanlar": "klan", "clan": "klan", "clans": "klan",
+            "referal": "ref", "taklif": "ref", "link": "ref",
+            "kanal": "channel", "kanallar": "channel", "community": "channel",
+            "qollanma": "guide", "savol": "faq",
+            "qoida": "rules", "qoidalar": "rules",
+            "myid": "id", "adminlar": "admins",
+            "aloqa": "support", "ega": "support",
+            "yordam": "help", "commands": "help", "buyruqlar": "help",
+            "about": "info", "haqida": "info",
+            "stat": "stats", "statistika": "stats",
+        }
+        g_cmd = g_alias.get(raw_g, raw_g)
+        if user and not is_anon_group:
+            try:
+                register(user)
+            except Exception:
+                pass
+        # --- Hammaga ochiq guruh buyruqlari ---
+        if g_cmd in ("start", "play"):
+            dl = get_download_links()
+            return send(
+                chat,
+                f"🎮 <b>ARCO COIN v{html.escape(dl['ver'])}</b>\n\n"
+                "👇 O'yinni ochish yoki telefon/kompyuterga yuklab olish uchun tugmani bosing:",
+                button=True,
+            )
+        if g_cmd == "balans":
+            return send_balance(chat, user, is_anon=is_anon_group)
+        if g_cmd == "profile":
+            if is_anon_group or not user or user.get("id") == 1087968824:
+                return send_balance(chat, user, is_anon=True)
+            return send_profile(chat, user)
+        if g_cmd == "top":
+            return send_top10(chat)
+        if g_cmd in ("apk", "ipa", "exe", "version", "download"):
+            return send_download(chat, "all" if g_cmd == "download" else g_cmd)
+        if g_cmd == "vip":
+            return send_vip_shop(chat)
+        if g_cmd == "dragon":
+            return send_dragon_info(chat)
+        if g_cmd == "stars":
+            return send_stars_info(chat)
+        if g_cmd == "konkurs":
+            return send_konkurs(chat, bool(grp_staff))
+        if g_cmd == "klan":
+            return send_clans(chat, bool(grp_staff))
+        if g_cmd == "ref":
+            if is_anon_group or not user or user.get("id") == 1087968824:
+                return send(chat, f"🔗 Shaxsiy taklif havolangizni olish uchun botga o'ting: https://t.me/{BOT_NAME or 'musiqatashabot'}?start=ref")
+            one = count("SELECT COUNT(*) FROM users WHERE ref_by=?", user["id"])
+            two = count("SELECT COUNT(*) FROM users WHERE ref_by IN (SELECT id FROM users WHERE ref_by=?)", user["id"])
+            return send(chat, f"👥 1-daraja: <b>{one}</b> (10%) · 2-daraja: <b>{two}</b> (5%)\n🔗 https://t.me/{BOT_NAME or 'musiqatashabot'}?start=ref_{user['id']}")
+        if g_cmd == "channel":
+            return send(chat, "📢 Rasmiy kanallar:\n" + "\n".join(f"https://t.me/{c}" for c in REQUIRED), button=True)
+        if g_cmd == "guide":
+            row = db.execute("SELECT v FROM kv WHERE k='guide'").fetchone()
+            if row:
+                cid, mid = json.loads(row[0])
+                if api("copyMessage", {"chat_id": chat, "from_chat_id": cid, "message_id": mid}).get("ok"):
+                    return
+            return send(chat, f"📖 Qo'llanma: <code>/faq</code> yoki <code>/help</code>\n🆘 Savol: @{OWNER_USERNAME}", button=True)
+        if g_cmd == "faq":
+            return send_faq(chat)
+        if g_cmd == "rules":
+            return send_rules(chat)
+        if g_cmd == "info":
+            return send_about(chat)
+        if g_cmd == "support":
+            return send(chat, f"📩 Savol, hamkorlik yoki VIP to'lov bo'yicha:\n👑 Owner: @{OWNER_USERNAME}\n🤖 Bot: @{BOT_NAME or 'musiqatashabot'}", button=True)
+        if g_cmd == "id":
+            uid_txt = "Anonim Admin" if is_anon_group else f"<code>{user['id']}</code>"
+            return send(chat, f"🆔 Sizning ID: {uid_txt}\n💬 Guruh ID: <code>{chat}</code>")
+        if g_cmd == "admins":
+            return send_admin_list(chat)
+        if g_cmd == "help":
+            return send_help(chat, is_group=True, staff_flag=bool(grp_staff))
+        # --- Staff (Owner / Admin / Anon Admin) moderatsiya ---
+        if not grp_staff:
+            return
+        if g_cmd == "stats":
+            stat_u = user if (user and not is_anon_group) else {"id": OWNER_ID, "username": OWNER_USERNAME, "first_name": "Owner"}
+            return send_owner_stats(chat, stat_u)
+        if g_cmd == "del":
+            rep = msg.get("reply_to_message")
+            if rep and rep.get("message_id"):
+                api("deleteMessage", {"chat_id": chat, "message_id": rep["message_id"]})
+            api("deleteMessage", {"chat_id": chat, "message_id": msg.get("message_id")})
+            return
+        by_id = str(OWNER_ID if is_anon_group else user["id"])
+        if g_cmd == "ban":
+            tid, _ = resolve_target_uid(msg, g_parts)
+            if not tid:
+                return send(chat, "ℹ️ Ishlatish: xabarga reply qilib <code>/ban</code> yoki <code>/ban ID</code>")
+            if tid == OWNER_ID or (str(tid) in get_admin_ids() and not (is_anon_group or is_owner(user))):
+                return send(chat, "❌ Owner/Adminni bloklab bo'lmaydi.")
+            db.execute("REPLACE INTO bans VALUES(?,?)", (tid, int(time.time())))
+            db.commit()
+            fb_put(f"banned/{tid}", {"by": by_id, "at": int(time.time() * 1000)})
+            api("banChatMember", {"chat_id": chat, "user_id": tid})
+            return send(chat, f"🚫 ID <code>{tid}</code> guruh + bot + o'yinda bloklandi!")
+        if g_cmd == "unban":
+            tid, _ = resolve_target_uid(msg, g_parts)
+            if not tid:
+                return send(chat, "ℹ️ Ishlatish: <code>/unban ID</code> yoki reply")
+            db.execute("DELETE FROM bans WHERE user_id=?", (tid,))
+            db.commit()
+            fb_delete(f"banned/{tid}")
+            api("unbanChatMember", {"chat_id": chat, "user_id": tid, "only_if_banned": True})
+            return send(chat, f"✅ ID <code>{tid}</code> blokdan chiqarildi!")
+        if g_cmd == "mute":
+            tid, arg_i = resolve_target_uid(msg, g_parts)
+            if not tid:
+                return send(chat, "ℹ️ Ishlatish: reply <code>/mute [daqiqa]</code> yoki <code>/mute ID [daqiqa]</code>")
+            if tid == OWNER_ID or (str(tid) in get_admin_ids() and not (is_anon_group or is_owner(user))):
+                return send(chat, "❌ Owner/Adminni mut qilib bo'lmaydi.")
+            mins = int(g_parts[arg_i]) if len(g_parts) > arg_i and g_parts[arg_i].isdigit() else 60
+            set_mute_user(tid, mins, int(by_id))
+            until_date = int(time.time()) + mins * 60 if mins > 0 else 0
+            perms = {
+                "can_send_messages": False,
+                "can_send_audios": False,
+                "can_send_documents": False,
+                "can_send_photos": False,
+                "can_send_videos": False,
+                "can_send_video_notes": False,
+                "can_send_voice_notes": False,
+                "can_send_polls": False,
+                "can_send_other_messages": False,
+                "can_add_web_page_previews": False,
+            }
+            api("restrictChatMember", {"chat_id": chat, "user_id": tid, "permissions": perms, "until_date": until_date})
+            label = f"{mins} daqiqaga" if mins > 0 else "doimiy"
+            return send(chat, f"🔇 ID <code>{tid}</code> {label} mut qilindi (guruh + o'yin)!")
+        if g_cmd == "unmute":
+            tid, _ = resolve_target_uid(msg, g_parts)
+            if not tid:
+                return send(chat, "ℹ️ Ishlatish: <code>/unmute ID</code> yoki reply")
+            clear_mute_user(tid)
+            perms = {
+                "can_send_messages": True,
+                "can_send_audios": True,
+                "can_send_documents": True,
+                "can_send_photos": True,
+                "can_send_videos": True,
+                "can_send_video_notes": True,
+                "can_send_voice_notes": True,
+                "can_send_polls": True,
+                "can_send_other_messages": True,
+                "can_add_web_page_previews": True,
+            }
+            api("restrictChatMember", {"chat_id": chat, "user_id": tid, "permissions": perms})
+            return send(chat, f"🔊 ID <code>{tid}</code> mutdan chiqarildi!")
+        return
+
+    if not user:
+        return
+    if chat_type != "private":
+        return
     if msg.get("successful_payment"):
         register(user)
         return handle_successful_payment(chat, user, msg["successful_payment"])
     if not is_staff(user) and is_banned(user["id"]):
         return
-    text = (msg.get("text") or msg.get("caption") or "").strip()
     if not text:
         return
     parts = text.split()
     raw_cmd = MENU.get(text) or parts[0].lower().split("@")[0].lstrip("/")
-    cmd_alias = {"statistika": "stats", "stat": "stats", "konkurslar": "konkurs", "xabarlar": "xabar", "rassilka": "xabar", "elonyubor": "xabar", "bekor": "cancel"}
+    cmd_alias = {
+        "statistika": "stats",
+        "stat": "stats",
+        "konkurslar": "konkurs",
+        "xabarlar": "xabar",
+        "rassilka": "xabar",
+        "elonyubor": "xabar",
+        "bekor": "cancel",
+        "zero": "zerocoin",
+        "addcoin": "givecoin",
+        "subcoin": "takecoin",
+        "deleteuser": "deluser",
+        "oyin": "play", "game": "play",
+        "balance": "balans", "bal": "balans", "tangalar": "balans", "hisob": "balans",
+        "profil": "profile", "me": "profile",
+        "reyting": "top", "leaderboard": "top", "rating": "top",
+        "android": "apk", "ios": "ipa", "iphone": "ipa",
+        "pc": "exe", "windows": "exe", "komp": "exe",
+        "yuklab": "download", "yuklash": "download", "app": "download", "ilova": "download", "skachat": "download", "dl": "download",
+        "versiya": "version", "yangilanish": "version", "update": "version",
+        "tema": "vip", "temalar": "vip", "themes": "vip", "shop": "vip", "dokon": "vip",
+        "ajdarho": "dragon", "inferno": "dragon",
+        "tolov": "stars", "narx": "stars",
+        "contest": "konkurs", "referal": "ref", "taklif": "ref", "link": "ref",
+        "kanal": "channel", "kanallar": "channel", "community": "channel",
+        "savol": "faq", "qoida": "rules", "qoidalar": "rules",
+        "myid": "id", "adminlar": "admins", "aloqa": "support", "ega": "support",
+        "yordam": "help", "commands": "help", "buyruqlar": "help",
+        "about": "info", "haqida": "info",
+    }
     cmd = cmd_alias.get(raw_cmd, raw_cmd)
     ref = None
     if cmd == "start" and len(parts) > 1 and re.fullmatch(r"ref_\d{1,15}", parts[1]):
@@ -1069,9 +1722,37 @@ def handle(update):
         OWNER_STATE.pop(user["id"], None)
         return send(chat, "✅ Bekor qilindi.")
     if cmd == "start":
+        arg = parts[1].lower() if len(parts) > 1 else ""
+        if arg.startswith("vip_"):
+            tid_v = _resolve_vip_theme(arg[4:])
+            if tid_v:
+                return send_vip_invoice(chat, user["id"], tid_v)
+            return send_vip_shop(chat)
+        if arg == "vip":
+            return send_vip_shop(chat)
+        if arg in ("apk", "ipa", "exe", "download"):
+            return send_download(chat, "all" if arg == "download" else arg)
         welcome(chat, user)
     elif cmd == "play":
         send(chat, "🎮 O'yinni ochish uchun pastdagi tugmani bosing:", button=True)
+    elif cmd == "balans":
+        send_balance(chat, user)
+    elif cmd in ("apk", "ipa", "exe", "version", "download"):
+        send_download(chat, "all" if cmd == "download" else cmd)
+    elif cmd == "dragon":
+        send_dragon_info(chat)
+    elif cmd == "stars":
+        send_stars_info(chat)
+    elif cmd == "faq":
+        send_faq(chat)
+    elif cmd == "rules":
+        send_rules(chat)
+    elif cmd == "info":
+        send_about(chat)
+    elif cmd == "support":
+        send(chat, f"📩 Savol, hamkorlik yoki VIP to'lov bo'yicha:\n👑 Owner: @{OWNER_USERNAME}\n🤖 Bot: @{BOT_NAME or 'musiqatashabot'}", button=True)
+    elif cmd == "id":
+        send(chat, f"🆔 Sizning Telegram ID: <code>{user['id']}</code>")
     elif cmd == "vip":
         if len(parts) > 1:
             tid_v = _resolve_vip_theme(parts[1])
@@ -1098,7 +1779,7 @@ def handle(update):
     elif cmd == "channel":
         send(chat, "📢 Rasmiy kanallar:\n" + "\n".join(f"https://t.me/{c}" for c in REQUIRED))
     elif cmd == "help":
-        send(chat, f"🆘 Savol yoki muammo bo'lsa, egasiga yozing: @{OWNER_USERNAME}\n🎮 O'ynash: «ARCO Coin o'ynash» tugmasi.")
+        send_help(chat, is_group=False, staff_flag=is_staff(user))
     elif cmd == "ref":
         fs = fb_get(f"ref_stats/{user['id']}")
         if isinstance(fs, dict):
@@ -1255,12 +1936,12 @@ def handle(update):
         bal = int(pl.get("bal") or 0) if isinstance(pl, dict) else 0
         taps = int(pl.get("taps") or 0) if isinstance(pl, dict) else 0
         role = "👑 OWNER" if uid == OWNER_ID else ("🛡️ ADMIN" if str(uid) in get_admin_ids() else "O'yinchi")
-        banned = "🚫 Bloklangan" if is_banned(uid) else "✅ Faol"
+        banned = "🚫 Bloklangan" if is_banned(uid) else ("🔇 Mut" if is_muted(uid) else "✅ Faol")
         send(chat, f"🔍 <b>QIDIRUV NATIJASI</b>\n• ID: <code>{uid}</code>\n• Nick: @{html.escape(row[1] or '-')}\n• Rol: <b>{role}</b>\n• Ism: {html.escape(row[2] or '-')}\n• Balans: <b>{fmt(bal)} $ARCO</b> ({fmt(taps)} tap)\n• Holat: {banned}")
     elif cmd == "ban" and is_staff(user):
-        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
-            return send(chat, "ℹ️ Ishlatish: <code>/ban 123456789</code>")
-        tid = int(parts[1])
+        tid, _ = resolve_target_uid(msg, parts)
+        if not tid:
+            return send(chat, "ℹ️ Ishlatish: <code>/ban 123456789</code> (yoki reply)")
         if tid == OWNER_ID:
             return send(chat, "❌ Egasini bloklab bo'lmaydi.")
         if str(tid) in get_admin_ids() and not is_owner(user):
@@ -1270,14 +1951,89 @@ def handle(update):
         fb_put(f"banned/{tid}", {"by": str(user["id"]), "at": int(time.time() * 1000)})
         send(chat, f"🚫 ID <code>{tid}</code> bloklandi (bot va o'yinda).")
     elif cmd == "unban" and is_staff(user):
-        if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
-            return send(chat, "ℹ️ Ishlatish: <code>/unban 123456789</code>")
-        tid = int(parts[1])
+        tid, _ = resolve_target_uid(msg, parts)
+        if not tid:
+            return send(chat, "ℹ️ Ishlatish: <code>/unban 123456789</code> (yoki reply)")
         db.execute("DELETE FROM bans WHERE user_id=?", (tid,))
         db.commit()
         fb_delete(f"banned/{tid}")
         send(chat, f"✅ ID <code>{tid}</code> blokdan chiqarildi.")
+    elif cmd == "mute" and is_staff(user):
+        tid, arg_i = resolve_target_uid(msg, parts)
+        if not tid:
+            return send(chat, "ℹ️ Ishlatish: <code>/mute ID [daqiqa]</code> (0 = doimiy)")
+        if tid == OWNER_ID:
+            return send(chat, "❌ Egasini mut qilib bo'lmaydi.")
+        if str(tid) in get_admin_ids() and not is_owner(user):
+            return send(chat, "❌ Adminni mut qilib bo'lmaydi.")
+        mins = int(parts[arg_i]) if len(parts) > arg_i and parts[arg_i].isdigit() else 60
+        set_mute_user(tid, mins, user["id"])
+        send(chat, f"🔇 ID <code>{tid}</code> mut qilindi ({f'{mins} daqiqa' if mins > 0 else 'doimiy'}).")
+    elif cmd == "unmute" and is_staff(user):
+        tid, _ = resolve_target_uid(msg, parts)
+        if not tid:
+            return send(chat, "ℹ️ Ishlatish: <code>/unmute ID</code>")
+        clear_mute_user(tid)
+        send(chat, f"🔊 ID <code>{tid}</code> mutdan chiqarildi.")
+    elif cmd == "del" and is_staff(user):
+        rep = msg.get("reply_to_message")
+        if rep and rep.get("message_id"):
+            api("deleteMessage", {"chat_id": chat, "message_id": rep["message_id"]})
+        api("deleteMessage", {"chat_id": chat, "message_id": msg.get("message_id")})
     # ---------- Faqat OWNER buyruqlari ----------
+    elif cmd == "deluser" and is_owner(user):
+        tid, _ = resolve_target_uid(msg, parts)
+        if not tid:
+            return send(chat, "ℹ️ Ishlatish: <code>/deluser ID</code>")
+        if tid == OWNER_ID:
+            return send(chat, "❌ Ownerni o'chirib bo'lmaydi.")
+        t_str = str(tid)
+        for path in (
+            f"players/{t_str}",
+            f"cloud_saves/{t_str}",
+            f"auth_users/{t_str}",
+            f"admins/{t_str}",
+            f"banned/{t_str}",
+            f"muted/{t_str}",
+            f"vip_grants/{t_str}",
+            f"vip_themes/{t_str}",
+        ):
+            fb_delete(path)
+        db.execute("DELETE FROM users WHERE id=?", (tid,))
+        db.execute("DELETE FROM bans WHERE user_id=?", (tid,))
+        db.execute("DELETE FROM mutes WHERE user_id=?", (tid,))
+        db.commit()
+        ADMIN_CACHE["ids"].discard(t_str)
+        send(chat, f"🗑️ ID <code>{tid}</code> Firebase + Bot bazasidan butunlay o'chirildi!")
+    elif cmd == "setver" and is_owner(user):
+        if len(parts) < 2 or not parts[1].isdigit():
+            cur = fb_get("config/app_version") or {}
+            return send(
+                chat,
+                f"🔄 Hozirgi bulut versiyasi: <b>v{cur.get('version', '?')}</b>\n"
+                "Yangilash (iOS IPA, Android APK va Windows EXE uchun): <code>/setver 52 [havola] [izoh]</code>\n"
+                "Misol: <code>/setver 52 https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest Yangi Liquid Glass dizayn</code>\n"
+                "<i>ℹ️ Yangilanish oynasi Telegram bot va oddiy brauzerda chiqmaydi — faqat IPA, APK va EXE ilovada chiqadi.</i>",
+            )
+        ver_n = int(parts[1])
+        def_url = "https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest"
+        url_v = parts[2] if len(parts) > 2 and parts[2].startswith("https://") else def_url
+        note_start = 3 if (len(parts) > 2 and parts[2].startswith("https://")) else 2
+        notes_v = " ".join(parts[note_start:]).strip() or "Yangi versiya chiqdi! Ilovani yangilang."
+        ok = fb_put(
+            "config/app_version",
+            {
+                "version": ver_n,
+                "url": url_v,
+                "ipaUrl": "https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.ipa",
+                "apkUrl": "https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.apk",
+                "exeUrl": "https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.exe",
+                "notes": notes_v[:260],
+                "at": int(time.time() * 1000),
+                "by": str(user["id"]),
+            },
+        )
+        send(chat, f"{'✅' if ok else '❌'} Obnovleniya <b>v{ver_n}</b> saqlandi — <b>iOS IPA, Android APK va Windows EXE</b> ilovalarida chiqadi (Telegram bot va oddiy brauzerda chiqmaydi).\n🔗 {html.escape(url_v)}")
     elif cmd == "addadmin" and is_owner(user):
         if len(parts) < 2 or not re.fullmatch(r"\d{3,20}", parts[1]):
             return send(chat, "ℹ️ Ishlatish: <code>/addadmin 8455798841</code>")
@@ -1433,12 +2189,19 @@ def firebase_sync_loop():
                             dyn.append(uname)
             REQUIRED[:] = dyn
 
-            # 2) Ban ro'yxati sinxroni
+            # 2) Ban va Mute ro'yxati sinxroni
             bobj = fb_get("banned")
             if isinstance(bobj, dict):
                 for k, v in bobj.items():
                     if v and re.fullmatch(r"\d{3,20}", str(k)) and int(k) != OWNER_ID:
                         db.execute("REPLACE INTO bans VALUES(?,?)", (int(k), int(time.time())))
+                db.commit()
+            mobj = fb_get("muted")
+            if isinstance(mobj, dict):
+                for k, v in mobj.items():
+                    if isinstance(v, dict) and re.fullmatch(r"\d{3,20}", str(k)) and int(k) != OWNER_ID:
+                        until_ms = int(v.get("until") or 0)
+                        db.execute("REPLACE INTO mutes VALUES(?,?,?)", (int(k), until_ms // 1000 if until_ms > 0 else 0, int(time.time())))
                 db.commit()
 
             # 3) O'yindan yuborilgan bot rassilkasi (bot_broadcasts)
@@ -1493,22 +2256,49 @@ def main():
     api("setChatMenuButton", {
         "menu_button": {"type": "web_app", "text": "ARCO Coin", "web_app": {"url": WEBAPP_URL}}
     })
-    api("setMyCommands", {
-        "commands": [
-            {"command": "start", "description": "O'yinni boshlash"},
-            {"command": "konkurs", "description": "Haftalik konkurs & Top Referallar"},
-            {"command": "klan", "description": "Klanlar va a'zolar (kim qo'shildi / chiqdi)"},
-            {"command": "top", "description": "Top 10 reyting (jonli)"},
-            {"command": "profile", "description": "Mening profilim"},
-            {"command": "vip", "description": "VIP Temalar Do'koni (12 ta)"},
-            {"command": "xabar", "description": "Hammaga xabar yuborish (Owner)"},
-            {"command": "stats", "description": "Statistika (Admin/Owner)"},
-            {"command": "admin", "description": "Admin / Owner panel"},
-            {"command": "ref", "description": "Taklif havolasi"},
-            {"command": "channel", "description": "Rasmiy kanallar"},
-            {"command": "help", "description": "Yordam"},
-        ]
-    })
+    public_cmds = [
+        {"command": "play", "description": "🎮 O'yinni ochish"},
+        {"command": "balans", "description": "💰 Balans va reyting o'rni"},
+        {"command": "top", "description": "🏆 Top 10 jonli reyting"},
+        {"command": "profile", "description": "👤 Mening profilim"},
+        {"command": "download", "description": "📥 Yuklab olish (APK/IPA/EXE)"},
+        {"command": "apk", "description": "🤖 Android APK yuklab olish"},
+        {"command": "ipa", "description": "🍎 iPhone IPA yuklab olish"},
+        {"command": "exe", "description": "💻 Windows EXE yuklab olish"},
+        {"command": "version", "description": "🔄 Hozirgi versiya va yangiliklar"},
+        {"command": "dragon", "description": "🐉 Inferno Dragon (2,000 ⭐)"},
+        {"command": "vip", "description": f"⭐ VIP Temalar ({len(VIP_CATALOG)} ta)"},
+        {"command": "stars", "description": "⭐ Telegram Stars narxlari"},
+        {"command": "konkurs", "description": "🎉 Haftalik konkurs & Top Ref"},
+        {"command": "klan", "description": "🛡️ Klanlar va a'zolar"},
+        {"command": "ref", "description": "🔗 Taklif havolasi (10%/5%)"},
+        {"command": "guide", "description": "📖 Qo'llanma"},
+        {"command": "faq", "description": "❓ Ko'p so'raladigan savollar"},
+        {"command": "rules", "description": "📜 Qoidalar"},
+        {"command": "channel", "description": "📢 Rasmiy kanallar"},
+        {"command": "admins", "description": "🛡️ Owner & Adminlar"},
+        {"command": "id", "description": "🆔 Mening ID raqamim"},
+        {"command": "support", "description": "📩 Owner bilan aloqa"},
+        {"command": "info", "description": "ℹ️ ARCO Coin haqida"},
+        {"command": "help", "description": "📋 Barcha buyruqlar"},
+    ]
+    admin_grp_cmds = public_cmds + [
+        {"command": "stats", "description": "📊 Statistika (Admin/Owner)"},
+        {"command": "ban", "description": "🚫 Bloklash (reply/ID)"},
+        {"command": "unban", "description": "✅ Blokdan chiqarish"},
+        {"command": "mute", "description": "🔇 Mut qilish (reply [daq])"},
+        {"command": "unmute", "description": "🔊 Mutdan chiqarish"},
+        {"command": "del", "description": "🗑️ Xabarni o'chirish (reply)"},
+    ]
+    private_cmds = [{"command": "start", "description": "🚀 O'yinni boshlash"}] + public_cmds + [
+        {"command": "stats", "description": "📊 Statistika (Admin/Owner)"},
+        {"command": "admin", "description": "🛡️ Admin / Owner panel"},
+        {"command": "owner", "description": "👑 Owner full boshqaruv"},
+        {"command": "xabar", "description": "📣 Hammaga xabar (Owner)"},
+    ]
+    api("setMyCommands", {"commands": private_cmds})
+    api("setMyCommands", {"commands": public_cmds, "scope": {"type": "all_group_chats"}})
+    api("setMyCommands", {"commands": admin_grp_cmds, "scope": {"type": "all_chat_administrators"}})
     load_emoji()
     threading.Thread(target=firebase_sync_loop, daemon=True).start()
     threading.Thread(target=ref_stats_loop, daemon=True).start()
