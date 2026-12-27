@@ -1349,101 +1349,139 @@ html,body,.views,.view,.own-tabs,.vip-list,.chat-feed{
 /* Crisp pill version badge */
 .v28-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:9px;font-weight:900;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#201200;border:1px solid rgba(255,250,210,.8);letter-spacing:.3px;vertical-align:middle}
 </style>
-<style id="arcoCrystalClearV28">
-/* === v2.8 FINAL: POLNIY CRYSTAL SEE-THROUGH LIQUID GLASS (ORQASI TO‘LIQ KO‘RINADI) === */
-.hdr,.gcard,.sub-card,.stat,.userbar,.tier,.row,.modal,.modal-box,
-.lg-lb-head,.lb-pod,.lb-row,.adm-stat,.vip-row,.chat-msg,
-#v-owner .own-hero-card,#v-owner .own-pane .gcard,#v-admin .gcard,
-#v-owner .adm-stat,#v-admin .adm-stat,#v-owner .vip-row,#v-admin .vip-row{
-  background:linear-gradient(155deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.025) 52%,rgba(255,255,255,.06) 100%)!important;
-  backdrop-filter:blur(7px) saturate(142%)!important;
-  -webkit-backdrop-filter:blur(7px) saturate(142%)!important;
-  border:1px solid rgba(255,255,255,.42)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.16)!important;
+<style id="arcoLiquidGlass27">
+/* === ARCO Coin v2.8 — Ultra-Clean iOS 27 Liquid Glass UI === */
+.hdr,.gcard,.sub-card,.stat,.userbar,.tier,.row,.modal,.modal-box,.lg-lb-head,.lb-pod,.lb-row,.adm-stat,.vip-row,.chat-msg,#v-owner .own-hero-card,#v-owner .own-pane .gcard,#v-admin .gcard,#v-owner .adm-stat,#v-admin .adm-stat,#v-owner .vip-row,#v-admin .vip-row{
+  background:linear-gradient(155deg,rgba(255,255,255,.058) 0%,rgba(255,255,255,.012) 48%,rgba(255,255,255,.030) 100%)!important;
+  backdrop-filter:blur(11px) saturate(165%) contrast(1.04) brightness(1.02)!important;
+  -webkit-backdrop-filter:blur(11px) saturate(165%) contrast(1.04) brightness(1.02)!important;
+  border-style:solid!important;
+  border-width:1px!important;
+  border-color:rgba(255,255,255,.26)!important;
+  border-top-color:rgba(255,255,255,.52)!important;
+  border-bottom-color:rgba(255,255,255,.16)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.54),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    inset 1px 0 0 rgba(255,255,255,.16),
+    inset -1px 0 0 rgba(255,255,255,.08),
+    0 10px 28px rgba(0,0,0,.20)!important;
 }
-.sub-scrim{background:linear-gradient(90deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.12) 55%,rgba(0,0,0,0) 80%)!important}
-.bg-vignette{background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 75%,rgba(0,0,0,.18) 100%)!important}
+/* Keep underlying artwork vivid — zero milky fog or heavy scrim */
+.sub-scrim{background:linear-gradient(90deg,rgba(0,0,0,.24) 0%,rgba(0,0,0,.07) 52%,rgba(0,0,0,0) 82%)!important}
+.bg-vignette{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 76%,rgba(0,0,0,.14) 100%)!important}
+/* Specular metallic glass rims for podium & role rows */
 .lb-pod.r1,.lb-row.owner-row,#v-owner .own-hero-card{
-  border:1.15px solid rgba(253,224,71,.78)!important;
-  box-shadow:inset 0 1px 0 rgba(255,250,210,.68),0 0 20px rgba(250,204,21,.20),0 8px 20px rgba(0,0,0,.18)!important;
+  border-color:rgba(253,224,71,.54)!important;
+  border-top-color:rgba(254,249,195,.84)!important;
+  border-bottom-color:rgba(250,204,21,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,252,224,.66),inset 0 -1px 0 rgba(250,204,21,.12),0 0 18px rgba(250,204,21,.16),0 10px 24px rgba(0,0,0,.20)!important;
 }
 .lb-pod.r2{
-  border:1px solid rgba(241,245,249,.72)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 0 14px rgba(226,238,255,.16),0 8px 20px rgba(0,0,0,.16)!important;
+  border-color:rgba(241,245,249,.46)!important;
+  border-top-color:rgba(255,255,255,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 0 14px rgba(226,238,255,.14),0 10px 22px rgba(0,0,0,.18)!important;
 }
 .lb-pod.r3{
-  border:1px solid rgba(245,204,142,.68)!important;
-  box-shadow:inset 0 1px 0 rgba(255,240,210,.62),0 0 14px rgba(245,190,115,.16),0 8px 20px rgba(0,0,0,.16)!important;
+  border-color:rgba(245,204,142,.48)!important;
+  border-top-color:rgba(255,237,213,.76)!important;
+  box-shadow:inset 0 1px 0 rgba(255,242,214,.60),0 0 14px rgba(245,190,115,.14),0 10px 22px rgba(0,0,0,.18)!important;
 }
 .lb-row.admin-row{
-  border:1px solid rgba(125,211,252,.78)!important;
-  box-shadow:inset 0 1px 0 rgba(224,242,254,.64),0 0 16px rgba(56,189,248,.22),0 8px 18px rgba(0,0,0,.16)!important;
+  border-color:rgba(125,211,252,.52)!important;
+  border-top-color:rgba(224,242,254,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(224,242,254,.62),0 0 16px rgba(56,189,248,.18),0 10px 22px rgba(0,0,0,.18)!important;
 }
-/* Header, Pills, Inputs & Buttons — yupqa shaffof aylana/kapsula */
-.ico-btn,.shop-tools-6 .chip,.lg-refresh-btn,.btn,.skin-btn,
-#v-owner .btn,#v-admin .btn,#v-owner .own-sf-btn,#v-owner .own-tabs button{
-  background:linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 55%,rgba(255,255,255,.07) 100%)!important;
-  backdrop-filter:blur(7px) saturate(140%)!important;
-  -webkit-backdrop-filter:blur(7px) saturate(140%)!important;
-  border:1px solid rgba(255,255,255,.46)!important;
+/* Translucent optical pill buttons & header icons */
+.ico-btn,.shop-tools-6 .chip,.lg-refresh-btn,.btn,.skin-btn,#v-owner .btn,#v-admin .btn,#v-owner .own-sf-btn,#v-owner .own-tabs button{
+  background:linear-gradient(158deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.016) 54%,rgba(255,255,255,.040) 100%)!important;
+  backdrop-filter:blur(10px) saturate(168%) brightness(1.04)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(168%) brightness(1.04)!important;
+  border-style:solid!important;
+  border-width:1px!important;
+  border-color:rgba(255,255,255,.28)!important;
+  border-top-color:rgba(255,255,255,.58)!important;
+  border-bottom-color:rgba(255,255,255,.18)!important;
   border-radius:999px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 4px 12px rgba(0,0,0,.14)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.14)!important;
   color:#fff!important;
-  text-shadow:0 1px 4px rgba(0,0,0,.86),0 0 8px rgba(0,0,0,.45)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.40)!important;
+}
+.ico-btn:active,.shop-tools-6 .chip:active,.btn:active,.skin-btn:active{
+  background:linear-gradient(158deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.035) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.76),0 2px 8px rgba(0,0,0,.18)!important;
 }
 .search,#v-owner .search,#v-admin .search,.auth-inp{
-  background:rgba(255,255,255,.06)!important;
-  backdrop-filter:blur(7px)!important;
-  -webkit-backdrop-filter:blur(7px)!important;
-  border:1px solid rgba(255,255,255,.42)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.032) 0%,rgba(255,255,255,.014) 100%)!important;
+  backdrop-filter:blur(10px) saturate(158%)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(158%)!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  border-top-color:rgba(255,255,255,.46)!important;
   border-radius:999px!important;
   color:#fff!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32)!important;
-  text-shadow:0 1px 3px rgba(0,0,0,.72)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.16)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.78)!important;
 }
-.search::placeholder,#v-owner .search::placeholder,#v-admin .search::placeholder{color:rgba(255,255,255,.78)!important}
-/* Crystal see-through bottom dock & thin circular active ring */
+.search::placeholder,#v-owner .search::placeholder,#v-admin .search::placeholder{color:rgba(255,255,255,.74)!important}
+/* Ultra-clean floating optical glass capsule dock */
 .dock{
-  background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.05) 100%)!important;
-  backdrop-filter:blur(8px) saturate(145%)!important;
-  -webkit-backdrop-filter:blur(8px) saturate(145%)!important;
-  border:1px solid rgba(255,255,255,.48)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.64),inset 0 -1px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.22)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.052) 0%,rgba(255,255,255,.010) 52%,rgba(255,255,255,.028) 100%)!important;
+  backdrop-filter:blur(13px) saturate(172%) brightness(1.03)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(172%) brightness(1.03)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  border-top-color:rgba(255,255,255,.58)!important;
+  border-bottom-color:rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.10),0 12px 30px rgba(0,0,0,.22)!important;
 }
 .dock .tab{
   border-radius:999px!important;
   border:1px solid transparent!important;
-  text-shadow:0 1px 4px rgba(0,0,0,.92),0 0 8px rgba(0,0,0,.6)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.92),0 0 8px rgba(0,0,0,.55)!important;
 }
 .dock .tab.active{
-  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04))!important;
-  border:1px solid rgba(255,255,255,.88)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 0 14px rgba(255,255,255,.32)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.018) 100%)!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  border-top-color:rgba(255,255,255,.86)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 0 14px rgba(255,255,255,.22)!important;
 }
-/* Crisp readability for ALL text over clear glass */
-.gcard .sec-t,.gcard .row-t,.stat-v,.bal,.brand,.userbar,.tier-lbl,
-#v-owner .sec-t,#v-admin .sec-t,#v-owner .adm-stat b,#v-admin .adm-stat b{
-  text-shadow:0 1px 5px rgba(0,0,0,.88),0 0 10px rgba(0,0,0,.52)!important;
+/* High-contrast crisp text without muddy halos */
+.gcard .sec-t,.gcard .row-t,.stat-v,.bal,.brand,.userbar,.tier-lbl,#v-owner .sec-t,#v-admin .sec-t,#v-owner .adm-stat b,#v-admin .adm-stat b{
+  color:#fff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.86),0 0 9px rgba(0,0,0,.40)!important;
 }
-.gcard .sec-s,.gcard .row-s,#v-owner .sec-s,#v-admin .sec-s,
-#v-owner .adm-stat span,#v-admin .adm-stat span,.lb-pod-taps{
-  text-shadow:0 1px 4px rgba(0,0,0,.86),0 0 8px rgba(0,0,0,.48)!important;
+.gcard .sec-s,.gcard .row-s,#v-owner .sec-s,#v-admin .sec-s,#v-owner .adm-stat span,#v-admin .adm-stat span,.lb-pod-taps{
+  color:rgba(255,255,255,.88)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.82),0 0 7px rgba(0,0,0,.36)!important;
 }
-/* Active Owner / Admin pill rings stay thin & glowing */
+/* Owner / Admin active specular rings */
 #v-owner .own-sf-btn.active{
-  border:1px solid rgba(254,240,138,.92)!important;
-  box-shadow:inset 0 1px 0 rgba(255,252,220,.7),0 0 12px rgba(250,204,21,.34)!important;
+  border-color:rgba(253,224,71,.70)!important;
+  border-top-color:rgba(254,249,195,.96)!important;
+  box-shadow:inset 0 1px 0 rgba(255,252,220,.72),0 0 14px rgba(250,204,21,.28)!important;
 }
 #v-owner .own-tabs button.active{
-  border:1px solid rgba(110,231,183,.92)!important;
-  box-shadow:inset 0 1px 0 rgba(220,255,240,.7),0 0 12px rgba(52,211,153,.32)!important;
+  border-color:rgba(110,231,183,.72)!important;
+  border-top-color:rgba(209,250,229,.96)!important;
+  box-shadow:inset 0 1px 0 rgba(220,255,240,.72),0 0 14px rgba(52,211,153,.28)!important;
 }
-/* Ensure transparent energy bar frame */
+/* Optical glass energy bar frame */
 .energy-bar{
-  background:rgba(255,255,255,.06)!important;
-  border:1px solid rgba(255,255,255,.46)!important;
-  backdrop-filter:blur(6px)!important;
-  -webkit-backdrop-filter:blur(6px)!important;
+  background:rgba(255,255,255,.030)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  border-top-color:rgba(255,255,255,.52)!important;
+  backdrop-filter:blur(9px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(160%)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.20),inset 0 -1px 0 rgba(255,255,255,.14)!important;
+}
+/* Dragon theme optical amber edge refraction (zero dark fog) */
+body[data-theme="dragon_inferno"] .card,
+body[data-theme="dragon_inferno"] .sub-card,
+body[data-theme="dragon_inferno"] .gcard,
+body[data-theme="dragon_inferno"] .hdr,
+body[data-theme="dragon_inferno"] .dock{
+  border-color:rgba(251,146,60,.30)!important;
+  border-top-color:rgba(255,237,213,.56)!important;
+  box-shadow:inset 0 1px 0 rgba(255,237,213,.38),inset 0 -1px 0 rgba(251,146,60,.12),0 10px 28px rgba(18,3,1,.24)!important;
 }
 </style>
 <style id="arcoDragonInfernoV28">
@@ -1493,9 +1531,11 @@ body[data-theme="dragon_inferno"] .card,
 body[data-theme="dragon_inferno"] .sub-card,
 body[data-theme="dragon_inferno"] .gcard,
 body[data-theme="dragon_inferno"] .hdr,
-body[data-theme="dragon_inferno"] .nav{
-  border-color:rgba(251,146,60,.34)!important;
-  box-shadow:inset 0 1px 0 rgba(255,237,213,.22),0 8px 26px rgba(20,4,2,.28)!important;
+body[data-theme="dragon_inferno"] .dock{
+  border-color:rgba(251,146,60,.28)!important;
+  border-top-color:rgba(255,237,213,.56)!important;
+  border-bottom-color:rgba(251,146,60,.14)!important;
+  box-shadow:inset 0 1px 0 rgba(255,237,213,.42),inset 0 -1px 0 rgba(251,146,60,.10),0 10px 28px rgba(18,3,1,.22)!important;
 }
 .dragon-hero-card{
   grid-column:1 / -1;
@@ -1540,6 +1580,54 @@ body[data-theme="dragon_inferno"] .nav{
   box-shadow:0 0 10px rgba(249,115,22,.45);
 }
 .dragon-hero-card .theme-badge{z-index:3}
+</style>
+<style id="arcoKattaBarabanV29">
+/* === ARCO Coin v2.9 — Yangi Yil Katta Baraban (15s Random Giveaway) === */
+.ny-wheel-banner{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(250,204,21,.10) 0%,rgba(16,185,129,.06) 52%,rgba(239,68,68,.08) 100%)!important;
+  backdrop-filter:blur(11px) saturate(165%)!important;-webkit-backdrop-filter:blur(11px) saturate(165%)!important;
+  border:1px solid rgba(253,224,71,.46)!important;border-top-color:rgba(254,249,195,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(255,252,224,.54),0 8px 22px rgba(0,0,0,.20)!important;
+}
+.ny-wheel-card{
+  position:relative;overflow:hidden;padding:14px 12px!important;text-align:center;
+  border:1px solid rgba(253,224,71,.50)!important;border-top-color:rgba(254,249,195,.86)!important;
+  background:linear-gradient(160deg,rgba(250,204,21,.075) 0%,rgba(255,255,255,.014) 48%,rgba(16,185,129,.06) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,252,224,.58),0 0 26px rgba(250,204,21,.14),0 12px 28px rgba(0,0,0,.24)!important;
+}
+.ny-wheel-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:.4px;
+  color:#fef08a;border:1px solid rgba(253,224,71,.55);background:rgba(250,204,21,.10);
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
+}
+.ny-wheel-pill.live{color:#86efac;border-color:rgba(110,231,183,.65);background:rgba(16,185,129,.16)}
+.ny-wheel-pill.spin{color:#fed7aa;border-color:rgba(251,146,60,.82);background:rgba(234,88,12,.22);animation:nyPulse .75s ease-in-out infinite alternate}
+@keyframes nyPulse{from{transform:scale(.98);opacity:.85}to{transform:scale(1.03);opacity:1}}
+.ny-wheel-stage{position:relative;width:292px;height:292px;margin:10px auto 8px;display:flex;align-items:center;justify-content:center}
+#arcoWheelCanvas{width:288px;height:288px;display:block;border-radius:50%;filter:drop-shadow(0 0 18px rgba(250,204,21,.28)) drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.ny-wheel-ptr{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:4;
+  width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #fde047;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(250,204,21,.8));
+}
+.ny-wheel-timer{font-size:20px;font-weight:900;color:#fef08a;letter-spacing:.6px;margin:2px 0 6px;text-shadow:0 1px 6px rgba(0,0,0,.88),0 0 12px rgba(250,204,21,.45)}
+.ny-wheel-winner{
+  margin:8px 0;padding:10px;border-radius:14px;
+  border:1px solid rgba(253,224,71,.78);
+  background:linear-gradient(135deg,rgba(234,179,8,.22),rgba(16,185,129,.18));
+  color:#fffbeb;font-size:13px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.9);
+  box-shadow:0 0 22px rgba(250,204,21,.34);
+}
+.ny-wheel-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px;max-height:84px;overflow-y:auto}
+.ny-wheel-chip{
+  padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.28);
+  text-shadow:0 1px 2px rgba(0,0,0,.85);
+}
+.ny-wheel-chip.me{border-color:rgba(110,231,183,.78);color:#bbf7d0;background:rgba(16,185,129,.18)}
+.ny-owner-row{display:flex;gap:6px;margin-top:8px;align-items:center}
+.ny-owner-row input{flex:1;min-width:0;padding:7px 11px;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -1797,6 +1885,14 @@ body[data-theme="dragon_inferno"] .nav{
         <button class="chip" id="etSpin" onclick="setEarnMode('spin')">🎡 Omad</button>
       </div>
       <div id="earnTasksPane" style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+        <div class="ny-wheel-banner" onclick="setEarnMode('spin')">
+          <div style="font-size:26px;line-height:1">🎄</div>
+          <div style="flex:1;min-width:0;text-align:left">
+            <div class="sec-t" style="font-size:13px;color:#fef08a">Yangi Yil Katta Baraban (15s)</div>
+            <div class="sec-s" id="nyBannerSub">Qo‘shiling — 100% random g‘olib tanlanadi!</div>
+          </div>
+          <span class="ny-wheel-pill live" id="nyBannerBtn">OCHISH →</span>
+        </div>
         <div class="tgrid">
           <div class="tcard crimson">
             <img class="tcard-bg" src="./assets/frame_crimson.webp" alt="">
@@ -1855,6 +1951,30 @@ body[data-theme="dragon_inferno"] .nav{
         <div class="pager"><button class="btn" onclick="cardPage(-1)">◀</button><span class="sec-s" id="cardPg">1 / 1</span><button class="btn" onclick="cardPage(1)">▶</button></div>
       </div>
       <div id="earnSpinPane" style="display:none;flex-direction:column;gap:8px;flex-shrink:0">
+        <div class="gcard ny-wheel-card" id="arcoWheelCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px">
+            <span class="ny-wheel-pill live" id="nyWheelStatusPill">🟢 KUTILMOQDA</span>
+            <span class="ny-wheel-pill" id="nyWheelCountPill">👥 0 ishtirokchi</span>
+          </div>
+          <div class="sec-t" style="font-size:16px;color:#fef08a" id="nyWheelTitle">🎄 Yangi Yil Katta Baraban</div>
+          <div class="sec-s" style="margin-top:2px" id="nyWheelPrize">🎁 Mukofot: 10,000,000 $ARCO · 15s Random!</div>
+          <div class="ny-wheel-stage">
+            <div class="ny-wheel-ptr"></div>
+            <canvas id="arcoWheelCanvas" width="576" height="576"></canvas>
+          </div>
+          <div class="ny-wheel-timer" id="nyWheelTimer">15.0s · 100% RANDOM</div>
+          <div id="nyWheelWinner" class="ny-wheel-winner" style="display:none"></div>
+          <button class="btn em" id="nyWheelJoinBtn" style="width:100%;padding:10px;font-size:13px;border-color:#fde047!important" onclick="joinKattaBaraban()">🎉 BARABANGA QO‘SHILISH</button>
+          <div id="nyWheelOwnerBox" style="display:none;margin-top:8px">
+            <div class="ny-owner-row">
+              <input class="search" id="nyWheelPrizeInp" placeholder="Mukofot (mas: 10,000,000 $ARCO)">
+              <button class="btn" style="padding:7px 12px;font-size:11px;white-space:nowrap" onclick="ownerOpenKattaBaraban()">➕ Yangi</button>
+            </div>
+            <button class="btn" id="nyWheelSpinBtn" style="width:100%;margin-top:6px;padding:9px;font-size:12.5px;border-color:#fb923c!important;background:linear-gradient(90deg,rgba(153,27,27,.45),rgba(234,88,12,.45))!important" onclick="ownerSpinKattaBaraban()">🎰 15 SEKUND AYLANTIRISH (RANDOM)</button>
+          </div>
+          <div class="ny-wheel-chips" id="nyWheelChips"></div>
+          <div style="margin-top:6px;font-size:10px;color:rgba(255,255,255,.72)">Reyting va tanga soni ahamiyatsiz — faqat qo‘shilganlar ichidan tasodifiy 1 ta g‘olib!</div>
+        </div>
         <div class="gcard" style="padding:12px;text-align:center">
           <div class="sec-t" style="font-size:15px">🎡 Kunlik Omad G'ildiragi</div>
           <div class="sec-s" style="margin-top:4px" id="spinStatus">Har 24 soatda 1 ta bepul aylantirish!</div>
@@ -2376,8 +2496,8 @@ const resolveTgUser=()=>{
   }catch(e){}
   return {};
 };
-const APP_VERSION=52;
-const APP_DISPLAY_VER='2.8';
+const APP_VERSION=53;
+const APP_DISPLAY_VER='2.9';
 const APP_APK_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.apk';
 const APP_UPDATE_URL='https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html';
 const AUTH_SESSION_KEY='arco_auth_session_v1';
@@ -8391,6 +8511,286 @@ const SUB_CHECK_URL='';
   const oldRender=renderDynamicChannels;renderDynamicChannels=function(){oldRender.apply(this,arguments);render();};
   const oldBypass=bypassAuthOffline;bypassAuthOffline=function(){oldBypass.apply(this,arguments);render();};
   render();
+})();
+</script>
+
+<script id="arcoKattaBarabanJS">
+/* === ARCO Coin v2.9 — 15s Katta Baraban (Firebase synced with Telegram Bot) === */
+(function(){
+  const PAL = ['#dc2626','#059669','#d97706','#2563eb','#9333ea','#0891b2','#be123c','#15803d','#ca8a04','#4f46e5','#c2410c','#0f766e'];
+  let wheelData = null, wheelAngle = 0, lastSegIdx = -1, pollTimer = null, rafId = 0, confetti = [];
+
+  const fbBase = () => (typeof FB_URL !== 'undefined' && FB_URL ? FB_URL : 'https://arco-coin-default-rtdb.firebaseio.com').replace(/\/+$/,'');
+  const getParts = w => {
+    const pm = (w && w.participants && typeof w.participants === 'object') ? w.participants : {};
+    return Object.entries(pm).filter(([,v]) => v && typeof v === 'object')
+      .map(([k,v]) => ({ id: String(v.id || k), name: String(v.name || ('ID '+k)), at: Number(v.at || 0) }))
+      .sort((a,b) => a.at - b.at);
+  };
+  const playTick = () => {
+    try {
+      if (typeof S !== 'undefined' && S.muted) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window.__wbAC) window.__wbAC = new AC();
+      const ac = window.__wbAC;
+      if (ac.state === 'suspended') ac.resume().catch(()=>{});
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(680, ac.currentTime);
+      o.frequency.exponentialRampToValueAtTime(220, ac.currentTime + 0.035);
+      g.gain.setValueAtTime(0.045, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.04);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.042);
+    } catch(e){}
+  };
+  const burstConfetti = () => {
+    confetti = Array.from({length: 60}, () => ({
+      x: 288, y: 260, vx: (Math.random()-0.5)*14, vy: -6 - Math.random()*10,
+      r: 4 + Math.random()*5, c: PAL[Math.floor(Math.random()*PAL.length)], life: 0, max: 75 + Math.random()*45
+    }));
+  };
+  const drawWheel = (parts, angle, status, winner) => {
+    const cv = document.getElementById('arcoWheelCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, cx = W/2, cy = H/2, R = 252;
+    ctx.clearRect(0, 0, W, H);
+    const list = parts.length ? parts : [{id:'0',name:'Qo‘shiling!'},{id:'1',name:'Yangi Yil'},{id:'2',name:'Omad!'},{id:'3',name:'ARCO'},{id:'4',name:'15s Random'},{id:'5',name:'Sovrin!'}];
+    const n = list.length, arc = Math.PI * 2 / n;
+    // Outer festive rim glow
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, Math.PI * 2);
+    const rimG = ctx.createLinearGradient(0, 0, W, H);
+    rimG.addColorStop(0, '#fde047'); rimG.addColorStop(0.5, '#f59e0b'); rimG.addColorStop(1, '#fef08a');
+    ctx.fillStyle = rimG; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#0c1f19'; ctx.fill();
+    // Blinking rim bulbs
+    const blinkPhase = Math.floor(Date.now() / (status === 'spinning' ? 95 : 420));
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      const bx = cx + Math.cos(a) * (R + 10), by = cy + Math.sin(a) * (R + 10);
+      ctx.beginPath(); ctx.arc(bx, by, 4.4, 0, Math.PI * 2);
+      ctx.fillStyle = (i + blinkPhase) % 2 === 0 ? '#fffbeb' : '#fb923c';
+      ctx.fill();
+    }
+    ctx.restore();
+    // Pie segments
+    for (let i = 0; i < n; i++) {
+      const start = angle + i * arc - Math.PI / 2;
+      const end = start + arc;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, start, end); ctx.closePath();
+      const isWin = status === 'done' && winner && String(list[i].id) === String(winner.id) && parts.length > 0;
+      ctx.fillStyle = isWin ? '#facc15' : PAL[i % PAL.length];
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = n > 20 ? 1.2 : 2.2; ctx.stroke();
+      // Segment label
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + arc / 2);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = isWin ? '#111827' : '#ffffff';
+      const fs = n <= 6 ? 26 : n <= 12 ? 22 : n <= 20 ? 17 : 13;
+      ctx.font = `800 ${fs}px Outfit, system-ui, sans-serif`;
+      const raw = String(list[i].name || '').slice(0, n > 16 ? 11 : 15);
+      ctx.shadowColor = isWin ? 'transparent' : 'rgba(0,0,0,0.72)'; ctx.shadowBlur = 5;
+      ctx.fillText(raw, R - 18, 0);
+      ctx.restore();
+    }
+    // Center metallic liquid cap
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+    const cg = ctx.createRadialGradient(cx - 10, cy - 12, 4, cx, cy, 46);
+    cg.addColorStop(0, '#fffbeb'); cg.addColorStop(0.45, '#fbbf24'); cg.addColorStop(1, '#78350f');
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#1c1917'; ctx.font = '900 18px Outfit, system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(status === 'spinning' ? '15s' : 'ARCO', cx, cy + 1);
+    ctx.restore();
+    // Winner confetti
+    if (confetti.length) {
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i]; c.life++; c.x += c.vx; c.y += c.vy; c.vy += 0.32;
+        if (c.life >= c.max) { confetti.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = 1 - c.life / c.max; ctx.fillStyle = c.c;
+        ctx.fillRect(c.x, c.y, c.r, c.r * 1.4); ctx.restore();
+      }
+    }
+  };
+  const renderWheelUI = () => {
+    const w = wheelData;
+    const parts = getParts(w);
+    const st = (w && w.status) || 'none';
+    const meId = (typeof myId !== 'undefined' && myId) ? String(myId) : '';
+    const joined = parts.some(p => p.id === meId);
+    const isStaffUser = !!(typeof isOwner !== 'undefined' && isOwner) || !!(typeof isAdminUser === 'function' && isAdminUser());
+
+    const bSub = document.getElementById('nyBannerSub'), bBtn = document.getElementById('nyBannerBtn');
+    if (bSub) bSub.textContent = st === 'open' ? `${parts.length} ta qo‘shildi · ${w.prize || 'Sovrin'}` : st === 'spinning' ? '🎰 Hozir 15s baraban aylanmoqda!' : st === 'done' && w.winner ? `🏆 G‘olib: ${w.winner.name}` : 'Qo‘shiling — 100% random g‘olib!';
+    if (bBtn) bBtn.textContent = st === 'spinning' ? 'LIVE 🎰' : st === 'open' ? 'QO‘SHILISH' : 'OCHISH →';
+
+    const pill = document.getElementById('nyWheelStatusPill');
+    const cpill = document.getElementById('nyWheelCountPill');
+    const title = document.getElementById('nyWheelTitle');
+    const prize = document.getElementById('nyWheelPrize');
+    const jbtn = document.getElementById('nyWheelJoinBtn');
+    const obox = document.getElementById('nyWheelOwnerBox');
+    const winEl = document.getElementById('nyWheelWinner');
+    const chips = document.getElementById('nyWheelChips');
+    const timerEl = document.getElementById('nyWheelTimer');
+    if (!pill) return;
+
+    pill.className = 'ny-wheel-pill ' + (st === 'spinning' ? 'spin' : st === 'open' ? 'live' : '');
+    pill.textContent = st === 'open' ? '🟢 QO‘SHILISH OCHIQ' : st === 'spinning' ? '🎰 AYLANMOQDA...' : st === 'done' ? '🏆 YAKUNLANDI' : '⚪ KUTILMOQDA';
+    cpill.textContent = `👥 ${parts.length} ishtirokchi`;
+    title.textContent = (w && w.title) || '🎄 Yangi Yil Katta Baraban';
+    prize.textContent = `🎁 Mukofot: ${(w && w.prize) || '10,000,000 $ARCO'} · 15s Random!`;
+
+    if (st === 'open') {
+      jbtn.disabled = joined;
+      jbtn.textContent = joined ? '✅ SIZ BARABANDASIZ — KUTING!' : '🎉 BARABANGA QO‘SHILISH';
+    } else if (st === 'spinning') {
+      jbtn.disabled = true;
+      jbtn.textContent = '🎰 BARABAN AYLANMOQDA...';
+    } else {
+      jbtn.disabled = true;
+      jbtn.textContent = st === 'done' ? '🏁 BARABAN YAKUNLANDI' : '⏳ YANGI BARABANNI KUTING';
+    }
+
+    if (obox) obox.style.display = isStaffUser ? 'block' : 'none';
+    const spBtn = document.getElementById('nyWheelSpinBtn');
+    if (spBtn) spBtn.disabled = st !== 'open' || parts.length < 1;
+
+    if (winEl) {
+      if (st === 'done' && w && w.winner) {
+        winEl.style.display = 'block';
+        winEl.innerHTML = `🎉 G‘OLIB: <span style="color:#fef08a">${(typeof esc==='function'?esc(w.winner.name):w.winner.name)}</span> · 🎁 ${(typeof esc==='function'?esc(w.prize||''):w.prize||'')}`;
+      } else {
+        winEl.style.display = 'none';
+      }
+    }
+    if (chips) {
+      chips.innerHTML = parts.length
+        ? parts.slice(-40).map(p => `<span class="ny-wheel-chip ${p.id===meId?'me':''}">${(typeof esc==='function'?esc(p.name):p.name)}</span>`).join('')
+        : '<span class="sec-s">Hali hech kim qo‘shilmagan — birinchi bo‘ling!</span>';
+    }
+    if (st === 'open' && timerEl) timerEl.textContent = '15.0s · 100% RANDOM';
+    if (st === 'none' && timerEl) timerEl.textContent = '15.0s · TAYYOR';
+    drawWheel(parts, wheelAngle, st, w && w.winner);
+  };
+
+  const animateLoop = () => {
+    const w = wheelData;
+    const parts = getParts(w);
+    const st = (w && w.status) || 'none';
+    const timerEl = document.getElementById('nyWheelTimer');
+    if (st === 'spinning' && w.spinStartedAt && parts.length) {
+      const dur = (w.durationSec || 15) * 1000;
+      const elapsed = Math.max(0, Date.now() - Number(w.spinStartedAt));
+      const p = Math.min(1, elapsed / dur);
+      const ease = 1 - Math.pow(1 - p, 3.6);
+      const n = parts.length, arc = Math.PI * 2 / n;
+      let winIdx = parts.findIndex(x => w.winner && x.id === String(w.winner.id));
+      if (winIdx < 0) winIdx = 0;
+      // Target angle so center of winIdx sits right at top pointer (-PI/2)
+      const targetAngle = (Math.PI * 2 * 10) + (Math.PI * 2 - (winIdx + 0.5) * arc);
+      wheelAngle = targetAngle * ease;
+      const norm = ((Math.PI * 2 - (wheelAngle % (Math.PI * 2))) % (Math.PI * 2));
+      const curIdx = Math.floor(norm / arc) % n;
+      if (curIdx !== lastSegIdx && p < 0.995) { lastSegIdx = curIdx; playTick(); }
+      const rem = Math.max(0, (dur - elapsed) / 1000);
+      if (timerEl) timerEl.textContent = p < 1 ? `🎰 ${rem.toFixed(1)}s` : '🎉 NATIJA!';
+      if (p >= 1) {
+        w.status = 'done';
+        if (timerEl) timerEl.textContent = '🏆 G‘OLIB ANIQLANDI!';
+        burstConfetti();
+        renderWheelUI();
+        // Sync done status back cleanly
+        if (typeof isOwner !== 'undefined' && isOwner) {
+          fetch(`${fbBase()}/config/wheel/status.json`, {method:'PUT',headers:{'Content-Type':'application/json'},body:'"done"'}).catch(()=>{});
+        }
+      } else {
+        drawWheel(parts, wheelAngle, 'spinning', null);
+      }
+    } else if (confetti.length) {
+      drawWheel(parts, wheelAngle, st, w && w.winner);
+    }
+    rafId = requestAnimationFrame(animateLoop);
+  };
+
+  window.loadKattaBaraban = async function(){
+    try {
+      const r = await fetch(`${fbBase()}/config/wheel.json?t=${Date.now()}`, {cache:'no-store'});
+      if (!r.ok) return;
+      const d = await r.json();
+      const prevSt = wheelData && wheelData.status;
+      wheelData = (d && typeof d === 'object') ? d : null;
+      if (prevSt === 'spinning' && wheelData && wheelData.status === 'done') burstConfetti();
+      renderWheelUI();
+    } catch(e){}
+  };
+
+  window.joinKattaBaraban = async function(){
+    if (!wheelData || wheelData.status !== 'open') return toast('⏳ Hozir qo‘shilish yopiq!');
+    const uid = (typeof myId !== 'undefined' && myId) ? String(myId) : ('u_' + Math.floor(Math.random()*9e6));
+    const nm = (typeof tgUser !== 'undefined' && tgUser && tgUser.username) ? ('@' + tgUser.username) : ((typeof S !== 'undefined' && S.name) ? S.name : ('ID ' + uid));
+    const entry = { id: uid, name: String(nm).slice(0, 40), at: Date.now() };
+    try {
+      await fetch(`${fbBase()}/config/wheel/participants/${encodeURIComponent(uid)}.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(entry)
+      });
+      if (!wheelData.participants) wheelData.participants = {};
+      wheelData.participants[uid] = entry;
+      renderWheelUI();
+      if (typeof toast === 'function') toast('🎉 Barabanga qo‘shildingiz! 15s aylanganda omad!');
+    } catch(e){ if (typeof toast === 'function') toast('❌ Xatolik — qayta urinib ko‘ring'); }
+  };
+
+  window.ownerOpenKattaBaraban = async function(){
+    const inp = document.getElementById('nyWheelPrizeInp');
+    const prize = (inp && inp.value.trim()) || '10,000,000 $ARCO';
+    const now = Date.now();
+    const w = {
+      id: 'w_' + Math.floor(now/1000),
+      title: '🎄 Yangi Yil Katta Baraban',
+      prize,
+      status: 'open',
+      durationSec: 15,
+      createdAt: now, spinStartedAt: 0, endAt: 0,
+      by: String((typeof myId!=='undefined'&&myId)||'6546431946'),
+      participants: {}, winner: null
+    };
+    try {
+      await fetch(`${fbBase()}/config/wheel.json`, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(w) });
+      wheelData = w; wheelAngle = 0; confetti = [];
+      renderWheelUI();
+      if (typeof toast === 'function') toast('🎄 Yangi Katta Baraban ochildi!');
+    } catch(e){ if (typeof toast === 'function') toast('❌ Baraban ochilmadi'); }
+  };
+
+  window.ownerSpinKattaBaraban = async function(){
+    const parts = getParts(wheelData);
+    if (!wheelData || wheelData.status !== 'open') return toast('⚠️ Avval yangi baraban oching!');
+    if (parts.length < 1) return toast('⚠️ Hali hech kim qo‘shilmagan!');
+    const buf = new Uint32Array(1);
+    (window.crypto || window.msCrypto).getRandomValues(buf);
+    const winIdx = buf[0] % parts.length;
+    const winner = parts[winIdx];
+    const now = Date.now();
+    const updated = Object.assign({}, wheelData, { status:'spinning', spinStartedAt: now, endAt: now + 15000, durationSec: 15, winner });
+    try {
+      await fetch(`${fbBase()}/config/wheel.json`, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(updated) });
+      wheelData = updated; lastSegIdx = -1;
+      renderWheelUI();
+      if (typeof toast === 'function') toast('🎰 15 sekundli Baraban aylantirildi!');
+    } catch(e){ if (typeof toast === 'function') toast('❌ Xatolik yuz berdi'); }
+  };
+
+  window.addEventListener('load', () => {
+    window.loadKattaBaraban();
+    if (!pollTimer) pollTimer = setInterval(window.loadKattaBaraban, 2500);
+    if (!rafId) animateLoop();
+  });
 })();
 </script>
 </body>
