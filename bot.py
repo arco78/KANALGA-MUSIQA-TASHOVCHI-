@@ -1077,13 +1077,28 @@ def set_kv_json(key, value):
     db.commit()
 
 
+def _delete_later(chat_id, msg_id, delay_s=2.0):
+    if not chat_id or not msg_id:
+        return
+    def _run():
+        try:
+            if delay_s > 0:
+                time.sleep(delay_s)
+            api("deleteMessage", {"chat_id": chat_id, "message_id": msg_id})
+        except Exception:
+            pass
+    threading.Thread(target=_run, daemon=True).start()
+
+
 def get_auto_approve_cfg():
     cfg = get_kv_json("auto_approve")
     if not isinstance(cfg, dict):
-        cfg = {"enabled": True, "notify": True}
+        cfg = {"enabled": True, "notify": True, "clean_join": True, "clean_sms": True}
     return {
         "enabled": bool(cfg.get("enabled", True)),
         "notify": bool(cfg.get("notify", True)),
+        "clean_join": bool(cfg.get("clean_join", True)),
+        "clean_sms": bool(cfg.get("clean_sms", True)),
     }
 
 
@@ -1091,12 +1106,16 @@ def is_auto_approve_on():
     return get_auto_approve_cfg()["enabled"]
 
 
-def set_auto_approve_cfg(enabled=None, notify=None, by_id=OWNER_ID, push_fb=True):
+def set_auto_approve_cfg(enabled=None, notify=None, clean_join=None, clean_sms=None, by_id=OWNER_ID, push_fb=True):
     cur = get_auto_approve_cfg()
     if enabled is not None:
         cur["enabled"] = bool(enabled)
     if notify is not None:
         cur["notify"] = bool(notify)
+    if clean_join is not None:
+        cur["clean_join"] = bool(clean_join)
+    if clean_sms is not None:
+        cur["clean_sms"] = bool(clean_sms)
     cur["by"] = str(by_id or OWNER_ID)
     cur["at"] = int(time.time() * 1000)
     set_kv_json("auto_approve", cur)
@@ -1136,9 +1155,13 @@ def send_zayavka_panel(chat_id):
     st = get_jr_stats()
     status_txt = "✅ <b>YOQILGAN (srazu qabul qiladi)</b>" if cfg["enabled"] else "⏸ <b>O'CHIRILGAN (qo'lda tasdiqlash)</b>"
     notif_txt = "🔔 Yoqilgan" if cfg["notify"] else "🔕 O'chirilgan"
+    cj_txt = "🧹 <b>YOQILGAN (srazu o'chiradi)</b>" if cfg["clean_join"] else "⏸ O'chirilgan"
+    cs_txt = "🗑️ <b>YOQILGAN (2s dan keyin o'chiradi)</b>" if cfg["clean_sms"] else "⏸ O'chirilgan"
     lines = [
         "⚡ <b>AVTO ZAYAVKA BOSHQARUVI</b>\n",
-        f"• Holat: {status_txt}",
+        f"• Avto-qabul: {status_txt}",
+        f"• Chat keldi/ketdi SMS tozalash: {cj_txt}",
+        f"• \"Zayavka qabul\" SMS tozalash: {cs_txt}",
         f"• Owner xabarnomasi: <b>{notif_txt}</b>",
         f"• Jami qabul qilingan: <b>{fmt(st.get('approved', 0))} ta</b>",
         f"• Rad etilgan (ban): <b>{fmt(st.get('declined', 0))} ta</b>",
@@ -1148,12 +1171,16 @@ def send_zayavka_panel(chat_id):
         lines.append("\n<b>Oxirgi chat/kanallar:</b>")
         for c in chats:
             lines.append(f"  • {html.escape(str(c.get('title') or 'Chat'))}: ✅ {fmt(c.get('approved', 0))}")
-    lines.append("\n<i>Bot qaysi chat/kanalda admin bo'lsa (\"Foydalanuvchi qo'shish\" ruxsati bilan), kelgan zayavkalarni darhol qabul qiladi!</i>")
+    lines.append("\n<i>Bot chatdagi \"qo'shildi / chiqdi / zayavka qabul qilindi\" xabarlarini va o'zining qabul SMSini darhol tozalaydi!</i>")
     kb = {
         "inline_keyboard": [
             [
-                {"text": "⏸ O'chirish" if cfg["enabled"] else "✅ Yoqish (Srazu qabul)", "callback_data": "jr_toggle"},
+                {"text": "⏸ Avto-qabul OFF" if cfg["enabled"] else "✅ Avto-qabul ON", "callback_data": "jr_toggle"},
                 {"text": "🔕 Xabar OFF" if cfg["notify"] else "🔔 Xabar ON", "callback_data": "jr_notify_toggle"},
+            ],
+            [
+                {"text": "⏸ Chat tozalash OFF" if cfg["clean_join"] else "🧹 Chat tozalash ON", "callback_data": "jr_clean_join_toggle"},
+                {"text": "⏸ SMS tozalash OFF" if cfg["clean_sms"] else "🗑️ SMS tozalash ON", "callback_data": "jr_clean_sms_toggle"},
             ]
         ]
     }
@@ -1209,8 +1236,17 @@ def handle_chat_join_request(jr):
         api("declineChatJoinRequest", {"chat_id": chat_id, "user_id": int(uid)})
         record_jr_stat(chat_id, chat_title, "declined")
         threading.Thread(target=_log_jr_fb, args=(chat_id, chat_title, user, "declined_banned"), daemon=True).start()
-        if OWNER_ID and get_auto_approve_cfg()["notify"]:
-            send(OWNER_ID, f"🚫 <b>Banlangan foydalanuvchi zayavkasi rad etildi!</b>\n👤 {nick} (<code>{uid}</code>)\n💬 {html.escape(chat_title)}")
+        bcfg = get_auto_approve_cfg()
+        if OWNER_ID and bcfg["notify"]:
+            nr = api("sendMessage", {
+                "chat_id": OWNER_ID,
+                "text": f"🚫 <b>Banlangan foydalanuvchi zayavkasi rad etildi!</b>\n👤 {nick} (<code>{uid}</code>)\n💬 {html.escape(chat_title)}",
+                "parse_mode": "HTML",
+            })
+            if bcfg.get("clean_sms") and isinstance(nr, dict) and nr.get("ok"):
+                mid_b = (nr.get("result") or {}).get("message_id")
+                if mid_b:
+                    _delete_later(OWNER_ID, mid_b, 2.0)
         return
 
     cfg = get_auto_approve_cfg()
@@ -1230,7 +1266,15 @@ def handle_chat_join_request(jr):
             except Exception:
                 pass
             if OWNER_ID and cfg["notify"]:
-                send(OWNER_ID, f"✅ <b>Zayavka srazu qabul qilindi!</b>\n👤 {nick} (<code>{uid}</code>)\n💬 {html.escape(chat_title)}")
+                nr = api("sendMessage", {
+                    "chat_id": OWNER_ID,
+                    "text": f"✅ <b>Zayavka srazu qabul qilindi!</b>\n👤 {nick} (<code>{uid}</code>)\n💬 {html.escape(chat_title)}",
+                    "parse_mode": "HTML",
+                })
+                if cfg.get("clean_sms") and isinstance(nr, dict) and nr.get("ok"):
+                    mid_n = (nr.get("result") or {}).get("message_id")
+                    if mid_n:
+                        _delete_later(OWNER_ID, mid_n, 2.0)
         else:
             if OWNER_ID:
                 send(OWNER_ID, f"⚠️ <b>Zayavkani qabul qilib bo'lmadi:</b>\n👤 {nick} (<code>{uid}</code>)\n💬 {html.escape(chat_title)}\nSabab: <code>{html.escape(desc[:120])}</code>\n<i>(Botga admin huquqi va \"Foydalanuvchi qo'shish\" ruxsatini tekshiring)</i>")
@@ -1854,6 +1898,20 @@ def handle_callback(cb):
             new_cfg = set_auto_approve_cfg(notify=not cur_n, by_id=user["id"], push_fb=True)
             api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "🔔 Xabarnoma ON" if new_cfg["notify"] else "🔕 Xabarnoma OFF"})
             return send_zayavka_panel(chat)
+        if data == "jr_clean_join_toggle":
+            if not is_staff(user):
+                return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Faqat Admin/Owner!", "show_alert": True})
+            cur_cj = get_auto_approve_cfg()["clean_join"]
+            new_cfg = set_auto_approve_cfg(clean_join=not cur_cj, by_id=user["id"], push_fb=True)
+            api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "🧹 Chat tozalash ON" if new_cfg["clean_join"] else "⏸ Chat tozalash OFF"})
+            return send_zayavka_panel(chat)
+        if data == "jr_clean_sms_toggle":
+            if not is_staff(user):
+                return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Faqat Admin/Owner!", "show_alert": True})
+            cur_cs = get_auto_approve_cfg()["clean_sms"]
+            new_cfg = set_auto_approve_cfg(clean_sms=not cur_cs, by_id=user["id"], push_fb=True)
+            api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "🗑️ SMS tozalash ON" if new_cfg["clean_sms"] else "⏸ SMS tozalash OFF"})
+            return send_zayavka_panel(chat)
         if data and (data.startswith("jr_ok:") or data.startswith("jr_no:")):
             if not is_staff(user):
                 return api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Faqat Admin/Owner!", "show_alert": True})
@@ -1867,7 +1925,9 @@ def handle_callback(cb):
                         if r.get("ok"):
                             record_jr_stat(ch_i, ch_s, "approved")
                             api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "✅ Zayavka qabul qilindi!"})
-                            send(chat, f"✅ Zayavka qabul qilindi! (ID: <code>{u_i}</code>)")
+                            sr = api("sendMessage", {"chat_id": chat, "text": f"✅ Zayavka qabul qilindi! (ID: <code>{u_i}</code>)", "parse_mode": "HTML"})
+                            if get_auto_approve_cfg().get("clean_sms") and isinstance(sr, dict) and sr.get("ok"):
+                                _delete_later(chat, (sr.get("result") or {}).get("message_id"), 2.0)
                         else:
                             api("answerCallbackQuery", {"callback_query_id": cb["id"], "text": str(r.get("description") or "Xato")[:100], "show_alert": True})
                     else:
@@ -1933,6 +1993,13 @@ def handle(update):
     chat_type = chat_obj.get("type")
     chat = chat_obj.get("id")
     if not chat:
+        return
+    # Instant cleanup of "X joined / X left / join request accepted" service messages in groups/supergroups
+    if chat_type in ("group", "supergroup") and (msg.get("new_chat_members") or msg.get("left_chat_member")):
+        if get_auto_approve_cfg().get("clean_join", True):
+            mid_svc = msg.get("message_id")
+            if mid_svc:
+                api("deleteMessage", {"chat_id": chat, "message_id": mid_svc})
         return
     text = (msg.get("text") or msg.get("caption") or "").strip()
     sender_chat = msg.get("sender_chat") or {}
@@ -2653,6 +2720,10 @@ def handle(update):
                 nv = parts[2].lower() in ("on", "yoq", "1", "true")
                 set_auto_approve_cfg(notify=nv, by_id=user["id"], push_fb=True)
                 send(chat, "🔔 Owner zayavka xabarnomasi <b>YOQILDI</b>!" if nv else "🔕 Owner zayavka xabarnomasi <b>O'CHIRILDI</b>!")
+            elif sub_z in ("clean", "tozala", "del") and len(parts) >= 3:
+                cv = parts[2].lower() in ("on", "yoq", "1", "true")
+                set_auto_approve_cfg(clean_join=cv, clean_sms=cv, by_id=user["id"], push_fb=True)
+                send(chat, "🧹 Chat keldi/ketdi va zayavka SMS avto-tozalash <b>YOQILDI</b>!" if cv else "⏸ Avto-tozalash <b>O'CHIRILDI</b>!")
         return send_zayavka_panel(chat)
     elif cmd == "xabar" and not is_owner(user):
         send(chat, "❌ Hammaga xabar yuborish faqat Owner uchun!")
@@ -2754,8 +2825,10 @@ def firebase_sync_loop():
                 cur_aa = get_auto_approve_cfg()
                 fb_en = bool(aa.get("enabled", True))
                 fb_nt = bool(aa.get("notify", cur_aa["notify"]))
-                if fb_en != cur_aa["enabled"] or fb_nt != cur_aa["notify"]:
-                    set_auto_approve_cfg(enabled=fb_en, notify=fb_nt, by_id=aa.get("by") or OWNER_ID, push_fb=False)
+                fb_cj = bool(aa.get("clean_join", cur_aa["clean_join"]))
+                fb_cs = bool(aa.get("clean_sms", cur_aa["clean_sms"]))
+                if fb_en != cur_aa["enabled"] or fb_nt != cur_aa["notify"] or fb_cj != cur_aa["clean_join"] or fb_cs != cur_aa["clean_sms"]:
+                    set_auto_approve_cfg(enabled=fb_en, notify=fb_nt, clean_join=fb_cj, clean_sms=fb_cs, by_id=aa.get("by") or OWNER_ID, push_fb=False)
 
             # 3) O'yindan yuborilgan bot rassilkasi (bot_broadcasts)
             bq = fb_get("bot_broadcasts")
