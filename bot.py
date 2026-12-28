@@ -226,8 +226,8 @@ def premium(text):
     return re.sub(pattern, lambda m: f'<tg-emoji emoji-id="{EMOJI[m.group(1)]}">{m.group(0)}</tg-emoji>', text)
 
 
-CHANNEL = "arco_muzzz"
-REQUIRED = ["arco_muzzz", "arcocoin_news"]
+CHANNEL = "arco_news"
+REQUIRED = ["arco_news", "arcocoin_news", "arcocoin_chat"]
 MENU = {
     "🎮 ARCO Coin o'ynash": "play",
     "⭐ VIP Do'kon": "vip",
@@ -2790,7 +2790,7 @@ class Health(BaseHTTPRequestHandler):
 
 def firebase_sync_loop():
     """Owner o'yin ichidan yuborgan bot xabarlari, kanallar va banlarni sinxronlaydi."""
-    base_req = ["arco_muzzz", "arcocoin_news"]
+    base_req = ["arco_news", "arcocoin_news", "arcocoin_chat"]
     while True:
         try:
             # 1) Dinamik kanallar (config/channels)
