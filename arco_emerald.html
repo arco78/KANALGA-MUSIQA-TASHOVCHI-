@@ -2022,6 +2022,85 @@ body.vip-live-all #v-earn .ny-wheel-banner{
 }
 </style>
 
+
+<style id="arcoZeroLagTurboV31">
+/* === ARCO v3.1 ZERO-LAG TURBO ENGINE — 60-120fps Smooth Tap & Low GPU Overdraw === */
+html,body,.app,.stage,.coin-hit,#coinBtn{
+  -webkit-tap-highlight-color:transparent!important;
+}
+#coinBtn,.coin-hit{
+  touch-action:none!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  contain:layout style;
+}
+#coinImg{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  transition:transform .075s cubic-bezier(.22,1,.36,1);
+}
+#coinBtn.tap-pop #coinImg{
+  transform:scale(.93) translateZ(0)!important;
+}
+/* Pre-allocated GPU floating number pool (zero reflow, zero GC!) */
+.float-pool-item{
+  position:absolute;left:0;top:0;pointer-events:none;z-index:25;
+  font-weight:900;font-size:22px;color:#fff7c2;
+  text-shadow:0 2px 6px rgba(0,0,0,.85);
+  opacity:0;will-change:transform,opacity;
+  transform:translate3d(-999px,-999px,0);
+  contain:layout style;
+}
+.float-pool-item.go{
+  animation:floatUpFast .62s cubic-bezier(.16,.84,.44,1) forwards;
+}
+@keyframes floatUpFast{
+  0%{opacity:1;transform:translate3d(var(--fx,0px),var(--fy,0px),0) scale(1)}
+  100%{opacity:0;transform:translate3d(var(--fx,0px),calc(var(--fy,0px) - 78px),0) scale(1.16)}
+}
+/* Cut mobile GPU blur overdraw on inner cards/badges while keeping crisp optical glass */
+.theme-badge,.season-tag,.en-txt-pill,.aura-card,.aura-night-banner,.aura-night-lock-box,.notif-ticker,.bat-pill-chip,.boost-tab{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.gcard,.card,.sub-card,.hdr,.dock,.tcard{
+  contain:layout style;
+}
+/* Keep smooth glass without heavy 24px multi-pass stalls on mobile */
+@media (max-width:600px){
+  .gcard,.card,.sub-card{
+    backdrop-filter:blur(7px) saturate(140%)!important;
+    -webkit-backdrop-filter:blur(7px) saturate(140%)!important;
+  }
+  .hdr,.dock{
+    backdrop-filter:blur(9px) saturate(145%)!important;
+    -webkit-backdrop-filter:blur(9px) saturate(145%)!important;
+  }
+  body.vip-live-all .coin-img{
+    animation:none!important;
+    filter:drop-shadow(0 0 14px var(--tf-glow,rgba(250,204,21,.62)))!important;
+  }
+  body.vip-live-all .bg-img{
+    animation:none!important;
+    will-change:auto!important;
+  }
+  body.vip-live-all #v-earn .tcard::after{
+    animation:none!important;
+    display:none!important;
+  }
+  body.vip-live-all #v-earn .tcard{
+    filter:none!important;
+  }
+}
+/* Pause non-essential CSS animations while rapidly tapping for instant responsiveness */
+body.arco-tapping .vip-coin-live-ring,
+body.arco-tapping .vip-coin-live-ring2,
+body.arco-tapping .vip-coin-live-sheen::before,
+body.arco-tapping .vip-bg-fx{
+  animation-play-state:paused!important;
+}
+</style>
+
 </head>
 <body>
 <div class="bg">
@@ -2048,6 +2127,10 @@ body.vip-live-all #v-earn .ny-wheel-banner{
       <button class="ico-btn chat-hdr-btn" id="commChatHdrBtn" onclick="openCommunityChat()" title="ARCO Community Chat" aria-label="ARCO Community Chat">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span class="chat-hdr-dot" id="commChatHdrDot"></span>
+      </button>
+      <button class="ico-btn cw-hdr-btn" id="cwHdrBtn" onclick="openClanWarModal()" title="ARCO Klan War" aria-label="ARCO Klan War">
+        <span style="font-size:14px;line-height:1">⚔️</span>
+        <span class="cw-hdr-dot" id="cwHdrDot"></span>
       </button>
       <a class="ico-btn" href="https://t.me/ra1kxim" onclick="return openSupport(event)" title="Support">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#7ce8ff" stroke="#e6fbff" stroke-width="1"/></svg>
@@ -3388,7 +3471,7 @@ const TASKS=[
   {id:'bn_str7',cat:'Bonus',ico:'🎄',t:'Kunlik Streak 7 kun',r:50000,target:7,diff:'QIYIN',val:()=>S.streak},
   {id:'bn_share',cat:'Bonus',ico:'📤',t:'O‘yinni do‘stga ulashing',r:5000,url:'https://t.me/share/url?url='+encodeURIComponent('https://t.me/arco_muzzz')+'&text='+encodeURIComponent('ARCO Coin — Zumrad Qishki Mavsum! 🎄'),diff:'OSON'},
 ];
-const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('en-US'),fmtS=n=>{n=Math.floor(n);if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return String(n);},fmtTime=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}s ${m}d ${sc}s`:m>0?`${m}d ${sc}s`:`${sc}s`;},save=()=>{try{S.lastTick=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}},esc=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('en-US'),fmtS=n=>{n=Math.floor(n);if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return String(n);},fmtTime=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}s ${m}d ${sc}s`:m>0?`${m}d ${sc}s`:`${sc}s`;},_saveT=null,_saveDirty=false;window._flushArcoSave=()=>{if(!_saveDirty&&_saveT===null)return;if(_saveT){clearTimeout(_saveT);_saveT=null;}_saveDirty=false;try{S.lastTick=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}};save=()=>{_saveDirty=true;if(_saveT)return;_saveT=setTimeout(()=>{_saveT=null;window._flushArcoSave();},650);},esc=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 let toastT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200);}
 function openModal(h){$('modalBox').innerHTML=h;$('modalBg').classList.add('open');}function closeModal(){$('modalBg').classList.remove('open');}
 function openSupport(e){if(e)e.preventDefault();if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(SUPPORT_URL);return false;}catch(x){}}location.href=SUPPORT_URL;return false;}
@@ -3821,7 +3904,7 @@ function upgradeBattery(){
 if($('batBtn'))$('batBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();tapBattery(e);});
 function renderTop(){checkTurboRefill(false);const pph=getPPH(),batPct=safeNum(S.batPct,0,100),batOn=batPct>0,tap=getTap(),isT=Date.now()<S.turboUntil,rk=getRank(S.balance),li=I18N[S.lang]||I18N.UZ;const un=$('userName'),ut=$('userTitle');if(un){const bdg=isOwner?`<span class="owner-badge">OWNER</span>`:isAdminUser(myId)?`<span class="admin-badge">ADMIN</span>`:'';const stkObj=STICKERS.find(s=>s.id===S.activeSticker),stkHtml=stkObj?`${stkObj.e} `:'';const ttlObj=TITLES.find(t=>t.id===S.activeTitle&&t.id);un.innerHTML=`<span class="uname-wrap">${bdg}<span class="uname-txt">${stkHtml}${esc(myName)}</span></span>`;if(ut)ut.textContent=ttlObj?ttlObj.n:'';}$('userMeta').textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;$('rankName').textContent=rk.n;$('rankFill').style.width=Math.min(100,rk.p).toFixed(1)+'%';$('statTap').textContent=`+${fmt(tap)} / tap`;const sh=$('statHour');if(sh){if(pph>0&&!batOn){sh.textContent='0 (Quvvat 0%)';sh.classList.add('stat-paused');}else{sh.textContent=`+${fmtS(pph)}`;sh.classList.remove('stat-paused');}}$('statTime').textContent=fmtTime(S.playTime);$('balEl').textContent=fmt(S.balance);$('enTxt').textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;$('enFill').style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';const mbc=$('mineBatChip');if(mbc){mbc.textContent=batPct<=0?'🪫 0% TO‘XTADI':`🔋 ${batPct.toFixed(batPct<10?1:0)}%`;mbc.className='bat-pill-chip'+(batPct<=0?' dead':batPct<20?' crit':batPct<=50?' low':'');}const bp=$('boostPill');if(isT){bp.classList.add('on');bp.textContent=`x10 · ${Math.ceil((S.turboUntil-Date.now())/1000)}s`;}else{bp.classList.remove('on');bp.textContent=S.turboCharges>0?(li.boostPill||'1000% BOOST'):`⏳ ${fmtTime(Math.ceil(getTurboRefillLeft()/1000))}`;}const b1=$('verifyBtn1'),b2=$('verifyBtn2');if(b1&&S.sub1Done){b1.textContent='✓ OLINGAN';b1.className='pill-btn done';}if(b2&&S.sub2Done){b2.textContent='✓ OLINGAN';b2.className='pill-btn done';}if(S.sub1Done&&S.sub2Done&&$('tChan')){$('tChan').textContent='✓ BAJARILDI';$('tChan').className='fbtn done';$('tChan').disabled=true;}const tRem=getTurboRefillLeft();$('boostLeft').textContent=tRem>0?`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES} · ⏳ ${fmtTime(Math.ceil(tRem/1000))}`:`Turbo: ${S.turboCharges}/${TURBO_MAX_CHARGES}`;if($('bTurboSub'))$('bTurboSub').textContent=tRem>0?`20s · 10x coin · tiklanish: ${fmtTime(Math.ceil(tRem/1000))}`:`20s · 10x coin · har 12 soatda 3 ta`;$('bFullSub').textContent=`Kunlik tiklash: ${S.fullCharges}/3`;$('bTapSub').textContent=`Lv ${S.tapLevel} · +${S.tapLevel} har tap`;$('bTapBtn').textContent=fmt(100*Math.pow(2,S.tapLevel-1));$('bEnSub').textContent=`Lv ${S.enLevel} · +500 sig'im`;$('bEnBtn').textContent=fmt(150*Math.pow(2,S.enLevel-1));$('bBotSub').textContent=`Lv ${S.botLevel} · +${fmt(S.botLevel*450)} / hr${batOn?'':' · ⏸ Quvvat 0%'}`;$('bBotBtn').textContent=fmt(2500*Math.pow(2.2,S.botLevel));$('streakTxt').textContent=`Streak: ${S.streak}`;const cd=Date.now()-S.lastDaily>86400000;$('dailyBtn').textContent=cd?'QABUL QILISH':'ERTAGA';$('dailyBtn').className='fbtn blue';if(!cd)$('dailyBtn').className='fbtn done';if(S.tasks.sup){$('tSup').textContent='✓ BAJARILDI';$('tSup').className='fbtn done';$('tSup').disabled=true;}$('refUrl').textContent=`https://t.me/${BOT_USER}?start=ref_${myId}`;if($('refAppUrl'))$('refAppUrl').textContent=`https://t.me/${BOT_USER}/app?startapp=ref_${myId}`;$('ref1Stat').textContent=`${S.ref1Count} ta do'st · ${fmt(S.ref1Earned)} $ARCO`;$('ref2Stat').textContent=`${S.ref2Count} ta do'st · ${fmt(S.ref2Earned)} $ARCO`;updateSpinUI();if($('v-boost')&&$('v-boost').classList.contains('active')&&boostMode==='bat')renderBatteryPane();}
 (()=>{const dt=Math.min(10800,Math.max(0,(Date.now()-S.lastTick)/1000)),pph=getPPH();if(dt>10&&pph>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),maxSec=safeNum(S.batPct,0,100)*cfg.minPerPct*60,activeDt=Math.min(dt,maxSec);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-activeDt/(cfg.minPerPct*60));const g=pph*(activeDt/3600);if(g>0){S.balance+=g;S.totalEarned+=g;setTimeout(()=>toast(`+${fmt(g)} $ARCO oflayn yig'ildi!${activeDt<dt?' (Batareya tugadi!)':''}`),500);}}else if(dt>10&&pph>0&&safeNum(S.batPct,0,100)<=0){setTimeout(()=>toast('🪫 Batareya 0%! Botlar to‘xtagan, zaryadlang!'),700);}S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(dt*3));checkTurboRefill(true);})();
-$('coinBtn').addEventListener('pointerdown',e=>{e.preventDefault();ensureMusicAuto();const isT=Date.now()<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}const w=$('coinBtn'),r=w.getBoundingClientRect(),el=document.createElement('div');el.className='float-num';el.textContent='+'+fmt(g);el.style.left=(e.clientX-r.left)+'px';el.style.top=(e.clientY-r.top-8)+'px';w.appendChild(el);setTimeout(()=>el.remove(),860);renderTop();save();});
+(()=>{const w=$('coinBtn');if(!w)return;const balEl=$('balEl'),enTxt=$('enTxt'),enFill=$('enFill'),metaEl=$('userMeta');const fPool=Array.from({length:18},()=>{const d=document.createElement('div');d.className='float-pool-item';w.appendChild(d);return d;});let fIdx=0,cRect=null,rectAt=0,rafPend=false,lastHap=0,musicDone=false,popT=null,tapModeT=null;const updRect=()=>{cRect=w.getBoundingClientRect();rectAt=performance.now();};window.addEventListener('resize',()=>{cRect=null;},{passive:true});window.addEventListener('scroll',()=>{cRect=null;},{passive:true});const flushTapUI=()=>{rafPend=false;if(balEl)balEl.textContent=fmt(S.balance);if(enTxt)enTxt.textContent=`${fmt(S.energy)} / ${fmt(S.maxEnergy)}`;if(enFill)enFill.style.width=Math.max(0,Math.min(100,(S.energy/S.maxEnergy)*100))+'%';if(metaEl)metaEl.textContent=`${fmtTime(S.playTime)} · ${fmt(S.totalTaps)} tap`;};w.addEventListener('pointerdown',e=>{e.preventDefault();if(!musicDone){musicDone=true;try{ensureMusicAuto();}catch(x){}}const now=Date.now(),isT=now<S.turboUntil,cost=isT?0:1;if(S.energy<cost)return toast('Energiya tugadi!');const g=getTap();S.energy=Math.max(0,S.energy-cost);S.balance+=g;S.totalEarned+=g;S.totalTaps++;window._cwTapPts=(window._cwTapPts||0)+1;window._arcoLastTapMs=now;if(!document.body.classList.contains('arco-tapping'))document.body.classList.add('arco-tapping');clearTimeout(tapModeT);tapModeT=setTimeout(()=>document.body.classList.remove('arco-tapping'),260);w.classList.add('tap-pop');clearTimeout(popT);popT=setTimeout(()=>w.classList.remove('tap-pop'),65);if(now-lastHap>75&&tg&&tg.HapticFeedback){lastHap=now;try{tg.HapticFeedback.impactOccurred('light');}catch(x){}}if(!cRect||performance.now()-rectAt>1200)updRect();const fx=Math.round((e.clientX-cRect.left)-18),fy=Math.round((e.clientY-cRect.top)-24);const el=fPool[fIdx++%fPool.length];el.textContent='+'+fmt(g);if(el.animate){el.animate([{opacity:1,transform:`translate3d(${fx}px,${fy}px,0) scale(1)`},{opacity:0,transform:`translate3d(${fx}px,${fy-78}px,0) scale(1.16)`}],{duration:580,easing:'cubic-bezier(.16,.84,.44,1)',fill:'forwards'});}if(!rafPend){rafPend=true;requestAnimationFrame(flushTapUI);}save();},{passive:false});})();
 function verifySub(n){
   if(!n){if(!S.sub1Done)verifySub(1);if(!S.sub2Done)verifySub(2);return;}
   if(n===1){if(S.sub1Done)return toast('@arco_muzzz allaqachon tasdiqlangan!');S.sub1Done=true;S.subDone=S.sub1Done&&S.sub2Done;S.balance+=50000;S.totalEarned+=50000;toast(`✅ ${CHANNEL_1_NAME} tasdiqlandi! +50K $ARCO`);}
@@ -4614,22 +4697,130 @@ function claimDeposit(id){
   logBankTx('ARCO Depozit foydasi olindi',d.reward,'in');
   toast(`💰 +${fmt(d.reward)} $ARCO depozit qaytdi!`);save();renderHubPane();renderTop();
 }
+const CLAN_MAX_MEMBERS=6;
+const CLAN_ROLES={
+  leader:   {id:'leader',   label:'Klan Egasi (Sardor)',  short:'Sardor',     ico:'👑', rank:6, cls:'r-leader',    canKick:true},
+  co_leader:{id:'co_leader',label:'Zamestitel',           short:'Zamestitel', ico:'⚔️', rank:5, cls:'r-co_leader', canKick:true},
+  senior:   {id:'senior',   label:'Starshiy Rukovoditel', short:'Starshiy',   ico:'🎖️', rank:4, cls:'r-senior',    canKick:false},
+  elite:    {id:'elite',    label:'Elita',                short:'Elita',      ico:'⭐', rank:3, cls:'r-elite',     canKick:false},
+  member:   {id:'member',   label:'Oddiy a’zo',           short:'Oddiy',      ico:'🛡️', rank:2, cls:'r-member',    canKick:false},
+  spectator:{id:'spectator',label:'Zritel',               short:'Zritel',     ico:'👁️', rank:1, cls:'r-spectator', canKick:false},
+};
+const CLAN_ROLE_ORDER=['co_leader','senior','elite','member','spectator'];
+function getClanMemberRole(c,m){
+  if(!m)return 'member';
+  if(c&&String(m.id)===String(c.ownerId))return 'leader';
+  const r=String(m.role||'member');
+  return (r!=='leader'&&CLAN_ROLES[r])?r:'member';
+}
+function getClanRoleInfo(r){
+  return CLAN_ROLES[r]||CLAN_ROLES.member;
+}
+function getMyClanRole(c){
+  if(!c)return null;
+  if(String(c.ownerId)===String(myId))return 'leader';
+  const m=c.members&&c.members[myId];
+  return (m&&m.status!=='left')?getClanMemberRole(c,m):null;
+}
+function getActorClanPower(c){
+  if(typeof isOwner!=='undefined'&&isOwner)return 7;
+  const r=getMyClanRole(c);
+  return r?getClanRoleInfo(r).rank:0;
+}
+function canManageClanMember(c,m){
+  if(!c||!m||String(m.id)===String(myId))return false;
+  const ap=getActorClanPower(c);
+  if(ap<4)return false;
+  const tr=getClanRoleInfo(getClanMemberRole(c,m)).rank;
+  return ap>tr;
+}
+function renderClanRoleBadge(c,m){
+  const ri=getClanRoleInfo(getClanMemberRole(c,m));
+  return `<span class="ctk-role ${ri.cls}">${ri.ico} ${ri.short}</span>`;
+}
 function myClanProfile(){
   const lv=(typeof getLevelInfo==='function'?getLevelInfo(S.totalEarned||0).level:1)||1;
+  const firstName=String((tgUser&&tgUser.first_name)||myName||'O\'yinchi').trim().slice(0,28);
+  const lastName=String((tgUser&&tgUser.last_name)||'').trim().slice(0,28);
+  const fullName=(firstName+(lastName?' '+lastName:'')).trim().slice(0,48);
   return {
     id:String(myId),
-    name:String(tgUser.first_name?((tgUser.first_name+(tgUser.last_name?' '+tgUser.last_name:'')).trim()):(myName||'O\'yinchi')).slice(0,36),
-    username:tgUser.username?String(tgUser.username).replace(/^@/,''):'',
+    firstName,
+    lastName,
+    fullName,
+    name:fullName,
+    username:tgUser&&tgUser.username?String(tgUser.username).replace(/^@/,''):'',
     level:lv,
     balance:Math.floor(safeNum(S.balance,0,1e15)),
     status:'active',
     lastSeen:Date.now(),
   };
 }
+function fmtClanFullName(m){
+  if(!m)return 'O\'yinchi';
+  const f=String(m.firstName||'').trim(),l=String(m.lastName||'').trim();
+  if(f||l)return (f+(l?' '+l:'')).trim();
+  return String(m.fullName||m.name||m.nick||'O\'yinchi').trim();
+}
+function fmtClanHandle(m){
+  const u=m&&m.username?String(m.username).replace(/^@/,''):'';
+  return u?'@'+u:(m&&m.id?'ID:'+String(m.id):'');
+}
 function fmtClanUser(m){
+  const nm=fmtClanFullName(m);
   const u=m&&m.username?('@'+String(m.username).replace(/^@/,'')):'';
-  const nm=String((m&&(m.name||m.nick))||'O\'yinchi');
   return u?(nm&&nm.toLowerCase()!==u.toLowerCase()?`${nm} (${u})`:u):nm;
+}
+function getClanActiveMembers(c){
+  const mObj=c&&c.members&&typeof c.members==='object'?c.members:{};
+  return Object.values(mObj).filter(m=>m&&m.status!=='left').sort((a,b)=>{
+    const ar=getClanRoleInfo(getClanMemberRole(c,a)).rank;
+    const br=getClanRoleInfo(getClanMemberRole(c,b)).rank;
+    return (br-ar)||(safeNum(b.donated)-safeNum(a.donated))||(safeNum(b.balance)-safeNum(a.balance))||(safeNum(b.level)-safeNum(a.level));
+  });
+}
+function getClanTotalBalance(c){
+  return getClanActiveMembers(c).slice(0,CLAN_MAX_MEMBERS).reduce((acc,m)=>acc+safeNum(m&&m.balance,0,1e15),0);
+}
+function renderClanSixSlotsHtml(c,compact){
+  const act=getClanActiveMembers(c).slice(0,CLAN_MAX_MEMBERS);
+  const rows=[];
+  for(let i=0;i<CLAN_MAX_MEMBERS;i++){
+    const m=act[i];
+    if(m){
+      const isMe=String(m.id)===String(myId);
+      const fn=esc(fmtClanFullName(m));
+      const hd=esc(fmtClanHandle(m));
+      const don=fmtS(safeNum(m.donated,0,1e15));
+      const liveBal=isMe?safeNum(S.balance,0,1e15):safeNum(m.balance,0,1e15);
+      const bal=fmtS(liveBal);
+      const canMgr=canManageClanMember(c,m);
+      const rBadge=renderClanRoleBadge(c,m);
+      const mgrBtn=canMgr?`<button class="ctk-role-btn" data-cid="${esc(c.id)}" data-mid="${esc(m.id)}" onclick="event.preventDefault();event.stopPropagation();openClanRoleModal(this.dataset.cid,this.dataset.mid)">⚙️</button>`:'';
+      rows.push(`<div class="ctk-slot ${isMe?'me':''} ${compact?'compact':''}">
+        <div class="ctk-snum">${i+1}</div>
+        <div class="ctk-smain">
+          <div class="ctk-sname">${fn}${isMe?' <span class="ctk-me-tag">SIZ</span>':''}</div>
+          <div class="ctk-smeta">${rBadge}<span class="ctk-suser">${hd||'—'} · Lv ${safeNum(m.level,1,100)}${!compact&&m.joinedAt?' · '+fmtDate(m.joinedAt):''}</span></div>
+        </div>
+        <div class="ctk-smoney">
+          <div class="ctk-don">Qo‘ygan: <b>+${don}</b></div>
+          <div class="ctk-bal">Balans: <b>${bal}</b></div>
+        </div>
+        ${mgrBtn}
+      </div>`);
+    }else{
+      rows.push(`<div class="ctk-slot empty ${compact?'compact':''}">
+        <div class="ctk-snum">${i+1}</div>
+        <div class="ctk-smain">
+          <div class="ctk-sname">Bo‘sh joy (${i+1}/${CLAN_MAX_MEMBERS})</div>
+          <div class="ctk-suser">Yangi a’zo kutilmoqda...</div>
+        </div>
+        <div class="ctk-smoney"><span class="ctk-open-tag">OCHIQ</span></div>
+      </div>`);
+    }
+  }
+  return `<div class="ctk-slots">${rows.join('')}</div>`;
 }
 function normClanId(nm){
   return String(nm||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,18)||'arco';
@@ -4637,16 +4828,17 @@ function normClanId(nm){
 function renderOwnerClansLists(){
   const rows=clanListCache.map(c=>{
     const mArr=Object.values(c.members&&typeof c.members==='object'?c.members:{});
-    const act=mArr.filter(m=>m&&m.status!=='left');
+    const act=getClanActiveMembers(c);
     const left=mArr.filter(m=>m&&m.status==='left');
-    const actNames=act.slice(0,8).map(m=>`${m.id===String(c.ownerId)?'👑':''}${esc(m.username?'@'+m.username:(m.name||m.id))}`).join(', ')||'—';
-    const leftNames=left.slice(0,5).map(m=>esc(m.username?'@'+m.username:(m.name||m.id))).join(', ');
+    const totBal=getClanTotalBalance(c);
+    const actNames=act.slice(0,CLAN_MAX_MEMBERS).map((m,i)=>{const ri=getClanRoleInfo(getClanMemberRole(c,m));const mb=canManageClanMember(c,m)?` <button class="ctk-role-btn inline" data-cid="${esc(c.id)}" data-mid="${esc(m.id)}" onclick="openClanRoleModal(this.dataset.cid,this.dataset.mid)">⚙️</button>`:'';return `${i+1}) ${ri.ico} <b>${esc(ri.short)}</b> · ${esc(fmtClanFullName(m))} (${esc(fmtClanHandle(m))}) · +${fmtS(m.donated||0)} / bal:${fmtS(m.balance||0)}${mb}`;}).join('<br>')||'—';
+    const leftNames=left.slice(0,5).map(m=>esc(fmtClanUser(m))).join(', ');
     return `<div class="vip-row" style="flex-direction:column;align-items:flex-start;gap:3px">
       <div style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px">
         <b style="font-size:11px">🛡️ ${esc(c.name||c.id)}</b>
-        <span style="font-size:9.5px;color:#86efac">✅ ${act.length} · 🚪 ${left.length} · ${fmtS(c.treasury||0)}</span>
+        <span style="font-size:9.3px;color:#86efac">👥 ${act.length}/${CLAN_MAX_MEMBERS} · Xazina: ${fmtS(c.treasury||0)} · Bal: ${fmtS(totBal)}</span>
       </div>
-      <div class="sec-s" style="font-size:9.4px;line-height:1.35"><b>Qo‘shilganlar:</b> ${actNames}${act.length>8?` (+${act.length-8})`:''}</div>
+      <div class="sec-s" style="font-size:9.2px;line-height:1.45">${actNames}</div>
       ${left.length?`<div class="sec-s" style="font-size:9.2px;color:#fca5a5;line-height:1.3"><b>Chiqqanlar:</b> ${leftNames}${left.length>5?` (+${left.length-5})`:''}</div>`:''}
     </div>`;
   }).join('')||`<div class="empty">Hali klanlar yo‘q</div>`;
@@ -4663,9 +4855,11 @@ async function syncAllClans(silent=true){
     if(r&&r.ok){
       const obj=await r.json();
       clanListCache=obj&&typeof obj==='object'?Object.entries(obj).filter(([,v])=>v&&typeof v==='object').map(([id,v])=>({id,...v})).sort((a,b)=>{
-        const am=Object.values(a.members||{}).filter(m=>m&&m.status!=='left').length;
-        const bm=Object.values(b.members||{}).filter(m=>m&&m.status!=='left').length;
-        return bm-am||safeNum(b.treasury)-safeNum(a.treasury);
+        const bt=safeNum(b.treasury),at=safeNum(a.treasury);
+        if(bt!==at)return bt-at;
+        const am=getClanActiveMembers(a).length;
+        const bm=getClanActiveMembers(b).length;
+        return bm-am||getClanTotalBalance(b)-getClanTotalBalance(a);
       }):[];
       if(S.clan&&S.clan.id){
         const found=clanListCache.find(c=>c.id===S.clan.id)||null;
@@ -4675,12 +4869,22 @@ async function syncAllClans(silent=true){
           S.clan.treasury=safeNum(found.treasury,S.clan.treasury||0,1e15);
           const mObj=found.members&&typeof found.members==='object'?found.members:{};
           const actCnt=Object.values(mObj).filter(m=>m&&m.status!=='left').length;
-          S.clan.members=Math.max(1,actCnt);
-          // Backfill pre-v28 member automatically so existing players appear!
+          S.clan.members=Math.max(1,Math.min(CLAN_MAX_MEMBERS,actCnt));
+          // Backfill pre-v28 member OR refresh live balance/fullName/username (throttled 20s)
+          const prof=myClanProfile();
           if(!mObj[myId]){
-            const prof=myClanProfile();prof.joinedAt=Date.now();prof.donated=0;
+            prof.joinedAt=Date.now();prof.donated=0;
             fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/members/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)}).catch(()=>{});
-            mObj[myId]=prof;found.members=mObj;S.clan.members=Object.values(mObj).filter(m=>m&&m.status!=='left').length;
+            mObj[myId]=prof;found.members=mObj;S.clan.members=Math.min(CLAN_MAX_MEMBERS,Object.values(mObj).filter(m=>m&&m.status!=='left').length);
+          }else{
+            const curM=mObj[myId];
+            curM.firstName=prof.firstName;curM.lastName=prof.lastName;curM.fullName=prof.fullName;curM.name=prof.name;
+            curM.username=prof.username;curM.balance=prof.balance;curM.level=prof.level;
+            const nowT=Date.now();
+            if(!window._lastClanBalSync||nowT-window._lastClanBalSync>20000){
+              window._lastClanBalSync=nowT;
+              fetch(`${base}/clans/${encodeURIComponent(S.clan.id)}/members/${encodeURIComponent(myId)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:prof.firstName,lastName:prof.lastName,fullName:prof.fullName,name:prof.name,username:prof.username,level:prof.level,balance:prof.balance,lastSeen:nowT})}).catch(()=>{});
+            }
           }
           // Notify Watch SMS on unseen join/leave event in user's own clan
           const evs=Object.entries(found.events&&typeof found.events==='object'?found.events:{}).map(([k,v])=>({key:k,...v})).sort((a,b)=>safeNum(b.at)-safeNum(a.at));
@@ -4698,6 +4902,7 @@ async function syncAllClans(silent=true){
       }
       renderOwnerClansLists();
       if(hubMode==='clan')renderHubPane();
+      if(typeof window.cwRefreshView==='function')window.cwRefreshView();
     }
   }catch(e){}
   clanLoading=false;
@@ -4711,38 +4916,47 @@ async function createOrJoinClan(forceId,forceName){
   const base=safeHttpsUrl(S.fbUrl)||DEFAULT_FB_URL,now=Date.now();
   const prevCid=S.clan&&S.clan.id&&S.clan.id!==cid?S.clan.id:'';
   const prof=myClanProfile();
-  const nick=prof.username?'@'+prof.username:prof.name;
+  const nick=prof.username?'@'+prof.username:prof.fullName;
   let evType='join';
   if(base){
     try{
-      if(prevCid){
-        await Promise.all([
-          fetch(`${base}/clans/${encodeURIComponent(prevCid)}/members/${encodeURIComponent(myId)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'left',leftAt:now,lastSeen:now})}),
-          fetch(`${base}/clans/${encodeURIComponent(prevCid)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.name,type:'leave',at:now})}),
-        ]).catch(()=>{});
-      }
+      // Check target clan capacity FIRST so user doesn't leave current clan if target is full (6/6)!
       const exR=await fetch(`${base}/clans/${encodeURIComponent(cid)}.json`).catch(()=>null);
       const ex=exR&&exR.ok?await exR.json():null;
       const exMem=ex&&ex.members&&ex.members[myId]?ex.members[myId]:null;
+      const activeCnt=Object.values((ex&&ex.members)||{}).filter(m=>m&&m.status!=='left').length;
+      const alreadyActive=!!(exMem&&exMem.status!=='left');
+      if(!alreadyActive&&activeCnt>=CLAN_MAX_MEMBERS){
+        return toast(`🔒 «${(ex&&ex.name)||nm}» klani to‘lgan (maksimal ${CLAN_MAX_MEMBERS}/${CLAN_MAX_MEMBERS} odam)!`);
+      }
+      if(prevCid){
+        await Promise.all([
+          fetch(`${base}/clans/${encodeURIComponent(prevCid)}/members/${encodeURIComponent(myId)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'left',leftAt:now,lastSeen:now})}),
+          fetch(`${base}/clans/${encodeURIComponent(prevCid)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.fullName,type:'leave',at:now})}),
+        ]).catch(()=>{});
+      }
       if(exMem&&exMem.status==='left')evType='rejoin';
-      const patchMeta={name:(ex&&ex.name)||nm,updatedAt:now};
-      if(!ex||!ex.ownerId){patchMeta.ownerId=String(myId);patchMeta.ownerNick=nick;patchMeta.createdAt=now;}
-      const memPayload={...prof,joinedAt:(exMem&&exMem.joinedAt)||now,donated:safeNum(exMem&&exMem.donated,0,1e15),status:'active'};
+      const patchMeta={name:(ex&&ex.name)||nm,updatedAt:now,maxMembers:CLAN_MAX_MEMBERS};
+      const isCreator=!ex||!ex.ownerId;
+      if(isCreator){patchMeta.ownerId=String(myId);patchMeta.ownerNick=nick;patchMeta.createdAt=now;}
+      const keepRole=isCreator?'leader':(String((ex&&ex.ownerId)||'')===String(myId)?'leader':((exMem&&exMem.role&&exMem.role!=='leader'&&CLAN_ROLES[exMem.role])?exMem.role:'member'));
+      const memPayload={...prof,role:keepRole,joinedAt:(exMem&&exMem.joinedAt)||now,donated:safeNum(exMem&&exMem.donated,0,1e15),status:'active'};
       await Promise.all([
         fetch(`${base}/clans/${encodeURIComponent(cid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(patchMeta)}),
         fetch(`${base}/clans/${encodeURIComponent(cid)}/members/${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(memPayload)}),
-        fetch(`${base}/clans/${encodeURIComponent(cid)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.name,type:evType,at:now})}),
-        fetch(`${base}/owner_ref_sms/c_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:`KLAN · ${nick} → «${patchMeta.name}»`,body:`${evType==='rejoin'?'🔄 QAYTA QO‘SHILDI':'✅ QO‘SHILDI'} | ${prof.name} (ID:${myId})`,inviterId:String((ex&&ex.ownerId)||myId),inviterNick:String((ex&&ex.ownerNick)||nick),inviteeId:String(myId),inviteeNick:nick,inviteeName:prof.name,status:'joined',at:now})}),
+        fetch(`${base}/clans/${encodeURIComponent(cid)}/events/e_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:String(myId),nick,name:prof.fullName,type:evType,at:now})}),
+        fetch(`${base}/owner_ref_sms/c_${now}_${encodeURIComponent(myId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:`KLAN · ${nick} → «${patchMeta.name}»`,body:`${evType==='rejoin'?'🔄 QAYTA QO‘SHILDI':'✅ QO‘SHILDI'} | ${prof.fullName} (ID:${myId})`,inviterId:String((ex&&ex.ownerId)||myId),inviterNick:String((ex&&ex.ownerNick)||nick),inviteeId:String(myId),inviteeNick:nick,inviteeName:prof.fullName,status:'joined',at:now})}),
       ]);
-      S.clan={id:cid,name:patchMeta.name,treasury:safeNum(ex&&ex.treasury,0,1e15),members:Object.values((ex&&ex.members)||{}).filter(m=>m&&m.status!=='left').length+(exMem&&exMem.status!=='left'?0:1),lastClaim:(S.clan&&S.clan.id===cid&&S.clan.lastClaim)||0};
+      const newCount=Math.min(CLAN_MAX_MEMBERS,activeCnt+(alreadyActive?0:1));
+      S.clan={id:cid,name:patchMeta.name,treasury:safeNum(ex&&ex.treasury,0,1e15),members:newCount,lastClaim:(S.clan&&S.clan.id===cid&&S.clan.lastClaim)||0};
     }catch(e){
       S.clan={id:cid,name:nm,treasury:(S.clan&&S.clan.treasury)||0,members:1,lastClaim:0};
     }
   }else{
     S.clan={id:cid,name:nm,treasury:(S.clan&&S.clan.treasury)||0,members:1,lastClaim:0};
   }
-  pushNotif('🛡️ KLAN',`Siz «${S.clan.name}» klaniga qo‘shildingiz!`,'sys');
-  toast(`🛡️ «${S.clan.name}» klaniga qo‘shildingiz!`);
+  pushNotif('🛡️ KLAN',`Siz «${S.clan.name}» klaniga qo‘shildingiz (${S.clan.members}/${CLAN_MAX_MEMBERS})!`,'sys');
+  toast(`🛡️ «${S.clan.name}» klaniga qo‘shildingiz (${S.clan.members}/${CLAN_MAX_MEMBERS})!`);
   save();renderHubPane();syncAllClans(true);
 }
 async function leaveClan(){
@@ -5069,20 +5283,11 @@ function renderHubPane(){
   }else if(hubMode==='clan'){
     const det=clanDetail&&S.clan&&clanDetail.id===S.clan.id?clanDetail:null;
     const allM=Object.values(det&&det.members&&typeof det.members==='object'?det.members:{});
-    const actM=allM.filter(m=>m&&m.status!=='left').sort((a,b)=>(safeNum(b.donated)-safeNum(a.donated))||(safeNum(b.level)-safeNum(a.level)));
+    const actM=det?getClanActiveMembers(det):[];
     const leftM=allM.filter(m=>m&&m.status==='left').sort((a,b)=>safeNum(b.leftAt)-safeNum(a.leftAt));
     const evs=Object.values(det&&det.events&&typeof det.events==='object'?det.events:{}).sort((a,b)=>safeNum(b.at)-safeNum(a.at)).slice(0,15);
-    const actHtml=actM.length?actM.map((m,i)=>{
-      const isLead=det&&String(m.id)===String(det.ownerId);
-      const isMe=String(m.id)===String(myId);
-      return `<div class="vip-row" style="padding:7px 8px;gap:8px">
-        <div style="min-width:0;flex:1">
-          <div style="font-weight:800;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i+1}. ${isLead?'👑 ':''}${esc(fmtClanUser(m))}${isMe?' · <span style="color:#86efac">Siz</span>':''}</div>
-          <div class="sec-s" style="font-size:9.3px">🟢 Qo‘shildi: ${m.joinedAt?fmtDate(m.joinedAt):'—'} · Lv ${safeNum(m.level,1,100)} · ID: ${esc(m.id||'')}</div>
-        </div>
-        <div style="text-align:right;font-size:10px;font-weight:800;color:#ffe58a;white-space:nowrap">+${fmtS(m.donated||0)}<div class="sec-s" style="font-size:8.6px">xazinaga</div></div>
-      </div>`;
-    }).join(''):`<div class="empty">${clanLoading?'A’zolar yuklanmoqda...':'Hali a’zolar ro‘yxati yuklanmadi — 🔄 Yangilash bosing.'}</div>`;
+    const myTotBal=det?getClanTotalBalance(det):safeNum(S.balance,0,1e15);
+    const actHtml=det?renderClanSixSlotsHtml(det,false):`<div class="empty">${clanLoading?'A’zolar yuklanmoqda...':'Hali a’zolar ro‘yxati yuklanmadi — 🔄 Yangilash bosing.'}</div>`;
     const leftHtml=leftM.map(m=>`<div class="vip-row" style="padding:6px 8px;border-color:rgba(248,113,113,.35)">
       <div style="min-width:0;flex:1">
         <div style="font-weight:800;font-size:10.6px;color:#fca5a5">🚪 ${esc(fmtClanUser(m))}</div>
@@ -5091,25 +5296,54 @@ function renderHubPane(){
       <span style="font-size:9px;color:#fca5a5;font-weight:700">CHIQDI</span>
     </div>`).join('');
     const evHtml=evs.map(e=>{
-      const ic=e.type==='leave'?'🚪':e.type==='donate'?'💰':e.type==='rejoin'?'🔄':'✅';
-      const txt=e.type==='leave'?'klanidan chiqdi':e.type==='donate'?`xazinaga +${fmtS(e.amt||0)} qo‘shdi`:e.type==='rejoin'?'qayta qo‘shildi':'klaniga qo‘shildi';
+      const ic=e.type==='leave'?'🚪':e.type==='kick'?'🚫':e.type==='role'?'🎖️':e.type==='donate'?'💰':e.type==='rejoin'?'🔄':'✅';
+      const txt=e.type==='leave'?'klanidan chiqdi':e.type==='kick'?`klanidan chiqarildi (${esc(e.byNick||'Sardor')})`:e.type==='role'?`lavozimi o‘zgardi → <b>${esc(e.roleLabel||e.role||'Oddiy')}</b> (${esc(e.byNick||'Sardor')})`:e.type==='donate'?`xazinaga +${fmtS(e.amt||0)} qo‘shdi`:e.type==='rejoin'?'qayta qo‘shildi':'klaniga qo‘shildi';
       return `<div class="sec-s" style="font-size:9.8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)">${ic} <b>${esc(e.nick||e.name||e.userId)}</b> ${txt} <span style="opacity:.65">· ${fmtDate(e.at)}</span></div>`;
     }).join('');
-    const browseHtml=clanListCache.filter(c=>!S.clan||c.id!==S.clan.id).slice(0,8).map(c=>{
-      const cnt=Object.values(c.members&&typeof c.members==='object'?c.members:{}).filter(m=>m&&m.status!=='left').length;
-      return `<div class="vip-row" style="padding:6px 8px">
-        <div style="min-width:0;flex:1"><b style="font-size:11px">🛡️ ${esc(c.name||c.id)}</b><div class="sec-s" style="font-size:9.2px">✅ ${cnt} ta a’zo · Xazina: ${fmtS(c.treasury||0)}</div></div>
-        <button class="btn em" style="padding:5px 9px;font-size:10px" data-cid="${esc(c.id)}" data-cname="${esc(c.name||c.id)}" onclick="createOrJoinClan(this.dataset.cid,this.dataset.cname)">Kirish</button>
-      </div>`;
+    const topClansHtml=clanListCache.slice(0,20).map((c,idx)=>{
+      const act=getClanActiveMembers(c);
+      const cnt=Math.min(CLAN_MAX_MEMBERS,act.length);
+      const isFull=act.length>=CLAN_MAX_MEMBERS;
+      const isMine=!!(S.clan&&S.clan.id===c.id);
+      const totBal=getClanTotalBalance(c);
+      const rk=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':`#${idx+1}`;
+      return `<details class="ctk-card ${isMine?'mine':''}" ${idx===0||isMine?'open':''}>
+        <summary class="ctk-head">
+          <div class="ctk-rank">${rk}</div>
+          <div class="ctk-meta">
+            <div class="ctk-name">🛡️ ${esc(c.name||c.id)} ${isMine?'<span class="ctk-me-tag">SIZNING</span>':''}</div>
+            <div class="ctk-sub">👥 <b>${cnt}/${CLAN_MAX_MEMBERS}</b> · Xazina: <b>${fmtS(c.treasury||0)}</b> · Jami balans: <b>${fmtS(totBal)}</b></div>
+          </div>
+          ${isMine?`<span class="ctk-pill ok">A’ZOSIZ</span>`:isFull?`<span class="ctk-pill full">6/6 TO‘LA</span>`:`<button class="btn em" style="padding:4px 8px;font-size:9.5px" data-cid="${esc(c.id)}" data-cname="${esc(c.name||c.id)}" onclick="event.preventDefault();event.stopPropagation();createOrJoinClan(this.dataset.cid,this.dataset.cname)">Kirish</button>`}
+        </summary>
+        ${renderClanSixSlotsHtml(c,true)}
+      </details>`;
     }).join('');
-    body=`<div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
-      <div class="sec-h"><div class="sec-t">🛡️ Klan / Jamoa tizimi</div><button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">🔄 Yangilash</button></div>
+    body=`<div class="cw-banner">
+      <div class="cw-banner-top">
+        <div class="cw-b-title">🏆 ARCO TOP KLAN · Haftalik Jang</div>
+        <span class="cw-cd-pill" id="cwBannerStats">6/6 odam</span>
+      </div>
+      <div class="cw-quick-row">
+        <button class="cw-qbtn fire" onclick="openClanWarModal()">⚔️ ARCO TOP KLAN &amp; Jang</button>
+        <button class="cw-qbtn aid" onclick="cwClaimDailyAid()">🎁 Kunlik Yordam</button>
+      </div>
+    </div>
+    <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:8px">
+      <div class="sec-h"><div class="sec-t">🏆 ARCO TOP KLAN · Jamoa tizimi</div><button class="btn" style="padding:4px 8px;font-size:10px" onclick="syncAllClans(false)">🔄 Yangilash</button></div>
       ${S.clan?`<div class="hub-card" style="gap:6px">
         <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
           <b style="font-size:13px">🛡️ ${esc(S.clan.name)}</b>
-          <span style="font-size:10px;color:#86efac;font-weight:800">✅ ${actM.length||S.clan.members||1} faol · 🚪 ${leftM.length} chiqqan</span>
+          <span style="font-size:10px;color:#86efac;font-weight:800">👥 ${Math.min(CLAN_MAX_MEMBERS,actM.length||S.clan.members||1)}/${CLAN_MAX_MEMBERS} odam · 🚪 ${leftM.length}</span>
         </div>
-        <span>Umumiy xazina: <b>${fmt(S.clan.treasury||0)} $ARCO</b></span>
+        <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10.5px">
+          <span>💰 Xazina: <b>${fmt(S.clan.treasury||0)} $ARCO</b></span>
+          <span>🏦 A’zolar balansi: <b>${fmtS(myTotBal)}</b></span>
+        </div>
+        ${det?`<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.8px;flex-wrap:wrap">
+          <span>Lavozimingiz: ${renderClanRoleBadge(det,det.members&&det.members[myId]?det.members[myId]:{id:myId,role:getMyClanRole(det)})}</span>
+          ${getActorClanPower(det)>=4?'<span style="color:#fde68a;font-weight:800">⚙️ A’zo yonidagi tugmadan lavozim bering</span>':''}
+        </div>`:''}
         <div style="display:flex;gap:5px;flex-wrap:wrap">
           <button class="btn" style="flex:1;padding:6px 7px;font-size:10.5px" onclick="donateClan(10000)">+10K</button>
           <button class="btn" style="flex:1;padding:6px 7px;font-size:10.5px" onclick="donateClan(50000)">+50K</button>
@@ -5118,8 +5352,16 @@ function renderHubPane(){
         </div>
       </div>
       <div class="hub-card" style="gap:5px">
-        <div class="sec-t" style="font-size:11.5px;color:#86efac">👥 Qo‘shilganlar — Faol a’zolar (${actM.length})</div>
-        <div class="vip-list" style="max-height:200px">${actHtml}</div>
+        <div class="sec-t" style="font-size:11.5px;color:#86efac">👥 Klan tarkibi (${Math.min(CLAN_MAX_MEMBERS,actM.length)}/${CLAN_MAX_MEMBERS} · Lavozim, Ism, @user, Pul)</div>
+        <div class="ctk-legend">
+          <span class="ctk-role r-leader">👑 Sardor</span>
+          <span class="ctk-role r-co_leader">⚔️ Zamestitel</span>
+          <span class="ctk-role r-senior">🎖️ Starshiy</span>
+          <span class="ctk-role r-elite">⭐ Elita</span>
+          <span class="ctk-role r-member">🛡️ Oddiy</span>
+          <span class="ctk-role r-spectator">👁️ Zritel</span>
+        </div>
+        ${actHtml}
       </div>
       ${leftM.length?`<div class="hub-card" style="gap:5px;border-color:rgba(248,113,113,.35)">
         <div class="sec-t" style="font-size:11.5px;color:#fca5a5">🚪 Chiqib ketganlar (${leftM.length})</div>
@@ -5128,10 +5370,13 @@ function renderHubPane(){
       ${evHtml?`<div class="hub-card" style="gap:3px">
         <div class="sec-t" style="font-size:11.2px;color:#93c5fd">📩 Klan Tarixi (Kim qo‘shildi / chiqdi)</div>
         <div style="max-height:130px;overflow:auto">${evHtml}</div>
-      </div>`:''}`:'<div class="sec-s">Hozircha klanga qo‘shilmagansiz — quyidagi ro‘yxatdan tanlang yoki yangi klan yarating!</div>'}
+      </div>`:''}`:'<div class="sec-s">Hozircha klanga qo‘shilmagansiz — quyidagi <b>ARCO TOP KLAN</b> ro‘yxatidan tanlang yoki yangi klan yarating (har klanda 6 ta odam)!</div>'}
       <input class="search" id="clanNameInp" maxlength="22" placeholder="Klan nomi (yaratish / qo‘shilish)...">
-      <button class="btn em" onclick="createOrJoinClan()">🛡️ Klan yaratish / kirish</button>
-      ${browseHtml?`<div class="hub-card" style="gap:5px"><div class="sec-t" style="font-size:11.2px">🌐 Barcha klanlar</div><div class="vip-list" style="max-height:160px">${browseHtml}</div></div>`:''}
+      <button class="btn em" onclick="createOrJoinClan()">🛡️ Klan yaratish / kirish (maks 6 odam)</button>
+      ${topClansHtml?`<div class="hub-card" style="gap:6px">
+        <div class="sec-t" style="font-size:11.5px;color:#fde047">🏆 ARCO TOP KLAN · Top Klanlar (${clanListCache.length})</div>
+        <div class="ctk-list">${topClansHtml}</div>
+      </div>`:`<div class="sec-s">${clanLoading?'ARCO TOP KLAN yuklanmoqda...':'Hali klanlar yo‘q — birinchi bo‘lib yarating!'}</div>`}
     </div>`;
   }else if(hubMode==='boss'){
     const pct=Math.max(0,Math.min(100,(bossHpCur/bossHpMax)*100));
@@ -6116,8 +6361,8 @@ function playNext(){if(!S.musicOn||!audioCtx)return;const[f,d]=MELODY[nIdx++%MEL
 function ensureMusicAuto(){if(mStart||!S.musicOn)return;mStart=true;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playNext();}catch(e){}}
 function toggleMusic(){S.musicOn=!S.musicOn;$('soundBtn').classList.toggle('muted',!S.musicOn);if(S.musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}mStart=true;clearTimeout(mTimer);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();playNext();toast('Musiqa yoqildi 🎵');}else{clearTimeout(mTimer);toast('Musiqa o‘chirildi 🔇');}if(typeof window.syncArcoMediaSession==='function')window.syncArcoMediaSession();save();}
 document.addEventListener('pointerdown',ensureMusicAuto,{once:true});
-(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const drSmoke=[],drFire=[],drEmbers=[];const coverMap=(u,v)=>{const ir=9/16,vr=W/(H||1);let dw,dh,ox,oy;if(vr>ir){dw=W;dh=W/ir;ox=0;oy=(H-dh)*.5;}else{dh=H;dw=H*ir;ox=(W-dw)*.5;oy=0;}return {x:ox+u*dw,y:oy+v*dh,dw,dh};};const resetEmber=e=>{const b=coverMap(.12+Math.random()*.76,.56+Math.random()*.42);e.x=b.x;e.y=b.y;e.vx=(Math.random()-.5)*.9;e.vy=-.7-Math.random()*2.1;e.r=1.1+Math.random()*2.8;e.a=.45+Math.random()*.55;e.life=0;e.max=90+Math.random()*130;e.c=Math.random();return e;};for(let i=0;i<46;i++){const e=resetEmber({});e.life=Math.random()*e.max;e.y-=e.life*.9;drEmbers.push(e);}const drawDragon=()=>{const roar=Math.max(0,Math.sin(t*1.35)-.35)*1.55;const pulse=.78+.22*Math.sin(t*4.6)+.14*Math.sin(t*11.3);const glPts=[[0.56,0.36,0.22],[0.62,0.44,0.20],[0.78,0.48,0.24],[0.26,0.47,0.22],[0.32,0.56,0.18]];ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<glPts.length;i++){const p=coverMap(glPts[i][0],glPts[i][1]),rad=p.dw*glPts[i][2]*(.92+.18*Math.sin(t*(3.1+i*.7)+i));const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);g.addColorStop(0,'rgba(255,195,88,'+((0.20+0.12*roar)*pulse).toFixed(3)+')');g.addColorStop(.42,'rgba(234,88,12,'+((0.12+0.08*roar)*pulse).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.283);ctx.fill();}const mouth=coverMap(0.355,0.405),sc=Math.max(.55,mouth.dw/430);const mGlow=ctx.createRadialGradient(mouth.x,mouth.y,0,mouth.x,mouth.y,44*sc*(1+.45*roar));mGlow.addColorStop(0,'rgba(255,244,184,'+(.55+.28*roar).toFixed(3)+')');mGlow.addColorStop(.38,'rgba(251,146,60,'+(.42+.2*roar).toFixed(3)+')');mGlow.addColorStop(1,'rgba(234,88,12,0)');ctx.fillStyle=mGlow;ctx.beginPath();ctx.arc(mouth.x,mouth.y,44*sc*(1+.45*roar),0,6.283);ctx.fill();ctx.restore();if(drSmoke.length<38&&Math.random()<(.48+.36*roar)){drSmoke.push({x:mouth.x-4*sc,y:mouth.y+2*sc,vx:-(1.1+Math.random()*1.45+roar*.9)*sc,vy:-(.28+Math.random()*.82)*sc,r:(9+Math.random()*9)*sc,life:0,max:76+Math.random()*58,seed:Math.random()*6.28,hot:Math.random()<.72});}if(drFire.length<26&&Math.random()<(.58+.40*roar)){drFire.push({x:mouth.x+2*sc,y:mouth.y+1*sc,vx:-(1.9+Math.random()*2.5+roar*1.6)*sc,vy:(.18+(Math.random()-.36)*.95)*sc,r:(6+Math.random()*8.5)*sc,life:0,max:22+Math.random()*18+roar*9,seed:Math.random()*6.28});}for(let i=drSmoke.length-1;i>=0;i--){const s=drSmoke[i];s.life++;const p=s.life/s.max;if(p>=1){drSmoke.splice(i,1);continue;}s.x+=s.vx+Math.sin(t*2.4+s.seed+p*4)*.45*sc;s.y+=s.vy-.26*sc;s.r+=(.58+.42*p)*sc;const al=(p<.18?p/.18:1-Math.pow((p-.18)/.82,1.35))*(.36+.14*roar);const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);if(p<.28&&s.hot){const k=1-p/.28;g.addColorStop(0,'rgba('+Math.round(92+160*k)+','+Math.round(62+85*k)+','+Math.round(52+24*k)+','+(al*.95).toFixed(3)+')');g.addColorStop(.55,'rgba(72,48,42,'+(al*.62).toFixed(3)+')');}else{g.addColorStop(0,'rgba(84,68,66,'+(al*.72).toFixed(3)+')');g.addColorStop(.52,'rgba(44,34,34,'+(al*.45).toFixed(3)+')');}g.addColorStop(1,'rgba(18,12,12,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}ctx.save();ctx.globalCompositeOperation='lighter';for(let i=drFire.length-1;i>=0;i--){const f=drFire[i];f.life++;const p=f.life/f.max;if(p>=1){drFire.splice(i,1);continue;}f.x+=f.vx;f.y+=f.vy+Math.sin(t*14+f.seed)*.55*sc;f.r+=(p<.3?.42:-.18)*sc;if(f.r<1)continue;const al=(1-p)*(.78+.22*roar);const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);if(p<.35){g.addColorStop(0,'rgba(255,250,210,'+al.toFixed(3)+')');g.addColorStop(.48,'rgba(251,146,60,'+(al*.8).toFixed(3)+')');g.addColorStop(1,'rgba(220,38,38,0)');}else{g.addColorStop(0,'rgba(251,146,60,'+(al*.9).toFixed(3)+')');g.addColorStop(.5,'rgba(220,38,38,'+(al*.65).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');}ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}for(let i=0;i<drEmbers.length;i++){const e=drEmbers[i];e.life++;e.x+=e.vx+Math.sin(t*2.6+e.c*8)*.55;e.y+=e.vy;if(e.life>=e.max||e.y<-20){resetEmber(e);continue;}const p=e.life/e.max,al=e.a*(p<.15?p/.15:1-p)*(.75+.25*Math.sin(t*9+i));ctx.fillStyle=e.c<.33?'rgba(254,240,138,'+al.toFixed(3)+')':e.c<.68?'rgba(251,146,60,'+al.toFixed(3)+')':'rgba(239,68,68,'+al.toFixed(3)+')';ctx.beginPath();ctx.arc(e.x,e.y,e.r*(.7+.4*(1-p)),0,6.283);ctx.fill();}ctx.restore();};const nyFl=Array.from({length:64},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:.9+Math.random()*2.5,vy:.35+Math.random()*.95,vx:-.25+Math.random()*.5,a:.30+Math.random()*.58,star:i%8===0,rot:Math.random()*6.28}));const drawGlobalSnow=()=>{ctx.save();for(const sf of nyFl){sf.y+=sf.vy;sf.x+=sf.vx+Math.sin(t*1.1+sf.rot)*.28;sf.rot+=.01;if(sf.y>H+10){sf.y=-8;sf.x=Math.random()*W;}if(sf.x<-10)sf.x=W+8;if(sf.x>W+10)sf.x=-8;ctx.globalAlpha=sf.a*(.78+.22*Math.sin(t*3+sf.rot));ctx.save();ctx.translate(sf.x,sf.y);ctx.rotate(sf.rot);if(sf.star){ctx.strokeStyle='#eef9ff';ctx.lineWidth=.95;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-sf.r*2.1,0);ctx.lineTo(sf.r*2.1,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#ffffff';ctx.shadowBlur=4;ctx.shadowColor='rgba(220,245,255,.55)';ctx.beginPath();ctx.arc(0,0,sf.r,0,6.283);ctx.fill();}ctx.restore();}ctx.restore();};const draw=()=>{t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';if(fx==='dragon'){drawDragon();drawGlobalSnow();requestAnimationFrame(draw);return;}if(fx==='absolute10k'){ctx.save();const cx=W*0.5,cy=H*0.36;ctx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const a=t*0.18+i*(6.283/14);const g=ctx.createLinearGradient(cx,cy,cx+Math.cos(a)*W*0.95,cy+Math.sin(a)*H*0.7);g.addColorStop(0,'rgba(253,224,71,0.16)');g.addColorStop(0.45,'rgba(56,189,248,0.06)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.strokeStyle=g;ctx.lineWidth=16+8*Math.sin(t*1.8+i);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*W*0.95,cy+Math.sin(a)*H*0.7);ctx.stroke();}for(let r=0;r<2;r++){ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*(0.26+r*0.09)+Math.sin(t*2+r)*6,t*(r?-0.4:0.55),t*(r?-0.4:0.55)+4.1);ctx.strokeStyle=r?'rgba(56,189,248,0.42)':'rgba(253,224,71,0.58)';ctx.lineWidth=r?2.2:3.2;ctx.stroke();}for(const f of fl){f.y-=f.vy*1.15;f.x+=Math.sin(t*1.7+f.rt)*0.7;if(f.y<-16){f.y=H+12;f.x=Math.random()*W;}const al=f.a*(0.65+0.35*Math.sin(t*4+f.rt));ctx.globalAlpha=al;ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#38bdf8':f.c===2?'#f59e0b':'#ffffff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*1.25,0,6.283);ctx.fill();}ctx.restore();drawGlobalSnow();requestAnimationFrame(draw);return;}if(fx==='supernova'){ctx.save();const cx=W*0.5,cy=H*0.40;ctx.globalCompositeOperation='lighter';const pg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.42);pg.addColorStop(0,'rgba(186,230,253,0.22)');pg.addColorStop(0.45,'rgba(147,51,234,0.14)');pg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*0.42,0,6.283);ctx.fill();for(const f of fl){f.ang+=0.011+(f.c*0.004);const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.64);ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#38bdf8':f.c===1?'#c084fc':f.c===2?'#fde047':'#ffffff';ctx.beginPath();ctx.arc(px,py,f.r*1.3,0,6.283);ctx.fill();}ctx.restore();drawGlobalSnow();requestAnimationFrame(draw);return;}for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.shadowBlur=10;ctx.shadowColor='#f97316';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.shadowBlur=14;ctx.shadowColor='#38bdf8';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}if(fx!=='snow')drawGlobalSnow();requestAnimationFrame(draw);};draw();})();
-setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);renderTop();if($('v-themes')&&$('v-themes').classList.contains('active')&&$('themeAuraSubPane')&&$('themeAuraSubPane').style.display!=='none'&&$('auraNightBanner'))renderAuraNightBanner();},1000);
+(()=>{const cv=$('snow'),ctx=cv.getContext('2d');let W=0,H=0,t=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);const fl=Array.from({length:80},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,vy:.38+Math.random()*.9,vx:-.3+Math.random()*.6,a:.32+Math.random()*.58,s:i%9===0,rt:Math.random()*6.28,c:i%4,ang:Math.random()*6.283,rad:60+Math.random()*220}));const drSmoke=[],drFire=[],drEmbers=[];const coverMap=(u,v)=>{const ir=9/16,vr=W/(H||1);let dw,dh,ox,oy;if(vr>ir){dw=W;dh=W/ir;ox=0;oy=(H-dh)*.5;}else{dh=H;dw=H*ir;ox=(W-dw)*.5;oy=0;}return {x:ox+u*dw,y:oy+v*dh,dw,dh};};const resetEmber=e=>{const b=coverMap(.12+Math.random()*.76,.56+Math.random()*.42);e.x=b.x;e.y=b.y;e.vx=(Math.random()-.5)*.9;e.vy=-.7-Math.random()*2.1;e.r=1.1+Math.random()*2.8;e.a=.45+Math.random()*.55;e.life=0;e.max=90+Math.random()*130;e.c=Math.random();return e;};for(let i=0;i<46;i++){const e=resetEmber({});e.life=Math.random()*e.max;e.y-=e.life*.9;drEmbers.push(e);}const drawDragon=()=>{const roar=Math.max(0,Math.sin(t*1.35)-.35)*1.55;const pulse=.78+.22*Math.sin(t*4.6)+.14*Math.sin(t*11.3);const glPts=[[0.56,0.36,0.22],[0.62,0.44,0.20],[0.78,0.48,0.24],[0.26,0.47,0.22],[0.32,0.56,0.18]];ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<glPts.length;i++){const p=coverMap(glPts[i][0],glPts[i][1]),rad=p.dw*glPts[i][2]*(.92+.18*Math.sin(t*(3.1+i*.7)+i));const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);g.addColorStop(0,'rgba(255,195,88,'+((0.20+0.12*roar)*pulse).toFixed(3)+')');g.addColorStop(.42,'rgba(234,88,12,'+((0.12+0.08*roar)*pulse).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.283);ctx.fill();}const mouth=coverMap(0.355,0.405),sc=Math.max(.55,mouth.dw/430);const mGlow=ctx.createRadialGradient(mouth.x,mouth.y,0,mouth.x,mouth.y,44*sc*(1+.45*roar));mGlow.addColorStop(0,'rgba(255,244,184,'+(.55+.28*roar).toFixed(3)+')');mGlow.addColorStop(.38,'rgba(251,146,60,'+(.42+.2*roar).toFixed(3)+')');mGlow.addColorStop(1,'rgba(234,88,12,0)');ctx.fillStyle=mGlow;ctx.beginPath();ctx.arc(mouth.x,mouth.y,44*sc*(1+.45*roar),0,6.283);ctx.fill();ctx.restore();if(drSmoke.length<38&&Math.random()<(.48+.36*roar)){drSmoke.push({x:mouth.x-4*sc,y:mouth.y+2*sc,vx:-(1.1+Math.random()*1.45+roar*.9)*sc,vy:-(.28+Math.random()*.82)*sc,r:(9+Math.random()*9)*sc,life:0,max:76+Math.random()*58,seed:Math.random()*6.28,hot:Math.random()<.72});}if(drFire.length<26&&Math.random()<(.58+.40*roar)){drFire.push({x:mouth.x+2*sc,y:mouth.y+1*sc,vx:-(1.9+Math.random()*2.5+roar*1.6)*sc,vy:(.18+(Math.random()-.36)*.95)*sc,r:(6+Math.random()*8.5)*sc,life:0,max:22+Math.random()*18+roar*9,seed:Math.random()*6.28});}for(let i=drSmoke.length-1;i>=0;i--){const s=drSmoke[i];s.life++;const p=s.life/s.max;if(p>=1){drSmoke.splice(i,1);continue;}s.x+=s.vx+Math.sin(t*2.4+s.seed+p*4)*.45*sc;s.y+=s.vy-.26*sc;s.r+=(.58+.42*p)*sc;const al=(p<.18?p/.18:1-Math.pow((p-.18)/.82,1.35))*(.36+.14*roar);const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);if(p<.28&&s.hot){const k=1-p/.28;g.addColorStop(0,'rgba('+Math.round(92+160*k)+','+Math.round(62+85*k)+','+Math.round(52+24*k)+','+(al*.95).toFixed(3)+')');g.addColorStop(.55,'rgba(72,48,42,'+(al*.62).toFixed(3)+')');}else{g.addColorStop(0,'rgba(84,68,66,'+(al*.72).toFixed(3)+')');g.addColorStop(.52,'rgba(44,34,34,'+(al*.45).toFixed(3)+')');}g.addColorStop(1,'rgba(18,12,12,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();}ctx.save();ctx.globalCompositeOperation='lighter';for(let i=drFire.length-1;i>=0;i--){const f=drFire[i];f.life++;const p=f.life/f.max;if(p>=1){drFire.splice(i,1);continue;}f.x+=f.vx;f.y+=f.vy+Math.sin(t*14+f.seed)*.55*sc;f.r+=(p<.3?.42:-.18)*sc;if(f.r<1)continue;const al=(1-p)*(.78+.22*roar);const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);if(p<.35){g.addColorStop(0,'rgba(255,250,210,'+al.toFixed(3)+')');g.addColorStop(.48,'rgba(251,146,60,'+(al*.8).toFixed(3)+')');g.addColorStop(1,'rgba(220,38,38,0)');}else{g.addColorStop(0,'rgba(251,146,60,'+(al*.9).toFixed(3)+')');g.addColorStop(.5,'rgba(220,38,38,'+(al*.65).toFixed(3)+')');g.addColorStop(1,'rgba(127,29,29,0)');}ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}for(let i=0;i<drEmbers.length;i++){const e=drEmbers[i];e.life++;e.x+=e.vx+Math.sin(t*2.6+e.c*8)*.55;e.y+=e.vy;if(e.life>=e.max||e.y<-20){resetEmber(e);continue;}const p=e.life/e.max,al=e.a*(p<.15?p/.15:1-p)*(.75+.25*Math.sin(t*9+i));ctx.fillStyle=e.c<.33?'rgba(254,240,138,'+al.toFixed(3)+')':e.c<.68?'rgba(251,146,60,'+al.toFixed(3)+')':'rgba(239,68,68,'+al.toFixed(3)+')';ctx.beginPath();ctx.arc(e.x,e.y,e.r*(.7+.4*(1-p)),0,6.283);ctx.fill();}ctx.restore();};const nyFl=Array.from({length:64},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:.9+Math.random()*2.5,vy:.35+Math.random()*.95,vx:-.25+Math.random()*.5,a:.30+Math.random()*.58,star:i%8===0,rot:Math.random()*6.28}));const drawGlobalSnow=()=>{ctx.save();for(const sf of nyFl){sf.y+=sf.vy;sf.x+=sf.vx+Math.sin(t*1.1+sf.rot)*.28;sf.rot+=.01;if(sf.y>H+10){sf.y=-8;sf.x=Math.random()*W;}if(sf.x<-10)sf.x=W+8;if(sf.x>W+10)sf.x=-8;ctx.globalAlpha=sf.a*(.78+.22*Math.sin(t*3+sf.rot));ctx.save();ctx.translate(sf.x,sf.y);ctx.rotate(sf.rot);if(sf.star){ctx.strokeStyle='#eef9ff';ctx.lineWidth=.95;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-sf.r*2.1,0);ctx.lineTo(sf.r*2.1,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(0,0,sf.r,0,6.283);ctx.fill();}ctx.restore();}ctx.restore();};const draw=()=>{if(document.hidden){requestAnimationFrame(draw);return;}if(window._arcoLastTapMs&&Date.now()-window._arcoLastTapMs<220){requestAnimationFrame(draw);return;}t+=0.016;ctx.clearRect(0,0,W,H);const fx=(getTheme()&&getTheme().fx)||'snow';if(fx==='dragon'){drawDragon();drawGlobalSnow();requestAnimationFrame(draw);return;}if(fx==='absolute10k'){ctx.save();const cx=W*0.5,cy=H*0.36;ctx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const a=t*0.18+i*(6.283/14);const g=ctx.createLinearGradient(cx,cy,cx+Math.cos(a)*W*0.95,cy+Math.sin(a)*H*0.7);g.addColorStop(0,'rgba(253,224,71,0.16)');g.addColorStop(0.45,'rgba(56,189,248,0.06)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.strokeStyle=g;ctx.lineWidth=16+8*Math.sin(t*1.8+i);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*W*0.95,cy+Math.sin(a)*H*0.7);ctx.stroke();}for(let r=0;r<2;r++){ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*(0.26+r*0.09)+Math.sin(t*2+r)*6,t*(r?-0.4:0.55),t*(r?-0.4:0.55)+4.1);ctx.strokeStyle=r?'rgba(56,189,248,0.42)':'rgba(253,224,71,0.58)';ctx.lineWidth=r?2.2:3.2;ctx.stroke();}for(const f of fl){f.y-=f.vy*1.15;f.x+=Math.sin(t*1.7+f.rt)*0.7;if(f.y<-16){f.y=H+12;f.x=Math.random()*W;}const al=f.a*(0.65+0.35*Math.sin(t*4+f.rt));ctx.globalAlpha=al;ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#38bdf8':f.c===2?'#f59e0b':'#ffffff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*1.25,0,6.283);ctx.fill();}ctx.restore();drawGlobalSnow();requestAnimationFrame(draw);return;}if(fx==='supernova'){ctx.save();const cx=W*0.5,cy=H*0.40;ctx.globalCompositeOperation='lighter';const pg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.42);pg.addColorStop(0,'rgba(186,230,253,0.22)');pg.addColorStop(0.45,'rgba(147,51,234,0.14)');pg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*0.42,0,6.283);ctx.fill();for(const f of fl){f.ang+=0.011+(f.c*0.004);const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.64);ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#38bdf8':f.c===1?'#c084fc':f.c===2?'#fde047':'#ffffff';ctx.beginPath();ctx.arc(px,py,f.r*1.3,0,6.283);ctx.fill();}ctx.restore();drawGlobalSnow();requestAnimationFrame(draw);return;}for(const f of fl){if(fx==='vortex'){f.ang+=0.008+(f.c*0.003);const cx=W*0.5,cy=H*0.44;const px=cx+Math.cos(f.ang)*f.rad,py=cy+Math.sin(f.ang)*(f.rad*0.72);ctx.save();ctx.globalAlpha=f.a;ctx.fillStyle=f.c===0?'#c084fc':f.c===1?'#38bdf8':f.c===2?'#fde047':'#f472b6';ctx.beginPath();ctx.arc(px,py,f.r*1.1,0,6.283);ctx.fill();ctx.restore();continue;}if(fx==='meteors'){f.x-=f.vy*3.2+1.2;f.y+=f.vy*2.6+1.1;if(f.y>H+40||f.x<-40){f.x=Math.random()*W*1.4;f.y=-20-Math.random()*160;}ctx.save();ctx.globalAlpha=f.a;const g=ctx.createLinearGradient(f.x,f.y,f.x+32,f.y-26);g.addColorStop(0,f.c===0?'#fef08a':f.c===1?'#bae6fd':'#e9d5ff');g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=f.r*0.9;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+32,f.y-26);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r*0.8,0,6.283);ctx.fill();ctx.restore();continue;}f.y+=(fx==='sun'||fx==='crown'||fx==='embers'||fx==='divine')?-f.vy*(fx==='embers'?1.35:.62):f.vy;f.x+=f.vx+Math.sin(f.y*.018+t)*(fx==='leaves'?.45:fx==='embers'?.65:.2);f.rt+=fx==='leaves'?.02:.012;if(f.y>H+12){f.y=-8;f.x=Math.random()*W;}if(f.y<-14){f.y=H+8;f.x=Math.random()*W;}if(f.x<-12)f.x=W+8;if(f.x>W+12)f.x=-8;ctx.save();ctx.globalAlpha=fx==='lightning'?f.a*(0.4+0.6*Math.abs(Math.sin(t*5+f.rt))):f.a;ctx.translate(f.x,f.y);ctx.rotate(f.rt);if(fx==='embers'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#fb923c':'#ef4444';ctx.beginPath();ctx.arc(0,0,f.r*1.15,0,6.283);ctx.fill();}else if(fx==='prism'||fx==='aurora'){ctx.fillStyle=f.c===0?'#22d3ee':f.c===1?'#e879f9':f.c===2?'#fde047':'#34d399';ctx.beginPath();ctx.arc(0,0,f.r*(1.25+0.4*Math.sin(t*3+f.rt)),0,6.283);ctx.fill();}else if(fx==='divine'){ctx.fillStyle=f.c===0?'#fef08a':f.c===1?'#ffffff':'#e9d5ff';ctx.beginPath();ctx.moveTo(0,-f.r*2.1);ctx.lineTo(f.r*0.55,-f.r*0.55);ctx.lineTo(f.r*2.1,0);ctx.lineTo(f.r*0.55,f.r*0.55);ctx.lineTo(0,f.r*2.1);ctx.lineTo(-f.r*0.55,f.r*0.55);ctx.lineTo(-f.r*2.1,0);ctx.lineTo(-f.r*0.55,-f.r*0.55);ctx.closePath();ctx.fill();}else if(fx==='lightning'){ctx.fillStyle=f.c%2?'#38bdf8':'#fde047';ctx.beginPath();ctx.arc(0,0,f.r*1.2,0,6.283);ctx.fill();}else if(fx==='crown'){ctx.fillStyle=f.c===0?'#f5cf6b':f.c===1?'#fff3b8':'#fb7185';ctx.beginPath();ctx.moveTo(0,-f.r*1.8);ctx.lineTo(f.r*1.1,0);ctx.lineTo(0,f.r*1.8);ctx.lineTo(-f.r*1.1,0);ctx.closePath();ctx.fill();}else if(fx==='petals'){ctx.fillStyle=f.c===0?'#ffb7d5':f.c===1?'#ffd6e8':'#f472b6';ctx.beginPath();ctx.ellipse(0,0,f.r*1.9,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='leaves'){ctx.fillStyle=f.c===0?'#f97316':f.c===1?'#fbbf24':'#dc2626';ctx.beginPath();ctx.ellipse(0,0,f.r*2.2,f.r*.95,0,0,6.283);ctx.fill();}else if(fx==='sun'){ctx.fillStyle=f.c===0?'#fef08a':'#bae6fd';ctx.beginPath();ctx.arc(0,0,f.r*1.05,0,6.283);ctx.fill();}else if(f.s){ctx.strokeStyle='#dff8ec';ctx.lineWidth=.9;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*2,0);ctx.lineTo(f.r*2,0);ctx.stroke();ctx.rotate(Math.PI/3);}}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}ctx.restore();}if(fx!=='snow')drawGlobalSnow();requestAnimationFrame(draw);};draw();})();
+setInterval(()=>{S.playTime++;const p=getPPH();if(p>0&&safeNum(S.batPct,0,100)>0){const cfg=getBatCfg(),drain=1/(cfg.minPerPct*60);S.batPct=Math.max(0,safeNum(S.batPct,0,100)-drain);const g=p/3600;S.balance+=g;S.totalEarned+=g;}if(S.energy<S.maxEnergy)S.energy=Math.min(S.maxEnergy,S.energy+3);if(!window._arcoLastTapMs||Date.now()-window._arcoLastTapMs>420)renderTop();if($('v-themes')&&$('v-themes').classList.contains('active')&&$('themeAuraSubPane')&&$('themeAuraSubPane').style.display!=='none'&&$('auraNightBanner'))renderAuraNightBanner();},1000);
 setInterval(save,5000);
 setInterval(()=>{tickMarketPrices();if($('shopBankPane')&&$('shopBankPane').style.display!=='none'&&bankSubMode==='market')renderBankPane();},2500);
 if(isAuthedCloud){hydrateFromCloud().finally(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);setTimeout(pushScore,1800);setInterval(pushScore,20000);setInterval(()=>{syncConfigAndStatus();syncIncomingTransfers();if(isOwner)claimOwnerTreasury(false);},30000);if(hasRealTg){registerReferral().finally(syncReferrals);setInterval(syncReferrals,45000);}});setTimeout(()=>checkVipGrant(true),3200);}else{syncConfigAndStatus();}
@@ -9903,6 +10148,7 @@ async function checkAppVersionUpdate(manual){
         <button class="lc-sbtn gold" id="lcLockBtn" onclick="chatToggleLock()">🔒 Yopish</button>
         <button class="lc-sbtn" onclick="chatTogglePinInput()">📌 E'lon</button>
         <button class="lc-sbtn" onclick="chatToggleBanBox()">🚫 Banlar</button>
+        <button class="lc-sbtn gold" id="lcAutoJrBtn" onclick="chatToggleAutoApprove()" title="Telegram zayavkalarni srazu qabul qilish">✅ Zayavka: ON</button>
         <button class="lc-sbtn red" id="lcClearBtn" onclick="chatClearConfirm()">🧹 Tozalash</button>
       </div>
       <div class="lc-inline-panel" id="lcPinPanel">
@@ -9931,7 +10177,13 @@ async function checkAppVersionUpdate(manual){
   const isChatOwner = () => (typeof isOwner !== 'undefined' && isOwner) || (typeof myId !== 'undefined' && typeof OWNER_ID !== 'undefined' && String(myId) === String(OWNER_ID));
   const isChatStaff = () => isChatOwner() || (typeof isAdminUser === 'function' && typeof myId !== 'undefined' && isAdminUser(myId));
 
-  let _msgs = [], _meta = { locked: false, pinned: null }, _bans = {}, _pollIv = null, _lastSend = 0, _anonChan = false, _clearArmed = false, _clearTimer = null;
+  let _msgs = [], _meta = { locked: false, pinned: null }, _bans = {}, _autoJr = { enabled: true, notify: true }, _pollIv = null, _lastSend = 0, _anonChan = false, _clearArmed = false, _clearTimer = null;
+  function renderAutoJrBtn(){
+    const b = document.getElementById('lcAutoJrBtn');
+    if (!b) return;
+    b.textContent = _autoJr.enabled ? '✅ Zayavka: ON' : '⏸ Zayavka: OFF';
+    b.classList.toggle('gold', !!_autoJr.enabled);
+  }
 
   function renderHeaderDot(){
     const dot = document.getElementById('commChatHdrDot');
@@ -10053,10 +10305,11 @@ async function checkAppVersionUpdate(manual){
   async function fetchChat(){
     const b = fb(); if (!b) return;
     try {
-      const [rm, rt, rb] = await Promise.all([
+      const [rm, rt, rb, rjr] = await Promise.all([
         fetch(`${b}/community_chat/messages.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null),
         fetch(`${b}/community_chat/meta.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null),
-        fetch(`${b}/community_chat/banned.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null)
+        fetch(`${b}/community_chat/banned.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null),
+        fetch(`${b}/config/auto_approve.json?t=${Date.now()}`, {cache:'no-store'}).catch(()=>null)
       ]);
       if (rm && rm.ok) {
         const obj = await rm.json();
@@ -10072,6 +10325,13 @@ async function checkAppVersionUpdate(manual){
         const bans = await rb.json();
         _bans = (bans && typeof bans === 'object') ? bans : {};
       }
+      if (rjr && rjr.ok) {
+        const jr = await rjr.json();
+        if (jr && typeof jr === 'object') {
+          _autoJr = { enabled: jr.enabled !== false, notify: jr.notify !== false };
+        }
+      }
+      renderAutoJrBtn();
       renderChat();
     } catch(e){}
   }
@@ -10121,6 +10381,18 @@ async function checkAppVersionUpdate(manual){
     if (!isChatStaff()) return;
     _anonChan = !_anonChan;
     renderChat();
+  };
+  window.chatToggleAutoApprove = async function(){
+    if (!isChatStaff()) return toast('Faqat Admin/Owner boshqara oladi!');
+    _autoJr = { enabled: !_autoJr.enabled, notify: _autoJr.notify !== false };
+    renderAutoJrBtn();
+    try {
+      await fetch(`${fb()}/config/auto_approve.json`, {
+        method: 'PUT', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ enabled: _autoJr.enabled, notify: _autoJr.notify, by: String(typeof myId !== 'undefined' ? myId : ''), at: Date.now() })
+      });
+      toast(_autoJr.enabled ? '✅ Zayavkalar endi srazu qabul qilinadi!' : '⏸ Avto-qabul o‘chirildi (qo‘lda tasdiqlash)');
+    } catch(e){}
   };
   window.chatToggleLock = async function(){
     if (!isChatStaff()) return toast('Faqat chat/kanal egalari boshqara oladi!');
@@ -10251,6 +10523,926 @@ async function checkAppVersionUpdate(manual){
         .catch(() => {});
     }, 1800);
   });
+})();
+</script>
+
+
+<script id="arcoZeroLagTurboV31JS">
+/* Instant non-blocking save flush on hide/unload so debounced save never loses progress */
+(function(){
+  const flush = () => {
+    try { if (typeof window._flushArcoSave === 'function') window._flushArcoSave(); } catch(e){}
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  window.addEventListener('pagehide', flush);
+  window.addEventListener('beforeunload', flush);
+})();
+</script>
+
+
+<style id="arcoClanWarV32">
+/* === ARCO v3.2 — KLAN WAR (Firebase + localStorage) & QoL Daily Aid === */
+.ico-btn.cw-hdr-btn{
+  position:relative;
+  border-color:rgba(251,146,60,.62)!important;
+  color:#fed7aa!important;
+}
+.cw-hdr-dot{
+  position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;
+  background:#f97316;box-shadow:0 0 8px #f97316;border:1px solid rgba(0,0,0,.6);
+}
+.cw-banner{
+  padding:10px 11px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(124,45,18,.52),rgba(15,23,42,.68),rgba(161,98,7,.36));
+  border:1.3px solid rgba(251,146,60,.68);
+  box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,237,213,.38);
+  display:flex;flex-direction:column;gap:7px;
+}
+.cw-banner-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cw-b-title{font-size:12.5px;font-weight:900;color:#ffedd5;display:flex;align-items:center;gap:5px}
+.cw-cd-pill{
+  padding:2px 8px;border-radius:99px;font-size:9.5px;font-weight:800;color:#fef08a;
+  background:rgba(0,0,0,.44);border:1px solid rgba(253,224,71,.48);white-space:nowrap;
+}
+.cw-quick-row{display:flex;gap:5px;flex-wrap:wrap}
+.cw-qbtn{
+  flex:1;min-width:86px;padding:7px 8px;border-radius:11px;font-size:10.3px;font-weight:900;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.10);color:#fff;cursor:pointer;
+}
+.cw-qbtn.fire{border-color:rgba(251,146,60,.82);background:linear-gradient(135deg,rgba(194,65,12,.82),rgba(217,119,6,.76));color:#fff7ed}
+.cw-qbtn.aid{border-color:rgba(74,222,128,.75);background:linear-gradient(135deg,rgba(5,150,105,.72),rgba(14,165,233,.66));color:#ecfdf5}
+.cw-qbtn:disabled{opacity:.52;cursor:not-allowed}
+
+#arcoClanWarModal{
+  position:fixed;inset:0;z-index:9620;display:none;
+  align-items:center;justify-content:center;padding:12px;
+  background:rgba(3,7,18,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#arcoClanWarModal.open{display:flex;}
+.cw-shell{
+  width:100%;max-width:440px;max-height:min(88vh,740px);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:24px;
+  background:linear-gradient(165deg,rgba(24,14,10,.94),rgba(7,12,26,.96));
+  border:1.5px solid rgba(251,146,60,.62);border-top-color:rgba(255,237,213,.76);
+  box-shadow:0 24px 60px rgba(0,0,0,.74),0 0 32px rgba(249,115,22,.22);
+}
+.cw-head{
+  padding:12px 14px;display:flex;align-items:center;gap:10px;
+  background:rgba(251,146,60,.10);border-bottom:1px solid rgba(251,146,60,.28);
+}
+.cw-hico{
+  width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:linear-gradient(135deg,#c2410c,#f59e0b);border:1px solid #fed7aa;
+  box-shadow:0 0 14px rgba(249,115,22,.45);flex-shrink:0;
+}
+.cw-hwrap{min-width:0;flex:1}
+.cw-htitle{font-size:14px;font-weight:900;color:#fff7ed}
+.cw-hsub{font-size:10px;color:#fde68a;font-weight:700;margin-top:1px}
+.cw-body{overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.cw-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cw-stat{
+  padding:8px 6px;border-radius:12px;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+}
+.cw-stat b{display:block;font-size:13px;color:#fef08a;font-weight:900}
+.cw-stat span{font-size:9px;color:rgba(226,232,240,.80)}
+.cw-prizes{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+}
+.cw-prize{
+  padding:7px 5px;border-radius:12px;text-align:center;font-size:9.8px;font-weight:800;color:#f8fafc;
+  background:rgba(250,204,21,.08);border:1px solid rgba(253,224,71,.34);
+}
+.cw-prize b{display:block;color:#fde047;font-size:11px;margin-top:2px}
+.cw-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cw-act-btn{
+  padding:10px 8px;border-radius:13px;font-size:11.5px;font-weight:900;cursor:pointer;
+  border:1px solid rgba(255,255,255,.26);color:#fff;
+  background:rgba(255,255,255,.10);
+}
+.cw-act-btn.attack{border-color:#fdba74;background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff7ed}
+.cw-act-btn.super{border-color:#fde047;background:linear-gradient(135deg,#a16207,#ca8a04);color:#fffbeb}
+.cw-act-btn.aid{grid-column:span 2;border-color:#6ee7b7;background:linear-gradient(135deg,#059669,#0284c7);color:#ecfdf5}
+.cw-act-btn:disabled{opacity:.5;cursor:not-allowed}
+.cw-lb{display:flex;flex-direction:column;gap:6px}
+.cw-lb-row{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:13px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+}
+.cw-lb-row.mine{border-color:#4ade80;background:rgba(16,185,129,.14)}
+.cw-lb-rank{width:26px;font-size:14px;font-weight:900;text-align:center;flex-shrink:0}
+.cw-lb-info{min-width:0;flex:1}
+.cw-lb-name{font-size:11.8px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-lb-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+.cw-lb-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f97316,#fde047)}
+.cw-lb-pts{font-size:11.5px;font-weight:900;color:#fde047;text-align:right;white-space:nowrap}
+.cw-own-box{
+  display:none;gap:6px;padding:8px;border-radius:12px;
+  background:rgba(250,204,21,.08);border:1px dashed rgba(253,224,71,.5);
+}
+.cw-own-box.show{display:flex;flex-wrap:wrap}
+.cw-note{font-size:10px;color:rgba(226,232,240,.78);text-align:center;line-height:1.38}
+/* === ARCO TOP KLAN (6-slot member roster: Ism Familiya · @user · Qo‘ygan · Balans) === */
+.ctk-list{display:flex;flex-direction:column;gap:7px}
+.ctk-card{
+  border-radius:13px;overflow:hidden;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);
+}
+.ctk-card.mine{border-color:rgba(74,222,128,.65);background:rgba(16,185,129,.10)}
+.ctk-head{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 9px;
+}
+.ctk-head::-webkit-details-marker{display:none}
+.ctk-rank{width:24px;font-size:13px;font-weight:900;text-align:center;color:#fde047;flex-shrink:0}
+.ctk-meta{min-width:0;flex:1}
+.ctk-name{font-size:11.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctk-sub{font-size:9.1px;color:rgba(226,232,240,.84);margin-top:2px;line-height:1.25}
+.ctk-sub b{color:#fde68a}
+.ctk-pill{
+  font-size:8.6px;font-weight:900;padding:3px 6px;border-radius:7px;white-space:nowrap;flex-shrink:0;
+}
+.ctk-pill.ok{background:rgba(16,185,129,.22);color:#86efac;border:1px solid rgba(74,222,128,.45)}
+.ctk-pill.full{background:rgba(248,113,113,.18);color:#fca5a5;border:1px solid rgba(248,113,113,.45)}
+.ctk-me-tag{
+  display:inline-block;padding:1px 4px;border-radius:4px;font-size:7.6px;font-weight:900;
+  background:rgba(74,222,128,.22);color:#86efac;border:1px solid rgba(74,222,128,.45);vertical-align:middle;
+}
+.ctk-slots{display:flex;flex-direction:column;gap:4px;padding:6px 8px 8px;border-top:1px solid rgba(255,255,255,.08)}
+.ctk-slot{
+  display:flex;align-items:center;gap:7px;padding:5.5px 7px;border-radius:9px;
+  background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.10);
+}
+.ctk-slot.me{border-color:rgba(74,222,128,.48);background:rgba(6,78,59,.32)}
+.ctk-slot.empty{opacity:.6;border-style:dashed;background:rgba(255,255,255,.02)}
+.ctk-slot.compact{padding:4.5px 6px;gap:6px}
+.ctk-snum{
+  width:18px;height:18px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:9.2px;font-weight:900;color:#fde047;background:rgba(250,204,21,.12);
+  border:1px solid rgba(253,224,71,.32);flex-shrink:0;
+}
+.ctk-slot.empty .ctk-snum{color:#94a3b8;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.ctk-smain{min-width:0;flex:1}
+.ctk-sname{font-size:10.3px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctk-slot.empty .ctk-sname{color:#94a3b8;font-weight:700}
+.ctk-suser{font-size:8.7px;color:rgba(148,163,184,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ctk-smoney{text-align:right;font-size:8.7px;line-height:1.3;white-space:nowrap;flex-shrink:0}
+.ctk-don{color:#fde68a}
+.ctk-don b{color:#facc15;font-weight:900}
+.ctk-bal{color:#bae6fd}
+.ctk-bal b{color:#38bdf8;font-weight:900}
+.ctk-open-tag{font-size:8px;font-weight:800;color:#94a3b8;border:1px dashed rgba(148,163,184,.4);padding:1.5px 5px;border-radius:5px}
+.cw-lb-item{
+  border-radius:13px;overflow:hidden;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);
+}
+.cw-lb-item.mine{border-color:#4ade80;background:rgba(16,185,129,.12)}
+.cw-lb-item .cw-lb-row{border:none;background:transparent;border-radius:0;cursor:pointer}
+.cw-lb-toggle{font-size:9px;color:#fde68a;font-weight:800;margin-top:2px;display:inline-flex;align-items:center;gap:4px}
+</style>
+
+<div id="arcoClanWarModal" onclick="if(event.target===this)closeClanWarModal()">
+  <div class="cw-shell">
+    <div class="cw-head">
+      <div class="cw-hico">⚔️</div>
+      <div class="cw-hwrap">
+        <div class="cw-htitle">🏆 ARCO TOP KLAN · Haftalik Jang</div>
+        <div class="cw-hsub" id="cwWeekSub">Hafta yuklanmoqda...</div>
+      </div>
+      <button class="lc-close" onclick="closeClanWarModal()" aria-label="Yopish">✕</button>
+    </div>
+    <div class="cw-body">
+      <div id="cwNoClanBox" class="cw-banner" style="display:none;text-align:center">
+        <div style="font-size:13px;font-weight:900;color:#fff7ed">🛡️ Hali birorta klanda emassiz!</div>
+        <div class="cw-note">Klan yaratish yoki qo‘shilish uchun pastdagi tugmani bosing — keyin darhol jangga kirishing va har kuni bepul yordam oling!</div>
+        <button class="cw-act-btn aid" onclick="goPickClanFromWar()">🛡️ Klanlar bo‘limiga o‘tish</button>
+      </div>
+      <div class="cw-stat-grid">
+        <div class="cw-stat"><b id="cwMyRank">—</b><span>Klan o‘rni</span></div>
+        <div class="cw-stat"><b id="cwClanPts">0</b><span>Klan balli</span></div>
+        <div class="cw-stat"><b id="cwMyPts">0</b><span>Mening ballim</span></div>
+      </div>
+      <div class="cw-prizes">
+        <div class="cw-prize">🥇 1-o‘rin<b>+50M $ARCO</b></div>
+        <div class="cw-prize">🥈 2-o‘rin<b>+25M $ARCO</b></div>
+        <div class="cw-prize">🥉 3-o‘rin<b>+10M $ARCO</b></div>
+      </div>
+      <div class="cw-actions">
+        <button class="cw-act-btn attack" id="cwAtkBtn" onclick="cwQuickAttack()">⚔️ Hujum (Bepul)</button>
+        <button class="cw-act-btn super" id="cwSupBtn" onclick="cwSuperAttack()">🔥 Super Zarba (50K)</button>
+        <button class="cw-act-btn aid" id="cwAidBtn" onclick="cwClaimDailyAid()">🎁 Kunlik Klan Yordami (+250K + 100% Energiya + 500 Ball)</button>
+      </div>
+      <div id="cwClaimRow" style="display:none">
+        <button class="cw-act-btn aid" style="width:100%" id="cwClaimWeekBtn" onclick="cwClaimPrevPrize()">🏆 O‘tgan hafta mukofotini olish</button>
+      </div>
+      <div class="cw-own-box" id="cwOwnerBox">
+        <button class="cw-qbtn fire" onclick="cwOwnerBoostTest()">👑 +5,000 Test ball</button>
+        <button class="cw-qbtn" onclick="cwSyncRemote(true);if(typeof syncAllClans==='function')syncAllClans(true)">🔄 Yangilash</button>
+      </div>
+      <div style="font-size:11.5px;font-weight:900;color:#fed7aa;display:flex;justify-content:space-between;align-items:center">
+        <span>🏆 ARCO TOP KLAN · Top Klanlar Reytingi (6/6)</span>
+        <span id="cwCdTxt" style="font-size:10px;color:#fde047">—</span>
+      </div>
+      <div class="cw-lb" id="cwLbList"><div class="cw-note">Yuklanmoqda...</div></div>
+      <div class="cw-note">💾 Ballaringiz <b>localStorage</b> + bulutda avtomatik saqlanadi. Tanga bosish ham bevosita klaningizga ball yig‘adi (0% qotish!).</div>
+    </div>
+  </div>
+</div>
+
+<script id="arcoClanWarV32JS">
+(function(){
+  const CW_KEY = 'arco_cw_local_v1';
+  const AID_COOLDOWN_MS = 24 * 3600 * 1000;
+  const ATK_COOLDOWN_MS = 10 * 1000;
+  const SUPER_COST = 50000;
+  const fb = () => (typeof safeHttpsUrl === 'function' && typeof S !== 'undefined' && safeHttpsUrl(S.fbUrl)) || (typeof DEFAULT_FB_URL !== 'undefined' ? DEFAULT_FB_URL : 'https://arco-coin-default-rtdb.firebaseio.com');
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function getIsoWeekKey(d){
+    const dt = new Date(Date.UTC((d||new Date()).getFullYear(), (d||new Date()).getMonth(), (d||new Date()).getDate()));
+    const dayNum = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+    return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2,'0')}`;
+  }
+  function getWeekEndMs(){
+    const now = new Date();
+    const day = now.getDay() || 7; // 1=Mon..7=Sun
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (8 - day), 0, 0, 0, 0);
+    return end.getTime();
+  }
+  function fmtCd(ms){
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
+    return `${d}k ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`;
+  }
+  function getPrevWeekKey(){
+    const d = new Date(Date.now() - 7 * 86400000);
+    return getIsoWeekKey(d);
+  }
+
+  let cwWeek = getIsoWeekKey();
+  let cwLocal = { week: cwWeek, myPts: 0, lastAtkAt: 0, lastAidAt: 0, streak: 0, claimedWeeks: {}, clans: {} };
+  try {
+    const raw = localStorage.getItem(CW_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        cwLocal = Object.assign(cwLocal, parsed);
+        if (cwLocal.week !== cwWeek) {
+          cwLocal.week = cwWeek;
+          cwLocal.myPts = 0;
+          cwLocal.clans = {};
+        }
+        if (!cwLocal.claimedWeeks || typeof cwLocal.claimedWeeks !== 'object') cwLocal.claimedWeeks = {};
+        if (!cwLocal.clans || typeof cwLocal.clans !== 'object') cwLocal.clans = {};
+      }
+    }
+  } catch(e){}
+
+  function saveCwLocal(){
+    try { localStorage.setItem(CW_KEY, JSON.stringify(cwLocal)); } catch(e){}
+  }
+
+  let cwBoard = [];
+  let _cdIv = null;
+  let _prevPrize = null;
+
+  function myClan(){
+    return (typeof S !== 'undefined' && S && S.clan && S.clan.id) ? S.clan : null;
+  }
+
+  function mergeTapPts(){
+    const pending = Math.floor(Number(window._cwTapPts || 0));
+    if (pending <= 0) return 0;
+    window._cwTapPts = 0;
+    const c = myClan();
+    if (!c) return 0;
+    cwLocal.myPts = Number(cwLocal.myPts || 0) + pending;
+    const rec = cwLocal.clans[c.id] || { id: c.id, name: c.name || c.id, pts: 0, members: c.members || 1 };
+    rec.name = c.name || rec.name || c.id;
+    rec.pts = Number(rec.pts || 0) + pending;
+    rec.updatedAt = Date.now();
+    cwLocal.clans[c.id] = rec;
+    saveCwLocal();
+    return pending;
+  }
+
+  async function pushClanWarDelta(deltaPts){
+    const c = myClan();
+    if (!c || deltaPts <= 0) return;
+    const b = fb();
+    if (!b) return;
+    try {
+      const path = `${b}/clan_wars/${encodeURIComponent(cwWeek)}/${encodeURIComponent(c.id)}.json`;
+      const curR = await fetch(path + `?t=${Date.now()}`, { cache:'no-store' }).catch(() => null);
+      const cur = (curR && curR.ok) ? (await curR.json()) : null;
+      const newPts = Math.max(Number((cwLocal.clans[c.id] && cwLocal.clans[c.id].pts) || 0), Number((cur && cur.pts) || 0) + deltaPts);
+      const payload = {
+        id: String(c.id),
+        name: String(c.name || c.id),
+        pts: newPts,
+        members: Number(c.members || (cur && cur.members) || 1),
+        lastBy: String(typeof myName !== 'undefined' ? myName : 'Player'),
+        updatedAt: Date.now()
+      };
+      cwLocal.clans[c.id] = payload;
+      saveCwLocal();
+      await fetch(path, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch(e){}
+  }
+
+  window.cwSyncRemote = async function(silent){
+    const d = mergeTapPts();
+    if (d > 0) await pushClanWarDelta(d);
+    const b = fb();
+    if (b) {
+      try {
+        const r = await fetch(`${b}/clan_wars/${encodeURIComponent(cwWeek)}.json?t=${Date.now()}`, { cache:'no-store' });
+        if (r && r.ok) {
+          const obj = await r.json();
+          if (obj && typeof obj === 'object') {
+            for (const [cid, v] of Object.entries(obj)) {
+              if (!v || typeof v !== 'object') continue;
+              const locPts = Number((cwLocal.clans[cid] && cwLocal.clans[cid].pts) || 0);
+              cwLocal.clans[cid] = {
+                id: cid,
+                name: String(v.name || cid),
+                pts: Math.max(locPts, Number(v.pts || 0)),
+                members: Number(v.members || 1),
+                updatedAt: Number(v.updatedAt || Date.now())
+              };
+            }
+            saveCwLocal();
+          }
+        }
+        // Check previous week prize if player is in a clan and hasn't claimed yet
+        const prevW = getPrevWeekKey();
+        const c = myClan();
+        if (c && !cwLocal.claimedWeeks[prevW]) {
+          const rp = await fetch(`${b}/clan_wars/${encodeURIComponent(prevW)}.json?t=${Date.now()}`, { cache:'no-store' }).catch(() => null);
+          if (rp && rp.ok) {
+            const pobj = await rp.json();
+            if (pobj && typeof pobj === 'object') {
+              const sorted = Object.entries(pobj).filter(([,v]) => v && Number(v.pts||0) > 0).sort((a,b) => Number(b[1].pts||0) - Number(a[1].pts||0));
+              const idx = sorted.findIndex(([id]) => id === c.id);
+              if (idx >= 0 && idx < 3) {
+                const prize = idx === 0 ? 50000000 : idx === 1 ? 25000000 : 10000000;
+                _prevPrize = { week: prevW, rank: idx + 1, prize };
+              }
+            }
+          }
+        }
+      } catch(e){}
+    }
+    renderClanWarUI();
+    if (!silent && typeof toast === 'function') toast('⚔️ Klan War reytingi yangilandi!');
+  };
+
+  function getSortedBoard(){
+    return Object.values(cwLocal.clans || {}).filter(x => x && x.id).sort((a,b) => Number(b.pts||0) - Number(a.pts||0));
+  }
+
+  function renderClanWarUI(){
+    cwWeek = getIsoWeekKey();
+    cwBoard = getSortedBoard();
+    const c = myClan();
+    const myRankIdx = c ? cwBoard.findIndex(x => x.id === c.id) : -1;
+    const myClanPts = c ? Number((cwLocal.clans[c.id] && cwLocal.clans[c.id].pts) || 0) : 0;
+    const remMs = Math.max(0, getWeekEndMs() - Date.now());
+    const atkLeft = Math.max(0, Math.ceil((cwLocal.lastAtkAt + ATK_COOLDOWN_MS - Date.now()) / 1000));
+    const aidLeftMs = Math.max(0, cwLocal.lastAidAt + AID_COOLDOWN_MS - Date.now());
+
+    // Header dot pulse
+    const dot = document.getElementById('cwHdrDot');
+    if (dot) dot.style.background = aidLeftMs <= 0 ? '#4ade80' : '#f97316';
+
+    // Modal elements
+    const sub = document.getElementById('cwWeekSub');
+    if (sub) sub.textContent = `${cwWeek} · Tugashiga: ${fmtCd(remMs)}`;
+    const cd = document.getElementById('cwCdTxt');
+    if (cd) cd.textContent = `⏳ ${fmtCd(remMs)}`;
+    const nc = document.getElementById('cwNoClanBox');
+    if (nc) nc.style.display = c ? 'none' : 'flex';
+    const rEl = document.getElementById('cwMyRank');
+    if (rEl) rEl.textContent = c ? (myRankIdx >= 0 ? `#${myRankIdx + 1}` : '—') : 'Klan yo‘q';
+    const cpEl = document.getElementById('cwClanPts');
+    if (cpEl) cpEl.textContent = typeof fmtS === 'function' ? fmtS(myClanPts) : String(myClanPts);
+    const mpEl = document.getElementById('cwMyPts');
+    if (mpEl) mpEl.textContent = typeof fmtS === 'function' ? fmtS(cwLocal.myPts || 0) : String(cwLocal.myPts || 0);
+
+    const atkBtn = document.getElementById('cwAtkBtn');
+    if (atkBtn) {
+      atkBtn.disabled = !c || atkLeft > 0;
+      atkBtn.textContent = !c ? '⚔️ Avval klan tanlang' : atkLeft > 0 ? `⏳ Hujum (${atkLeft}s)` : '⚔️ Hujum (Bepul)';
+    }
+    const supBtn = document.getElementById('cwSupBtn');
+    if (supBtn) supBtn.disabled = !c;
+
+    const aidBtn = document.getElementById('cwAidBtn');
+    if (aidBtn) {
+      aidBtn.disabled = !c || aidLeftMs > 0;
+      aidBtn.textContent = !c
+        ? '🎁 Kunlik Yordam (Avval klan tanlang)'
+        : aidLeftMs > 0
+          ? `✅ Yordam olindi (${fmtCd(aidLeftMs)})`
+          : `🎁 Kunlik Klan Yordami (+250K · 100% En · +500 Ball)`;
+    }
+
+    const claimRow = document.getElementById('cwClaimRow');
+    const claimBtn = document.getElementById('cwClaimWeekBtn');
+    if (claimRow && claimBtn) {
+      if (_prevPrize) {
+        claimRow.style.display = 'block';
+        claimBtn.textContent = `🏆 ${_prevPrize.week} #${_prevPrize.rank}-o‘rin: +${fmtS(_prevPrize.prize)} $ARCO olish!`;
+      } else {
+        claimRow.style.display = 'none';
+      }
+    }
+
+    const ownBox = document.getElementById('cwOwnerBox');
+    if (ownBox) ownBox.classList.toggle('show', !!(typeof isOwner !== 'undefined' && isOwner));
+
+    const lb = document.getElementById('cwLbList');
+    if (lb) {
+      // Combine Clan War scores with all clans in clanListCache so every clan shows in ARCO TOP KLAN with 6/6 slots
+      const mergedMap = new Map();
+      cwBoard.forEach(x => { if (x && x.id) mergedMap.set(String(x.id), { ...x }); });
+      if (typeof clanListCache !== 'undefined' && Array.isArray(clanListCache)) {
+        clanListCache.forEach(cl => {
+          if (!cl || !cl.id) return;
+          const id = String(cl.id);
+          const prev = mergedMap.get(id);
+          mergedMap.set(id, {
+            id,
+            name: String(cl.name || (prev && prev.name) || id),
+            pts: Number((prev && prev.pts) || 0),
+            members: Math.min(6, (typeof getClanActiveMembers === 'function' ? getClanActiveMembers(cl).length : Number(cl.members || 0))),
+            treasury: Number(cl.treasury || 0),
+            _raw: cl,
+          });
+        });
+      }
+      const combined = Array.from(mergedMap.values()).sort((a, b) =>
+        (Number(b.pts || 0) - Number(a.pts || 0)) ||
+        (Number(b.treasury || 0) - Number(a.treasury || 0)) ||
+        (Number(b.members || 0) - Number(a.members || 0))
+      );
+      if (!combined.length) {
+        lb.innerHTML = `<div class="cw-note">Hozircha ARCO TOP KLAN bo‘sh — klan yarating va hujum qiling! ⚔️</div>`;
+      } else {
+        const topPts = Math.max(1, Number(combined[0].pts || 1));
+        window._cwExpanded = window._cwExpanded || {};
+        lb.innerHTML = combined.slice(0, 20).map((x, i) => {
+          const rk = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+          const pct = Number(x.pts || 0) > 0 ? Math.max(4, Math.min(100, Math.round((Number(x.pts || 0) / topPts) * 100))) : 0;
+          const mine = c && x.id === c.id;
+          const rawClan = x._raw || { id: x.id, name: x.name, members: {} };
+          const actCnt = typeof getClanActiveMembers === 'function' ? Math.min(6, getClanActiveMembers(rawClan).length) : Math.min(6, Number(x.members || 0));
+          const totBal = typeof getClanTotalBalance === 'function' ? getClanTotalBalance(rawClan) : 0;
+          const trAmt = Number(rawClan.treasury || x.treasury || 0);
+          const isOpen = (x.id in window._cwExpanded) ? !!window._cwExpanded[x.id] : (mine || i === 0);
+          const slotsHtml = (isOpen && typeof renderClanSixSlotsHtml === 'function') ? renderClanSixSlotsHtml(rawClan, true) : '';
+          return `<div class="cw-lb-item ${mine ? 'mine' : ''}">
+            <div class="cw-lb-row" data-cid="${escH(x.id)}" onclick="window._cwToggleClan(this.dataset.cid)">
+              <div class="cw-lb-rank">${rk}</div>
+              <div class="cw-lb-info">
+                <div class="cw-lb-name">🛡️ ${escH(x.name || x.id)} ${mine ? '<span style="color:#86efac;font-size:9px">(SIZ)</span>' : ''}</div>
+                <div class="cw-lb-bar"><div class="cw-lb-fill" style="width:${pct}%"></div></div>
+                <div class="cw-lb-toggle">${isOpen ? '▾' : '▸'} 👥 ${actCnt}/6 · 💰 Xazina: ${typeof fmtS === 'function' ? fmtS(trAmt) : trAmt} · 🏦 Bal: ${typeof fmtS === 'function' ? fmtS(totBal) : totBal}</div>
+              </div>
+              <div class="cw-lb-pts">${typeof fmtS === 'function' ? fmtS(x.pts || 0) : x.pts}<div style="font-size:8.4px;color:#cbd5e1;font-weight:700">ball</div></div>
+            </div>
+            ${slotsHtml}
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // Update inline clan-tab banner if visible
+    const bPts = document.getElementById('cwBannerStats');
+    if (bPts) bPts.textContent = c ? `${myRankIdx >= 0 ? `#${myRankIdx+1}` : '—'} · ${fmtS(myClanPts)} ball · ⏳ ${fmtCd(remMs)}` : `⏳ ${fmtCd(remMs)}`;
+  }
+
+  function addWarPointsLocal(pts){
+    const c = myClan();
+    if (!c) return;
+    cwLocal.myPts = Number(cwLocal.myPts || 0) + pts;
+    const rec = cwLocal.clans[c.id] || { id: c.id, name: c.name || c.id, pts: 0, members: c.members || 1 };
+    rec.name = c.name || rec.name || c.id;
+    rec.pts = Number(rec.pts || 0) + pts;
+    rec.updatedAt = Date.now();
+    cwLocal.clans[c.id] = rec;
+    saveCwLocal();
+    pushClanWarDelta(pts);
+  }
+
+  window._cwExpanded = window._cwExpanded || {};
+  window._cwToggleClan = function(cid){
+    const k = String(cid || '');
+    const domItem = document.querySelector(`.cw-lb-item .cw-lb-row[data-cid="${k.replace(/["\\]/g,'')}"]`);
+    const isDomOpen = !!(domItem && domItem.parentElement && domItem.parentElement.querySelector('.ctk-slots'));
+    const cur = (k in window._cwExpanded) ? !!window._cwExpanded[k] : isDomOpen;
+    window._cwExpanded[k] = !cur;
+    renderClanWarUI();
+  };
+  window.cwRefreshView = function(){
+    const m = document.getElementById('arcoClanWarModal');
+    if (m && m.classList.contains('open')) renderClanWarUI();
+  };
+  window.openClanWarModal = function(){
+    const m = document.getElementById('arcoClanWarModal');
+    if (!m) return;
+    m.classList.add('open');
+    renderClanWarUI();
+    window.cwSyncRemote(true);
+    if (typeof syncAllClans === 'function') syncAllClans(true);
+    if (_cdIv) clearInterval(_cdIv);
+    _cdIv = setInterval(renderClanWarUI, 1000);
+  };
+  window.closeClanWarModal = function(){
+    const m = document.getElementById('arcoClanWarModal');
+    if (m) m.classList.remove('open');
+    if (_cdIv) { clearInterval(_cdIv); _cdIv = null; }
+  };
+  window.goPickClanFromWar = function(){
+    window.closeClanWarModal();
+    if (typeof hubMode !== 'undefined') hubMode = 'clan';
+    if (typeof setView === 'function') setView('themes');
+    if (typeof setShopMode === 'function') setShopMode('hub');
+    if (typeof renderHubPane === 'function') renderHubPane();
+  };
+  window.cwQuickAttack = function(){
+    const c = myClan();
+    if (!c) return toast('🛡️ Avval klan yarating yoki qo‘shiling!');
+    const left = cwLocal.lastAtkAt + ATK_COOLDOWN_MS - Date.now();
+    if (left > 0) return toast(`⏳ Hujum tayyor bo‘lishiga ${Math.ceil(left / 1000)}s qoldi!`);
+    cwLocal.lastAtkAt = Date.now();
+    const dmg = 250 + Math.min(1250, Math.floor((Number((typeof S !== 'undefined' && S.tapLevel) || 1)) * 45));
+    addWarPointsLocal(dmg);
+    const rew = Math.min(50000, dmg * 40);
+    S.balance += rew; S.totalEarned += rew;
+    if (typeof save === 'function') save();
+    if (typeof renderTop === 'function') renderTop();
+    renderClanWarUI();
+    if (typeof toast === 'function') toast(`⚔️ Zarba! Klaningizga +${fmt(dmg)} ball & +${fmt(rew)} $ARCO!`);
+  };
+  window.cwSuperAttack = function(){
+    const c = myClan();
+    if (!c) return toast('🛡️ Avval klan yarating yoki qo‘shiling!');
+    if (S.balance < SUPER_COST) return toast(`Yetarli emas! ${fmt(SUPER_COST)} $ARCO kerak.`);
+    S.balance -= SUPER_COST;
+    const dmg = 2500;
+    addWarPointsLocal(dmg);
+    if (typeof save === 'function') save();
+    if (typeof renderTop === 'function') renderTop();
+    renderClanWarUI();
+    if (typeof toast === 'function') toast(`🔥 SUPER ZARBA! Klaningizga +${fmt(dmg)} ball qo‘shildi!`);
+  };
+  window.cwClaimDailyAid = function(){
+    const c = myClan();
+    if (!c) return toast('🛡️ Avval klan yarating yoki qo‘shiling!');
+    const left = cwLocal.lastAidAt + AID_COOLDOWN_MS - Date.now();
+    if (left > 0) return toast(`⏳ Keyingi yordam: ${fmtCd(left)}`);
+    cwLocal.lastAidAt = Date.now();
+    cwLocal.streak = Number(cwLocal.streak || 0) + 1;
+    S.balance += 250000; S.totalEarned += 250000;
+    S.energy = S.maxEnergy;
+    addWarPointsLocal(500);
+    if (typeof save === 'function') save();
+    if (typeof renderTop === 'function') renderTop();
+    renderClanWarUI();
+    if (typeof toast === 'function') toast(`🎁 Kunlik Klan Yordami! +250K $ARCO · Energiya 100% · +500 ball!`);
+  };
+  window.cwClaimPrevPrize = function(){
+    if (!_prevPrize) return;
+    cwLocal.claimedWeeks[_prevPrize.week] = true;
+    S.balance += _prevPrize.prize; S.totalEarned += _prevPrize.prize;
+    saveCwLocal();
+    if (typeof save === 'function') save();
+    if (typeof renderTop === 'function') renderTop();
+    if (typeof toast === 'function') toast(`🏆 Tabriklaymiz! ${_prevPrize.week} #${_prevPrize.rank}-o‘rin mukofoti: +${fmt(_prevPrize.prize)} $ARCO!`);
+    _prevPrize = null;
+    renderClanWarUI();
+  };
+  window.cwOwnerBoostTest = function(){
+    if (!(typeof isOwner !== 'undefined' && isOwner)) return;
+    addWarPointsLocal(5000);
+    renderClanWarUI();
+    toast('👑 Owner: Klaningizga +5,000 test ball qo‘shildi!');
+  };
+
+  // Zero-lag background flush of coin-tap war points (every 15s when NOT mid-tap!)
+  setInterval(() => {
+    if (document.hidden) return;
+    if (window._arcoLastTapMs && Date.now() - window._arcoLastTapMs < 500) return;
+    const d = mergeTapPts();
+    if (d > 0) pushClanWarDelta(d);
+  }, 15000);
+
+  const flushOnHide = () => {
+    const d = mergeTapPts();
+    if (d > 0) saveCwLocal();
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushOnHide(); });
+  window.addEventListener('pagehide', flushOnHide);
+  window.addEventListener('load', () => { setTimeout(() => window.cwSyncRemote(true), 2400); });
+})();
+</script>
+
+<style id="arcoClanRolesV33">
+/* === ARCO v3.3 — PUBG-Style Clan Roles (Sardor / Zamestitel / Starshiy / Elita / Oddiy / Zritel) === */
+.ctk-smeta{display:flex;align-items:center;gap:4px;margin-top:2px;min-width:0;flex-wrap:wrap}
+.ctk-smeta .ctk-suser{margin-top:0;min-width:0;flex:1}
+.ctk-legend{display:flex;flex-wrap:wrap;gap:4px;padding:3px 0 2px}
+.ctk-role{
+  display:inline-flex;align-items:center;gap:2px;
+  padding:1.5px 5px;border-radius:6px;
+  font-size:8px;font-weight:900;letter-spacing:.15px;white-space:nowrap;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.22);
+}
+.ctk-role.r-leader{background:linear-gradient(135deg,rgba(234,179,8,.34),rgba(180,83,9,.36));color:#fef08a;border-color:rgba(250,204,21,.7)}
+.ctk-role.r-co_leader{background:linear-gradient(135deg,rgba(249,115,22,.32),rgba(220,38,38,.3));color:#fed7aa;border-color:rgba(251,146,60,.68)}
+.ctk-role.r-senior{background:linear-gradient(135deg,rgba(168,85,247,.32),rgba(99,102,241,.28));color:#e9d5ff;border-color:rgba(192,132,252,.65)}
+.ctk-role.r-elite{background:linear-gradient(135deg,rgba(14,165,233,.32),rgba(56,189,248,.22));color:#bae6fd;border-color:rgba(56,189,248,.62)}
+.ctk-role.r-member{background:rgba(16,185,129,.22);color:#bbf7d0;border-color:rgba(74,222,128,.45)}
+.ctk-role.r-spectator{background:rgba(148,163,184,.2);color:#cbd5e1;border-color:rgba(148,163,184,.4)}
+.ctk-role-btn{
+  width:24px;height:24px;border-radius:8px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;cursor:pointer;color:#fef08a;
+  background:rgba(250,204,21,.16);border:1px solid rgba(253,224,71,.5);
+}
+.ctk-role-btn:active{transform:scale(.92)}
+.ctk-role-btn.inline{width:20px;height:20px;font-size:10px;vertical-align:middle;margin-left:3px}
+
+#arcoClanRoleModal{
+  position:fixed;inset:0;z-index:9680;display:none;
+  align-items:center;justify-content:center;padding:14px;
+  background:rgba(3,7,18,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#arcoClanRoleModal.open{display:flex}
+.crm-shell{
+  width:100%;max-width:390px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(15,23,42,.96),rgba(7,12,26,.98));
+  border:1.5px solid rgba(253,224,71,.55);
+  box-shadow:0 24px 60px rgba(0,0,0,.78),0 0 28px rgba(250,204,21,.18);
+}
+.crm-head{
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(250,204,21,.08);border-bottom:1px solid rgba(253,224,71,.24);
+}
+.crm-title{font-size:13.5px;font-weight:900;color:#fef08a}
+.crm-sub{font-size:10px;color:#cbd5e1;margin-top:2px}
+.crm-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.crm-user{
+  padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+}
+.crm-uname{font-size:12.5px;font-weight:900;color:#fff}
+.crm-umeta{font-size:9.8px;color:#94a3b8;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.crm-roles{display:flex;flex-direction:column;gap:6px}
+.crm-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:12px;cursor:pointer;text-align:left;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;
+}
+.crm-opt.active{border-color:#4ade80;background:rgba(16,185,129,.22)}
+.crm-opt-l{display:flex;align-items:center;gap:8px}
+.crm-opt-ico{font-size:17px;width:24px;text-align:center}
+.crm-opt-t{font-size:12px;font-weight:900}
+.crm-opt-d{font-size:9.2px;color:#cbd5e1}
+.crm-danger{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.crm-act{
+  flex:1;min-width:120px;padding:8px 10px;border-radius:11px;font-size:10.5px;font-weight:900;cursor:pointer;
+  border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.08);
+}
+.crm-act.transfer{border-color:rgba(250,204,21,.65);background:rgba(161,98,7,.35);color:#fef08a}
+.crm-act.kick{border-color:rgba(248,113,113,.65);background:rgba(153,27,27,.38);color:#fecaca}
+.crm-act.armed{background:#dc2626!important;border-color:#fca5a5!important;color:#fff!important}
+</style>
+
+<div id="arcoClanRoleModal" onclick="if(event.target===this)closeClanRoleModal()">
+  <div class="crm-shell">
+    <div class="crm-head">
+      <div>
+        <div class="crm-title">🎖️ Klan Lavozimini Boshqarish</div>
+        <div class="crm-sub" id="crmClanSub">ARCO TOP KLAN</div>
+      </div>
+      <button class="lc-close" onclick="closeClanRoleModal()" aria-label="Yopish">✕</button>
+    </div>
+    <div class="crm-body" id="crmBody"></div>
+  </div>
+</div>
+
+<script id="arcoClanRolesV33JS">
+(function(){
+  let _crmCtx = null; // { cid, mid, armedAction }
+  const ROLE_DESC = {
+    co_leader: 'Starshiy, Elita, Oddiy va Zritel tayinlaydi, chiqara oladi',
+    senior: 'Elita, Oddiy va Zritel lavozimlarini berishi mumkin',
+    elite: 'Klanning nufuzli Elita jangchisi nishoni',
+    member: 'Klanning oddiy o‘yinchisi',
+    spectator: 'Kuzatuvchi (Zritel) — jamoani tomosha qiladi'
+  };
+
+  function findClan(cid){
+    if (typeof clanDetail !== 'undefined' && clanDetail && String(clanDetail.id) === String(cid)) return clanDetail;
+    if (typeof clanListCache !== 'undefined' && Array.isArray(clanListCache)) {
+      return clanListCache.find(c => c && String(c.id) === String(cid)) || null;
+    }
+    return null;
+  }
+
+  function renderRoleModal(){
+    const body = document.getElementById('crmBody');
+    const sub = document.getElementById('crmClanSub');
+    if (!body || !_crmCtx) return;
+    const c = findClan(_crmCtx.cid);
+    const m = c && c.members && c.members[_crmCtx.mid];
+    if (!c || !m) {
+      body.innerHTML = '<div class="cw-note">A’zo topilmadi. Yangilab qayta urinib ko‘ring.</div>';
+      return;
+    }
+    if (sub) sub.textContent = `🛡️ ${c.name || c.id} · Siz: ${getClanRoleInfo(getMyClanRole(c) || (typeof isOwner !== 'undefined' && isOwner ? 'leader' : 'member')).label}`;
+    const ap = getActorClanPower(c);
+    const curRole = getClanMemberRole(c, m);
+    const curInfo = getClanRoleInfo(curRole);
+    const fn = esc(fmtClanFullName(m));
+    const hd = esc(fmtClanHandle(m));
+    const canAssign = CLAN_ROLE_ORDER.filter(r => getClanRoleInfo(r).rank < ap);
+    const roleBtns = canAssign.map(r => {
+      const ri = getClanRoleInfo(r);
+      const active = r === curRole;
+      return `<button class="crm-opt ${active ? 'active' : ''}" onclick="setClanMemberRole('${esc(c.id)}','${esc(m.id)}','${r}')">
+        <div class="crm-opt-l">
+          <div class="crm-opt-ico">${ri.ico}</div>
+          <div>
+            <div class="crm-opt-t">${ri.label}</div>
+            <div class="crm-opt-d">${ROLE_DESC[r] || ''}</div>
+          </div>
+        </div>
+        <span style="font-size:10px;font-weight:900;color:${active ? '#86efac' : '#94a3b8'}">${active ? '✓ FAOL' : 'Tanlash'}</span>
+      </button>`;
+    }).join('');
+    const canTransfer = ap >= 6 && String(c.ownerId) !== String(m.id);
+    const canKick = ap >= 5 && ap > curInfo.rank;
+    const armTr = _crmCtx.armedAction === 'transfer';
+    const armKk = _crmCtx.armedAction === 'kick';
+    body.innerHTML = `
+      <div class="crm-user">
+        <div class="crm-uname">${fn}</div>
+        <div class="crm-umeta">${renderClanRoleBadge(c, m)} <span>${hd || '—'}</span> · <span>Qo‘ygan: +${fmtS(m.donated || 0)}</span> · <span>Balans: ${fmtS(m.balance || 0)}</span></div>
+      </div>
+      <div class="crm-roles">${roleBtns || '<div class="cw-note">Sizda bu a’zoga lavozim berish huquqi yo‘q.</div>'}</div>
+      ${(canTransfer || canKick) ? `<div class="crm-danger">
+        ${canTransfer ? `<button class="crm-act transfer ${armTr ? 'armed' : ''}" onclick="transferClanOwner('${esc(c.id)}','${esc(m.id)}')">${armTr ? '⚠️ Tasdiqlash: Sardorlikni berish!' : '👑 Sardorlikni berish'}</button>` : ''}
+        ${canKick ? `<button class="crm-act kick ${armKk ? 'armed' : ''}" onclick="kickClanMember('${esc(c.id)}','${esc(m.id)}')">${armKk ? '⚠️ Tasdiqlash: Chiqarish!' : '🚫 Klandan chiqarish'}</button>` : ''}
+      </div>` : ''}
+    `;
+  }
+
+  window.openClanRoleModal = function(cid, mid){
+    const c = findClan(cid);
+    const m = c && c.members && c.members[mid];
+    if (!c || !m) return toast('A’zo ma’lumoti topilmadi!');
+    if (!canManageClanMember(c, m)) return toast('Bu a’zoni boshqarish uchun lavozimingiz yetarli emas!');
+    _crmCtx = { cid: String(cid), mid: String(mid), armedAction: '' };
+    renderRoleModal();
+    const modal = document.getElementById('arcoClanRoleModal');
+    if (modal) modal.classList.add('open');
+  };
+  window.closeClanRoleModal = function(){
+    const modal = document.getElementById('arcoClanRoleModal');
+    if (modal) modal.classList.remove('open');
+    _crmCtx = null;
+  };
+  window.setClanMemberRole = async function(cid, mid, newRole){
+    const c = findClan(cid);
+    const m = c && c.members && c.members[mid];
+    if (!c || !m || !CLAN_ROLES[newRole] || newRole === 'leader') return;
+    if (!canManageClanMember(c, m)) return toast('Ruxsat yo‘q!');
+    const ap = getActorClanPower(c);
+    const ri = getClanRoleInfo(newRole);
+    if (ri.rank >= ap) return toast('O‘zingizdan yuqori yoki teng lavozim bera olmaysiz!');
+    const now = Date.now();
+    const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+    const byProf = myClanProfile();
+    const byNick = byProf.username ? '@' + byProf.username : byProf.fullName;
+    const targetNick = m.username ? '@' + String(m.username).replace(/^@/, '') : fmtClanFullName(m);
+    m.role = newRole; m.roleBy = String(myId); m.roleByName = byNick; m.roleAt = now;
+    if (base) {
+      try {
+        await Promise.all([
+          fetch(`${base}/clans/${encodeURIComponent(cid)}/members/${encodeURIComponent(mid)}.json`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: newRole, roleBy: String(myId), roleByName: byNick, roleAt: now })
+          }),
+          fetch(`${base}/clans/${encodeURIComponent(cid)}/events/e_${now}_${encodeURIComponent(mid)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: String(mid), nick: targetNick, name: fmtClanFullName(m), type: 'role', role: newRole, roleLabel: ri.ico + ' ' + ri.label, byNick, at: now })
+          })
+        ]);
+      } catch(e){}
+    }
+    toast(`${ri.ico} ${fmtClanFullName(m)} → ${ri.label}!`);
+    pushNotif('🎖️ KLAN LAVOZIMI', `${targetNick} endi ${ri.label}!`, 'clan');
+    if (typeof renderOwnerClansLists === 'function') renderOwnerClansLists();
+    if (typeof hubMode !== 'undefined' && hubMode === 'clan' && typeof renderHubPane === 'function') renderHubPane();
+    if (typeof window.cwRefreshView === 'function') window.cwRefreshView();
+    window.closeClanRoleModal();
+  };
+  window.transferClanOwner = async function(cid, mid){
+    const c = findClan(cid);
+    const m = c && c.members && c.members[mid];
+    if (!c || !m) return;
+    if (getActorClanPower(c) < 6) return toast('Faqat Klan Egasi (Sardor) sardorlikni bera oladi!');
+    if (!_crmCtx || _crmCtx.armedAction !== 'transfer') {
+      if (_crmCtx) _crmCtx.armedAction = 'transfer';
+      renderRoleModal();
+      return;
+    }
+    const now = Date.now();
+    const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+    const prevOwnerId = String(c.ownerId || myId);
+    const byProf = myClanProfile();
+    const byNick = byProf.username ? '@' + byProf.username : byProf.fullName;
+    const targetNick = m.username ? '@' + String(m.username).replace(/^@/, '') : fmtClanFullName(m);
+    c.ownerId = String(mid); c.ownerNick = targetNick;
+    m.role = 'leader'; m.roleAt = now;
+    if (c.members && c.members[prevOwnerId] && prevOwnerId !== String(mid)) c.members[prevOwnerId].role = 'co_leader';
+    if (base) {
+      try {
+        const reqs = [
+          fetch(`${base}/clans/${encodeURIComponent(cid)}.json`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ownerId: String(mid), ownerNick: targetNick, updatedAt: now })
+          }),
+          fetch(`${base}/clans/${encodeURIComponent(cid)}/members/${encodeURIComponent(mid)}.json`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: 'leader', roleBy: String(myId), roleByName: byNick, roleAt: now })
+          }),
+          fetch(`${base}/clans/${encodeURIComponent(cid)}/events/e_${now}_${encodeURIComponent(mid)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: String(mid), nick: targetNick, name: fmtClanFullName(m), type: 'role', role: 'leader', roleLabel: '👑 Klan Egasi (Sardor)', byNick, at: now })
+          })
+        ];
+        if (prevOwnerId !== String(mid)) {
+          reqs.push(fetch(`${base}/clans/${encodeURIComponent(cid)}/members/${encodeURIComponent(prevOwnerId)}.json`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: 'co_leader', roleAt: now })
+          }));
+        }
+        await Promise.all(reqs);
+      } catch(e){}
+    }
+    toast(`👑 ${fmtClanFullName(m)} endi «${c.name || c.id}» klanining Sardori!`);
+    if (typeof renderOwnerClansLists === 'function') renderOwnerClansLists();
+    if (typeof hubMode !== 'undefined' && hubMode === 'clan' && typeof renderHubPane === 'function') renderHubPane();
+    if (typeof window.cwRefreshView === 'function') window.cwRefreshView();
+    window.closeClanRoleModal();
+  };
+  window.kickClanMember = async function(cid, mid){
+    const c = findClan(cid);
+    const m = c && c.members && c.members[mid];
+    if (!c || !m) return;
+    const ap = getActorClanPower(c);
+    if (ap < 5 || !canManageClanMember(c, m)) return toast('Faqat Sardor yoki Zamestitel chiqara oladi!');
+    if (!_crmCtx || _crmCtx.armedAction !== 'kick') {
+      if (_crmCtx) _crmCtx.armedAction = 'kick';
+      renderRoleModal();
+      return;
+    }
+    const now = Date.now();
+    const base = safeHttpsUrl(S.fbUrl) || DEFAULT_FB_URL;
+    const byProf = myClanProfile();
+    const byNick = byProf.username ? '@' + byProf.username : byProf.fullName;
+    const targetNick = m.username ? '@' + String(m.username).replace(/^@/, '') : fmtClanFullName(m);
+    m.status = 'left'; m.leftAt = now; m.kickedBy = byNick;
+    if (base) {
+      try {
+        await Promise.all([
+          fetch(`${base}/clans/${encodeURIComponent(cid)}/members/${encodeURIComponent(mid)}.json`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'left', leftAt: now, lastSeen: now, kickedBy: byNick })
+          }),
+          fetch(`${base}/clans/${encodeURIComponent(cid)}/events/e_${now}_${encodeURIComponent(mid)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: String(mid), nick: targetNick, name: fmtClanFullName(m), type: 'kick', byNick, at: now })
+          })
+        ]);
+      } catch(e){}
+    }
+    toast(`🚫 ${fmtClanFullName(m)} klandan chiqarildi.`);
+    if (typeof renderOwnerClansLists === 'function') renderOwnerClansLists();
+    if (typeof hubMode !== 'undefined' && hubMode === 'clan' && typeof renderHubPane === 'function') renderHubPane();
+    if (typeof window.cwRefreshView === 'function') window.cwRefreshView();
+    window.closeClanRoleModal();
+  };
 })();
 </script>
 
