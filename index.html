@@ -9,7 +9,7 @@
 <title>ARCO Coin — ArCoin Skachat (Android, iOS, PC va Mac)</title>
 <meta name="description" content="ArCoin skachat: ARCO Coin ilovasini Android (APK), iOS (iPhone/iPad), Windows, macOS va Linux kompyuterlarga o'rnating. AirPods audio va offlayn Top Reyting!">
 <meta name="keywords" content="arcoin skachat, arco coin apk, arco coin ios, arco coin windows, arco coin mac, arco coin noutbuk, airpods arco coin">
-<meta name="theme-color" content="#051812">
+<meta name="theme-color" content="#020306">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,7 +36,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --em-dark:#051812;--gold:#f0cc6c;--gold-lt:#fff2be;--em-glow:#36e39d;
+  --em-dark:#020306;--gold:#f0cc6c;--gold-lt:#fff2be;--em-glow:#36e39d;
   --txt:#fffdf6;--sub:rgba(232,248,240,.82);
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
@@ -358,7 +358,7 @@ input{user-select:text;-webkit-user-select:text}
 /* Modal & Toast */
 .modal-bg{position:fixed;inset:0;z-index:300;background:rgba(2,12,8,.78);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal-bg.open{display:flex}
-.modal{width:100%;max-width:360px;background:linear-gradient(160deg,#0f3a2c,#051812);border:1px solid rgba(240,204,108,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 46px rgba(0,0,0,.85)}
+.modal{width:100%;max-width:360px;background:linear-gradient(160deg,#0f3a2c,#020306);border:1px solid rgba(240,204,108,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 46px rgba(0,0,0,.85)}
 .modal h3{margin:0;font-size:16px;color:var(--gold-lt)}
 .modal p{margin:0;font-size:12px;color:var(--sub);line-height:1.45}
 .toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(14px);z-index:320;background:rgba(6,28,20,.94);border:1px solid rgba(240,204,108,.65);color:#fff;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:all .22s;max-width:92%;text-align:center}
@@ -3224,7 +3224,7 @@ body.arco-tapping .vip-bg-fx{
 
 
 <style id="arcoV40LiquidGlass">
-/* === ARCO COIN v4.0 — TRUE APPLE-STYLE LIQUID GLASS DOCK + HEADER FIT FIX + CINEMATIC SPLASH === */
+/* === ARCO COIN v4.1 — TRUE APPLE-STYLE LIQUID GLASS DOCK + HEADER FIT FIX + CINEMATIC SPLASH === */
 
 /* 1. FIX HEADER OVERFLOW (all 8 icons sit 100% cleanly inside the pill on every phone!) */
 body.arco-lg-v39 .hdr,
@@ -3423,7 +3423,7 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
   filter:drop-shadow(0 0 8px rgba(255,232,165,.72))!important;
 }
 
-/* 3. CINEMATIC v4.0 LIQUID GLASS ANIMATED SPLASH SCREEN */
+/* 3. CINEMATIC v4.1 LIQUID GLASS ANIMATED SPLASH SCREEN */
 #arcoSplashV40{
   position:fixed;
   inset:0;
@@ -3794,11 +3794,170 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
 }
 </style>
 
+
+<style id="arcoDefaultOnlyV41">
+/* === ARCO COIN v4.1 — SINGLE DEFAULT OBSIDIAN + TRUE LIQUID GLASS (ALL THEMES REMOVED) === */
+:root,
+body,
+body.arco-default-v41,
+body.arco-lg-v39,
+body.arco-obsidian-fast,
+body[data-theme]{
+  --em-dark:#03050a!important;
+  --glass:rgba(16,22,34,.42)!important;
+  --glass-hi:rgba(28,36,54,.50)!important;
+  --line:rgba(255,255,255,.19)!important;
+  --line-em:rgba(244,63,94,.30)!important;
+  --gold:#f5d07a!important;
+  --gold-lt:#fff4cf!important;
+  --gold-dk:#b4812b!important;
+  --em-glow:rgba(244,63,94,.26)!important;
+}
+
+/* Single unified clean obsidian ambient backdrop matching #arcoSplashV40 */
+body,
+body.arco-default-v41{
+  background:
+    radial-gradient(ellipse 85% 55% at 14% 12%, rgba(225,29,72,.17) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 22%, rgba(96,165,250,.11) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 50% at 50% 96%, rgba(245,196,95,.09) 0%, transparent 62%),
+    linear-gradient(180deg, #04070e 0%, #090f1d 48%, #03050a 100%)!important;
+  color:#f4f7ff!important;
+}
+body.arco-default-v41 .bg{
+  background:
+    radial-gradient(ellipse 85% 55% at 14% 12%, rgba(225,29,72,.19) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 22%, rgba(96,165,250,.12) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 50% at 50% 96%, rgba(245,196,95,.10) 0%, transparent 62%),
+    linear-gradient(180deg, #04070e 0%, #090f1d 48%, #03050a 100%)!important;
+}
+
+/* Completely remove all theme background images, dragon, Santa, snowfall & theme FX overlays */
+#bgImg,
+#santaImg,
+.santa-bg,
+.vip-bg-fx,
+#vipBgFx,
+#snow,
+.tcard-bg,
+.theme-bg,
+.bg-img{
+  display:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.arco-default-v41 .bg::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(244,63,94,.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,.04) 0%, transparent 62%)!important;
+  pointer-events:none!important;
+}
+body.arco-default-v41 .bg::after{
+  display:none!important;
+  content:none!important;
+}
+
+/* Remove ALL theme pickers, season archive & background-mode controls (Auras stay intact!) */
+#thTabTheme,
+.theme-sub-tabs,
+#themeListSubPane,
+#seasonList,
+#themeList,
+#genThemeList,
+#genThemeChips,
+#adminThemeBox,
+#themeCurLbl,
+#arcoBgModeBtn,
+.arco-theme-row-v41{
+  display:none!important;
+}
+#themeAuraSubPane{
+  display:flex!important;
+}
+
+/* Clean true Liquid Glass cards across the whole default UI */
+body.arco-default-v41 .gcard,
+body.arco-default-v41 .hdr,
+body.arco-default-v41 .sub-gate,
+body.arco-default-v41 .sc-strip,
+body.arco-default-v41 .stat-card,
+body.arco-default-v41 .chan-card,
+body.arco-default-v41 .modal,
+body.arco-default-v41 .m-card,
+body.arco-default-v41 .tier-card,
+body.arco-default-v41 .lg-lb-head{
+  background:linear-gradient(180deg, rgba(255,255,255,.11) 0%, rgba(18,25,38,.44) 45%, rgba(10,14,24,.56) 100%)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    0 10px 28px rgba(0,0,0,.38)!important;
+  backdrop-filter:blur(16px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(165%)!important;
+}
+
+/* Avoid expensive backdrop recompute while ultra-fast tapping */
+body.arco-tapping .gcard,
+body.arco-tapping .stat-card,
+body.arco-tapping .tier-card{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+
+/* Single unified Default Obsidian Metallic A Coin matching splash */
+body.arco-default-v41 #coinImg{
+  border-radius:50%!important;
+  object-fit:cover!important;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.78)) drop-shadow(0 0 24px rgba(244,63,94,.28))!important;
+}
+body.arco-default-v41 #enFill{
+  background:linear-gradient(90deg, #9f1239 0%, #f43f5e 44%, #fda4af 78%, #fde68a 100%)!important;
+  box-shadow:0 0 16px rgba(244,63,94,.52)!important;
+}
+body.arco-default-v41 #activeSkinLbl{
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  color:#f8fafc!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32)!important;
+}
+body.arco-default-v41 .skin-btn{
+  display:none!important;
+}
+/* Clean crisp glass active lens glow matching default crimson/pearl palette */
+body.arco-default-v41 #arcoDockLensV40{
+  background:linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(244,63,94,.16) 55%, rgba(255,255,255,.07) 100%)!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  box-shadow:
+    inset 0 1.4px 0 rgba(255,255,255,.80),
+    inset 0 -1px 0 rgba(244,63,94,.25),
+    0 4px 16px rgba(0,0,0,.32),
+    0 0 18px rgba(244,63,94,.26)!important;
+}
+/* Clean frosted neutral energy/tier chips without theme hues */
+body.arco-default-v41 .earn-theme-frame{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+body.arco-default-v41 .btn.em{
+  background:linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(244,63,94,.32) 100%)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42), 0 4px 14px rgba(0,0,0,.28)!important;
+}
+/* Keep snow canvas off completely */
+#snow{ display:none!important; }
+</style>
+
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="arco-lg-v39">
 
 <div class="bg">
-  <img class="bg-img" id="bgImg" src="./assets/emerald_bg.jpg" alt="" onerror="this.style.display='none'">
+  <img class="bg-img" id="bgImg" style="display:none" alt="" onerror="this.style.display='none'">
   <div class="vip-bg-fx" id="vipBgFx"></div>
   <div class="bg-vignette"></div>
 </div>
@@ -3863,7 +4022,7 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
         <button class="pill-btn" style="height:22px;padding:0 7px" onclick="dismissAnn()">×</button>
       </div>
       <div class="gcard sub-card">
-        <img class="santa-bg" id="santaImg" src="./assets/emerald_santa.jpg" alt="" onerror="this.style.display='none'">
+        <img class="santa-bg" id="santaImg" style="display:none" alt="" onerror="this.style.display='none'">
         <div class="sub-scrim"></div>
         <div class="sub-left">
           <div class="sub-top">
@@ -3924,7 +4083,7 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
       <div class="hero">
         <div class="hero-l">
           <div class="bal-row"><div class="big-coin">$</div><div class="bal" id="balEl">0</div></div>
-          <div class="skin-sub" id="activeSkinLbl">❄️ ARCO • Yangi Qishki Skin ❄️</div>
+          <div class="skin-sub" id="activeSkinLbl">ARCO Coin • Default</div>
         </div>
         <div class="hero-r">
           <button class="bat-pill-chip" id="mineBatChip" onclick="openBatteryView()">🔋 100%</button>
@@ -4149,7 +4308,7 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
 
     <section class="view" id="v-shop">
       <div class="shop-tools-6">
-        <button class="chip active" id="stThemes" onclick="setShopMode('themes')" data-i="shTema">🎭 Tema</button>
+        <button class="chip active" id="stThemes" onclick="setShopMode('themes')" data-i="shTema">✨ Auralar</button>
         <button class="chip" id="stBank" onclick="setShopMode('bank')" data-i="shBank">🏦 Bank</button>
         <button class="chip" id="stHub" onclick="setShopMode('hub')" data-i="shHub">🎮 Hub</button>
         <button class="chip" id="stMarket" onclick="setShopMode('market')" data-i="shShop">🛍️ Do‘kon</button>
@@ -4591,7 +4750,7 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
     <button class="tab" data-v="boost" onclick="go('boost')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity=".78"/><path d="M13 6.5L8.2 13H12l-1 4.5L15.8 11H12l1-4.5z" fill="currentColor" fill-opacity=".22"/></svg><span data-i="navBoost">Kuchaytir</span></button>
     <button class="tab" data-v="earn" onclick="go('earn')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c0-1.1-1.1-1.9-2.5-1.9s-2.5.8-2.5 1.9 1.1 1.6 2.5 1.9 2.5.9 2.5 2-1.1 1.9-2.5 1.9-2.5-.8-2.5-1.9M12 6v12" stroke-linecap="round"/></svg><span data-i="navEarn">Topish</span></button>
     <button class="tab" data-v="friends" onclick="go('friends')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.5-4.8 6-4.8s6 1.8 6 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M17.5 14.2c2.2.4 3.5 1.8 3.5 4.2"/></svg><span data-i="navFriends">Do‘stlar</span></button>
-    <button class="tab" data-v="shop" onclick="go('shop')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 01-12 0V4z"/><path d="M6 6H3v2a3 3 0 003 3M18 6h3v2a3 3 0 01-3 3M12 14v4M8 20h8"/></svg><span data-i="navShop">Tema/Top</span></button>
+    <button class="tab" data-v="shop" onclick="go('shop')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 01-12 0V4z"/><path d="M6 6H3v2a3 3 0 003 3M18 6h3v2a3 3 0 01-3 3M12 14v4M8 20h8"/></svg><span data-i="navShop">Do‘kon/Top</span></button>
     <button class="tab" id="ownerTab" data-v="owner" style="display:none" onclick="go('owner')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 17L5 8l4.5 4L12 5l2.5 7L19 8l2 9H3z"/><rect x="4" y="18" width="16" height="2" rx="1"/></svg><span data-i="navOwner">Ega</span></button>
     <button class="tab" id="adminTab" data-v="admin" style="display:none" onclick="go('admin')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="navAdmin">Admin</span></button>
   </nav>
@@ -4608,7 +4767,7 @@ body.arco-obsidian-fast #bottomDock .tab.active svg{
 
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#062118');tg.setBackgroundColor&&tg.setBackgroundColor('#051812');}catch(e){}}
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#03050a');tg.setBackgroundColor&&tg.setBackgroundColor('#020306');}catch(e){}}
 const OWNER_ID='6546431946',OWNER_USER='ra1kxim',OWNER_PIN='2026',DEFAULT_FB_URL='https://arco-coin-default-rtdb.firebaseio.com',SUPPORT_URL='https://t.me/ra1kxim',CHANNEL_URL='https://t.me/arco_news',CHANNEL_2_URL='https://t.me/arcocoin_news',CHANNEL_3_URL='https://t.me/arcocoin_chat',CHANNEL_1_NAME='@arco_news',CHANNEL_2_NAME='@arcocoin_news',CHANNEL_3_NAME='@arcocoin_chat',BOT_USER='musiqatashabot',PAGE_SIZE=12,ADMIN_STARS_PRICE=15,ADMIN_BONUS_COINS=100000000,ADMIN_BONUS_PPH=1000000,GEN_THEME_TOTAL=15,BANK_CARD_COST=100000,TRADE_UNLOCK_COST=300000;
 const resolveTgUser=()=>{
   const clean=u=>{if(!u||typeof u!=='object'||!u.id)return null;const id=String(u.id).replace(/[^0-9]/g,'');if(!id)return null;return {id,username:u.username?String(u.username).replace(/^@/,''):'',first_name:u.first_name?String(u.first_name):'',last_name:u.last_name?String(u.last_name):'',photo_url:(u.photo_url&&/^https?:\/\//i.test(u.photo_url))?String(u.photo_url):''};};
@@ -4627,8 +4786,8 @@ const resolveTgUser=()=>{
   }catch(e){}
   return {};
 };
-const APP_VERSION=56;
-const APP_DISPLAY_VER='4.0';
+const APP_VERSION=57;
+const APP_DISPLAY_VER='4.1';
 const APP_APK_URL='https://github.com/arco78/KANALGA-MUSIQA-TASHOVCHI-/releases/latest/download/arco-coin.apk';
 const APP_UPDATE_URL='https://arco78.github.io/KANALGA-MUSIQA-TASHOVCHI-/download.html';
 const AUTH_SESSION_KEY='arco_auth_session_v1';
@@ -4644,14 +4803,14 @@ let cloudReady=!isAuthedCloud,cloudBestBal=0,cloudBestTaps=0,cloudHydrating=fals
 const LANG_ORDER=['UZ','RU','EN','KO','ES','DE','PT','TR'];
 const LANG_NAMES={UZ:'O‘zbekcha',RU:'Русский',EN:'English',KO:'한국어 (Koreyscha)',ES:'Español (Ispancha)',DE:'Deutsch (Nemischa)',PT:'Português (Portugalcha)',TR:'Türkçe (Turkcha)'};
 const I18N={
-  UZ:{subTitle:'3 ta majburiy kanalga obuna',subBtn:'Ochish ↗',checkBtn:'✓ Tekshirish',perTap:'Har tap',perHr:'Soatlik',played:'O‘ynagan vaqt',boostTitle:'⚡ Quvvat & Kuchaytirish',earnTitle:'🎁 Bonus & Vazifalar',navMine:'Bosh',navBoost:'Kuchaytir',navEarn:'Topish',navFriends:'Do‘stlar',navShop:'Tema/Top',navOwner:'Ega',navAdmin:'Admin',tabBat:'🔋 Batareya',tabBoosts:'⚡ Kuchaytirish',shTema:'🎭 Tema',shBank:'🏦 Bank',shHub:'🎮 Hub',shShop:'🛍️ Do‘kon',shTop:'🏆 Top',shProf:'👤 Profil',skinBtn:'Tanga skinini almashtirish',boostPill:'1000% BOOST'},
-  RU:{subTitle:'3 обязательных канала',subBtn:'Открыть ↗',checkBtn:'✓ Проверить',perTap:'За тап',perHr:'В час',played:'Время в игре',boostTitle:'⚡ Заряд и Буст',earnTitle:'🎁 Бонус и Задания',navMine:'Главная',navBoost:'Буст',navEarn:'Заработок',navFriends:'Друзья',navShop:'Темы/Топ',navOwner:'Владелец',navAdmin:'Админ',tabBat:'🔋 Батарея',tabBoosts:'⚡ Бусты',shTema:'🎭 Темы',shBank:'🏦 Банк',shHub:'🎮 Хаб',shShop:'🛍️ Магазин',shTop:'🏆 Топ',shProf:'👤 Профиль',skinBtn:'Сменить скин монеты',boostPill:'1000% БУСТ'},
-  EN:{subTitle:'3 mandatory channels',subBtn:'Open ↗',checkBtn:'✓ Verify',perTap:'Per tap',perHr:'Per hour',played:'Played time',boostTitle:'⚡ Power & Boost',earnTitle:'🎁 Bonus & Tasks',navMine:'Mine',navBoost:'Boost',navEarn:'Earn',navFriends:'Friends',navShop:'Themes/Top',navOwner:'Owner',navAdmin:'Admin',tabBat:'🔋 Battery',tabBoosts:'⚡ Boosts',shTema:'🎭 Theme',shBank:'🏦 Bank',shHub:'🎮 Hub',shShop:'🛍️ Shop',shTop:'🏆 Top',shProf:'👤 Profile',skinBtn:'Change coin skin',boostPill:'1000% BOOST'},
-  KO:{subTitle:'필수 채널 3개 구독',subBtn:'열기 ↗',checkBtn:'✓ 확인',perTap:'탭당',perHr:'시간당',played:'플레이 시간',boostTitle:'⚡ 배터리 & 부스트',earnTitle:'🎁 보너스 & 과제',navMine:'홈',navBoost:'부스트',navEarn:'획득',navFriends:'친구',navShop:'테마/랭킹',navOwner:'오너',navAdmin:'관리자',tabBat:'🔋 배터리',tabBoosts:'⚡ 부스트',shTema:'🎭 테마',shBank:'🏦 은행',shHub:'🎮 허브',shShop:'🛍️ 상점',shTop:'🏆 랭킹',shProf:'👤 프로필',skinBtn:'코인 스킨 변경',boostPill:'1000% 부스트'},
-  ES:{subTitle:'3 canales obligatorios',subBtn:'Abrir ↗',checkBtn:'✓ Verificar',perTap:'Por toque',perHr:'Por hora',played:'Tiempo jugado',boostTitle:'⚡ Energía y Boost',earnTitle:'🎁 Bonus y Tareas',navMine:'Inicio',navBoost:'Boost',navEarn:'Ganar',navFriends:'Amigos',navShop:'Temas/Top',navOwner:'Dueño',navAdmin:'Admin',tabBat:'🔋 Batería',tabBoosts:'⚡ Boosts',shTema:'🎭 Tema',shBank:'🏦 Banco',shHub:'🎮 Hub',shShop:'🛍️ Tienda',shTop:'🏆 Top',shProf:'👤 Perfil',skinBtn:'Cambiar moneda',boostPill:'1000% BOOST'},
-  DE:{subTitle:'3 Pflichtkanäle abonnieren',subBtn:'Öffnen ↗',checkBtn:'✓ Prüfen',perTap:'Pro Tipp',perHr:'Pro Stunde',played:'Spielzeit',boostTitle:'⚡ Akku & Boost',earnTitle:'🎁 Bonus & Aufgaben',navMine:'Start',navBoost:'Boost',navEarn:'Verdienen',navFriends:'Freunde',navShop:'Design/Top',navOwner:'Chef',navAdmin:'Admin',tabBat:'🔋 Akku',tabBoosts:'⚡ Boosts',shTema:'🎭 Design',shBank:'🏦 Bank',shHub:'🎮 Hub',shShop:'🛍️ Shop',shTop:'🏆 Top',shProf:'👤 Profil',skinBtn:'Münze ändern',boostPill:'1000% BOOST'},
-  PT:{subTitle:'3 canais obrigatórios',subBtn:'Abrir ↗',checkBtn:'✓ Verificar',perTap:'Por toque',perHr:'Por hora',played:'Tempo jogado',boostTitle:'⚡ Energia e Boost',earnTitle:'🎁 Bônus e Tarefas',navMine:'Início',navBoost:'Boost',navEarn:'Ganhar',navFriends:'Amigos',navShop:'Temas/Top',navOwner:'Dono',navAdmin:'Admin',tabBat:'🔋 Bateria',tabBoosts:'⚡ Boosts',shTema:'🎭 Tema',shBank:'🏦 Banco',shHub:'🎮 Hub',shShop:'🛍️ Loja',shTop:'🏆 Top',shProf:'👤 Perfil',skinBtn:'Mudar moeda',boostPill:'1000% BOOST'},
-  TR:{subTitle:'3 zorunlu kanala abone ol',subBtn:'Aç ↗',checkBtn:'✓ Doğrula',perTap:'Dokunuş',perHr:'Saatlik',played:'Oynama süresi',boostTitle:'⚡ Pil & Güç',earnTitle:'🎁 Bonus & Görevler',navMine:'Ana',navBoost:'Güç',navEarn:'Kazan',navFriends:'Dostlar',navShop:'Tema/Top',navOwner:'Sahip',navAdmin:'Admin',tabBat:'🔋 Pil',tabBoosts:'⚡ Güçler',shTema:'🎭 Tema',shBank:'🏦 Banka',shHub:'🎮 Hub',shShop:'🛍️ Mağaza',shTop:'🏆 Top',shProf:'👤 Profil',skinBtn:'Jeton değiştir',boostPill:'1000% GÜÇ'}
+  UZ:{subTitle:'3 ta majburiy kanalga obuna',subBtn:'Ochish ↗',checkBtn:'✓ Tekshirish',perTap:'Har tap',perHr:'Soatlik',played:'O‘ynagan vaqt',boostTitle:'⚡ Quvvat & Kuchaytirish',earnTitle:'🎁 Bonus & Vazifalar',navMine:'Bosh',navBoost:'Kuchaytir',navEarn:'Topish',navFriends:'Do‘stlar',navShop:'Do‘kon/Top',navOwner:'Ega',navAdmin:'Admin',tabBat:'🔋 Batareya',tabBoosts:'⚡ Kuchaytirish',shTema:'✨ Auralar',shBank:'🏦 Bank',shHub:'🎮 Hub',shShop:'🛍️ Do‘kon',shTop:'🏆 Top',shProf:'👤 Profil',skinBtn:'Tanga skinini almashtirish',boostPill:'1000% BOOST'},
+  RU:{subTitle:'3 обязательных канала',subBtn:'Открыть ↗',checkBtn:'✓ Проверить',perTap:'За тап',perHr:'В час',played:'Время в игре',boostTitle:'⚡ Заряд и Буст',earnTitle:'🎁 Бонус и Задания',navMine:'Главная',navBoost:'Буст',navEarn:'Заработок',navFriends:'Друзья',navShop:'Магазин/Топ',navOwner:'Владелец',navAdmin:'Админ',tabBat:'🔋 Батарея',tabBoosts:'⚡ Бусты',shTema:'✨ Ауры',shBank:'🏦 Банк',shHub:'🎮 Хаб',shShop:'🛍️ Магазин',shTop:'🏆 Топ',shProf:'👤 Профиль',skinBtn:'Сменить скин монеты',boostPill:'1000% БУСТ'},
+  EN:{subTitle:'3 mandatory channels',subBtn:'Open ↗',checkBtn:'✓ Verify',perTap:'Per tap',perHr:'Per hour',played:'Played time',boostTitle:'⚡ Power & Boost',earnTitle:'🎁 Bonus & Tasks',navMine:'Mine',navBoost:'Boost',navEarn:'Earn',navFriends:'Friends',navShop:'Shop/Top',navOwner:'Owner',navAdmin:'Admin',tabBat:'🔋 Battery',tabBoosts:'⚡ Boosts',shTema:'✨ Auras',shBank:'🏦 Bank',shHub:'🎮 Hub',shShop:'🛍️ Shop',shTop:'🏆 Top',shProf:'👤 Profile',skinBtn:'Change coin skin',boostPill:'1000% BOOST'},
+  KO:{subTitle:'필수 채널 3개 구독',subBtn:'열기 ↗',checkBtn:'✓ 확인',perTap:'탭당',perHr:'시간당',played:'플레이 시간',boostTitle:'⚡ 배터리 & 부스트',earnTitle:'🎁 보너스 & 과제',navMine:'홈',navBoost:'부스트',navEarn:'획득',navFriends:'친구',navShop:'상점/랭킹',navOwner:'오너',navAdmin:'관리자',tabBat:'🔋 배터리',tabBoosts:'⚡ 부스트',shTema:'✨ 오라',shBank:'🏦 은행',shHub:'🎮 허브',shShop:'🛍️ 상점',shTop:'🏆 랭킹',shProf:'👤 프로필',skinBtn:'코인 스킨 변경',boostPill:'1000% 부스트'},
+  ES:{subTitle:'3 canales obligatorios',subBtn:'Abrir ↗',checkBtn:'✓ Verificar',perTap:'Por toque',perHr:'Por hora',played:'Tiempo jugado',boostTitle:'⚡ Energía y Boost',earnTitle:'🎁 Bonus y Tareas',navMine:'Inicio',navBoost:'Boost',navEarn:'Ganar',navFriends:'Amigos',navShop:'Tienda/Top',navOwner:'Dueño',navAdmin:'Admin',tabBat:'🔋 Batería',tabBoosts:'⚡ Boosts',shTema:'✨ Auras',shBank:'🏦 Banco',shHub:'🎮 Hub',shShop:'🛍️ Tienda',shTop:'🏆 Top',shProf:'👤 Perfil',skinBtn:'Cambiar moneda',boostPill:'1000% BOOST'},
+  DE:{subTitle:'3 Pflichtkanäle abonnieren',subBtn:'Öffnen ↗',checkBtn:'✓ Prüfen',perTap:'Pro Tipp',perHr:'Pro Stunde',played:'Spielzeit',boostTitle:'⚡ Akku & Boost',earnTitle:'🎁 Bonus & Aufgaben',navMine:'Start',navBoost:'Boost',navEarn:'Verdienen',navFriends:'Freunde',navShop:'Shop/Top',navOwner:'Chef',navAdmin:'Admin',tabBat:'🔋 Akku',tabBoosts:'⚡ Boosts',shTema:'✨ Auren',shBank:'🏦 Bank',shHub:'🎮 Hub',shShop:'🛍️ Shop',shTop:'🏆 Top',shProf:'👤 Profil',skinBtn:'Münze ändern',boostPill:'1000% BOOST'},
+  PT:{subTitle:'3 canais obrigatórios',subBtn:'Abrir ↗',checkBtn:'✓ Verificar',perTap:'Por toque',perHr:'Por hora',played:'Tempo jogado',boostTitle:'⚡ Energia e Boost',earnTitle:'🎁 Bônus e Tarefas',navMine:'Início',navBoost:'Boost',navEarn:'Ganhar',navFriends:'Amigos',navShop:'Tienda/Top',navOwner:'Dono',navAdmin:'Admin',tabBat:'🔋 Bateria',tabBoosts:'⚡ Boosts',shTema:'✨ Auras',shBank:'🏦 Banco',shHub:'🎮 Hub',shShop:'🛍️ Loja',shTop:'🏆 Top',shProf:'👤 Perfil',skinBtn:'Mudar moeda',boostPill:'1000% BOOST'},
+  TR:{subTitle:'3 zorunlu kanala abone ol',subBtn:'Aç ↗',checkBtn:'✓ Doğrula',perTap:'Dokunuş',perHr:'Saatlik',played:'Oynama süresi',boostTitle:'⚡ Pil & Güç',earnTitle:'🎁 Bonus & Görevler',navMine:'Ana',navBoost:'Güç',navEarn:'Kazan',navFriends:'Dostlar',navShop:'Do‘kon/Top',navOwner:'Sahip',navAdmin:'Admin',tabBat:'🔋 Pil',tabBoosts:'⚡ Güçler',shTema:'✨ Auralar',shBank:'🏦 Banka',shHub:'🎮 Hub',shShop:'🛍️ Mağaza',shTop:'🏆 Top',shProf:'👤 Profil',skinBtn:'Jeton değiştir',boostPill:'1000% GÜÇ'}
 };
 const TIERS=['ALL','COMMON','RARE','EPIC','LEGEND','MYTHIC'],CARD_CATS=['ALL','Winter','Crypto','Mining','Festival','VIP'];
 const ADJ=['Emerald','Frost','Golden','Aurora','Pine','Velvet','Crystal','Arctic','Solar','Lunar','Titan','Royal','Jade','Nebula','Polar','Apex','Winter','Forest','Crown','Garnet'],NOUN=['Star','Core','Crown','Pulse','Vault','Edge','Crest','Shard','Flame','Comet','Node','Gem','Blade','Shield','Aegis','Orbit','Halo','Peak','Ring','Mint'];
@@ -4674,7 +4833,7 @@ const SEASON_THEMES=[
 const THEMES=[
   {id:'liquid_glass',emoji:'💎',name:'Liquid Glass 27',sub:'iOS 27 Prism Shaffof Shisha',bg:'./assets/arco_prism_bg.webp',santa:'./assets/emerald_santa.jpg',coin:'./assets/arco_coin_gold_v41.webp',hdr:'rgba(255,255,255,.07)',dark:'#0b0e14',glass:'rgba(255,255,255,.06)',glassHi:'rgba(255,255,255,.10)',line:'rgba(255,255,255,.26)',lineEm:'rgba(255,232,158,.46)',gold:'#f3cc65',goldLt:'#fff3c4',goldDk:'#a97a22',glow:'#ffe28a',enGrad:'linear-gradient(90deg,#e09f24 0%,#f5ce58 50%,#fff0b8 100%)'},
   {id:'liquid_silk',emoji:'🫧',name:'Liquid Silk',sub:'Shaffof iOS 27 Oyna',bg:'./assets/arco_liquid_bg.webp',santa:'./assets/emerald_santa.jpg',coin:'./assets/arco_coin_gold_v41.webp',hdr:'rgba(255,255,255,.07)',dark:'#0d1320',glass:'rgba(255,255,255,.06)',glassHi:'rgba(255,255,255,.10)',line:'rgba(255,255,255,.26)',lineEm:'rgba(255,232,158,.44)',gold:'#f3cc65',goldLt:'#fff3c4',goldDk:'#a97a22',glow:'#7dd3fc',enGrad:'linear-gradient(90deg,#e09f24 0%,#f5ce58 50%,#fff0b8 100%)'},
-  {id:'emerald',emoji:'❄️',name:'Zumrad Qishki',sub:'Asosiy yashil o‘rmon',bg:'./assets/emerald_bg.jpg',santa:'./assets/emerald_santa.jpg',coin:'./assets/emerald_coin.png',hdr:'#062118',dark:'#051812',glass:'rgba(14,48,36,.44)',glassHi:'rgba(28,82,62,.38)',line:'rgba(218,196,120,.28)',lineEm:'rgba(92,235,172,.3)',gold:'#f0cc6c',goldLt:'#fff1b8',goldDk:'#a97a22',glow:'#36e39d',enGrad:'linear-gradient(90deg,#1ea870 0%,#52e3a4 48%,#ebd37c 88%,#fff3c2 100%)',enGlow:'rgba(82,227,164,.55)',fx:'snow'},
+  {id:'emerald',emoji:'❄️',name:'Zumrad Qishki',sub:'Asosiy yashil o‘rmon',bg:'./assets/emerald_bg.jpg',santa:'./assets/emerald_santa.jpg',coin:'./assets/emerald_coin.png',hdr:'#03050a',dark:'#020306',glass:'rgba(14,48,36,.44)',glassHi:'rgba(28,82,62,.38)',line:'rgba(218,196,120,.28)',lineEm:'rgba(92,235,172,.3)',gold:'#f0cc6c',goldLt:'#fff1b8',goldDk:'#a97a22',glow:'#36e39d',enGrad:'linear-gradient(90deg,#1ea870 0%,#52e3a4 48%,#ebd37c 88%,#fff3c2 100%)',enGlow:'rgba(82,227,164,.55)',fx:'snow'},
   {id:'gold',emoji:'👑',name:'Qora & Oltin',sub:'Art-deco hashamatli',bg:'./assets/theme_gold_bg.jpg',santa:'./assets/theme_gold_santa.jpg',coin:'./assets/theme_gold_coin.webp',hdr:'#0e0c07',dark:'#0a0905',glass:'rgba(32,26,14,.58)',glassHi:'rgba(58,46,22,.46)',line:'rgba(240,204,108,.4)',lineEm:'rgba(245,208,97,.36)',gold:'#f5cf6b',goldLt:'#fff5c7',goldDk:'#9c6f16',glow:'#f5cf6b',enGrad:'linear-gradient(90deg,#a8781b 0%,#e5be58 55%,#fff1b8 100%)',enGlow:'rgba(245,207,107,.58)',fx:'sun'},
   {id:'amethyst',emoji:'💎',name:'Binafsha Kristal',sub:'Sehirli ametist',bg:'./assets/theme_amethyst_bg.jpg',santa:'./assets/theme_amethyst_santa.jpg',coin:'./assets/theme_amethyst_coin.webp',hdr:'#140826',dark:'#10061f',glass:'rgba(40,18,68,.52)',glassHi:'rgba(72,34,116,.44)',line:'rgba(202,152,255,.36)',lineEm:'rgba(192,132,252,.42)',gold:'#e4beff',goldLt:'#f7ecff',goldDk:'#8844c4',glow:'#c084fc',enGrad:'linear-gradient(90deg,#6d28d9 0%,#a855f7 52%,#f0abfc 100%)',enGlow:'rgba(192,132,252,.6)',fx:'snow'},
   {id:'cabin',emoji:'🔥',name:'Issiq Qishki Uy',sub:'Mis & olov tafti',bg:'./assets/theme_cabin_bg.jpg',santa:'./assets/theme_cabin_santa.jpg',coin:'./assets/theme_cabin_coin.webp',hdr:'#241108',dark:'#1c0d06',glass:'rgba(68,34,18,.52)',glassHi:'rgba(104,54,28,.44)',line:'rgba(245,184,132,.36)',lineEm:'rgba(251,146,60,.36)',gold:'#f5b978',goldLt:'#ffead1',goldDk:'#b36324',glow:'#fb923c',enGrad:'linear-gradient(90deg,#c25e1e 0%,#f59e0b 55%,#fde68a 100%)',enGlow:'rgba(251,146,60,.55)',fx:'snow'},
@@ -5835,10 +5994,10 @@ function renderProfile(force){
       </div>
     </div>
     <div class="gcard" style="padding:11px">
-      <div class="prof-sec-t"><span>🎨 Tema & Sozlamalar</span></div>
-      <div class="prof-row"><span>Joriy tema</span><b>${th.emoji||'🎭'} ${esc(th.name)}</b></div>
-      <div class="prof-row"><span>Tema ID</span><b>${esc(th.id)}</b></div>
-      <div class="prof-row"><span>Hozirgi fasl</span><b>${cs.emoji} ${esc(cs.name)} (Avto: ${S.autoSeason?'ON':'OFF'})</b></div>
+      <div class="prof-sec-t"><span>⚙️ Sozlamalar & Holat</span></div>
+      <div class="prof-row arco-theme-row-v41" style="display:none"><span>Joriy tema</span><b>${th.emoji||'🎭'} ${esc(th.name)}</b></div>
+      <div class="prof-row arco-theme-row-v41" style="display:none"><span>Tema ID</span><b>${esc(th.id)}</b></div>
+      <div class="prof-row arco-theme-row-v41" style="display:none"><span>Hozirgi fasl</span><b>${cs.emoji} ${esc(cs.name)} (Avto: ${S.autoSeason?'ON':'OFF'})</b></div>
       <div class="prof-row"><span>Til / Musiqa</span><b>${esc(S.lang)} · ${S.musicOn?'🔊 ON':'🔇 OFF'}</b></div>
       <div class="prof-row"><span>Bulut sinxroni</span><b>${syncStatus}</b></div>
       <div class="prof-row"><span>Oxirgi saqlash</span><b>${fmtDate(S.lastTick)}</b></div>
@@ -5850,8 +6009,8 @@ function renderProfile(force){
       <div class="prof-row"><span>Ilova / APK</span><b><button class="btn em" style="padding:4px 9px;font-size:10px" onclick="openInstallModal()">📲 O‘rnatish / APK</button></b></div>
       <div class="prof-row"><span>Yangilanish</span><b><button class="btn" style="padding:4px 9px;font-size:10px" onclick="checkAppVersionUpdate(true)">🔄 Tekshirish</button></b></div>
       <div class="prof-row"><span>Kesh &amp; Resurslar</span><b><button class="btn em" style="padding:4px 9px;font-size:10px" onclick="openArcoCacheManager()">📦 Yuklab olish (max 1 GB)</button></b></div>
-      <div class="prof-row"><span>Fon rejimi</span><b><button class="btn em" id="arcoBgModeBtn" style="padding:4px 9px;font-size:10px" onclick="toggleArcoBgModeV37()">${(localStorage.getItem('arco_bg_mode_v39')||'live')==='obsidian'?'Qora Zero-Lag ⚡':'Live Liquid Glass ✅'}</button></b></div>
-      <div class="prof-row"><span>Ilova versiyasi</span><b>v4.0 (True Liquid Glass · Cinematic Splash · 100% UZ/RU/EN)</b></div>
+      <div class="prof-row arco-theme-row-v41" style="display:none"><span>Fon rejimi</span><b><button class="btn em" id="arcoBgModeBtn" style="padding:4px 9px;font-size:10px" onclick="toggleArcoBgModeV37()">${(localStorage.getItem('arco_bg_mode_v39')||'live')==='obsidian'?'Qora Zero-Lag ⚡':'Live Liquid Glass ✅'}</button></b></div>
+      <div class="prof-row"><span>Ilova versiyasi</span><b>v4.1 (Default Obsidian · Liquid Glass · 100% UZ/RU/EN)</b></div>
     </div>
     <div class="gcard" style="padding:11px;display:flex;flex-direction:column;gap:7px;border-color:rgba(250,204,21,.48)">
       <div class="prof-sec-t"><span>🔐 Ilova / APK Login &amp; Parol</span></div>
@@ -13752,7 +13911,7 @@ const SUB_CHECK_URL='';
       <div class="scm-hico">📦</div>
       <div style="min-width:0;flex:1">
         <div class="scm-title">ARCO Yuklab Olish &amp; Kesh</div>
-        <div class="scm-sub" id="scmVerSub">v4.0 · Aqlli qurilma moslashuvi (max 1 GB)</div>
+        <div class="scm-sub" id="scmVerSub">v4.1 · Aqlli qurilma moslashuvi (max 1 GB)</div>
       </div>
       <button class="lc-close" onclick="closeArcoCacheManager()" aria-label="Yopish">✕</button>
     </div>
@@ -13924,7 +14083,7 @@ const SUB_CHECK_URL='';
     strip.innerHTML = `
       <div class="sc-strip-ico">📥</div>
       <div class="sc-strip-txt">
-        <div class="sc-strip-t">Yuklab olish · Obnovleniya v4.0</div>
+        <div class="sc-strip-t">Yuklab olish · Obnovleniya v4.1</div>
         <div class="sc-strip-s" id="scStripSub">Telefoningizga mos kesh va resurslar (max 1 GB)</div>
       </div>
       <button class="sc-strip-btn" type="button">Ochish</button>
@@ -14032,9 +14191,9 @@ const SUB_CHECK_URL='';
         if (reg) await reg.update();
       }
       if (typeof checkAppVersionUpdate === 'function') checkAppVersionUpdate(true);
-      else if (typeof toast === 'function') toast('✅ Eng oxirgi v4.0 versiyadasiz!');
+      else if (typeof toast === 'function') toast('✅ Eng oxirgi v4.1 versiyadasiz!');
     } catch(e){
-      if (typeof toast === 'function') toast('✅ Tekshirildi — v4.0 faol.');
+      if (typeof toast === 'function') toast('✅ Tekshirildi — v4.1 faol.');
     }
   };
 
@@ -14103,7 +14262,7 @@ const SUB_CHECK_URL='';
           const ci = document.getElementById('coinImg');
           if (ci && window.ARCO_OBSIDIAN_COIN_V38) ci.src = window.ARCO_OBSIDIAN_COIN_V38;
           const sl = document.getElementById('activeSkinLbl');
-          if (sl) sl.textContent = '⚫ ARCO • Obsidian Frost ⚡';
+          if (sl) sl.textContent = 'ARCO Coin • Default';
         }
       } catch(e){}
       return r;
@@ -14134,7 +14293,7 @@ const SUB_CHECK_URL='';
         ci0.src = window.ARCO_OBSIDIAN_COIN_V38;
       }
       const sl = document.getElementById('activeSkinLbl');
-      if (sl) sl.textContent = '⚫ ARCO • Obsidian Frost ⚡';
+      if (sl) sl.textContent = 'ARCO Coin • Default';
     }
   } catch(e){}
 
@@ -14242,7 +14401,7 @@ const SUB_CHECK_URL='';
     }
   };
   // Force LIVE mode immediately on v3.9 boot (fixes missing Dragon, Live FX & Coin!)
-  window.applyArcoBgModeV37(localStorage.getItem(BG_KEY_V39) || 'live');
+  /* v4.1 locks default obsidian glass */
 
   // 3. Complete FULL-APP UZ / RU / EN Translation Engine (100% lossless via WeakMap!)
   const origMap = new WeakMap();
@@ -14327,7 +14486,11 @@ const SUB_CHECK_URL='';
     ['Tiklash', {RU:'Восстановить', EN:'Refill'}],
     ['✨ Auralar (250)', {RU:'✨ Ауры (250)', EN:'✨ Auras (250)'}],
     ['🎭 Temalar (24+VIP)', {RU:'🎭 Темы (24+VIP)', EN:'🎭 Themes (24+VIP)'}],
-    ['🎨 Tema & Sozlamalar', {RU:'🎨 Тема и Настройки', EN:'🎨 Theme & Settings'}],
+    ['⚙️ Sozlamalar & Holat', {RU:'⚙️ Настройки и Статус', EN:'⚙️ Settings & Status'}],
+    ['ARCO Coin • Default', {RU:'ARCO Coin • По умолчанию', EN:'ARCO Coin • Default'}],
+    ['Do‘kon/Top', {RU:'Магазин/Топ', EN:'Shop/Top'}],
+    ['✨ Auralar', {RU:'✨ Ауры', EN:'✨ Auras'}],
+    ['🎨 Tema & Sozlamalar', {RU:'⚙️ Настройки и Статус', EN:'⚙️ Settings & Status'}],
     ['📊 Vazifalar, Kartalar & Bonuslar', {RU:'📊 Задания, Карты и Бонусы', EN:'📊 Tasks, Cards & Bonuses'}],
     ['👥 Referallar & Kanallar', {RU:'👥 Рефералы и Каналы', EN:'👥 Referrals & Channels'}],
     ['Bajarilgan vazifalar', {RU:'Выполнено заданий', EN:'Completed tasks'}],
@@ -14602,7 +14765,7 @@ const SUB_CHECK_URL='';
       <span id="as40BtnTxt">O‘YINGA KIRISH</span>
       <span class="as40-play">▶</span>
     </button>
-    <div class="as40-ver">v4.0 • ARCO COIN • LIQUID GLASS</div>
+    <div class="as40-ver">v4.1 • ARCO COIN • DEFAULT GLASS</div>
   </div>
 </div>
 
@@ -14660,7 +14823,7 @@ const SUB_CHECK_URL='';
     };
   }
 
-  // 2. Localize v4.0 Splash Screen to player's exact language (UZ / RU / EN)
+  // 2. Localize v4.1 Splash Screen to player's exact language (UZ / RU / EN)
   const sp = document.getElementById('arcoSplashV40');
   const lang = ((typeof S === 'object' && S && S.lang) || 'UZ').toUpperCase();
   const STXT = {
@@ -14756,6 +14919,129 @@ const SUB_CHECK_URL='';
       btn.disabled = false; btn.classList.add('ready');
     }
   }, 1500);
+})();
+</script>
+
+
+<script id="arcoDefaultOnlyV41JS">
+(function(){
+  const DEFAULT_COIN_SRC = window.ARCO_OBSIDIAN_COIN_V38 || "";
+  const DEFAULT_EN_GRAD = "linear-gradient(90deg, #9f1239 0%, #f43f5e 44%, #fda4af 78%, #fde68a 100%)";
+
+  function defaultSkinText(){
+    const lang = ((typeof S === "object" && S && S.lang) || "UZ").toUpperCase();
+    return lang === "RU" ? "ARCO Coin • По умолчанию" : lang === "EN" ? "ARCO Coin • Default" : "ARCO Coin • Default";
+  }
+
+  function lockDefaultVisuals(){
+    try {
+      const b = document.body;
+      if (b) {
+        b.classList.add("arco-default-v41");
+        b.classList.remove("vip-live-all","vip-anim-on","vip-anim-aurora","vip-anim-ember","vip-anim-prism","vip-anim-cosmos","vip-anim-shine","vip-anim-pulse","vip-anim-omega","arco-obsidian-fast");
+        b.setAttribute("data-theme", "default");
+      }
+      const r = document.documentElement.style;
+      r.setProperty("--em-dark", "#03050a");
+      r.setProperty("--glass", "rgba(16,22,34,.42)");
+      r.setProperty("--glass-hi", "rgba(28,36,54,.50)");
+      r.setProperty("--line", "rgba(255,255,255,.19)");
+      r.setProperty("--line-em", "rgba(244,63,94,.30)");
+      r.setProperty("--gold", "#f5d07a");
+      r.setProperty("--gold-lt", "#fff4cf");
+      r.setProperty("--gold-dk", "#b4812b");
+      r.setProperty("--em-glow", "rgba(244,63,94,.26)");
+
+      const bg = document.getElementById("bgImg");
+      if (bg) { bg.style.display = "none"; bg.style.filter = "none"; }
+      const sa = document.getElementById("santaImg");
+      if (sa) { sa.style.display = "none"; sa.style.filter = "none"; }
+      const sn = document.getElementById("snow");
+      if (sn) { sn.style.display = "none"; }
+
+      const ci = document.getElementById("coinImg");
+      if (ci && DEFAULT_COIN_SRC && ci.getAttribute("src") !== DEFAULT_COIN_SRC) {
+        ci.src = DEFAULT_COIN_SRC;
+      }
+      if (ci) {
+        ci.style.filter = "drop-shadow(0 18px 34px rgba(0,0,0,.78)) drop-shadow(0 0 24px rgba(244,63,94,.28))";
+        ci.style.borderRadius = "50%";
+        ci.style.objectFit = "cover";
+      }
+
+      const ef = document.getElementById("enFill");
+      if (ef) { ef.style.background = DEFAULT_EN_GRAD; ef.style.boxShadow = "0 0 16px rgba(244,63,94,.52)"; }
+
+      const sl = document.getElementById("activeSkinLbl");
+      if (sl) sl.textContent = defaultSkinText();
+
+      if (typeof tg === "object" && tg) {
+        try { tg.setHeaderColor && tg.setHeaderColor("#03050a"); tg.setBackgroundColor && tg.setBackgroundColor("#020306"); } catch(e){}
+      }
+    } catch(e){}
+  }
+
+  // Override all theme switches so the app always stays clean Default Obsidian Liquid Glass
+  // (Zero data loss — S.balance, S.vipOwned, S.ownedAuras, S.cards, SAVE_KEY stay 100% untouched!)
+  window.applyTheme = function(){
+    lockDefaultVisuals();
+    try { if (typeof applyCoinAura === "function") applyCoinAura(); } catch(e){}
+  };
+  window.applyCoinSkin = function(){
+    lockDefaultVisuals();
+    try { if (typeof applyCoinAura === "function") applyCoinAura(); } catch(e){}
+  };
+  window.setTheme = function(){
+    lockDefaultVisuals();
+  };
+  window.selectSeason = function(){
+    lockDefaultVisuals();
+  };
+  window.toggleAutoSeason = function(){
+    lockDefaultVisuals();
+  };
+  window.setThemeSubMode = function(){
+    try { themeSubMode = "auras"; } catch(e){}
+    const tp = document.getElementById("themeAuraSubPane");
+    const lp = document.getElementById("themeListSubPane");
+    if (tp) tp.style.display = "flex";
+    if (lp) lp.style.display = "none";
+    try { if (typeof renderAuraChips === "function") renderAuraChips(); } catch(e){}
+    try { if (typeof renderAuras === "function") renderAuras(); } catch(e){}
+  };
+  window.applyArcoBgModeV37 = function(){
+    lockDefaultVisuals();
+  };
+  window.toggleArcoBgModeV37 = function(){
+    lockDefaultVisuals();
+  };
+  // Wrap applyLang so activeSkinLbl updates cleanly on language switch
+  if (typeof window.applyLang === "function" && !window._alDefaultV41) {
+    window._alDefaultV41 = true;
+    const _oAL = window.applyLang;
+    window.applyLang = function(){
+      const r = _oAL.apply(this, arguments);
+      lockDefaultVisuals();
+      return r;
+    };
+  }
+  // Wrap renderProfile to ensure theme rows remain hidden and labels match Default v4.1
+  if (typeof window.renderProfile === "function" && !window._rpDefaultV41) {
+    window._rpDefaultV41 = true;
+    const _oRP = window.renderProfile;
+    window.renderProfile = function(){
+      const r = _oRP.apply(this, arguments);
+      lockDefaultVisuals();
+      return r;
+    };
+  }
+
+  // Run immediately & after deferred scripts
+  lockDefaultVisuals();
+  try { window.setThemeSubMode("auras"); } catch(e){}
+  setTimeout(lockDefaultVisuals, 60);
+  setTimeout(lockDefaultVisuals, 350);
+  setTimeout(lockDefaultVisuals, 1100);
 })();
 </script>
 
